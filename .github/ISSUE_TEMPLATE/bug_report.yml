@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in the web app, the Python tools or the documentation does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. Odd or wrong answers from a model are usually known limitations
+        (see the model card), so please check there first. Do not paste anything private.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Web app
+        - Python package or scripts
+        - Training or evaluation
+        - Documentation
+        - Release files or downloads
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open the app\n2. ..."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or Python version, operating system and device
+      placeholder: "Firefox 140 on Windows 11 / Python 3.12 on macOS"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or console output
+      render: text

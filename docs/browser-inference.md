@@ -1,0 +1,68 @@
+# Browser inference
+
+The Boop web app runs models **entirely on your device**. The page downloads the model's weights
+once (about 4 MB for Boop-1), checks them against the SHA-256 checksum in the manifest, keeps them in
+the browser's Cache Storage, and generates text locally. No conversation is sent anywhere.
+
+## The engine
+
+`web/src/engine/` is a small TypeScript implementation of Boop's transformer:
+
+| File | Role |
+|---|---|
+| `tokenizer.ts` | Character tokeniser with the same normalisation as Python (curly quotes and dashes to ASCII, unknown characters to `?`) |
+| `model.ts` | The transformer: LayerNorm (eps 1e-5), causal self-attention, exact (erf) GELU, tied output layer, with a **key/value cache** |
+| `sampler.ts` | Seeded sampling: mulberry32 random numbers, top-k, temperature, inverse-CDF draw; temperature 0 is greedy |
+| `session.ts` | Generation with Boop's context-window rule |
+| `host.ts` | Download with progress, checksum, caching, generation loop with streaming and stop |
+| `worker.ts`, `client.ts` | Runs the host in a Web Worker, or on the main thread if workers are unavailable |
+
+The context-window rule is shared exactly with the Python reference (`src/boop/reference.py`):
+the prompt is cut to its last 256 characters; when generation fills the window, the window is cut to
+its last 192 characters (three quarters) and re-read, so positions restart at 0.
+
+## Why not ONNX Runtime Web?
+
+ONNX Runtime Web was evaluated first. A plain ONNX export of Boop has no key/value cache, so every
+new character would recompute the full 256-character window, and the runtime's WebAssembly files
+are larger than the model itself. Measured in Chromium on the training machine
+([benchmark](../benchmarks/README.md)):
+
+| | Boop engine with cache | Full-window recompute (estimate) |
+|---|---|---|
+| Time per new character | 2.3 ms | about 580 ms |
+| Characters a second | about 430 | about 1.7 |
+
+A SIMD-optimised runtime would do the recompute faster, but it would still do about 250 times more
+arithmetic per character. For a model this size, a small purpose-built engine is faster, lighter and
+easier to audit. A future, larger generation may justify revisiting this (for example WebGPU).
+
+## Numerical parity with PyTorch
+
+`scripts/make_parity_fixtures.py` runs the PyTorch model and the Python reference sampler on five cases
+(a normal question, a multi-turn joke, a prompt longer than the window, Unicode normalisation, and
+420 characters of free-running generation through the window shift) and saves the expected
+results in `web/tests/fixtures/boop-1-parity.json`. `npm test` checks the browser engine against them:
+
+| Check | Result |
+|---|---|
+| Final-position logits | agree within 1e-4 for all five cases |
+| Greedy generation | identical, character for character |
+| Seeded sampling (seeds 1 and 42 at T 0.7, top-k 15; seed 2026 at T 1.0, no top-k) | identical, character for character |
+| mulberry32 random numbers | bit-for-bit identical |
+| Weights | checksum matches the manifest; 1,036,672 parameters |
+
+`tests/test_inference.py` checks the same fixtures from the Python side, and that the reference
+sampler agrees with PyTorch's own greedy generation. The browser tests (`npm run test:e2e`) also
+confirm that a greedy reply in the running app equals the PyTorch reference.
+
+Seeded sampling matches because both sides use the same random-number generator and the same
+sampling arithmetic, and the logit differences (about 1e-6) are far smaller than the gaps between
+choices. In principle a near-tie could resolve differently; none occurs in the fixtures.
+
+## Memory and devices
+
+Boop-1 needs about 4 MB for its weights and about 1.3 MB for the key/value cache. Generation runs in a Web Worker so
+the page stays responsive, and yields regularly so that *Stop* takes effect at once. The app has
+been tested in Chromium on desktop and on an emulated Pixel 7 screen; other browsers and real phones
+have not yet been tested systematically.
