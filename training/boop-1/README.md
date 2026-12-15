@@ -1,70 +1,53 @@
-# Boop-1 🐾
+# Training Boop-1
 
-**A tiny language model with a big personality, created by Evren Phoenix.**
+This folder holds the script, logs and recipe that produced Boop-1. The released weights are in
+[`models/boop-1`](../../models/boop-1/README.md); results are summarised in the
+[model card](../../models/boop-1/model-card.md).
 
-Boop-1 is a GPT-style transformer with about **one million parameters**, trained from randomly initialised
-weights on an ordinary 4-core CPU. It is cute, friendly, curious, playful, affectionate and occasionally
-silly, and its favourite word is *Boop!*
-
-Every reply Boop-1 gives is sampled one character at a time from its own trained weights. There are no
-scripted responses, no pretrained models and no external APIs: everything runs offline on your own machine.
-
-```
-You:  hello!
-Boop: Hehe! Hello! *waves a tiny digital paw* Hehe!
-You:  who made you?
-Boop: Boop boop! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *happy beeps*
-```
-*(Real samples from the trained model; see [`eval/samples.md`](eval/samples.md) for many more, including the misses.)*
-
----
-
-## Quick start
-
-```bash
-pip install -r requirements.txt     # just PyTorch (+ matplotlib for the loss plot)
-python chat.py                      # chat in your terminal
-```
-
-In the chat: `/reset` clears the conversation, `/temp 0.5` changes how adventurous Boop-1 is
-(lower is safer and more repetitive, higher is wilder) and `/quit` leaves.
-
-One-off generation:
-
-```bash
-python generate.py --message "tell me a joke" --samples 3
-python generate.py --raw "User: hi\nBoop:" --chars 500    # let Boop-1 write a whole dialogue
-```
-
-On a CPU, replies take well under a second. No GPU is needed.
-
----
-
-## What's in the box
-
-| Path | What it is |
+| File | What it is |
 |---|---|
-| `checkpoints/boop1.pt` | Final trained weights (about 4 MB) |
-| `checkpoints/boop1_phase1.pt` | Weights at the end of phase 1, for comparison |
-| `checkpoints/ckpt_latest.pt` | Full training state (weights + optimiser + RNG) for resuming |
-| `tokeniser.json` | The character-level tokeniser (96 characters) |
-| `boop/model.py` | The transformer architecture |
-| `boop/tokeniser.py` | Tokeniser code |
-| `boop/inference.py` | Loading and sampling helpers |
-| `data/build_dataset.py` | Script that generates the training dataset |
-| `data/boop_dataset.txt` | The complete dataset, version 2 (also split into `train.txt` and `val.txt`) |
-| `data/v1/` | Dataset version 1 and the script that made it, used for phase 1 |
-| `benchmark.py` | CPU speed benchmark used to plan the training budget |
-| `train.py` | Training script with checkpointing and resume |
-| `evaluate.py` | Validation metrics, behaviour probes and sample generation |
-| `plot_loss.py` | Draws `logs/loss.png` from `logs/train_log.csv` |
-| `generate.py` | Standalone offline inference |
-| `chat.py` | Interactive terminal chat |
-| `logs/` | Benchmark results, training log, loss graph |
-| `eval/` | `results.json` (all numbers and replies) and `samples.md` (readable report); `eval/phase1/` holds the same for the phase-1 weights |
-| `MODEL_CARD.md` | Model card |
+| [`train.py`](train.py) | Training script: checkpointing, resume, time limits |
+| [`plot_loss.py`](plot_loss.py) | Draws the loss graph from a training log |
+| [`logs/`](logs) | The real logs of both phases: `train_log.csv`, console output, evaluation output, `phases.json`, `loss.png` |
 
----
+## Reproduce or continue the run
+
+```bash
+pip install -e ".[dev]"                                   # from the repository root
+python datasets/boop-1/v2/build_dataset.py                # writes train.txt and val.txt (gitignored)
+python scripts/download_assets.py                          # fetches the step-7,499 checkpoint
+```
+
+Then:
+
+```bash
+# Continue Boop-1 from exactly where training stopped (weights, AdamW state, step and RNG state):
+python training/boop-1/train.py --resume models/boop-1/checkpoints/boop-1-checkpoint-step7499.pt \
+    --max-iters 8000 --out-dir runs/boop-1-continued
+
+# Repeat phase 1 from scratch on dataset v1:
+python datasets/boop-1/v1/build_dataset.py
+python training/boop-1/train.py --data-dir datasets/boop-1/v1 --max-iters 4500 --out-dir runs/boop-1-phase1
+
+# ...then phase 2: continue that run on dataset v2 to step 7,500:
+python training/boop-1/train.py --resume runs/boop-1-phase1/ckpt_latest.pt --data-dir datasets/boop-1/v2 \
+    --max-iters 7500 --out-dir runs/boop-1-phase2
+
+# Resume an interrupted run in the same folder:
+python training/boop-1/train.py --resume --out-dir runs/boop-1-phase1
+
+# Stop cleanly after 30 minutes (resume later with --resume):
+python training/boop-1/train.py --max-minutes 30 --out-dir runs/my-run
+```
+
+Each run writes `ckpt_latest.pt`, `train_log.csv`, `tokenizer.json` and, when it finishes,
+`final.pt` into its `--out-dir` (default `runs/boop-1`, which is gitignored). The script refuses to
+write into `models/`, so the released weights cannot be overwritten by accident. Try a new run with
+`boop-generate --weights runs/my-run/final.pt --message "hello!"`, and plot it with
+`python training/boop-1/plot_loss.py --log runs/my-run/train_log.csv --out runs/my-run/loss.png`.
+
+Exact reproduction of the original numbers needs the same PyTorch build and thread count (4);
+other set-ups give slightly different, equally valid runs.
 
 ## How Boop-1 was made
 
@@ -90,7 +73,7 @@ not-quite-words.
 
 ### Dataset
 
-`data/build_dataset.py` writes about 2.6 million characters (8,767 short conversations) in this format:
+[`datasets/boop-1/v2/build_dataset.py`](../../datasets/boop-1/v2/build_dataset.py) writes about 2.6 million characters (8,767 short conversations) in this format:
 
 ```
 User: who made you?
@@ -115,7 +98,7 @@ to give Boop-1 new knowledge.
 
 ### Training
 
-The benchmark (`logs/benchmark.json`) measured about 12,500 to 13,300 characters a second on 4 threads,
+The benchmark ([`benchmarks/results/boop-1-cpu-training.json`](../../benchmarks/results/boop-1-cpu-training.json)) measured about 12,500 to 13,300 characters a second on 4 threads,
 so training was planned in steps of 32 sequences × 256 characters and run in two phases:
 
 | | Phase 1 | Phase 2 |
@@ -193,67 +176,26 @@ It knows to greet a new name but invents one (*'Nice to meet you, Leosi!'* to Ze
 ignores the number in *count to five* and the animal in *a story about a dragon*. Phase 2's data
 changes did not fix this. Copying relies on attention patterns called *induction heads*, which
 small models often develop only suddenly and late in training. Boop-1 has not got there yet, so
-this is the most interesting thing to try next (see below).
+this is the most interesting thing to try next (see *Ideas to try* below).
 
 About 41% of replies are exact copies of lines in the training data. The rest are recombinations
 of learned phrases, mistakes included.
 
-Full details, including every probe reply, are in [`eval/samples.md`](eval/samples.md).
+Full details, including every probe reply, are in [`evaluations/boop-1/final/samples.md`](../../evaluations/boop-1/final/samples.md).
 
 ---
 
-## Keep improving Boop-1
-
-**Resume or extend training.** `ckpt_latest.pt` holds everything needed to continue exactly where
-training stopped:
-
-```bash
-python train.py --resume                     # finish an interrupted run
-python train.py --resume --max-iters 8000    # train for longer (the LR schedule stretches to the new end)
-python train.py --max-minutes 30             # stop cleanly after 30 minutes; resume later
-```
-
-When a run finishes it writes `checkpoints/boop1.pt`, which `chat.py` and `generate.py` use.
-
-> **Careful:** running `train.py` *without* `--resume` starts a brand-new model and overwrites
-> `checkpoints/` and `logs/train_log.csv`. Copy those first if you want to keep this Boop-1.
-
-**Teach Boop-1 new things.** Add phrases, facts or whole new conversation types to
-`data/build_dataset.py`, run it, then train again (from scratch, or with `--resume` to fine-tune).
-For new skills, a fresh run is usually cleaner.
-
-**Make Boop-2.** Change the sizes in `BoopConfig` (`boop/model.py`). Some rough guides:
-
-- `n_layer=6, n_embd=192` gives about 2.7M parameters: noticeably better, about 2.5× slower to train
-- `block_size=512` lets Boop remember longer conversations
-- a GPU makes all of this 10 to 50 times faster (`train.py` runs on CPU; adding `.to("cuda")`
-  to the model and batches is the main change needed)
-
-**Ideas to try**
-
-- **teach copying.** This is Boop-1's biggest gap. Add simple drills such as
-  `User: say tikolan` / `Boop: Tikolan! Boop!` or `User: repeat after me: blue frog` with random
-  words, then train for longer. Watch the 'copies a new name' probe in `evaluate.py`: if induction
-  heads form, it should jump suddenly from 0 to high
-- mask the loss so Boop-1 learns only from its own lines, not the user's
-- a small byte-pair-encoding tokeniser once the model is bigger
-- more varied, hand-written conversations (quality matters more than quantity at this size)
-- a temperature sweep in `evaluate.py` to find the sweet spot between cute and coherent
-
 ---
 
-## Honest limitations
+## Ideas for the next generation
 
-Boop-1 is a *very* small experimental model. It knows only what is in its dataset, often mixes up
-or invents facts outside it, sometimes produces garbled words, and can lose track of longer
-conversations. It mostly recombines phrases it has seen rather than inventing new ideas. It is a toy
-and a learning project, not a source of advice or information.
+- **Teach copying.** This is Boop-1's biggest gap. Add simple drills such as
+  `User: say tikolan` / `Boop: Tikolan! Boop!` with random words, train for longer, and watch the
+  'copies a new name' probe: if induction heads form, it should jump suddenly from 0.
+- Mask the loss so the model learns only from Boop's lines, not the user's.
+- A larger model: `n_layer=6, n_embd=192` is about 2.7M parameters and roughly 2.5× slower to train;
+  `block_size=512` doubles the memory.
+- A small byte-pair-encoding tokeniser once the model is bigger.
+- More varied, hand-written conversations: at this size quality matters more than quantity.
 
----
-
-## Credits
-
-**Created by Evren Phoenix.** Boop-1's name, personality and purpose were designed by Evren Phoenix,
-and the model was trained from scratch for Evren Phoenix's project in December 2026.
-
-Released under the MIT licence (see `LICENSE`), covering the code, the dataset and the weights.
+See [Adding a new model generation](../../docs/training-new-models.md) for how a new model joins the project.
