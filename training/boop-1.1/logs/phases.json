@@ -1,0 +1,5 @@
+[
+ {"name": "phase 1", "steps": [0, 3975], "minutes": 50.0, "note": "initialised from Boop-1's step-7,499 checkpoint (weights and AdamW state); stopped by the 50-minute budget"},
+ {"name": "phase 2", "steps": [3976, 7997], "minutes": 50.0, "note": "resumed from the phase-1 checkpoint; stopped by the 50-minute budget"},
+ {"name": "phase 3", "steps": [7998, 11999], "minutes": 50.0, "note": "resumed from the phase-2 checkpoint; ran to the end of the schedule"}
+]
