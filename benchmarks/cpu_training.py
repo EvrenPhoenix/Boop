@@ -2,7 +2,7 @@
 Quick CPU benchmark: time real forward + backward + optimiser steps for the
 Boop-1 model at a few batch sizes and thread counts, then suggest a budget.
 
-    python benchmark.py --minutes 35
+    python benchmarks/cpu_training.py --minutes 35     # -> runs/benchmark.json
 """
 
 import argparse
@@ -12,7 +12,15 @@ import time
 
 import torch
 
-from boop.model import Boop, BoopConfig
+import sys
+from pathlib import Path
+
+try:
+    import boop  # noqa: F401
+except ImportError:  # allow running from a checkout without `pip install -e .`
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from boop.model import Boop, BoopConfig  # noqa: E402
 
 
 def time_steps(batch, threads, steps=8, warmup=2):
@@ -60,8 +68,10 @@ def main():
     print(f"Fastest: {best}")
     print(f"For a {args.minutes:.0f}-minute budget: about {iters:,} steps at batch {best['batch']} "
           f"(~{plan['suggested_tokens']/1e6:.1f}M characters seen)")
-    os.makedirs("logs", exist_ok=True)
-    with open("logs/benchmark.json", "w") as f:
+    out = Path(__file__).resolve().parents[1] / "runs" / "benchmark.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    print(f"saved {out}")
+    with open(out, "w") as f:
         json.dump(plan, f, indent=2)
 
 

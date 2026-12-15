@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "id": "boop-1",
+      "name": "Boop-1",
+      "generation": 1,
+      "version": "1.0.0",
+      "status": "available",
+      "default": true,
+      "parameters": 1036672,
+      "path": "models/boop-1",
+      "browser_manifest": "models/boop-1/browser/boop-1.manifest.json",
+      "release_tag": "boop-1-v1.0.0",
+      "summary": "The first Boop: a tiny character-level model with a big personality.",
+      "limitations": [
+        "It cannot copy details from what you say: it does not repeat back new names or numbers, so it won't remember your name.",
+        "Its arithmetic is unreliable. Sums usually get random numbers.",
+        "It sometimes gives a reply meant for a different question.",
+        "It knows only the small world in its training data, and invents things outside it.",
+        "It reads only the last 256 characters of a conversation, so it forgets earlier messages.",
+        "Its friendly personality is a learned writing style. It does not have feelings."
+      ]
+    }
+  ]
+}

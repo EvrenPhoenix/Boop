@@ -1,0 +1,156 @@
+{
+  "id": "boop-1",
+  "name": "Boop-1",
+  "version": "1.0.0",
+  "release_tag": "boop-1-v1.0.0",
+  "creator": "Evren Phoenix",
+  "licence": "MIT",
+  "date": "2026-12-15",
+  "summary": "A tiny character-level conversational language model with a cute, playful personality.",
+  "architecture": {
+    "type": "decoder-only transformer (GPT-style, pre-LayerNorm)",
+    "vocab_size": 96,
+    "block_size": 256,
+    "n_layer": 5,
+    "n_head": 4,
+    "n_embd": 128,
+    "feed_forward": 512,
+    "activation": "GELU (exact)",
+    "positional_embedding": "learned",
+    "tied_embeddings": true,
+    "dropout": 0.1,
+    "bias": true
+  },
+  "parameters": 1036672,
+  "tokenizer": "tokenizer.json",
+  "tokenizer_type": "character-level, 96 symbols (newline + printable ASCII)",
+  "chat_format": {
+    "user_prefix": "User: ",
+    "bot_prefix": "Boop:",
+    "line_break": "\n",
+    "stop_at_newline": true
+  },
+  "sampling_defaults": {
+    "temperature": 0.7,
+    "top_k": 15,
+    "max_new_chars": 300,
+    "memory_turns": 3
+  },
+  "weights": {
+    "file": "boop-1.pt",
+    "sha256": "be205cec35aaa6b35dfc1c5772cc80b0052c39c3e8f0e0e3bd00f1ae55e89be3",
+    "bytes": 4164503
+  },
+  "browser": {
+    "manifest": "browser/boop-1.manifest.json"
+  },
+  "training": {
+    "steps": 7500,
+    "batch_size": 32,
+    "characters_seen": 61440000,
+    "minutes": 90.6,
+    "hardware": "4-core Intel Xeon @ 2.30 GHz CPU, no GPU",
+    "initial_val_loss": 4.5625,
+    "final_val_loss": 0.2263,
+    "final_val_loss_full_set": 0.2279,
+    "phases": [
+      {
+        "name": "phase 1",
+        "steps": [
+          0,
+          4499
+        ],
+        "dataset": "datasets/boop-1/v1",
+        "minutes": 54.3
+      },
+      {
+        "name": "phase 2",
+        "steps": [
+          4500,
+          7499
+        ],
+        "dataset": "datasets/boop-1/v2",
+        "minutes": 36.3
+      }
+    ]
+  },
+  "assets": [
+    {
+      "file": "boop-1.pt",
+      "description": "Final trained weights (step 7,499)",
+      "sha256": "be205cec35aaa6b35dfc1c5772cc80b0052c39c3e8f0e0e3bd00f1ae55e89be3",
+      "bytes": 4164503,
+      "in_repository": true,
+      "urls": [
+        "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.0.0/boop-1.pt",
+        "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1/boop-1.pt"
+      ]
+    },
+    {
+      "file": "boop-1-phase1.pt",
+      "description": "Weights at the end of training phase 1 (step 4,499)",
+      "sha256": "e5128f68b6f5bebae654c35a3535bcde058c37dc562c0272057912ae0d91a94b",
+      "bytes": 4164503,
+      "in_repository": false,
+      "urls": [
+        "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.0.0/boop-1-phase1.pt",
+        "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1/boop-1-phase1.pt"
+      ]
+    },
+    {
+      "file": "boop-1-checkpoint-step7499.pt",
+      "description": "Full resumable training state: weights, AdamW optimiser state, step, RNG state, configuration",
+      "sha256": "0512f7cf506fff5e2ddc69cc08f21406253597630b828cd2c202eb20056dc939",
+      "bytes": 12526963,
+      "in_repository": false,
+      "urls": [
+        "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.0.0/boop-1-checkpoint-step7499.pt",
+        "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1/boop-1-checkpoint-step7499.pt"
+      ]
+    },
+    {
+      "file": "boop-1-original-project.zip",
+      "description": "The complete original project archive",
+      "sha256": "faab81f221ab90a3c049731e1428114d659bc02fa9d73e94467fee17ba6becd4",
+      "bytes": 21390254,
+      "in_repository": false,
+      "urls": [
+        "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.0.0/boop-1-original-project.zip",
+        "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1/boop-1-original-project.zip"
+      ]
+    },
+    {
+      "file": "boop-1-datasets.zip",
+      "description": "Dataset versions 1 and 2 with train/validation splits and generation scripts",
+      "sha256": "9c2cfec19a9f6705169265cae8a0f961da3ee01c1f715ac42568315d2e053747",
+      "bytes": 2037561,
+      "in_repository": false,
+      "urls": [
+        "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.0.0/boop-1-datasets.zip",
+        "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1/boop-1-datasets.zip"
+      ]
+    },
+    {
+      "file": "boop-1-evaluation.zip",
+      "description": "Evaluation results and samples (final and phase-1 weights)",
+      "sha256": "7aa672abe80f9f565882b0d8790663ffc465d72e2ef923a3c4c6b2133146186d",
+      "bytes": 20949,
+      "in_repository": false,
+      "urls": [
+        "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.0.0/boop-1-evaluation.zip",
+        "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1/boop-1-evaluation.zip"
+      ]
+    },
+    {
+      "file": "boop-1-training-loss.png",
+      "description": "Training loss graph",
+      "sha256": "cc85964ca39f578eeb6697db5a96e9c28418026e9047986ef745841e8963d241",
+      "bytes": 162770,
+      "in_repository": false,
+      "urls": [
+        "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.0.0/boop-1-training-loss.png",
+        "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1/boop-1-training-loss.png"
+      ]
+    }
+  ]
+}
