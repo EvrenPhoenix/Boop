@@ -952,6 +952,9 @@ def rename_boop_lines(conv):
     return "\n".join(out)
 
 
+BOOP1_VAL = []
+
+
 def boop1_training_conversations():
     """Re-create dataset v2 exactly as Boop-1's builder made it, and return its training split."""
     convs, total = [], 0
@@ -962,6 +965,8 @@ def boop1_training_conversations():
     v2.rng.shuffle(convs)
     n_val = int(len(convs) * v2.VAL_FRACTION)
     train = convs[n_val:]
+    global BOOP1_VAL
+    BOOP1_VAL = convs[:n_val]
     digest = hashlib.sha256(("\n\n".join(train) + "\n").encode()).hexdigest()
     expected = [l.split()[0] for l in open(os.path.join(ROOT, "datasets", "boop-1", "SHA256SUMS.txt"))
                 if l.split()[1] == "v2/train.txt"][0]
@@ -1018,6 +1023,8 @@ def main():
     write("boop_dataset.txt", train + val)
     write("train.txt", train)
     write("val.txt", val)
+    # Boop-1's own validation split with the same rename: an evaluation set for forgetting, never trained on.
+    write("retention_val.txt", [rename_boop_lines(c) for c in BOOP1_VAL])
     chars = lambda xs: sum(len(x) + 2 for x in xs)
     print(f"new conversations: {len(new):,} ({chars(new):,} chars; {dropped:,} dropped by the held-out filter)")
     print(f"retained Boop-1 conversations: {len(retained):,} ({chars(retained):,} chars)")
