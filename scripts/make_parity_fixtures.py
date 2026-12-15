@@ -2,8 +2,9 @@
 Produce reference outputs from the original PyTorch model, which the browser
 engine (web/src/engine) must reproduce.
 
-    python scripts/make_parity_fixtures.py            # writes web/tests/fixtures/boop-1-parity.json
-    python scripts/make_parity_fixtures.py --check    # regenerate and compare with the committed file
+    python scripts/make_parity_fixtures.py                      # writes web/tests/fixtures/boop-1-parity.json
+    python scripts/make_parity_fixtures.py --model boop-1.1     # writes web/tests/fixtures/boop-1.1-parity.json
+    python scripts/make_parity_fixtures.py --check              # regenerate and compare with the committed file
 
 The fixture holds, for several prompts: the logits after the prompt, a greedy
 continuation, and seeded sampled continuations (using src/boop/reference.py,
@@ -28,7 +29,7 @@ except ImportError:
 from boop.inference import chat_prompt, load_boop  # noqa: E402
 from boop.reference import Mulberry32, generate, last_logits  # noqa: E402
 
-OUT = ROOT / "web" / "tests" / "fixtures" / "boop-1-parity.json"
+FIXTURES = ROOT / "web" / "tests" / "fixtures"
 
 LONG_HISTORY = [("hello!", "Hi there, friend!"), ("how are you?", "I'm feeling bouncy and happy! How are you?"),
                 ("i'm good", "Yay! That makes me happy too!"), ("what's your favourite colour?",
@@ -48,9 +49,9 @@ SAMPLED = [{"seed": 1, "temperature": 0.7, "top_k": 15}, {"seed": 42, "temperatu
            {"seed": 2026, "temperature": 1.0, "top_k": 0}]
 
 
-def build():
+def build(model_id):
     torch.set_num_threads(1)
-    model, tok = load_boop(model="boop-1")
+    model, tok = load_boop(model=model_id)
     cases = []
     for c in CASES:
         max_new = c.get("max_new_chars", 200)
@@ -72,15 +73,18 @@ def build():
     for seed in (1, 2026, 4294967295):
         r = Mulberry32(seed)
         rngs[str(seed)] = [r.next() for _ in range(5)]
-    return {"model": "boop-1", "weights_sha256": json.loads((ROOT / "models/boop-1/config.json").read_text())["weights"]["sha256"],
+    cfg = json.loads((ROOT / "models" / model_id / "config.json").read_text())
+    return {"model": model_id, "weights_sha256": cfg["weights"]["sha256"],
             "mulberry32": rngs, "cases": cases}
 
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--model", default="boop-1", help="a registered model id (default: boop-1)")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    data = build()
+    OUT = FIXTURES / f"{args.model}-parity.json"
+    data = build(args.model)
     if args.check:
         old = json.loads(OUT.read_text())
         problems = []
