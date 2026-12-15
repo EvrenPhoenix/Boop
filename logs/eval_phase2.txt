@@ -1,0 +1,42 @@
+Scoring validation set...
+{
+  "val_loss_nats_per_char": 0.2279,
+  "val_perplexity": 1.256,
+  "val_bits_per_char": 0.3288,
+  "val_chars_scored": 128768,
+  "random_baseline_nats": 4.5643
+}
+Running probes...
+  [10/10] name (seen phrasing): what is your name?
+  [ 7/10] name (seen phrasing): who are you?
+  [10/10] name (unseen phrasing): may i know your name?
+  [ 8/10] name (unseen phrasing): tell me who you are
+  [10/10] name (unseen phrasing): whats ur name
+  [10/10] creator (seen phrasing): who made you?
+  [10/10] creator (seen phrasing): who created you?
+  [10/10] creator (unseen phrasing): who is the person that made you?
+  [ 5/10] creator (unseen phrasing): which human built you?
+  [ 9/10] creator (unseen phrasing): who's responsible for creating you?
+  [ 0/10] maths: correct answer (0-10): what is 3 plus 4?
+  [ 0/10] maths: correct answer (0-10): what is 6 plus 2?
+  [ 0/10] maths: correct answer (0-10): what is 9 minus 5?
+  [ 1/10] maths: correct answer (0-10): what's 5 plus 5?
+  [ 0/10] maths: copies the question's numbers: what is 3 plus 4?
+  [ 0/10] maths: copies the question's numbers: what is 6 plus 2?
+  [ 0/10] maths: copies the question's numbers: what is 9 minus 5?
+  [ 0/10] maths: copies the question's numbers: what's 5 plus 5?
+  [ 3/10] animal sounds (right animal and sound): what does a cow say?
+  [10/10] animal sounds (right animal and sound): what sound does a duck make?
+  [ 8/10] animal sounds (right animal and sound): what noise does a sheep make?
+  [ 0/10] remembers user's name (unseen name): what's my name?
+  [ 0/10] remembers user's name (unseen name): what is my name?
+  [ 0/10] copies a new name when introduced: my name is Zephyr
+  [10/10] says Boop when booped: boop!
+Generating showcase samples...
+{
+  "replies_checked": 328,
+  "copied_verbatim_from_training": 135,
+  "novel": 193,
+  "novel_rate": 0.588
+}
+wrote /home/user/boop-1/eval/results.json and samples.md

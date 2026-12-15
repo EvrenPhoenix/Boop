@@ -1,0 +1,4 @@
+[
+  {"name": "phase 1: dataset v1", "start_iter": 0, "end_iter": 4499},
+  {"name": "phase 2: dataset v2 (resumed)", "start_iter": 4500, "end_iter": 7499}
+]
