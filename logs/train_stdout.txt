@@ -1,0 +1,141 @@
+train chars: 2,464,728  val chars: 135,528  vocab: 96
+parameters: 1,036,672
+step     0 | eval train 4.5612 val 4.5625 | lr 1.33e-05
+step     0 | loss 4.5629 (smoothed 4.5629) | 4.7s since last print
+step    50 | loss 2.7132 (smoothed 3.2832) | 37.5s since last print
+step   100 | loss 2.3488 (smoothed 2.4643) | 37.2s since last print
+step   150 | eval train 2.1195 val 2.1182 | lr 2.00e-03
+step   150 | loss 2.1439 (smoothed 2.2309) | 37.9s since last print
+step   200 | loss 2.0232 (smoothed 2.0577) | 35.4s since last print
+step   250 | loss 1.8279 (smoothed 1.8942) | 34.3s since last print
+checkpoint saved at step 250
+step   300 | eval train 1.5413 val 1.5452 | lr 1.99e-03
+step   300 | loss 1.6712 (smoothed 1.7184) | 37.4s since last print
+step   350 | loss 1.4582 (smoothed 1.5694) | 34.3s since last print
+step   400 | loss 1.3730 (smoothed 1.4258) | 33.5s since last print
+step   450 | eval train 1.0825 val 1.0893 | lr 1.98e-03
+step   450 | loss 1.2058 (smoothed 1.2846) | 36.5s since last print
+step   500 | loss 1.1334 (smoothed 1.1571) | 33.7s since last print
+checkpoint saved at step 500
+step   550 | loss 0.9868 (smoothed 1.0550) | 37.8s since last print
+step   600 | eval train 0.7594 val 0.7666 | lr 1.95e-03
+step   600 | loss 0.9172 (smoothed 0.9648) | 37.0s since last print
+step   650 | loss 0.9264 (smoothed 0.8887) | 34.9s since last print
+step   700 | loss 0.8231 (smoothed 0.8252) | 34.7s since last print
+step   750 | eval train 0.5755 val 0.5917 | lr 1.91e-03
+step   750 | loss 0.7655 (smoothed 0.7746) | 36.1s since last print
+checkpoint saved at step 750
+step   800 | loss 0.7597 (smoothed 0.7229) | 34.2s since last print
+step   850 | loss 0.6466 (smoothed 0.6771) | 34.0s since last print
+step   900 | eval train 0.4762 val 0.4842 | lr 1.86e-03
+step   900 | loss 0.6619 (smoothed 0.6441) | 38.2s since last print
+step   950 | loss 0.5912 (smoothed 0.6014) | 34.9s since last print
+step  1000 | loss 0.5723 (smoothed 0.5790) | 35.0s since last print
+checkpoint saved at step 1000
+step  1050 | eval train 0.4087 val 0.4176 | lr 1.81e-03
+step  1050 | loss 0.5358 (smoothed 0.5586) | 38.3s since last print
+step  1100 | loss 0.5322 (smoothed 0.5388) | 36.3s since last print
+step  1150 | loss 0.5570 (smoothed 0.5165) | 35.9s since last print
+step  1200 | eval train 0.3713 val 0.3821 | lr 1.74e-03
+step  1200 | loss 0.4843 (smoothed 0.5015) | 39.5s since last print
+step  1250 | loss 0.4585 (smoothed 0.4821) | 35.9s since last print
+checkpoint saved at step 1250
+step  1300 | loss 0.4670 (smoothed 0.4739) | 36.7s since last print
+step  1350 | eval train 0.3371 val 0.3447 | lr 1.67e-03
+step  1350 | loss 0.4382 (smoothed 0.4569) | 40.2s since last print
+step  1400 | loss 0.4131 (smoothed 0.4490) | 36.1s since last print
+step  1450 | loss 0.4301 (smoothed 0.4273) | 36.1s since last print
+step  1500 | eval train 0.3135 val 0.3207 | lr 1.58e-03
+step  1500 | loss 0.4450 (smoothed 0.4314) | 37.8s since last print
+checkpoint saved at step 1500
+step  1550 | loss 0.4403 (smoothed 0.4230) | 37.9s since last print
+step  1600 | loss 0.4008 (smoothed 0.4102) | 35.8s since last print
+step  1650 | eval train 0.2955 val 0.3033 | lr 1.49e-03
+step  1650 | loss 0.3728 (smoothed 0.4011) | 38.3s since last print
+step  1700 | loss 0.3991 (smoothed 0.3953) | 35.8s since last print
+step  1750 | loss 0.3791 (smoothed 0.3831) | 35.5s since last print
+checkpoint saved at step 1750
+step  1800 | eval train 0.2807 val 0.2881 | lr 1.40e-03
+step  1800 | loss 0.3808 (smoothed 0.3785) | 39.1s since last print
+step  1850 | loss 0.3477 (smoothed 0.3706) | 35.1s since last print
+step  1900 | loss 0.3517 (smoothed 0.3676) | 34.8s since last print
+step  1950 | eval train 0.2687 val 0.2755 | lr 1.30e-03
+step  1950 | loss 0.3554 (smoothed 0.3602) | 37.0s since last print
+step  2000 | loss 0.3614 (smoothed 0.3534) | 34.1s since last print
+checkpoint saved at step 2000
+step  2050 | loss 0.3334 (smoothed 0.3511) | 35.7s since last print
+step  2100 | eval train 0.2594 val 0.2668 | lr 1.20e-03
+step  2100 | loss 0.3467 (smoothed 0.3445) | 38.8s since last print
+step  2150 | loss 0.3470 (smoothed 0.3401) | 35.3s since last print
+step  2200 | loss 0.3409 (smoothed 0.3312) | 34.4s since last print
+step  2250 | eval train 0.2523 val 0.2575 | lr 1.10e-03
+step  2250 | loss 0.3209 (smoothed 0.3329) | 37.5s since last print
+checkpoint saved at step 2250
+step  2300 | loss 0.3084 (smoothed 0.3236) | 34.4s since last print
+step  2350 | loss 0.3361 (smoothed 0.3200) | 33.8s since last print
+step  2400 | eval train 0.2434 val 0.2505 | lr 9.99e-04
+step  2400 | loss 0.3318 (smoothed 0.3197) | 37.1s since last print
+step  2450 | loss 0.3025 (smoothed 0.3113) | 34.3s since last print
+step  2500 | loss 0.3226 (smoothed 0.3076) | 34.9s since last print
+checkpoint saved at step 2500
+step  2550 | eval train 0.2368 val 0.2431 | lr 8.96e-04
+step  2550 | loss 0.3053 (smoothed 0.3094) | 37.3s since last print
+step  2600 | loss 0.3151 (smoothed 0.3051) | 33.1s since last print
+step  2650 | loss 0.2806 (smoothed 0.2984) | 33.3s since last print
+step  2700 | eval train 0.2340 val 0.2379 | lr 7.96e-04
+step  2700 | loss 0.2846 (smoothed 0.2970) | 36.9s since last print
+step  2750 | loss 0.3000 (smoothed 0.2946) | 35.4s since last print
+checkpoint saved at step 2750
+step  2800 | loss 0.3077 (smoothed 0.2911) | 34.0s since last print
+step  2850 | eval train 0.2284 val 0.2320 | lr 6.98e-04
+step  2850 | loss 0.2992 (smoothed 0.2913) | 37.7s since last print
+step  2900 | loss 0.2888 (smoothed 0.2869) | 35.2s since last print
+step  2950 | loss 0.2785 (smoothed 0.2818) | 34.1s since last print
+step  3000 | eval train 0.2254 val 0.2299 | lr 6.05e-04
+step  3000 | loss 0.2758 (smoothed 0.2787) | 37.2s since last print
+checkpoint saved at step 3000
+step  3050 | loss 0.2776 (smoothed 0.2788) | 33.7s since last print
+step  3100 | loss 0.2651 (smoothed 0.2738) | 33.5s since last print
+step  3150 | eval train 0.2208 val 0.2262 | lr 5.17e-04
+step  3150 | loss 0.2850 (smoothed 0.2745) | 37.5s since last print
+step  3200 | loss 0.2781 (smoothed 0.2710) | 34.4s since last print
+step  3250 | loss 0.2667 (smoothed 0.2671) | 35.8s since last print
+checkpoint saved at step 3250
+step  3300 | eval train 0.2170 val 0.2224 | lr 4.35e-04
+step  3300 | loss 0.2570 (smoothed 0.2670) | 37.7s since last print
+step  3350 | loss 0.2558 (smoothed 0.2587) | 35.0s since last print
+step  3400 | loss 0.2686 (smoothed 0.2637) | 36.1s since last print
+step  3450 | eval train 0.2138 val 0.2195 | lr 3.60e-04
+step  3450 | loss 0.2721 (smoothed 0.2644) | 38.4s since last print
+step  3500 | loss 0.2608 (smoothed 0.2594) | 36.6s since last print
+checkpoint saved at step 3500
+step  3550 | loss 0.2581 (smoothed 0.2593) | 35.4s since last print
+step  3600 | eval train 0.2126 val 0.2175 | lr 2.94e-04
+step  3600 | loss 0.2378 (smoothed 0.2568) | 39.2s since last print
+step  3650 | loss 0.2520 (smoothed 0.2546) | 36.8s since last print
+step  3700 | loss 0.2609 (smoothed 0.2522) | 37.2s since last print
+step  3750 | eval train 0.2095 val 0.2146 | lr 2.36e-04
+step  3750 | loss 0.2834 (smoothed 0.2565) | 39.3s since last print
+checkpoint saved at step 3750
+step  3800 | loss 0.2629 (smoothed 0.2523) | 35.1s since last print
+step  3850 | loss 0.2496 (smoothed 0.2503) | 34.8s since last print
+step  3900 | eval train 0.2079 val 0.2130 | lr 1.88e-04
+step  3900 | loss 0.2457 (smoothed 0.2524) | 38.7s since last print
+step  3950 | loss 0.2280 (smoothed 0.2491) | 37.1s since last print
+step  4000 | loss 0.2264 (smoothed 0.2475) | 36.1s since last print
+checkpoint saved at step 4000
+step  4050 | eval train 0.2063 val 0.2115 | lr 1.50e-04
+step  4050 | loss 0.2567 (smoothed 0.2462) | 38.5s since last print
+step  4100 | loss 0.2426 (smoothed 0.2456) | 36.3s since last print
+step  4150 | loss 0.2458 (smoothed 0.2439) | 35.4s since last print
+step  4200 | eval train 0.2054 val 0.2104 | lr 1.22e-04
+step  4200 | loss 0.2281 (smoothed 0.2428) | 38.9s since last print
+step  4250 | loss 0.2381 (smoothed 0.2424) | 35.2s since last print
+checkpoint saved at step 4250
+step  4300 | loss 0.2417 (smoothed 0.2408) | 35.0s since last print
+step  4350 | eval train 0.2042 val 0.2094 | lr 1.06e-04
+step  4350 | loss 0.2495 (smoothed 0.2436) | 37.0s since last print
+step  4400 | loss 0.2408 (smoothed 0.2420) | 34.5s since last print
+step  4450 | loss 0.2562 (smoothed 0.2416) | 35.3s since last print
+step  4499 | eval train 0.2037 val 0.2084 | lr 1.00e-04
+training complete: 4500 steps in 54.3 min; weights at checkpoints/boop1.pt
