@@ -1,7 +1,8 @@
 """
 Download a model's release assets (checkpoints, archives) and verify their SHA-256 checksums.
 
-    python scripts/download_assets.py boop-1                 # checkpoints only (default)
+    python scripts/download_assets.py                        # Boop-1's .pt files (the model defaults to boop-1)
+    python scripts/download_assets.py boop-1.1               # Boop-1.1's .pt files
     python scripts/download_assets.py boop-1 --all           # every asset, including archives
     python scripts/download_assets.py boop-1 --only boop-1-checkpoint-step7499.pt
 
@@ -43,7 +44,8 @@ def fetch(url, dest):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("model", nargs="?", default="boop-1")
+    # Defaults to boop-1, not the registry default: CI and older instructions rely on it.
+    ap.add_argument("model", nargs="?", default="boop-1", help="model id (default: boop-1)")
     ap.add_argument("--all", action="store_true", help="download every asset, not just .pt files")
     ap.add_argument("--only", action="append", help="download only this file (repeatable)")
     args = ap.parse_args()
