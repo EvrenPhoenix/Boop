@@ -1,21 +1,22 @@
 """
-Standalone offline generation with Boop-1.
+Standalone offline generation with a Boop model.
 
-    python generate.py --message "who made you?"          # one chat reply
-    python generate.py --message "hello" --samples 5       # several replies
-    python generate.py --raw "User: hi\nBoop:" --chars 400  # free-running text
+    python -m boop.generate --message "who made you?"            # one chat reply
+    python -m boop.generate --message "hello" --samples 5         # several replies
+    python -m boop.generate --raw "User: hi\\nBoop:" --chars 400   # free-running text
 """
 
 import argparse
 
-from boop.inference import DEFAULT_WEIGHTS, chat_prompt, complete, load_boop
+from .inference import chat_prompt, complete, load_boop
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--weights", default=DEFAULT_WEIGHTS)
+    ap = argparse.ArgumentParser(description="Generate text with Boop.")
+    ap.add_argument("--model", default=None, help="model id from models/registry.json")
+    ap.add_argument("--weights", default=None, help="use this weights or checkpoint file instead")
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--message", help="a single user message; prints Boop-1's reply")
+    g.add_argument("--message", help="a single user message; prints the model's reply")
     g.add_argument("--raw", help="raw prompt text to continue (use \\n for new lines)")
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--chars", type=int, default=300)
@@ -24,7 +25,7 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()
 
-    model, tok = load_boop(args.weights)
+    model, tok = load_boop(model=args.model, weights=args.weights)
     if args.message is not None:
         prompt, stop = chat_prompt([], args.message), True
     else:

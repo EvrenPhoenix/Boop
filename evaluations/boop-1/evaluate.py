@@ -9,8 +9,11 @@ Evaluate Boop-1.
 3. Genuine samples for a range of prompts, written to eval/samples.md.
 4. Novelty: how many replies are copied word for word from the training data.
 
-    python evaluate.py
-    python evaluate.py --weights checkpoints/boop1_phase1.pt --out eval/phase1
+    python evaluations/boop-1/evaluate.py                       # -> runs/eval/boop-1/
+    python evaluations/boop-1/evaluate.py --weights models/boop-1/checkpoints/boop-1-phase1.pt \
+        --out runs/eval/boop-1-phase1
+
+Needs datasets/boop-1/v2/val.txt: run python datasets/boop-1/v2/build_dataset.py first.
 """
 
 import json
@@ -20,9 +23,20 @@ import re
 
 import torch
 
-from boop.inference import ROOT, chat_prompt, complete, load_boop
+import sys
+from pathlib import Path
 
-OUT_DIR = os.path.join(ROOT, "eval")
+try:
+    import boop  # noqa: F401
+except ImportError:  # allow running from a checkout without `pip install -e .`
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from boop.inference import chat_prompt, complete, load_boop  # noqa: E402
+from boop.paths import guard_not_in_models, repo_root  # noqa: E402
+
+ROOT = str(repo_root())
+DATA_DIR = os.path.join(ROOT, "datasets", "boop-1", "v2")
+OUT_DIR = os.path.join(ROOT, "runs", "eval", "boop-1")
 N_SAMPLES = 10
 TEMPERATURE = 0.7
 TOP_K = 15
@@ -91,7 +105,10 @@ SHOWCASE = [
 
 
 def val_metrics(model, tok):
-    with open(os.path.join(ROOT, "data", "val.txt"), encoding="utf-8") as f:
+    val_path = os.path.join(DATA_DIR, "val.txt")
+    if not os.path.exists(val_path):
+        raise SystemExit(f"{val_path} not found. Generate it with python datasets/boop-1/v2/build_dataset.py")
+    with open(val_path, encoding="utf-8") as f:
         ids = torch.tensor(tok.encode(f.read()))
     bs = model.cfg.block_size
     total, count = 0.0, 0
@@ -109,7 +126,7 @@ def val_metrics(model, tok):
 
 
 def training_user_lines():
-    with open(os.path.join(ROOT, "data", "boop_dataset.txt"), encoding="utf-8") as f:
+    with open(os.path.join(DATA_DIR, "boop_dataset.txt"), encoding="utf-8") as f:
         text = f.read()
     users = {line[6:].strip().lower().rstrip("?!. ") for line in text.split("\n") if line.startswith("User: ")}
     boops = {line[6:].strip() for line in text.split("\n") if line.startswith("Boop: ")}
@@ -119,13 +136,18 @@ def training_user_lines():
 def main():
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--weights", default=os.path.join(ROOT, "checkpoints", "boop1.pt"))
-    ap.add_argument("--out", default=os.path.join(ROOT, "eval"), help="folder for results.json and samples.md")
+    ap.add_argument("--weights", default=os.path.join(ROOT, "models", "boop-1", "boop-1.pt"))
+    ap.add_argument("--out", default=OUT_DIR, help="folder for results.json and samples.md (default: runs/eval/boop-1)")
+    ap.add_argument("--allow-overwrite-published", action="store_true",
+                    help="permit writing into evaluations/ (the published reports)")
     args = ap.parse_args()
     global OUT_DIR
-    OUT_DIR = args.out
+    OUT_DIR = str(guard_not_in_models(args.out))
+    published = os.path.join(ROOT, "evaluations")
+    if os.path.abspath(OUT_DIR).startswith(published) and not args.allow_overwrite_published:
+        raise SystemExit("Refusing to overwrite a published evaluation; pass --allow-overwrite-published to do so.")
     torch.set_num_threads(4)
-    model, tok = load_boop(args.weights)
+    model, tok = load_boop(weights=args.weights)
     os.makedirs(OUT_DIR, exist_ok=True)
     seen_users, seen_boops, corpus_lower = training_user_lines()
 

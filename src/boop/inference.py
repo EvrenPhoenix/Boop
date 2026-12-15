@@ -1,28 +1,39 @@
 """
-Shared helpers for loading Boop-1 and sampling replies. Fully offline:
-only the local weights file and tokeniser are used.
+Load a Boop model and sample replies. Fully offline: only local files are used.
 """
-
-import os
 
 import torch
 
 from .model import Boop, BoopConfig
+from .paths import default_model_id, model_config, model_dir
 from .tokeniser import CharTokeniser
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_WEIGHTS = os.path.join(ROOT, "checkpoints", "boop1.pt")
-DEFAULT_TOKENISER = os.path.join(ROOT, "tokeniser.json")
+
+def resolve_files(model=None, weights=None, tokeniser=None):
+    """Return (weights_path, tokeniser_path) for a registered model id, with optional overrides."""
+    if weights is None or tokeniser is None:
+        mid = model or default_model_id()
+        cfg = model_config(mid)
+        d = model_dir(mid)
+        weights = weights or d / cfg["weights"]["file"]
+        tokeniser = tokeniser or d / cfg["tokenizer"]
+    return weights, tokeniser
 
 
-def load_boop(weights=DEFAULT_WEIGHTS, tokeniser=DEFAULT_TOKENISER, threads=None):
+def load_boop(model=None, weights=None, tokeniser=None, threads=None):
+    """Load a model by id (e.g. 'boop-1'), or from explicit weight and tokeniser files.
+
+    `weights` may be a final weights file or a full training checkpoint: both hold
+    'model' (a state dict) and 'config'.
+    """
     if threads:
         torch.set_num_threads(threads)
+    weights, tokeniser = resolve_files(model, weights, tokeniser)
     ck = torch.load(weights, map_location="cpu", weights_only=False)
-    model = Boop(BoopConfig(**ck["config"]))
-    model.load_state_dict(ck["model"])
-    model.eval()
-    return model, CharTokeniser.load(tokeniser)
+    m = Boop(BoopConfig(**ck["config"]))
+    m.load_state_dict(ck["model"])
+    m.eval()
+    return m, CharTokeniser.load(tokeniser)
 
 
 def complete(model, tok, prompt, max_new_chars=300, temperature=0.8, top_k=20, stop_at_newline=True, seed=None):

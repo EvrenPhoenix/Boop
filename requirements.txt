@@ -1,2 +1,3 @@
+# Runtime: Boop's Python code needs only PyTorch.
+# CPU-only wheels are much smaller: pip install torch --index-url https://download.pytorch.org/whl/cpu
 torch>=2.1
-matplotlib>=3.7   # only needed for plot_loss.py
