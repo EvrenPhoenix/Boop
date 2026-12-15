@@ -20,10 +20,13 @@ limit forgetting. Boop-1's validation split is not used, so it remains held out.
 Held-out evaluation material (evaluations/boop-1.1/prompts.py) never appears:
 any conversation containing a held-out name, word, number, situation, phrase,
 arithmetic fact or prompt is dropped, and the build fails if one slips through.
+Invented words are random syllables, so a word filter also rejects any that
+happen to be rude or offensive, and drops any conversation containing one.
 
     python datasets/boop-1.1/v3/build_dataset.py
 
-Writes boop_dataset.txt (everything), train.txt and val.txt next to this script.
+Writes boop_dataset.txt (everything), train.txt and val.txt next to this script,
+and retention_val.txt (Boop-1's validation split, renamed) for measuring forgetting.
 Deterministic: the same files every run.
 """
 
@@ -186,6 +189,36 @@ CONS = "bcdfghjklmnprstvwz"
 VOWELS = "aeiou"
 
 
+# Words Boop must never learn. Invented words are random syllables, so they can form rude or offensive
+# words by chance: any word containing one of these is rejected, as is any conversation containing one
+# (which also covers Boop-1's retained data and typos). Real words that merely contain one are allowed.
+# Unkind words a user might say ("you're stupid") are not blocked: Boop's gentle replies to them are useful.
+BLOCKED_IN_WORD = ["cunt", "fuck", "shit", "rape", "dick", "anal", "anus", "fart", "kike", "spaz", "homo", "pube",
+                   "wank", "twat", "piss", "slut", "whore", "cock", "nigg", "nigr", "negr", "porn", "penis", "vagin",
+                   "dildo", "bitch", "turd", "tits", "coon", "paki", "chink", "gook", "kill", "nazi", "sex", "fag",
+                   "dyke", "bollock", "bastard", "bugger", "pussy", "boob", "knob", "arse", "crap", "damn", "fanny",
+                   "retard", "kkk", "jizz", "spunk", "bonk", "shag", "minge", "tosser", "slag", "nonce", "gimp",
+                   "wog", "yid", "kys"]
+BLOCKED_WORDS = {"ass", "bum", "cum", "hell", "gay", "tit", "sod", "jew", "poo", "pee", "wee", "nob", "git", "cox",
+                 "die", "dead", "gun", "hoe", "ho", "hore", "sin", "kys"}
+ALLOWED_WORDS = {"skills", "gobbledygook", "scrap", "scrapbook", "crepe", "grape", "grapes", "drape", "scrape",
+                 "cockatoo", "peacock", "hancock", "shuttlecock", "hitchcock", "analysis", "canal", "cookie",
+                 "raccoon", "cocoon", "tycoon", "dickens", "sexton", "essex", "sussex", "middlesex", "wessex",
+                 "bookshop", "shipshape", "bumblebee", "bumpy", "hello", "fatigue", "diesel", "saturday", "saturdays"}
+
+
+def clean_word(w):
+    w = w.lower()
+    if w in ALLOWED_WORDS:
+        return True
+    return w not in BLOCKED_WORDS and not any(b in w for b in BLOCKED_IN_WORD)
+
+
+def unsuitable(conv):
+    """True if a conversation contains a blocked word anywhere (user or Boop lines)."""
+    return not all(clean_word(w) for w in re.findall(r"[A-Za-z]+", conv))
+
+
 def invented_word():
     """A random pronounceable word that is almost never repeated, so it must be copied, not memorised."""
     while True:
@@ -195,7 +228,7 @@ def invented_word():
             w = "".join(rng.choice(CONS) + rng.choice(VOWELS) for _ in range(rng.choice([2, 3])))
             if chance(0.5):
                 w += rng.choice(CONS)
-        if 3 <= len(w) <= 11 and not any(f in w for f in heldout.FORBIDDEN_SUBSTRINGS):
+        if 3 <= len(w) <= 11 and not any(f in w for f in heldout.FORBIDDEN_SUBSTRINGS) and clean_word(w):
             return w
 
 
@@ -998,18 +1031,18 @@ def main():
     new, total, dropped = [], 0, 0
     while total < NEW_CHARS:
         c = make_conversation()
-        if leaks(c):
+        if leaks(c) or unsuitable(c):
             dropped += 1
             continue
         new.append(c)
         total += len(c) + 2
     retained_all = [rename_boop_lines(c) for c in boop1_training_conversations()]
-    retained_all = [c for c in retained_all if not leaks(c)]
+    retained_all = [c for c in retained_all if not leaks(c) and not unsuitable(c)]
     retained = rng.sample(retained_all, int(len(retained_all) * RETAIN_FRACTION))
     for c in new + retained:
         bad = [ch for ch in c if not (32 <= ord(ch) <= 126 or ch == "\n")]
         assert not bad, f"non-ASCII character(s) {bad!r} in: {c[:80]}"
-        assert not leaks(c)
+        assert not leaks(c) and not unsuitable(c)
 
     rng.shuffle(new)
     n_val = int(len(new) * VAL_FRACTION)
@@ -1026,7 +1059,7 @@ def main():
     # Boop-1's own validation split with the same rename: an evaluation set for forgetting, never trained on.
     write("retention_val.txt", [rename_boop_lines(c) for c in BOOP1_VAL])
     chars = lambda xs: sum(len(x) + 2 for x in xs)
-    print(f"new conversations: {len(new):,} ({chars(new):,} chars; {dropped:,} dropped by the held-out filter)")
+    print(f"new conversations: {len(new):,} ({chars(new):,} chars; {dropped:,} dropped by the held-out and word filters)")
     print(f"retained Boop-1 conversations: {len(retained):,} ({chars(retained):,} chars)")
     print(f"train: {len(train):,} conversations, {chars(train):,} chars   val: {len(val):,}, {chars(val):,} chars")
 
