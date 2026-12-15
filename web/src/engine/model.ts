@@ -1,0 +1,208 @@
+/**
+ * Boop transformer forward pass in plain TypeScript, with a key/value cache.
+ *
+ * Mirrors src/boop/model.py exactly: token + learned position embeddings,
+ * pre-LayerNorm blocks (eps 1e-5) with causal multi-head self-attention and a
+ * GELU (exact, erf-based) MLP, a final LayerNorm, and an output layer tied to
+ * the token embedding. Each call to step() processes one character, so the
+ * cost per generated character is roughly one multiply-add per parameter.
+ */
+
+import type { BoopConfig, BrowserManifest } from './types';
+
+interface Layer {
+  ln1w: Float32Array; ln1b: Float32Array;
+  qkvW: Float32Array; qkvB: Float32Array;
+  projW: Float32Array; projB: Float32Array;
+  ln2w: Float32Array; ln2b: Float32Array;
+  fcW: Float32Array; fcB: Float32Array;
+  fc2W: Float32Array; fc2B: Float32Array;
+  k: Float32Array; v: Float32Array; // caches: block_size x n_embd
+}
+
+const LN_EPS = 1e-5;
+
+/** erf with ~1.2e-7 relative accuracy (Numerical Recipes erfc, Chebyshev fit). */
+export function erf(x: number): number {
+  const z = Math.abs(x);
+  const t = 1 / (1 + 0.5 * z);
+  const r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+    t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 +
+    t * (-0.82215223 + t * 0.17087277)))))))));
+  return x >= 0 ? 1 - r : r - 1;
+}
+
+function gelu(x: number): number {
+  return 0.5 * x * (1 + erf(x / Math.SQRT2));
+}
+
+function layerNorm(x: Float32Array, w: Float32Array, b: Float32Array, out: Float32Array): void {
+  const n = x.length;
+  let mean = 0;
+  for (let i = 0; i < n; i++) mean += x[i];
+  mean /= n;
+  let v = 0;
+  for (let i = 0; i < n; i++) {
+    const d = x[i] - mean;
+    v += d * d;
+  }
+  const inv = 1 / Math.sqrt(v / n + LN_EPS);
+  for (let i = 0; i < n; i++) out[i] = (x[i] - mean) * inv * w[i] + b[i];
+}
+
+/** out = W x + b, with W stored row-major as [out][in] (PyTorch Linear layout). */
+function matVec(w: Float32Array, b: Float32Array | null, x: Float32Array, out: Float32Array, nIn: number, nOut: number): void {
+  for (let o = 0; o < nOut; o++) {
+    let s = b ? b[o] : 0;
+    const base = o * nIn;
+    for (let i = 0; i < nIn; i++) s += w[base + i] * x[i];
+    out[o] = s;
+  }
+}
+
+export class BoopModel {
+  readonly config: BoopConfig;
+  readonly parameterCount: number;
+  private readonly tokEmb: Float32Array;
+  private readonly posEmb: Float32Array;
+  private readonly lnfW: Float32Array;
+  private readonly lnfB: Float32Array;
+  private readonly layers: Layer[];
+  /** Number of positions currently held in the cache. */
+  private len = 0;
+  // scratch buffers
+  private readonly x: Float32Array;
+  private readonly h: Float32Array;
+  private readonly qkv: Float32Array;
+  private readonly att: Float32Array;
+  private readonly tmp: Float32Array;
+  private readonly ff: Float32Array;
+  private readonly scores: Float32Array;
+  private readonly logits: Float32Array;
+
+  constructor(manifest: BrowserManifest, buffer: ArrayBuffer) {
+    const cfg = manifest.config;
+    this.config = cfg;
+    if (buffer.byteLength !== manifest.weights.bytes) {
+      throw new Error(`Weights file is ${buffer.byteLength} bytes; expected ${manifest.weights.bytes}`);
+    }
+    const all = new Float32Array(buffer);
+    const t = new Map<string, Float32Array>();
+    let count = 0;
+    for (const e of manifest.tensors) {
+      const expected = e.shape.reduce((a, b) => a * b, 1);
+      if (expected !== e.length || e.offset % 4 !== 0) throw new Error(`Bad tensor entry ${e.name}`);
+      t.set(e.name, all.subarray(e.offset / 4, e.offset / 4 + e.length));
+      count += e.length;
+    }
+    this.parameterCount = count;
+    const get = (name: string): Float32Array => {
+      const a = t.get(name);
+      if (!a) throw new Error(`Missing tensor ${name}`);
+      return a;
+    };
+    const C = cfg.n_embd;
+    const T = cfg.block_size;
+    this.tokEmb = get('tok_emb.weight');
+    this.posEmb = get('pos_emb.weight');
+    this.lnfW = get('ln_f.weight');
+    this.lnfB = get('ln_f.bias');
+    this.layers = [];
+    for (let l = 0; l < cfg.n_layer; l++) {
+      const p = `blocks.${l}.`;
+      this.layers.push({
+        ln1w: get(p + 'ln1.weight'), ln1b: get(p + 'ln1.bias'),
+        qkvW: get(p + 'attn.qkv.weight'), qkvB: get(p + 'attn.qkv.bias'),
+        projW: get(p + 'attn.proj.weight'), projB: get(p + 'attn.proj.bias'),
+        ln2w: get(p + 'ln2.weight'), ln2b: get(p + 'ln2.bias'),
+        fcW: get(p + 'mlp.fc.weight'), fcB: get(p + 'mlp.fc.bias'),
+        fc2W: get(p + 'mlp.proj.weight'), fc2B: get(p + 'mlp.proj.bias'),
+        k: new Float32Array(T * C), v: new Float32Array(T * C),
+      });
+    }
+    this.x = new Float32Array(C);
+    this.h = new Float32Array(C);
+    this.qkv = new Float32Array(3 * C);
+    this.att = new Float32Array(C);
+    this.tmp = new Float32Array(C);
+    this.ff = new Float32Array(4 * C);
+    this.scores = new Float32Array(T);
+    this.logits = new Float32Array(cfg.vocab_size);
+  }
+
+  get length(): number {
+    return this.len;
+  }
+
+  reset(): void {
+    this.len = 0;
+  }
+
+  /** Clear the cache and run `ids` (at most block_size of them); returns logits after the last one. */
+  prefill(ids: number[]): Float32Array {
+    if (ids.length === 0) throw new Error('prefill needs at least one id');
+    if (ids.length > this.config.block_size) throw new Error('prefill longer than the context window');
+    this.reset();
+    let out = this.logits;
+    for (const id of ids) out = this.step(id);
+    return out;
+  }
+
+  /** Feed one token at the next position; returns the logits for the following token. */
+  step(id: number): Float32Array {
+    const cfg = this.config;
+    const C = cfg.n_embd;
+    const H = cfg.n_head;
+    const hs = C / H;
+    const pos = this.len;
+    if (pos >= cfg.block_size) throw new Error('context window is full; call prefill with a shorter window');
+    const { x, h, qkv, att, tmp, ff, scores } = this;
+    const te = id * C;
+    const pe = pos * C;
+    for (let i = 0; i < C; i++) x[i] = this.tokEmb[te + i] + this.posEmb[pe + i];
+    const scale = 1 / Math.sqrt(hs);
+
+    for (const L of this.layers) {
+      // attention
+      layerNorm(x, L.ln1w, L.ln1b, h);
+      matVec(L.qkvW, L.qkvB, h, qkv, C, 3 * C);
+      L.k.set(qkv.subarray(C, 2 * C), pe);
+      L.v.set(qkv.subarray(2 * C, 3 * C), pe);
+      for (let hd = 0; hd < H; hd++) {
+        const off = hd * hs;
+        let max = -Infinity;
+        for (let t = 0; t <= pos; t++) {
+          let s = 0;
+          const kb = t * C + off;
+          for (let i = 0; i < hs; i++) s += qkv[off + i] * L.k[kb + i];
+          s *= scale;
+          scores[t] = s;
+          if (s > max) max = s;
+        }
+        let sum = 0;
+        for (let t = 0; t <= pos; t++) {
+          const e = Math.exp(scores[t] - max);
+          scores[t] = e;
+          sum += e;
+        }
+        for (let i = 0; i < hs; i++) {
+          let acc = 0;
+          for (let t = 0; t <= pos; t++) acc += scores[t] * L.v[t * C + off + i];
+          att[off + i] = acc / sum;
+        }
+      }
+      matVec(L.projW, L.projB, att, tmp, C, C);
+      for (let i = 0; i < C; i++) x[i] += tmp[i];
+      // feed-forward
+      layerNorm(x, L.ln2w, L.ln2b, h);
+      matVec(L.fcW, L.fcB, h, ff, C, 4 * C);
+      for (let i = 0; i < 4 * C; i++) ff[i] = gelu(ff[i]);
+      matVec(L.fc2W, L.fc2B, ff, tmp, 4 * C, C);
+      for (let i = 0; i < C; i++) x[i] += tmp[i];
+    }
+    layerNorm(x, this.lnfW, this.lnfB, h);
+    matVec(this.tokEmb, null, h, this.logits, C, cfg.vocab_size);
+    this.len = pos + 1;
+    return this.logits;
+  }
+}
