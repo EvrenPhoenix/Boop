@@ -1,5 +1,11 @@
-"""Plot training curves from logs/train_log.csv to logs/loss.png."""
+"""
+Plot training curves from a train_log.csv.
 
+    python training/boop-1/plot_loss.py                                   # Boop-1's log -> runs/loss.png
+    python training/boop-1/plot_loss.py --log runs/boop-1/train_log.csv --out runs/boop-1/loss.png
+"""
+
+import argparse
 import csv
 import math
 import os
@@ -9,12 +15,18 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--log", default=os.path.join(HERE, "logs", "train_log.csv"))
+    ap.add_argument("--phases", default=None, help="optional phases.json (default: next to the log)")
+    ap.add_argument("--out", default=os.path.join(REPO, "runs", "loss.png"))
+    args = ap.parse_args()
     steps, step_loss, ev_it, ev_tr, ev_va, lr_it, lrs = [], [], [], [], [], [], []
-    with open(os.path.join(ROOT, "logs", "train_log.csv")) as f:
+    with open(args.log) as f:
         for r in csv.DictReader(f):
             it = int(r["iter"])
             if r["kind"] == "step":
@@ -34,7 +46,7 @@ def main():
     ax1.axhline(math.log(96), color="#888", ls=":", lw=1)
     ax1.text(ev_it[-1] if ev_it else 0, math.log(96) + 0.05, "random guessing (ln 96)", ha="right",
              fontsize=8, color="#666")
-    phases_path = os.path.join(ROOT, "logs", "phases.json")
+    phases_path = args.phases or os.path.join(os.path.dirname(os.path.abspath(args.log)), "phases.json")
     if os.path.exists(phases_path):
         import json
         for ph in json.load(open(phases_path)):
@@ -64,7 +76,8 @@ def main():
         ax2.spines[side].set_visible(False)
 
     fig.tight_layout()
-    out = os.path.join(ROOT, "logs", "loss.png")
+    out = args.out
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     fig.savefig(out, dpi=150)
     print(f"saved {out}")
 
