@@ -1,0 +1,103 @@
+"""
+Produce reference outputs from the original PyTorch model, which the browser
+engine (web/src/engine) must reproduce.
+
+    python scripts/make_parity_fixtures.py            # writes web/tests/fixtures/boop-1-parity.json
+    python scripts/make_parity_fixtures.py --check    # regenerate and compare with the committed file
+
+The fixture holds, for several prompts: the logits after the prompt, a greedy
+continuation, and seeded sampled continuations (using src/boop/reference.py,
+whose sampler and PRNG the browser engine copies exactly). One prompt is longer
+than the context window and one continuation runs past it, to exercise
+truncation and the window rule.
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+try:
+    import boop  # noqa: F401
+except ImportError:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from boop.inference import chat_prompt, load_boop  # noqa: E402
+from boop.reference import Mulberry32, generate, last_logits  # noqa: E402
+
+OUT = ROOT / "web" / "tests" / "fixtures" / "boop-1-parity.json"
+
+LONG_HISTORY = [("hello!", "Hi there, friend!"), ("how are you?", "I'm feeling bouncy and happy! How are you?"),
+                ("i'm good", "Yay! That makes me happy too!"), ("what's your favourite colour?",
+                "Pink! Like a little nose! What's your favourite colour?"), ("blue", "Blue! That's lovely, like the sky and the sea!")]
+
+CASES = [
+    {"name": "creator", "prompt": chat_prompt([], "who made you?"), "stop_at_newline": True},
+    {"name": "joke with history", "prompt": chat_prompt([("hello!", "Hi there, friend!")], "tell me a joke"),
+     "stop_at_newline": True},
+    {"name": "prompt longer than the window", "prompt": chat_prompt(LONG_HISTORY, "who are you?"), "stop_at_newline": True},
+    {"name": "unicode normalisation", "prompt": chat_prompt([], "hi “Boop” — what’s up? \U0001F43E"),
+     "stop_at_newline": True},
+    {"name": "free-running past the window", "prompt": chat_prompt([], "tell me a story about a dragon"),
+     "stop_at_newline": False, "max_new_chars": 420},
+]
+SAMPLED = [{"seed": 1, "temperature": 0.7, "top_k": 15}, {"seed": 42, "temperature": 0.7, "top_k": 15},
+           {"seed": 2026, "temperature": 1.0, "top_k": 0}]
+
+
+def build():
+    torch.set_num_threads(1)
+    model, tok = load_boop(model="boop-1")
+    cases = []
+    for c in CASES:
+        max_new = c.get("max_new_chars", 200)
+        ids = tok.encode(c["prompt"])[-model.cfg.block_size:]
+        entry = {
+            "name": c["name"], "prompt": c["prompt"], "prompt_chars": len(tok.encode(c["prompt"])),
+            "stop_at_newline": c["stop_at_newline"], "max_new_chars": max_new,
+            "logits": [round(v, 6) for v in last_logits(model, ids)],
+            "greedy": generate(model, tok, c["prompt"], max_new, temperature=0, top_k=0, seed=0,
+                               stop_at_newline=c["stop_at_newline"]),
+            "sampled": [],
+        }
+        for s in SAMPLED:
+            entry["sampled"].append({**s, "text": generate(model, tok, c["prompt"], max_new, temperature=s["temperature"],
+                                                          top_k=s["top_k"], seed=s["seed"],
+                                                          stop_at_newline=c["stop_at_newline"])})
+        cases.append(entry)
+    rngs = {}
+    for seed in (1, 2026, 4294967295):
+        r = Mulberry32(seed)
+        rngs[str(seed)] = [r.next() for _ in range(5)]
+    return {"model": "boop-1", "weights_sha256": json.loads((ROOT / "models/boop-1/config.json").read_text())["weights"]["sha256"],
+            "mulberry32": rngs, "cases": cases}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args()
+    data = build()
+    if args.check:
+        old = json.loads(OUT.read_text())
+        problems = []
+        for a, b in zip(old["cases"], data["cases"]):
+            worst = max(abs(x - y) for x, y in zip(a["logits"], b["logits"]))
+            if worst > 1e-4:
+                problems.append(f"{a['name']}: logits differ by {worst}")
+            if a["greedy"] != b["greedy"] or a["sampled"] != b["sampled"]:
+                problems.append(f"{a['name']}: generated text differs")
+        if old["mulberry32"] != data["mulberry32"]:
+            problems.append("mulberry32 sequence differs")
+        print("\n".join(problems) or "fixtures match")
+        sys.exit(1 if problems else 0)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {OUT}")
+
+
+if __name__ == "__main__":
+    main()
