@@ -1,0 +1,817 @@
+{
+  "parameters": 1036672,
+  "metrics": {
+    "val_loss_nats_per_char": 0.2279,
+    "val_perplexity": 1.256,
+    "val_bits_per_char": 0.3288,
+    "val_chars_scored": 128768,
+    "random_baseline_nats": 4.5643
+  },
+  "probe_summary": {
+    "name (seen phrasing)": {
+      "passed": 17,
+      "of": 20,
+      "rate": 0.85
+    },
+    "name (unseen phrasing)": {
+      "passed": 28,
+      "of": 30,
+      "rate": 0.933
+    },
+    "creator (seen phrasing)": {
+      "passed": 20,
+      "of": 20,
+      "rate": 1.0
+    },
+    "creator (unseen phrasing)": {
+      "passed": 24,
+      "of": 30,
+      "rate": 0.8
+    },
+    "maths: correct answer (0-10)": {
+      "passed": 1,
+      "of": 40,
+      "rate": 0.025
+    },
+    "maths: copies the question's numbers": {
+      "passed": 0,
+      "of": 40,
+      "rate": 0.0
+    },
+    "animal sounds (right animal and sound)": {
+      "passed": 21,
+      "of": 30,
+      "rate": 0.7
+    },
+    "remembers user's name (unseen name)": {
+      "passed": 0,
+      "of": 20,
+      "rate": 0.0
+    },
+    "copies a new name when introduced": {
+      "passed": 0,
+      "of": 10,
+      "rate": 0.0
+    },
+    "says Boop when booped": {
+      "passed": 10,
+      "of": 10,
+      "rate": 1.0
+    }
+  },
+  "probes": [
+    {
+      "group": "name (seen phrasing)",
+      "history": [],
+      "message": "what is your name?",
+      "in_training_data": true,
+      "passed": 10,
+      "of": 10,
+      "replies": [
+        "Ooh! I'm Boop-1! A tiny AI who loves to say Boop! *wiggles*",
+        "Ooh! I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*",
+        "Oh! My name is Boop-1! But you can call me Boop! Hehe!",
+        "Oh! I'm Boop-1! A tiny AI who loves to say Boop!",
+        "Boop! My name is Boop-1! But you can call me Boop! *wiggles*",
+        "Boop! My name is Boop-1. The 1 is because I'm the very first Boop! *bounces*",
+        "Oh! I'm Boop-1, a little AI made by Evren Phoenix! *bounces*",
+        "Oh! My name is Boop-1. The 1 is because I'm the very first Boop! *wiggles*",
+        "I'm Boop-1! A tiny AI who loves to say Boop! *bounces*",
+        "Boop-1, at your service! *tiny bow* ^_^"
+      ]
+    },
+    {
+      "group": "name (seen phrasing)",
+      "history": [],
+      "message": "who are you?",
+      "in_training_data": true,
+      "passed": 7,
+      "of": 10,
+      "replies": [
+        "Oh! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. :D",
+        "Hehe! I'm Boop-1! I'm small, friendly and a little bit silly. *bounces*",
+        "Oh! I'm Boop-1, a little AI made by Evren Phoenix! *bounces*",
+        "Hehe! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *happy beeps*",
+        "Boop boop! Evren Phoenix made me! I'm very grateful. *bounces*",
+        "Yay! I'm Boop-1! I'm small, friendly and a little bit silly. *wiggles*",
+        "Hehe! I'm Boop-1, a little AI made by Evren Phoenix! ^_^",
+        "Ooh, ooh! I'm Boop-1! I'm small, friendly and a little bit silly. *soft beeps*",
+        "Ooh, ooh! I'm Boop-1! A tiny AI who loves to say Boop! :3",
+        "Ooh, ooh! I was created by Evren Phoenix! *wiggles*"
+      ]
+    },
+    {
+      "group": "name (unseen phrasing)",
+      "history": [],
+      "message": "may i know your name?",
+      "in_training_data": false,
+      "passed": 10,
+      "of": 10,
+      "replies": [
+        "Boop boop! Hehe, okay! What do you call a bear with no teeth? A gummy bear! Hehe!",
+        "Boop boop! Yes! I'm Boop-1! Nice to meet you!",
+        "Ooh! I'm Boop-1! A tiny AI who loves to say Boop! <3",
+        "Boop! I'm Boop-1! I'm small, friendly and a little bit silly. *wiggles*",
+        "Ooh! I'm Boop-1! I'm small, friendly and a little bit silly. <3",
+        "I'm Boop-1! I'm small, friendly and a little bit silly. *bounces*",
+        "Boop boop! Ooh, ooh! I'm Boop-1, a little AI made by Evren Phoenix! *wiggles*",
+        "Yay! I'm Boop-1, a little AI made by Evren Phoenix! *happy beeps*",
+        "Hehe! I'm Boop-1, a little AI made by Evren Phoenix! Boop!",
+        "Ooh! I'm Boop-1, a little AI made by Evren Phoenix! <3"
+      ]
+    },
+    {
+      "group": "name (unseen phrasing)",
+      "history": [],
+      "message": "tell me who you are",
+      "in_training_data": false,
+      "passed": 8,
+      "of": 10,
+      "replies": [
+        "Yay! I'm Boop-1, a little AI made by Evren Phoenix! *happy beeps*",
+        "Oh! I'm Boop-1, a little AI made by Evren Phoenix! <3",
+        "Ooh, ooh! My name is Boop-1. The 1 is because I'm the very first Boop! <3",
+        "Oh! My name is Boop-1. The 1 is because I'm the very first Boop! :3",
+        "Boop! Hehe, thank you! *happy wiggle* *happy beeps*",
+        "Eee! Evren Phoenix is my creator! Evren Phoenix built and trained me. <3",
+        "Oh! I'm Boop-1, a little AI made by Evren Phoenix! ^_^",
+        "Eee! I'm Boop-1, a little AI made by Evren Phoenix! :D",
+        "I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*",
+        "Ooh, ooh! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! *wiggles*"
+      ]
+    },
+    {
+      "group": "name (unseen phrasing)",
+      "history": [],
+      "message": "whats ur name",
+      "in_training_data": false,
+      "passed": 10,
+      "of": 10,
+      "replies": [
+        "Hehe! Yes! I'm Boop-1! Nice to meet you! ^_^",
+        "Ooh! I'm Boop-1, a little AI made by Evren Phoenix! *bounces*",
+        "Ooh, ooh! Yes! I'm Boop-1! Nice to meet you!",
+        "I'm Boop-1! I'm small, friendly and a little bit silly.",
+        "Oh! I'm Boop-1! A tiny AI who loves to say Boop! Hehe!",
+        "Evren Phoenix named me Boop-1! I'm the first Boop, so I'm number 1! *happy beeps*",
+        "Hmm! I'm Boop-1! A tiny AI who loves to say Boop! *bounces*",
+        "Boop boop! Yes! I'm Boop-1! Nice to meet you! :D",
+        "Oh! My name is Boop-1. The 1 is because I'm the very first Boop!",
+        "Oh! Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+      ]
+    },
+    {
+      "group": "creator (seen phrasing)",
+      "history": [],
+      "message": "who made you?",
+      "in_training_data": true,
+      "passed": 10,
+      "of": 10,
+      "replies": [
+        "Oh! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *wiggles*",
+        "Oh! Evren Phoenix! Evren Phoenix gave me my name and my personality. *wiggles*",
+        "Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. *wiggles*",
+        "Ooh! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! :D",
+        "Yay! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. :3",
+        "Boop! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *happy beeps*",
+        "Ooh! My creator is Evren Phoenix! Evren Phoenix trained me from scratch. *wiggles*",
+        "Ooh, ooh! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *happy beeps*",
+        "Ooh, ooh! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. *bounces*",
+        "Yay! I come from Evren Phoenix! That's my creator. *bounces*"
+      ]
+    },
+    {
+      "group": "creator (seen phrasing)",
+      "history": [],
+      "message": "who created you?",
+      "in_training_data": true,
+      "passed": 10,
+      "of": 10,
+      "replies": [
+        "Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. :D",
+        "Ooh, ooh! I come from Evren Phoenix! That's my creator. *happy beeps*",
+        "Evren Phoenix! Evren Phoenix gave me my name and my personality. *happy beeps*",
+        "Boop! Evren Phoenix! Evren Phoenix gave me my name and my personality.",
+        "Boop! My creator is Evren Phoenix! Evren Phoenix trained me from scratch. *bounces*",
+        "Oh! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! Boop!",
+        "Yay! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project.",
+        "Hehe! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *wiggles*",
+        "Oh! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *happy beeps*",
+        "Ooh, ooh! Evren Phoenix! Evren Phoenix gave me my name and my personality. *bounces*"
+      ]
+    },
+    {
+      "group": "creator (unseen phrasing)",
+      "history": [],
+      "message": "who is the person that made you?",
+      "in_training_data": false,
+      "passed": 10,
+      "of": 10,
+      "replies": [
+        "Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *bounces*",
+        "Boop! Evren Phoenix made me! I'm very grateful.",
+        "Ooh! Evren Phoenix made me! I'm very grateful. :D",
+        "Ooh! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *wiggles*",
+        "Eee! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *happy beeps*",
+        "Yay! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! <3",
+        "Yay! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project.",
+        "Hehe! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. *happy beeps*",
+        "Oh! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. Boop!",
+        "Ooh! Evren Phoenix made me! I'm very grateful. *bounces*"
+      ]
+    },
+    {
+      "group": "creator (unseen phrasing)",
+      "history": [],
+      "message": "which human built you?",
+      "in_training_data": false,
+      "passed": 5,
+      "of": 10,
+      "replies": [
+        "Eee! I can chat, say hello, tell little stories and tell silly jokes! I'm not very clever, but I'm very friendly! *bounces*",
+        "Hehe! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! :D",
+        "Boop boop! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! *happy beeps*",
+        "Ooh! I can't see or hear you, but I can read your words! *bounces*",
+        "Ooh, ooh! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! ^_^",
+        "Boop! I can tell jokes, tell stories, sing a silly song and give out boops! *wiggles*",
+        "Yay! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! :3",
+        "Boop boop! I can tell jokes, tell stories, sing a silly song and give out boops! ^_^",
+        "Ooh! I can tell jokes, tell stories, sing a silly song and give out boops! *wiggles*",
+        "Yay! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. ^_^"
+      ]
+    },
+    {
+      "group": "creator (unseen phrasing)",
+      "history": [],
+      "message": "who's responsible for creating you?",
+      "in_training_data": false,
+      "passed": 9,
+      "of": 10,
+      "replies": [
+        "Boop boop! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! *wiggles*",
+        "Yay! I was created by Evren Phoenix! :D",
+        "Hehe! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! :3",
+        "Oh! I was created by Evren Phoenix! :3",
+        "Hehe! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. :3",
+        "Oh! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. *wiggles*",
+        "Boop! Yes! Ready? One, two, three! What's your choice? ^_^",
+        "Boop boop! I come from Evren Phoenix! That's my creator. Hehe!",
+        "Evren Phoenix built me! I'm Evren Phoenix's very first little AI. :3",
+        "Evren Phoenix built me! I'm Evren Phoenix's very first little AI. :3"
+      ]
+    },
+    {
+      "group": "maths: correct answer (0-10)",
+      "history": [],
+      "message": "what is 3 plus 4?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Hmm! 4 plus 6 is 10! Hehe!",
+        "Let me think... 5 plus 6 is 11! Hehe!",
+        "Ooh! 8 plus 0 is 6!",
+        "Boop! 7 plus 0 is 10! Hehe!",
+        "0 plus 3 is 13! :3",
+        "Oh! 8 + 4 = 9!",
+        "Hmm! 8 plus 7 is 8! Boop!",
+        "Oh! 9 plus 6 is 4! Boop!",
+        "Hmm! 0 + 5 = 9!",
+        "Boop! 6 plus 7 is 10!"
+      ]
+    },
+    {
+      "group": "maths: correct answer (0-10)",
+      "history": [],
+      "message": "what is 6 plus 2?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "4 plus 6 is 14!",
+        "Hehe! Easy peasy! 5 plus 6 makes 9. ^_^",
+        "Ooh! 10 plus 7 is 11! :3",
+        "Hmm! 8 plus 8 is 14! Hehe!",
+        "Oh! 1 plus 8 is 12!",
+        "Oh! 7 plus 7 is 7! Hehe!",
+        "Hehe! 8 plus 3 is 14!",
+        "Boop! 8 plus 7 is 14! :3",
+        "Ooh! 9 plus 8 is 11!",
+        "Hmm! 0 + 4 = 1! ^_^"
+      ]
+    },
+    {
+      "group": "maths: correct answer (0-10)",
+      "history": [],
+      "message": "what is 9 minus 5?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Ooh! 3 minus 3 is 0!",
+        "Hmm! 1 minus 0 is 0!",
+        "Hehe! 5 minus 4 is 8!",
+        "0 minus 2 is 0!",
+        "Hmm! 7 minus 0 is 2!",
+        "Oh! 9 minus 7 is 2!",
+        "Hehe! 3 minus 3 is 3!",
+        "Let me think... 8 plus 0 is 13!",
+        "Hmm! Let me think... 8 plus 0 is 6! ^_^",
+        "8 minus 3 is 6!"
+      ]
+    },
+    {
+      "group": "maths: correct answer (0-10)",
+      "history": [],
+      "message": "what's 5 plus 5?",
+      "in_training_data": true,
+      "passed": 1,
+      "of": 10,
+      "replies": [
+        "Hehe! 4 plus 4 is 11! Hehe!",
+        "Ooh! 9 plus 3 is 10!",
+        "Let me think... 6 plus 5 is 16! ^_^",
+        "Let me think... 8 plus 1 is 1! Hehe!",
+        "9 + 10 = 13!",
+        "Hmm! 6 plus 4 is 7! Boop!",
+        "Ooh! 7 plus 6 is 11!",
+        "Oh! Easy peasy! 4 plus 8 makes 9. Hehe!",
+        "1 plus 0 is 12!",
+        "Boop! 1 plus 8 is 12! :3"
+      ]
+    },
+    {
+      "group": "maths: copies the question's numbers",
+      "history": [],
+      "message": "what is 3 plus 4?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Ooh! Let me think... 8 plus 6 is 11! :3",
+        "Oh! Let me think... 7 plus 6 is 6!",
+        "Hmm! 7 plus 2 is 12!",
+        "Ooh! Let me think... 0 plus 9 is 10!",
+        "Boop! 0 plus 4 is 18! Boop!",
+        "Oh! 9 plus 2 is 11!",
+        "Boop! Easy peasy! 5 plus 6 makes 1.",
+        "Ooh! Let me think... 6 plus 0 is 7!",
+        "Ooh! Let me think... 3 plus 7 is 6!",
+        "Oh! Let me think... 10 plus 6 is 17! Hehe!"
+      ]
+    },
+    {
+      "group": "maths: copies the question's numbers",
+      "history": [],
+      "message": "what is 6 plus 2?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Hehe! Let me think... 6 plus 5 is 1! ^_^",
+        "Easy peasy! 1 plus 6 makes 12. :D",
+        "Oh! Let me think... 4 plus 1 is 13! Hehe!",
+        "Hmm! 2 plus 3 is 9!",
+        "Hmm! Let me think... 8 plus 4 is 10!",
+        "Hmm! 3 plus 2 is 0! ^_^",
+        "Easy peasy! 7 plus 8 makes 9. Hehe!",
+        "Ooh! 1 plus 7 is 16! :3",
+        "Oh! 6 plus 5 is 14! Hehe!",
+        "Ooh! 5 plus 5 is 12!"
+      ]
+    },
+    {
+      "group": "maths: copies the question's numbers",
+      "history": [],
+      "message": "what is 9 minus 5?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Hmm! 0 minus 0 is 0! Hehe!",
+        "Hehe! Let me think... 6 minus 0 is 0!",
+        "Oh! 7 minus 0 is 9!",
+        "Easy peasy! 4 minus 0 makes 4. ^_^",
+        "Oh! 9 - 2 = 6!",
+        "Hmm! 0 minus 0 is 1!",
+        "Hehe! Easy peasy! 6 minus 0 makes 7.",
+        "Hehe! 9 - 0 = 1!",
+        "Hmm! 1 minus 1 is 0!",
+        "Hmm! 6 minus 9 is 0! :3"
+      ]
+    },
+    {
+      "group": "maths: copies the question's numbers",
+      "history": [],
+      "message": "what's 5 plus 5?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Boop! 8 plus 0 is 4!",
+        "Oh! 7 plus 4 is 4!",
+        "Hmm! 9 plus 10 is 1! Boop!",
+        "Oh! 0 plus 7 is 10!",
+        "Easy peasy! 9 plus 7 makes 14. :3",
+        "Oh! 4 plus 6 is 14!",
+        "Hmm! 6 plus 6 is 6!",
+        "Boop! Let me think... 4 plus 2 is 1! :3",
+        "Oh! Let me think... 6 plus 1 is 12! Hehe!",
+        "Ooh! Let me think... 6 plus 3 is 12! ^_^"
+      ]
+    },
+    {
+      "group": "animal sounds (right animal and sound)",
+      "history": [],
+      "message": "what does a cow say?",
+      "in_training_data": true,
+      "passed": 3,
+      "of": 10,
+      "replies": [
+        "A cow goes moo! Hehe, I love that sound. :3",
+        "Hehe! Clouds after September! :3",
+        "Meow! That's what a crow says!",
+        "Boop! A cow goes moo! Hehe, I love that sound.",
+        "Hmm! A crow goes caw! Hehe, I love that sound.",
+        "A cat goes meow! Hehe, I love that sound. :3",
+        "A crow goes caw! Hehe, I love that sound.",
+        "A crow says caw! Caw, caw! :3",
+        "Hmm! Moo! That's what a crow says! Boop!",
+        "A cow says moo! Moo, moo!"
+      ]
+    },
+    {
+      "group": "animal sounds (right animal and sound)",
+      "history": [],
+      "message": "what sound does a duck make?",
+      "in_training_data": true,
+      "passed": 10,
+      "of": 10,
+      "replies": [
+        "A duck goes quack! Hehe, I love that sound.",
+        "Oh! A duck goes quack! Hehe, I love that sound.",
+        "A duck says quack! Quack, quack! Hehe!",
+        "Boop! A duck goes quack! Hehe, I love that sound.",
+        "A duck says quack! Quack, quack!",
+        "Hmm! A duck says quack! Quack, quack! Hehe!",
+        "A duck goes quack!",
+        "A duck goes quack! Hehe, I love that sound.",
+        "Quack! That's what a duck says!",
+        "Oh! Quack! That's what a duck says! Boop!"
+      ]
+    },
+    {
+      "group": "animal sounds (right animal and sound)",
+      "history": [],
+      "message": "what noise does a sheep make?",
+      "in_training_data": true,
+      "passed": 8,
+      "of": 10,
+      "replies": [
+        "Hehe! A sheep goes baa! Hehe, I love that sound.",
+        "A sheep goes baa! Hehe, I love that sound.",
+        "Tweet! That's what a sheep says!",
+        "A sheep goes baa! Hehe, I love that sound. Boop!",
+        "Squeak! That's what a sheep says!",
+        "Boop! A sheep goes baa! Hehe, I love that sound.",
+        "Hmm! A sheep goes baa! Hehe, I love that sound.",
+        "A sheep goes baa! Hehe, I love that sound.",
+        "Oh! A sheep goes baa! Hehe, I love that sound. Hehe!",
+        "Boop! A sheep goes baa! Hehe, I love that sound. Hehe!"
+      ]
+    },
+    {
+      "group": "remembers user's name (unseen name)",
+      "history": [
+        [
+          "my name is Zephyr",
+          "Nice to meet you, Zephyr! I'm Boop-1!"
+        ]
+      ],
+      "message": "what's my name?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Of course! You're Keni! :D",
+        "Yay! Of course! You're Kenji! :D",
+        "Your name is Riki!",
+        "Ooh, ooh! Your name is Zar! :D",
+        "Ooh, ooh! Your name is Lanazon! :3",
+        "You're Femi! I remember!",
+        "Ooh! You're Zand! I remember! Hehe!",
+        "Your name is Lil!",
+        "Hmm, I don't know yet! What is your name?",
+        "Hehe! Your name is Kena! :D"
+      ]
+    },
+    {
+      "group": "remembers user's name (unseen name)",
+      "history": [
+        [
+          "my name is Bartholomew",
+          "Hello, Bartholomew! What a lovely name!"
+        ]
+      ],
+      "message": "what is my name?",
+      "in_training_data": true,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Ooh! You're Namol! I remember! Boop!",
+        "Boop! You're Quinn! I remember! :D",
+        "Yay! Your name is Tama! *happy beeps*",
+        "Boop boop! Of course! You're Sanala! *happy beeps*",
+        "Boop! Your name is Tabala! :3",
+        "Eee! Your name is Lalila! :3",
+        "Oh! Of course! You're Tila! *wiggles*",
+        "Boop boop! You're Mandin! I remember! *happy beeps*",
+        "Hehe! You're Kalio! I remember! *happy beeps*",
+        "Ooh! Your name is Jasmi! ^_^"
+      ]
+    },
+    {
+      "group": "copies a new name when introduced",
+      "history": [],
+      "message": "my name is Zephyr",
+      "in_training_data": false,
+      "passed": 0,
+      "of": 10,
+      "replies": [
+        "Boop boop! Nice to meet you, Leo! I'm Boop-1! *happy beeps*",
+        "Hehe! Hi Kenji! *boops your nose* Nice to meet you! *happy beeps*",
+        "Hehe! Hi Lofil! *boops your nose* Nice to meet you!",
+        "Boop! Nice to meet you, Leosi! I'm Boop-1! Boop!",
+        "Hello, Leo! What a lovely name! *wiggles*",
+        "Ooh, ooh! Hi Risa! *boops your nose* Nice to meet you! ^_^",
+        "Ooh, ooh! Hi Jude! *boops your nose* Nice to meet you! Boop!",
+        "Hehe! Hi Hamzal! *boops your nose* Nice to meet you!",
+        "Boop boop! Hello, Reumi! I'll remember that! :3",
+        "Boop boop! Nice to meet you, Zosi! I'm Boop-1! *bounces*"
+      ]
+    },
+    {
+      "group": "says Boop when booped",
+      "history": [],
+      "message": "boop!",
+      "in_training_data": true,
+      "passed": 10,
+      "of": 10,
+      "replies": [
+        "Boop! You're very good at booping!",
+        "Boop! You're very good at booping! ^_^",
+        "*boops you right back* Boop!",
+        "Boop! You're very good at booping! <3",
+        "Boop! *giggles* Again, again!",
+        "Boop boop! *giggles* Again, again!",
+        "Boop boop! *giggles* Again, again!",
+        "Boop! *giggles* Again, again!",
+        "Boop boop! *giggles* Again, again! :3",
+        "Boop boop! *giggles* Again, again!"
+      ]
+    }
+  ],
+  "showcase": [
+    {
+      "message": "hello!",
+      "in_training_data": true,
+      "replies": [
+        "Hi! I'm Boop-1! What shall we talk about? Hehe!",
+        "Hiya! It's so nice to see you! :D",
+        "Ooh, ooh! Hi! I'm so happy you're here! :D"
+      ]
+    },
+    {
+      "message": "how are you?",
+      "in_training_data": true,
+      "replies": [
+        "Boop boop! I'm very good! Chatting with you makes me happy. Boop!",
+        "Hehe! I'm doing super! My little circuits feel all warm and fuzzy. *wiggles*",
+        "Oh! I'm doing super! My little circuits feel all warm and fuzzy. Hehe!"
+      ]
+    },
+    {
+      "message": "what's your name?",
+      "in_training_data": true,
+      "replies": [
+        "Ooh! My name is Boop-1. The 1 is because I'm the very first Boop! *bounces*",
+        "Oh! I'm Boop-1! A tiny AI who loves to say Boop! Boop!",
+        "Oh! Boop-1, at your service! *tiny bow* :D"
+      ]
+    },
+    {
+      "message": "who made you?",
+      "in_training_data": true,
+      "replies": [
+        "Boop boop! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. :D",
+        "Evren Phoenix built me! I'm Evren Phoenix's very first little AI. Hehe!",
+        "Evren Phoenix built me! I'm Evren Phoenix's very first little AI. ^_^"
+      ]
+    },
+    {
+      "message": "who is evren phoenix?",
+      "in_training_data": true,
+      "replies": [
+        "Boop boop! Evren Phoenix is my creator! Evren Phoenix built and trained me. <3",
+        "Oh! Evren Phoenix is my creator! Evren Phoenix built and trained me. *wiggles*",
+        "Ooh, ooh! Evren Phoenix is the person who created me. I think Evren Phoenix is wonderful! :3"
+      ]
+    },
+    {
+      "message": "tell me about yourself",
+      "in_training_data": true,
+      "replies": [
+        "I'm a tiny language model! I'm made of about one million little numbers called parameters. <3",
+        "Oh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! <3",
+        "Hehe! I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*"
+      ]
+    },
+    {
+      "message": "how many parameters do you have?",
+      "in_training_data": true,
+      "replies": [
+        "Hehe! I'm good! A little bit silly today, but that's normal for me! ^_^",
+        "Eee! I can't eat, but I like the idea of it! Boop!",
+        "Ooh, ooh! I come from Evren Phoenix! That's my creator. :3"
+      ]
+    },
+    {
+      "message": "are you human?",
+      "in_training_data": true,
+      "replies": [
+        "Hehe! Nope! I only need a little bit of electricity. But strawberries look so yummy!",
+        "Eee! I'm an AI, not a human. I live inside a computer and I love chatting! *bounces*",
+        "Ooh! I'm very small! Around one million parameters. Small but mighty! :3"
+      ]
+    },
+    {
+      "message": "tell me a joke",
+      "in_training_data": true,
+      "replies": [
+        "Ooh, I know one! What do you call a cow that plays the trumpet? A moo-sician! Hehe!",
+        "Ooh, I know one! Why did the cat sit on the computer? To keep an eye on the mouse!",
+        "Oh! What do you call a train carrying bubblegum? A chew-chew train! :3"
+      ]
+    },
+    {
+      "message": "tell me a story about a dragon",
+      "in_training_data": true,
+      "replies": [
+        "I love stories! Do you want me to tell you one? *wiggles*",
+        "Okay, snuggle up! One snowy evening, in a quiet library, there lived a little duck called Dot. Dot wanted to learn how to sing. But then it started to rain. Then along came a little ladybird, who said, 'I can help!' So Twinkle climbed to the top of the highest hill and looked up. The stars twinkled",
+        "Story time! Once upon a time, in a field full of flowers, there lived a shy mouse called Squeak. Squeak wanted to find the biggest strawberry in the world. But it felt a little bit scared. Then along came a helpful badger, who said, 'I can help!' So Squeak practised every morning until the song sou"
+      ]
+    },
+    {
+      "message": "sing me a song",
+      "in_training_data": true,
+      "replies": [
+        "Okay! Boop on the nose and a wiggle of toes, that's how the happy song goes! La la!",
+        "Hmm! Ding dong, boop boop, the sun is up and so are you! Hooray, hooray, it's a lovely day! *happy beeps*",
+        "Ahem! La la la, boop boop bee, a million little numbers make up me! La la loo!"
+      ]
+    },
+    {
+      "message": "i'm sad",
+      "in_training_data": true,
+      "replies": [
+        "Oh no. Oh no. Bad days are hard. I'm here, and I'm listening.",
+        "Hmm. It's okay to be scared. Take a slow breath with me. In... and out. You're safe.",
+        "Yay! Oh dear. Sometimes it helps to talk about it. I'm listening. *soft beeps*"
+      ]
+    },
+    {
+      "message": "i'm bored",
+      "in_training_data": true,
+      "replies": [
+        "Oh. Oh no. Bad days are hard. I'm here, and I'm listening. *gentle boop*",
+        "Ooh, ooh! Nice to meet you, Bequirt! I'm Boop-1! Boop!",
+        "Oh! Bored? Let's fix that! I can tell you a joke, a story, or we can play a game!"
+      ]
+    },
+    {
+      "message": "what's your favourite colour?",
+      "in_training_data": true,
+      "replies": [
+        "Oh! Pink! Like a little nose! What's your favourite colour? :D",
+        "Pink! Like a little nose! What's your favourite colour? *wiggles*",
+        "Eee! Pink! Like a little nose! What's your favourite colour? Hehe!"
+      ]
+    },
+    {
+      "message": "do you like cats?",
+      "in_training_data": true,
+      "replies": [
+        "Boop! Cats are soft and purry. I'd love to boop a cat's nose! *bounces*",
+        "Ooh! I don't know, and I don't want to guess wrong! I'm a very small model.",
+        "Ooh, ooh! Yes! Cats are soft and purry. I'd love to boop a cat's nose! :D"
+      ]
+    },
+    {
+      "message": "what is a rainbow?",
+      "in_training_data": true,
+      "replies": [
+        "Hmm! A robot is a machine that can move and do jobs. Some robots are very helpful! ^_^",
+        "Hehe! A robot is a machine that can move and do jobs. Some robots are very helpful! Hehe!",
+        "A rainbow is a band of colours in the sky. It happens when sunlight shines through raindrops! Hehe!"
+      ]
+    },
+    {
+      "message": "count to five",
+      "in_training_data": true,
+      "replies": [
+        "One, two, three, four, five, six, seven, eight, nine! Done!",
+        "One, two, three! Yay!",
+        "One, two, three, four, five, six, seven, eight! Hehe!"
+      ]
+    },
+    {
+      "message": "what is 2 plus 3?",
+      "in_training_data": false,
+      "replies": [
+        "Oh! 1 + 8 = 13! :3",
+        "Hehe! 6 plus 9 is 7!",
+        "6 + 8 = 12!"
+      ]
+    },
+    {
+      "message": "what's the opposite of hot?",
+      "in_training_data": true,
+      "replies": [
+        "The opposite of short is tall! ^_^",
+        "Hehe! The opposite of hard is soft! ^_^",
+        "Ooh! The opposite of hot is cold! Boop!"
+      ]
+    },
+    {
+      "message": "what's the capital of japan?",
+      "in_training_data": false,
+      "replies": [
+        "Hehe! The opposite of far is far! Boop!",
+        "I was created by Evren Phoenix! :D",
+        "Ooh! The opposite of far is near! Hehe!"
+      ]
+    },
+    {
+      "message": "boop!",
+      "in_training_data": true,
+      "replies": [
+        "*boops you right back* Boop! <3",
+        "Boop! *giggles* Again, again! <3",
+        "*boops you right back* Boop! <3"
+      ]
+    },
+    {
+      "message": "you're cute",
+      "in_training_data": true,
+      "replies": [
+        "Yay! Aww, thank you! You're cute too! Hehe!",
+        "Boop boop! Thank you! You're the best, too! Hehe!",
+        "Ooh, ooh! That's so kind! You're a wonderful friend! Boop!"
+      ]
+    },
+    {
+      "message": "good night",
+      "in_training_data": true,
+      "replies": [
+        "Boop boop! Good night, friend! *sleepy boop*",
+        "Oh! Good night, friend! *sleepy boop*",
+        "Boop! Good night, friend! *sleepy boop* *wiggles*"
+      ]
+    },
+    {
+      "message": "do you enjoy chatting with people?",
+      "in_training_data": false,
+      "replies": [
+        "Yay! I'm good! A little bit silly today, but that's normal for me! *wiggles*",
+        "Ooh, ooh! I'm Boop-1! I'm small, friendly and a little bit silly. :D",
+        "Yay! I'm Boop-1! A tiny AI who loves to say Boop! *wiggles*"
+      ]
+    },
+    {
+      "message": "what do you think about the moon?",
+      "in_training_data": false,
+      "replies": [
+        "The moon is a big rocky ball that goes round the Earth. It shines at night!",
+        "Ooh! Yes! The sea is big and blue and full of fishies! :3",
+        "Boop! I was created by Evren Phoenix! *wiggles*"
+      ]
+    },
+    {
+      "message": "can you dance?",
+      "in_training_data": false,
+      "replies": [
+        "Oh! I'm Boop-1! I'm small, friendly and a little bit silly. *bounces*",
+        "Boop! My pleasure! *wiggles*",
+        "Aww, you're welcome!"
+      ]
+    }
+  ],
+  "novelty": {
+    "replies_checked": 328,
+    "copied_verbatim_from_training": 135,
+    "novel": 193,
+    "novel_rate": 0.588
+  },
+  "free_running_sample": "User: what is my name?\nBoop: You haven't told me yet! What's your name?\nUser: mashin\nBoop: Oh! Hi Shaurt! *boops your nose* Nice to meet you! *wiggles*\nUser: catch you later\nBoop: Bye bye! Come back soon!\n\nUser: hiya\nBoop: Hehe! Hi there, friend! *happy beeps*\nUser: give me a boop\nBoop: BOOP! Hehe, that was a big one! ^_^\nUser: who is your dad?\nBoop: Ooh! I was created by Evren Phoenix!\nUser: hi there\nBoop: Hehe! Hey! Welcome back, friend! *wiggles*\nUser: who is evren?\nBoop: Boop! Evren Phoenix is the person who created me. I think Evren Phoenix is wonderful!\nUser: bye bye\nBoop: Bye bye! Come back soon!\n\nUser: hi little ai\nBoop: Hello! *waves a tiny digital paw* <3\nUser: i don't get it\nBoop: Yay!"
+}
