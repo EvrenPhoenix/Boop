@@ -1,0 +1,136 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expect, test, type Page } from '@playwright/test';
+
+const fixtures = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../tests/fixtures/boop-1-parity.json'), 'utf8'));
+
+/** Collect console errors and failed requests so every test can assert there were none. */
+function watch(page: Page) {
+  const problems: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error') problems.push(`console: ${m.text()}`);
+  });
+  page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+  page.on('requestfailed', (r) => problems.push(`request failed: ${r.url()} (${r.failure()?.errorText})`));
+  page.on('response', (r) => {
+    if (r.status() >= 400) problems.push(`HTTP ${r.status()}: ${r.url()}`);
+  });
+  return problems;
+}
+
+async function ready(page: Page) {
+  await page.goto('./');
+  await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
+}
+
+async function lastReply(page: Page) {
+  const last = page.locator('.msg--boop').last();
+  await expect(last).not.toHaveClass(/is-streaming/, { timeout: 60_000 });
+  return last;
+}
+
+test('loads Boop-1 and answers from the model, with no errors or failed requests', async ({ page }) => {
+  const problems = watch(page);
+  const external: string[] = [];
+  page.on('request', (r) => {
+    if (!r.url().startsWith(new URL(page.url() || 'http://x').origin) && !r.url().startsWith('data:')) external.push(r.url());
+  });
+  await ready(page);
+  await expect(page.locator('#model-select')).toContainText('Boop-1');
+  await page.locator('#input').fill('who made you?');
+  await page.locator('#send-btn').click();
+  await expect(page.locator('.msg--user').last()).toHaveText('who made you?');
+  const reply = await lastReply(page);
+  const text = (await reply.locator('.msg__text').textContent())?.trim() ?? '';
+  expect(text.length).toBeGreaterThan(0);
+  await expect(reply.locator('.msg__meta')).toContainText('chars');
+  // stored only locally
+  const saved = await page.evaluate(() => localStorage.getItem('boop.conversations.v1'));
+  expect(saved).toContain('who made you?');
+  expect(problems).toEqual([]);
+  expect(external.filter((u) => !u.startsWith(new URL(page.url()).origin))).toEqual([]);
+});
+
+test('stop, regenerate, copy, new chat and delete', async ({ page, context, browserName }) => {
+  const problems = watch(page);
+  await ready(page);
+  // a long, free-wheeling generation that we stop part-way
+  await page.evaluate(() => {
+    const s = { temperature: 1.5, topK: 96, maxNewChars: 600, memoryTurns: 3 };
+    localStorage.setItem('boop.settings.v1', JSON.stringify(s));
+  });
+  await page.reload();
+  await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
+  await page.locator('#input').fill('tell me a story');
+  await page.locator('#input').press('Enter');
+  await expect(page.locator('#stop-btn')).toBeVisible();
+  await page.locator('#stop-btn').click();
+  const stopped = await lastReply(page);
+  await expect(page.locator('#send-btn')).toBeVisible();
+  await expect(stopped.locator('.msg__note, .msg__actions')).not.toHaveCount(0);
+
+  // regenerate replaces the last reply
+  await page.locator('.msg--boop').last().getByRole('button', { name: 'Regenerate' }).click();
+  await lastReply(page);
+  await expect(page.locator('.msg--boop')).toHaveCount(1);
+
+  // copy (clipboard permission only exists in Chromium)
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const copyBtn = page.locator('.msg--boop').last().getByRole('button', { name: 'Copy' });
+  if (await copyBtn.count()) {
+    await copyBtn.click();
+    await expect(page.locator('#toast')).toHaveText(/Copied|Couldn't copy/);
+  }
+
+  // new chat shows the welcome screen; the old chat stays in the list
+  const menu = page.locator('#menu-btn');
+  if (await menu.isVisible()) await menu.click();
+  await page.locator('#new-chat').click();
+  await expect(page.locator('#welcome')).toBeVisible();
+  if (await menu.isVisible()) await menu.click();
+  await expect(page.locator('.chat-item')).toHaveCount(1);
+
+  // delete all chats
+  await page.locator('#clear-history').click();
+  await page.locator('#confirm-ok').click();
+  await expect(page.locator('.chat-item')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('boop.conversations.v1'))).toBeNull();
+  expect(problems).toEqual([]);
+});
+
+test('settings, model information and theme', async ({ page }) => {
+  await ready(page);
+  await page.locator('#settings-btn').click();
+  await expect(page.locator('#settings-dialog')).toBeVisible();
+  await page.locator('#temperature').fill('0.3');
+  await expect(page.locator('#temperature-out')).toHaveText('0.30');
+  await page.getByRole('button', { name: 'Done' }).click();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('boop.settings.v1') ?? '{}').temperature)).toBe(0.3);
+
+  await page.locator('#info-btn').click();
+  const info = page.locator('#info-dialog');
+  await expect(info).toContainText('1,036,672');
+  await expect(info).toContainText('Evren Phoenix');
+  await expect(info).toContainText('runs entirely on your device');
+  await page.locator('#info-close').click();
+
+  const before = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.locator('#theme-btn').click();
+  const after = await page.evaluate(() => document.documentElement.dataset.theme);
+  expect(after).not.toBe(before);
+});
+
+test('greedy generation in the browser matches the PyTorch reference', async ({ page }) => {
+  await ready(page);
+  // temperature 0 is deterministic: the browser must produce exactly the reference text
+  await page.evaluate(() => localStorage.setItem('boop.settings.v1', JSON.stringify({ temperature: 0, topK: 15, maxNewChars: 200, memoryTurns: 3 })));
+  await page.reload();
+  await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
+  await page.locator('#input').fill('who made you?');
+  await page.locator('#send-btn').click();
+  const reply = await lastReply(page);
+  // the PyTorch reference for this prompt ("creator" case, greedy), trimmed as the app does
+  const expected = fixtures.cases.find((c: { name: string }) => c.name === 'creator').greedy.trim();
+  await expect(reply.locator('.msg__text')).toHaveText(expected);
+});

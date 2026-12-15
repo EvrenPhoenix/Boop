@@ -1,0 +1,196 @@
+/**
+ * The engine host: loads a model and runs generations, talking to the app
+ * through messages. It runs inside a Web Worker (worker.ts) so the page stays
+ * responsive, or on the main thread if workers are unavailable (client.ts).
+ *
+ * Everything happens locally: the only network requests are for the model's
+ * own files, from the same site as the app.
+ */
+
+import { BoopModel } from './model';
+import { GenerationSession } from './session';
+import { CharTokenizer } from './tokenizer';
+import type { BrowserManifest, HostEvent, HostRequest } from './types';
+
+const CACHE_NAME = 'boop-models-v1';
+
+interface Loaded {
+  modelId: string;
+  model: BoopModel;
+  tok: CharTokenizer;
+}
+
+/** Yield to the event loop quickly (lets 'stop' messages arrive mid-generation). */
+function yieldNow(): Promise<void> {
+  if (typeof MessageChannel !== 'undefined') {
+    return new Promise((resolve) => {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = () => {
+        ch.port1.close();
+        resolve();
+      };
+      ch.port2.postMessage(0);
+    });
+  }
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+async function sha256Hex(buf: ArrayBuffer): Promise<string | null> {
+  if (typeof crypto === 'undefined' || !crypto.subtle) return null; // insecure context: skip
+  const d = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function openCache(): Promise<Cache | null> {
+  try {
+    return typeof caches !== 'undefined' ? await caches.open(CACHE_NAME) : null;
+  } catch {
+    return null; // e.g. private browsing modes that disable Cache Storage
+  }
+}
+
+export function createHost(post: (e: HostEvent) => void) {
+  let loaded: Loaded | null = null;
+  let loading: Promise<void> | null = null;
+  const stopRequested = new Set<string>();
+  let busy = false;
+
+  async function fetchWeights(url: string, expectedBytes: number, sha: string, modelId: string): Promise<{ buf: ArrayBuffer; fromCache: boolean }> {
+    const cache = await openCache();
+    const key = `${url}?sha256=${sha}`;
+    if (cache) {
+      const hit = await cache.match(key);
+      if (hit) {
+        const buf = await hit.arrayBuffer();
+        if (buf.byteLength === expectedBytes) return { buf, fromCache: true };
+      }
+    }
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Could not download the model weights (HTTP ${res.status}).`);
+    let buf: ArrayBuffer;
+    if (res.body) {
+      const reader = res.body.getReader();
+      const chunks: Uint8Array[] = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        got += value.byteLength;
+        post({ type: 'progress', modelId, loaded: Math.min(got, expectedBytes), total: expectedBytes, phase: 'weights' });
+      }
+      const all = new Uint8Array(got);
+      let o = 0;
+      for (const c of chunks) {
+        all.set(c, o);
+        o += c.byteLength;
+      }
+      buf = all.buffer;
+    } else {
+      buf = await res.arrayBuffer();
+    }
+    if (buf.byteLength !== expectedBytes) {
+      throw new Error(`The model download was incomplete (${buf.byteLength} of ${expectedBytes} bytes).`);
+    }
+    post({ type: 'progress', modelId, loaded: expectedBytes, total: expectedBytes, phase: 'verifying' });
+    const digest = await sha256Hex(buf);
+    if (digest !== null && digest !== sha) {
+      throw new Error('The model file failed its integrity check. It may be corrupted or out of date.');
+    }
+    if (cache) {
+      try {
+        await cache.put(key, new Response(buf.slice(0), { headers: { 'Content-Type': 'application/octet-stream' } }));
+      } catch {
+        /* storage full or unavailable: fine, we just won't cache */
+      }
+    }
+    return { buf, fromCache: false };
+  }
+
+  async function load(modelId: string, manifestUrl: string) {
+    const t0 = performance.now();
+    post({ type: 'progress', modelId, loaded: 0, total: 1, phase: 'manifest' });
+    const res = await fetch(manifestUrl, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`Could not load the model description (HTTP ${res.status}).`);
+    const manifest = (await res.json()) as BrowserManifest;
+    if (manifest.format !== 'boop-browser-weights' || manifest.formatVersion !== 1) {
+      throw new Error('This model uses a format this version of the app does not understand. Try reloading the page.');
+    }
+    const weightsUrl = new URL(manifest.weights.file, new URL(manifestUrl, self.location.href)).href;
+    const { buf, fromCache } = await fetchWeights(weightsUrl, manifest.weights.bytes, manifest.weights.sha256, modelId);
+    post({ type: 'progress', modelId, loaded: 1, total: 1, phase: 'building' });
+    const model = new BoopModel(manifest, buf);
+    const tok = new CharTokenizer(manifest.tokenizer.chars);
+    loaded = { modelId, model, tok };
+    post({ type: 'ready', modelId, parameters: model.parameterCount, fromCache, loadMs: performance.now() - t0 });
+  }
+
+  async function generate(id: string, prompt: string, params: Extract<HostRequest, { type: 'generate' }>['params']) {
+    if (!loaded) {
+      post({ type: 'error', id, message: 'The model is not loaded yet.', recoverable: true });
+      return;
+    }
+    if (busy) {
+      post({ type: 'error', id, message: 'Boop is still answering. Stop it first or wait a moment.', recoverable: true });
+      return;
+    }
+    busy = true;
+    try {
+      const t0 = performance.now();
+      const session = new GenerationSession(loaded.model, loaded.tok, prompt, params);
+      session.start();
+      const prefillMs = performance.now() - t0;
+      let sliceStart = performance.now();
+      let pending = '';
+      for (;;) {
+        if (stopRequested.has(id)) {
+          session.stop();
+          break;
+        }
+        const ch = session.next();
+        if (ch === null) break;
+        pending += ch;
+        // Send characters in small batches and yield regularly so 'stop' is noticed promptly
+        if (performance.now() - sliceStart > 12) {
+          post({ type: 'token', id, text: pending });
+          pending = '';
+          await yieldNow();
+          sliceStart = performance.now();
+        }
+      }
+      if (pending) post({ type: 'token', id, text: pending });
+      post({ type: 'done', id, reason: session.reason ?? 'stopped', chars: session.output.length,
+        ms: performance.now() - t0, prefillMs });
+    } catch (err) {
+      post({ type: 'error', id, message: `Generation failed: ${(err as Error).message}`, recoverable: true });
+    } finally {
+      busy = false;
+      stopRequested.delete(id);
+    }
+  }
+
+  return {
+    handle(msg: HostRequest): void {
+      switch (msg.type) {
+        case 'load':
+          if (loaded?.modelId === msg.modelId) {
+            post({ type: 'ready', modelId: msg.modelId, parameters: loaded.model.parameterCount, fromCache: true, loadMs: 0 });
+            return;
+          }
+          loaded = null;
+          loading = load(msg.modelId, msg.manifestUrl)
+            .catch((err: Error) => post({ type: 'error', modelId: msg.modelId, message: err.message, recoverable: true }))
+            .finally(() => {
+              loading = null;
+            });
+          break;
+        case 'generate':
+          void (loading ?? Promise.resolve()).then(() => generate(msg.id, msg.prompt, msg.params));
+          break;
+        case 'stop':
+          stopRequested.add(msg.id);
+          break;
+      }
+    },
+  };
+}

@@ -1,0 +1,19 @@
+{
+  "model": "boop-1",
+  "date": "2026-12-15",
+  "engine": "Boop TypeScript engine (main thread, single core, float32)",
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 4
+  },
+  "parameters": 1036672,
+  "blockSize": 256,
+  "prefillFullWindowMs": 576.5,
+  "cachedStepMs": 2.278,
+  "cachedCharsPerSecond": 439,
+  "recomputePerCharMs": 576.5,
+  "recomputeCharsPerSecond": 1.7,
+  "speedup": 253,
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "notes": "recompute* figures are an estimate: one full-window pass per character, timed with this engine. A batched matrix-matrix implementation (for example ONNX Runtime Web with SIMD) would do the same arithmetic faster, but still about block_size times more of it than a cached step."
+}
