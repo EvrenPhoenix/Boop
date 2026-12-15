@@ -1,0 +1,82 @@
+name: Release a model
+
+# Publishes a model generation's GitHub release, e.g. boop-1-v1.0.0.
+# Large files (weights, checkpoints, archives) are kept on the assets/<model> branch;
+# this workflow verifies every file against its checksum before uploading it.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model id (a folder in models/)
+        required: true
+        default: boop-1
+      version:
+        description: Model version (must equal "version" in models/<id>/config.json)
+        required: true
+        default: 1.0.0
+      draft:
+        description: Create the release as a draft
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODEL: ${{ inputs.model }}
+      VERSION: ${{ inputs.version }}
+      DRAFT: ${{ inputs.draft }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check inputs
+        run: |
+          [[ "$MODEL" =~ ^[a-z0-9-]+$ ]] || { echo "invalid model id"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version must be MAJOR.MINOR.PATCH"; exit 1; }
+          configured=$(python3 -c "import json,sys; print(json.load(open(f'models/{sys.argv[1]}/config.json'))['version'])" "$MODEL")
+          [ "$configured" = "$VERSION" ] || { echo "config.json says version $configured"; exit 1; }
+          TAG="$MODEL-v$VERSION"
+          test -f "docs/releases/$TAG.md" || { echo "write docs/releases/$TAG.md first"; exit 1; }
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "release $TAG already exists"; exit 1; fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: Collect and verify assets
+        run: |
+          mkdir release
+          git fetch --depth 1 origin "assets/$MODEL"
+          git archive FETCH_HEAD | tar -x -C release
+          rm -f release/README.md
+          (cd release && sha256sum --check --strict SHA256SUMS.txt)
+          cp "models/$MODEL/browser/$MODEL.weights.bin" "models/$MODEL/browser/$MODEL.manifest.json" release/
+          cp "models/$MODEL/tokenizer.json" "release/$MODEL-tokenizer.json"
+          cp "models/$MODEL/config.json" "release/$MODEL-config.json"
+          python3 - <<'PY'
+          import hashlib, json, os, sys
+          model = os.environ["MODEL"]
+          cfg = json.load(open(f"models/{model}/config.json"))
+          man = json.load(open(f"release/{model}.manifest.json"))
+          def sha(p):
+              return hashlib.sha256(open(p, "rb").read()).hexdigest()
+          bad = [a["file"] for a in cfg["assets"] if sha(f"release/{a['file']}") != a["sha256"]]
+          if sha(f"release/{model}.weights.bin") != man["weights"]["sha256"]:
+              bad.append("browser weights")
+          if man["source"]["sha256"] != cfg["weights"]["sha256"]:
+              bad.append("browser export source")
+          if bad:
+              sys.exit(f"checksum mismatch: {bad}")
+          print("all assets match config.json and the browser manifest")
+          PY
+          (cd release && rm SHA256SUMS.txt && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Create the release
+        run: |
+          name=$(python3 -c "import json,sys; print(json.load(open(f'models/{sys.argv[1]}/config.json'))['name'])" "$MODEL")
+          flags=()
+          [ "$DRAFT" = "true" ] && flags+=(--draft)
+          gh release create "$TAG" release/* --target "$GITHUB_SHA" \
+            --title "$name v$VERSION" --notes-file "docs/releases/$TAG.md" "${flags[@]}"
