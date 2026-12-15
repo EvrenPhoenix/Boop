@@ -1,7 +1,7 @@
-// The browser engine must reproduce the original PyTorch model.
+// The browser engine must reproduce the original PyTorch models.
 // Fixtures come from scripts/make_parity_fixtures.py (PyTorch + src/boop/reference.py).
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -13,25 +13,20 @@ import type { BrowserManifest } from '../src/engine/types';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..', '..');
-const manifest: BrowserManifest = JSON.parse(
-  readFileSync(resolve(repo, 'models/boop-1/browser/boop-1.manifest.json'), 'utf8'),
-);
-const binBytes = readFileSync(resolve(repo, 'models/boop-1/browser', manifest.weights.file));
-const buffer = binBytes.buffer.slice(binBytes.byteOffset, binBytes.byteOffset + binBytes.byteLength);
-const fixtures = JSON.parse(readFileSync(resolve(here, 'fixtures/boop-1-parity.json'), 'utf8'));
-const tok = new CharTokenizer(manifest.tokenizer.chars);
-const model = new BoopModel(manifest, buffer as ArrayBuffer);
 
-describe('browser weights', () => {
-  it('match the manifest checksum and the released PyTorch weights', () => {
-    expect(createHash('sha256').update(binBytes).digest('hex')).toBe(manifest.weights.sha256);
-    expect(manifest.source.sha256).toBe(fixtures.weights_sha256);
-  });
+// One fixture per released model: web/tests/fixtures/<model id>-parity.json.
+const fixtureFiles = readdirSync(resolve(here, 'fixtures')).filter((f) => f.endsWith('-parity.json')).sort();
 
-  it('hold exactly 1,036,672 parameters', () => {
-    expect(model.parameterCount).toBe(1036672);
-    expect(manifest.model.parameters).toBe(1036672);
-  });
+function load(modelId: string) {
+  const dir = resolve(repo, 'models', modelId, 'browser');
+  const manifest: BrowserManifest = JSON.parse(readFileSync(resolve(dir, `${modelId}.manifest.json`), 'utf8'));
+  const binBytes = readFileSync(resolve(dir, manifest.weights.file));
+  const buffer = binBytes.buffer.slice(binBytes.byteOffset, binBytes.byteOffset + binBytes.byteLength);
+  return { manifest, binBytes, model: new BoopModel(manifest, buffer as ArrayBuffer) };
+}
+
+it('has a parity fixture for Boop-1', () => {
+  expect(fixtureFiles).toContain('boop-1-parity.json');
 });
 
 describe('maths helpers', () => {
@@ -41,46 +36,64 @@ describe('maths helpers', () => {
     }
   });
 
-  it('mulberry32 matches the Python implementation bit for bit', () => {
-    for (const [seed, values] of Object.entries(fixtures.mulberry32 as Record<string, number[]>)) {
-      const r = new Mulberry32(Number(seed));
-      expect(values.map(() => r.next())).toEqual(values);
-    }
-  });
-
   it('greedy sampling picks the largest logit', () => {
     expect(sample([0.1, 3, -1, 2.9], 0, 0, new Mulberry32(1))).toBe(1);
   });
 });
 
-describe('parity with PyTorch', () => {
-  for (const c of fixtures.cases) {
-    describe(c.name, () => {
-      it('logits agree within 1e-4', () => {
-        const ids = tok.encode(c.prompt);
-        expect(ids.length).toBe(c.prompt_chars);
-        const logits = model.prefill(ids.slice(-manifest.config.block_size));
-        let worst = 0;
-        for (let i = 0; i < logits.length; i++) worst = Math.max(worst, Math.abs(logits[i] - c.logits[i]));
-        expect(worst).toBeLessThan(1e-4);
-      });
+for (const file of fixtureFiles) {
+  const fixtures = JSON.parse(readFileSync(resolve(here, 'fixtures', file), 'utf8'));
+  const { manifest, binBytes, model } = load(fixtures.model);
+  const tok = new CharTokenizer(manifest.tokenizer.chars);
 
-      it('greedy generation is identical', () => {
-        const text = generateText(model, tok, c.prompt, {
-          temperature: 0, topK: 0, seed: 0, maxNewChars: c.max_new_chars, stopAtNewline: c.stop_at_newline,
-        });
-        expect(text).toBe(c.greedy);
-      });
+  describe(`${fixtures.model}: browser weights`, () => {
+    it('match the manifest checksum and the released PyTorch weights', () => {
+      expect(createHash('sha256').update(binBytes).digest('hex')).toBe(manifest.weights.sha256);
+      expect(manifest.source.sha256).toBe(fixtures.weights_sha256);
+    });
 
-      for (const s of c.sampled) {
-        it(`seeded sampling is identical (seed ${s.seed}, T=${s.temperature}, k=${s.top_k})`, () => {
-          const text = generateText(model, tok, c.prompt, {
-            temperature: s.temperature, topK: s.top_k, seed: s.seed, maxNewChars: c.max_new_chars,
-            stopAtNewline: c.stop_at_newline,
-          });
-          expect(text).toBe(s.text);
-        });
+    it('hold exactly 1,036,672 parameters', () => {
+      expect(model.parameterCount).toBe(1036672);
+      expect(manifest.model.parameters).toBe(1036672);
+    });
+
+    it('mulberry32 matches the Python implementation bit for bit', () => {
+      for (const [seed, values] of Object.entries(fixtures.mulberry32 as Record<string, number[]>)) {
+        const r = new Mulberry32(Number(seed));
+        expect(values.map(() => r.next())).toEqual(values);
       }
     });
-  }
-});
+  });
+
+  describe(`${fixtures.model}: parity with PyTorch`, () => {
+    for (const c of fixtures.cases) {
+      describe(c.name, () => {
+        it('logits agree within 1e-4', () => {
+          const ids = tok.encode(c.prompt);
+          expect(ids.length).toBe(c.prompt_chars);
+          const logits = model.prefill(ids.slice(-manifest.config.block_size));
+          let worst = 0;
+          for (let i = 0; i < logits.length; i++) worst = Math.max(worst, Math.abs(logits[i] - c.logits[i]));
+          expect(worst).toBeLessThan(1e-4);
+        });
+
+        it('greedy generation is identical', () => {
+          const text = generateText(model, tok, c.prompt, {
+            temperature: 0, topK: 0, seed: 0, maxNewChars: c.max_new_chars, stopAtNewline: c.stop_at_newline,
+          });
+          expect(text).toBe(c.greedy);
+        });
+
+        for (const s of c.sampled) {
+          it(`seeded sampling is identical (seed ${s.seed}, T=${s.temperature}, k=${s.top_k})`, () => {
+            const text = generateText(model, tok, c.prompt, {
+              temperature: s.temperature, topK: s.top_k, seed: s.seed, maxNewChars: c.max_new_chars,
+              stopAtNewline: c.stop_at_newline,
+            });
+            expect(text).toBe(s.text);
+          });
+        }
+      });
+    }
+  });
+}
