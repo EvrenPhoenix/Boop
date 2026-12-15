@@ -55,6 +55,9 @@ jobs:
           git fetch --depth 1 origin "assets/$MODEL"
           git archive FETCH_HEAD | tar -x -C release
           rm -f release/README.md
+          # Only top-level files are released; folders such as progress/ (per-phase training
+          # checkpoints) stay on the assets branch.
+          find release -mindepth 1 -type d -prune -exec rm -rf {} +
           (cd release && sha256sum --check --strict SHA256SUMS.txt)
           cp "models/$MODEL/browser/$MODEL.weights.bin" "models/$MODEL/browser/$MODEL.manifest.json" release/
           cp "models/$MODEL/tokenizer.json" "release/$MODEL-tokenizer.json"

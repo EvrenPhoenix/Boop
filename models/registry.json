@@ -1,12 +1,33 @@
 {
   "models": [
     {
+      "id": "boop-1.1",
+      "name": "Boop-1.1",
+      "generation": 1,
+      "version": "1.1.0",
+      "status": "available",
+      "default": true,
+      "parameters": 1036672,
+      "path": "models/boop-1.1",
+      "browser_manifest": "models/boop-1.1/browser/boop-1.1.manifest.json",
+      "release_tag": "boop-1-v1.1.0",
+      "summary": "Boop-1, refined: remembers your name, notices how you feel and follows up, with fewer repeats.",
+      "limitations": [
+        "It is worse than Boop-1 at saying its own name when asked in a new way: 'what are you called?' can get a story character's name.",
+        "It sometimes treats an unusual word as a name, and copies long new words imperfectly.",
+        "Its arithmetic is still unreliable: it repeats the sum correctly, but the answer is usually wrong.",
+        "It often misjudges feelings in situations it has not seen, and it does not take 'no' for an answer.",
+        "It reads only the last 256 characters of a conversation, so it forgets earlier messages.",
+        "Its friendly personality is a learned writing style. It does not have feelings."
+      ]
+    },
+    {
       "id": "boop-1",
       "name": "Boop-1",
       "generation": 1,
       "version": "1.0.0",
       "status": "available",
-      "default": true,
+      "default": false,
       "parameters": 1036672,
       "path": "models/boop-1",
       "browser_manifest": "models/boop-1/browser/boop-1.manifest.json",

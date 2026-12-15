@@ -69,7 +69,10 @@ def get_args():
                     help="the same split with Boop-1.1's rename applied (written by the v3 builder); "
                          "Boop's lines in it are the like-for-like forgetting measure ('' to skip)")
     ap.add_argument("--out-dir", default=str(REPO / "runs" / "boop-1.1"))
-    return ap.parse_args()
+    args = ap.parse_args()
+    if not args.init_from and not args.resume:
+        ap.error("Boop-1.1 continues Boop-1: pass --init-from CHECKPOINT (or --resume).")
+    return args
 
 
 def lr_at(it, args):

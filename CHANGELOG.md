@@ -4,6 +4,42 @@ All notable changes to this repository are recorded here. Model releases have th
 (`boop-1-v1.0.0`) and notes in [`docs/releases/`](docs/releases); see [Releasing](docs/releasing.md).
 Dates are in UK format.
 
+## [0.2.0] – 15 December 2026
+
+### Added
+- **Boop-1.1** (model release `boop-1-v1.1.0`): Boop-1 trained for a further 12,000 steps from its
+  released checkpoint, with the same architecture, 1,036,672 parameters, personality and creator.
+  Includes weights, a resumable checkpoint, per-phase checkpoints, browser export, model card and
+  checksums. Large files are on the `assets/boop-1.1` branch.
+- Dataset v3 (`datasets/boop-1.1`): new synthetic dialogue for copying, emotions, varied wordings,
+  follow-ups and arithmetic, plus 70% of Boop-1's data. Filters keep the evaluation's held-out
+  material and rude invented words out of training.
+- Training script for continued training (`training/boop-1.1`): loss on Boop's lines only, a
+  forgetting check against Boop-1's validation dialogues, resumable phases and loss graphs.
+- Held-out evaluation comparing Boop-1 and Boop-1.1 with identical prompts, settings and seeds
+  (`evaluations/boop-1.1`), with bootstrap intervals and the full samples.
+- Both models in the web app's model selector, with tests for parity and switching models.
+- Tests:
+  - Boop-1.1's weights, lineage and release tag;
+  - its export and parity;
+  - byte-identical regeneration of dataset v3;
+  - a check that every Python script compiles.
+
+### Changed
+- Boop-1.1 is the web app's and the command-line tools' default model, because it is clearly better
+  on held-out prompts. Its regression (saying its own name when asked in an unfamiliar way) is listed
+  in the registry, the model card and the app's model information. Boop-1 remains available.
+- The model release workflow takes the tag from each model's `config.json` (`boop-1.1` is released
+  as `boop-1-v1.1.0`). It also skips folders on the assets branch.
+- `scripts/download_assets.py` documents that it defaults to `boop-1`.
+
+### Fixed
+- `evaluations/boop-1/evaluate.py` failed to compile (a `global` declaration came after the name's
+  first use). Boop-1's published results are unaffected.
+
+### Unchanged
+- Boop-1's weights, files, assets branch and `boop-1-v1.0.0` release.
+
 ## [0.1.0] – 15 December 2026
 
 ### Added
@@ -26,4 +62,5 @@ Dates are in UK format.
 - The original Boop-1 project was reorganised into the repository layout. The original layout is
   preserved in the first commit and in `boop-1-original-project.zip`; the weights are byte-identical.
 
+[0.2.0]: https://github.com/EvrenPhoenix/Boop/pull/1
 [0.1.0]: https://github.com/EvrenPhoenix/Boop/commits/main
