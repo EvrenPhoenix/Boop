@@ -8,10 +8,10 @@ is used, and it is covered by the project's MIT licence.
 
 | Part | Conversations | Characters |
 |---|---|---|
-| New dialogues (training) | 25,097 | about 6.0 million |
-| Boop-1's v2 training data, retained (70%) | 5,008 | about 1.4 million |
-| **Training split** (`train.txt`) | **30,105** | **7,402,678** |
-| Validation split (`val.txt`, new dialogues only) | 1,320 | 311,105 |
+| New dialogues (training) | 25,093 | about 6.0 million |
+| Boop-1's v2 training data, retained (70%) | 5,003 | about 1.4 million |
+| **Training split** (`train.txt`) | **30,096** | **7,407,962** |
+| Validation split (`val.txt`, new dialogues only) | 1,320 | 314,039 |
 | Forgetting check (`retention_val.txt`) | 438 | 128,848 |
 
 ## What the new dialogues teach
@@ -53,7 +53,7 @@ split. Boop's lines are updated in two ways and nothing else changes:
 
 The evaluation prompts in [`evaluations/boop-1.1/prompts.py`](../../evaluations/boop-1.1/prompts.py)
 were written **before** the dataset and are kept out of it. Any generated conversation is rejected
-(1,537 were) if it contains:
+if it contains:
 
 - a held-out name, word, pet, situation or phrase;
 - a held-out number;
@@ -62,6 +62,20 @@ were written **before** the dataset and are kept out of it. Any generated conver
 
 The builder asserts that no conversation in any output leaks, and the evaluator checks the training
 text again.
+
+## Word filter
+
+Invented words are random syllables, so some will form rude or offensive words by chance. The first
+build of this dataset contained a few, including one obscenity, and it was caught by scanning the
+data before any result was published. The builder now rejects any invented word containing a blocked
+string, and drops any conversation, new or retained, that contains a blocked word anywhere. Real words
+that merely contain one (such as 'Saturday' and 'skills') are allowed by name. Unkind words a user
+might say ('you're stupid') are not blocked, because Boop's gentle replies to them are worth
+learning.
+
+Training of that first build was stopped at step 2,350 and restarted from Boop-1's checkpoint on this
+build, so Boop-1.1 is trained only on the filtered data published here. The held-out and word filters
+together dropped 1,554 generated conversations.
 
 `retention_val.txt` is Boop-1's own v2 validation split with the same rename applied. Neither model
 trained on it. The loss on Boop's lines in it measures forgetting like for like.
