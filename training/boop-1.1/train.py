@@ -65,6 +65,9 @@ def get_args():
     ap.add_argument("--data-dir", default=str(REPO / "datasets" / "boop-1.1" / "v3"))
     ap.add_argument("--retention-val", default=str(REPO / "datasets" / "boop-1" / "v2" / "val.txt"),
                     help="Boop-1's validation split, to measure forgetting ('' to skip)")
+    ap.add_argument("--retention-renamed", default=str(REPO / "datasets" / "boop-1.1" / "v3" / "retention_val.txt"),
+                    help="the same split with Boop-1.1's rename applied (written by the v3 builder); "
+                         "Boop's lines in it are the like-for-like forgetting measure ('' to skip)")
     ap.add_argument("--out-dir", default=str(REPO / "runs" / "boop-1.1"))
     return ap.parse_args()
 
@@ -147,7 +150,20 @@ def save_ckpt(path, model, opt, it, args, cfg, gen, best_val, init_info):
     os.replace(tmp, path)
 
 
-LOG_HEADER = ["iter", "train_loss", "val_boop_loss", "val_full_loss", "retention_val_loss", "lr", "elapsed_s", "kind"]
+LOG_HEADER = ["iter", "train_loss", "val_boop_loss", "val_full_loss", "retention_val_loss", "lr", "elapsed_s", "kind",
+              "retention_boop_loss"]
+
+
+def prepare_log_for_resume(path, last_iter):
+    """Drop rows logged after the checkpoint (they will be trained again) and bring the header up to date
+    (logs from before retention_boop_loss was added get the new column, empty for old rows)."""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        rows = [r for r in f.read().split("\n") if r]
+    kept = [",".join(LOG_HEADER)] + [r for r in rows[1:] if int(r.split(",")[0]) <= last_iter]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(kept) + "\n")
 
 
 def main():
@@ -164,6 +180,8 @@ def main():
               "val": make_split(tok, load_text(os.path.join(args.data_dir, "val.txt")))}
     if args.retention_val:
         splits["retention"] = make_split(tok, load_text(args.retention_val))
+    if args.retention_renamed and os.path.exists(args.retention_renamed):
+        splits["retention_renamed"] = make_split(tok, load_text(args.retention_renamed))
     print(f"train chars: {len(splits['train'][0]):,} (Boop's share {splits['train'][1].float().mean():.1%})  "
           f"val chars: {len(splits['val'][0]):,}", flush=True)
 
@@ -181,6 +199,7 @@ def main():
         start, best_val, init_info = ck["iter"] + 1, ck["best_val"], ck["init"]
         torch.set_rng_state(ck["torch_rng"])
         gen.set_state(ck["batch_rng"])
+        prepare_log_for_resume(log_path, ck["iter"])
         print(f"resumed from step {ck['iter']} ({path})")
     elif args.init_from:
         ck = torch.load(args.init_from, weights_only=False)
@@ -215,11 +234,12 @@ def main():
         if it % args.eval_every == 0 or it == args.max_iters - 1:
             e = estimate(model, splits, args, cfg.block_size)
             ret = e["retention"][0] if "retention" in e else float("nan")
+            ret_boop = e["retention_renamed"][1] if "retention_renamed" in e else float("nan")
             log.writerow([it, "", f"{e['val'][1]:.4f}", f"{e['val'][0]:.4f}", f"{ret:.4f}", f"{lr:.6f}",
-                          f"{time.time() - t_start:.1f}", "eval"])
+                          f"{time.time() - t_start:.1f}", "eval", f"{ret_boop:.4f}"])
             log_f.flush()
             print(f"step {it:5d} | val boop {e['val'][1]:.4f} full {e['val'][0]:.4f} | "
-                  f"boop-1 val {ret:.4f} | lr {lr:.2e}", flush=True)
+                  f"boop-1 val {ret:.4f} (boop {ret_boop:.4f}) | lr {lr:.2e}", flush=True)
             best_val = min(best_val, e["val"][1])
 
         x, y, m = get_batch(splits["train"], args.batch_size, cfg.block_size, gen)
@@ -233,7 +253,7 @@ def main():
         running = loss.item() if running is None else 0.95 * running + 0.05 * loss.item()
         if it % 25 == 0:
             now = time.time()
-            log.writerow([it, f"{loss.item():.4f}", "", "", "", f"{lr:.6f}", f"{now - t_start:.1f}", "step"])
+            log.writerow([it, f"{loss.item():.4f}", "", "", "", f"{lr:.6f}", f"{now - t_start:.1f}", "step", ""])
             log_f.flush()
             if it % 100 == 0:
                 print(f"step {it:5d} | loss {loss.item():.4f} (smoothed {running:.4f}) | "
