@@ -1,0 +1,5 @@
+b86c3c07680783e5fbd5bfb6ba5015c9bf07975e5f4f58291a3c65b8d80eeb65  boop-1.5-checkpoint-step2200.pt
+ee42a267d2e9db1cb1d9c5e3e82fc077f420e081e2bca9baaff43d03e031166e  boop-1.5-datasets.zip
+987bfde1555a5db1d2baabb2be85ca4f1d6b6b3b6566eb3aec1b2291bfca5b48  boop-1.5-evaluation.zip
+9c078dbfbc12f92557da968c51fd69ea73a329bf331e7e88137c9127a45712cb  boop-1.5-training-loss.png
+c5514bcaf5dec6964e57eca923d026d099f47ff6fdaaf80c3b09d0e5a804593c  boop-1.5.pt
