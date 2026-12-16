@@ -2,7 +2,7 @@
 Chat with a Boop model in your terminal. Every reply is sampled from the trained
 weights; nothing is scripted.
 
-    python -m boop.chat                      # the default model (Boop-1)
+    python -m boop.chat                      # the default model (Boop-1.1)
     python -m boop.chat --model boop-1 --temperature 0.6 --top-k 10
 
 Commands:  /reset  clear the conversation    /temp 0.7  change temperature

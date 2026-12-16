@@ -1,5 +1,5 @@
 """
-Character-level tokeniser for Boop-1.
+Character-level tokeniser for Boop-1 and Boop-1.1 (the same 96-character vocabulary).
 
 Why character-level? With only ~1M parameters, a big subword vocabulary would
 eat a large share of the model in its embedding table. A fixed set of 96

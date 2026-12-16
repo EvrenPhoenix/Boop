@@ -38,15 +38,17 @@ is the source the release workflow builds from, and a fallback download location
 
 ## Steps
 
-1. Commit the large files to `assets/<model id>` with a `SHA256SUMS.txt`.
+1. Commit the large files to `assets/<model id>` with a `SHA256SUMS.txt`. Only top-level files are
+   released; folders such as `progress/` (checkpoints saved during training) stay on the branch.
 2. Make sure `models/<model>/config.json` lists every asset with its checksum and URLs, and that
    CI passes on `main`.
 3. Write the notes in `docs/releases/<release_tag>.md` and add the release to `CHANGELOG.md`.
-4. In GitHub, open **Actions → Release a model → Run workflow**, and enter the model id and version.
+4. In GitHub, open **Actions → Release a model → Run workflow**, keep **Use workflow from** on `main`,
+   and enter the model id and version (for example `boop-1.1` and `1.1.0`).
    The workflow checks the version and the `release_tag` against `config.json`, verifies every file against its checksum,
    writes a fresh `SHA256SUMS.txt` and publishes the release with the notes.
-5. Check the release page, and run `python scripts/download_assets.py --all` in a fresh clone to
-   confirm that the downloads verify.
+5. Check the release page, and run `python scripts/download_assets.py <model id> --all` in a fresh
+   clone to confirm that the downloads verify.
 
 ## Repository releases
 

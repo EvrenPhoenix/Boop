@@ -36,6 +36,19 @@ sample replies, and writes `results.json` and `samples.md`. Published results:
 [final weights](../evaluations/boop-1/final/samples.md) and
 [phase-1 weights](../evaluations/boop-1/phase1/samples.md).
 
+## Boop-1.1
+
+```bash
+python datasets/boop-1/v2/build_dataset.py && python datasets/boop-1.1/v3/build_dataset.py
+python evaluations/boop-1.1/evaluate.py --model boop-1=models/boop-1/boop-1.pt \
+    --model boop-1.1=models/boop-1.1/boop-1.1.pt --out runs/eval/boop-1.1
+```
+
+This compares any number of models on held-out probes with identical prompts, settings and seeds,
+and reports each difference with a 95% bootstrap interval. It is the template for comparing a new
+model with the one before it. Published results:
+[report](../evaluations/boop-1.1/README.md) and [samples](../evaluations/boop-1.1/results/samples.md).
+
 ## Automated checks
 
 The test suite (`python -m pytest`) is not an evaluation of quality. It checks that the released
