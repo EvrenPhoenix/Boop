@@ -44,7 +44,7 @@ describe('maths helpers', () => {
 for (const file of fixtureFiles) {
   const fixtures = JSON.parse(readFileSync(resolve(here, 'fixtures', file), 'utf8'));
   const { manifest, binBytes, model } = load(fixtures.model);
-  const tok = new CharTokenizer(manifest.tokenizer.chars);
+  const tok = new CharTokenizer(manifest.tokenizer.chars, manifest.tokenizer.type);
 
   describe(`${fixtures.model}: browser weights`, () => {
     it('match the manifest checksum and the released PyTorch weights', () => {

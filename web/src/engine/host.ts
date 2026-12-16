@@ -125,7 +125,7 @@ export function createHost(post: (e: HostEvent) => void) {
     if (version !== loadVersion) return;
     post({ type: 'progress', modelId, loaded: 1, total: 1, phase: 'building' });
     const model = new BoopModel(manifest, buf);
-    const tok = new CharTokenizer(manifest.tokenizer.chars);
+    const tok = new CharTokenizer(manifest.tokenizer.chars, manifest.tokenizer.type);
     loaded = { modelId, model, tok };
     post({ type: 'ready', modelId, parameters: model.parameterCount, fromCache, loadMs: performance.now() - t0 });
   }
@@ -143,18 +143,22 @@ export function createHost(post: (e: HostEvent) => void) {
     try {
       const t0 = performance.now();
       const session = new GenerationSession(loaded.model, loaded.tok, prompt, params);
-      let lastYield = t0;
-      for (const _ of session.prefill()) {
-        if (performance.now() - lastYield > 20) {
-          await yieldNow();
-          if (stopRequested.has(id)) break;
-          lastYield = performance.now();
+      async function prefill() {
+        let lastYield = performance.now();
+        for (const _ of session.prefill()) {
+          if (performance.now() - lastYield > 20) {
+            await yieldNow();
+            if (stopRequested.has(id)) break;
+            lastYield = performance.now();
+          }
         }
       }
+      await prefill();
       const prefillMs = performance.now() - t0;
       let sliceStart = performance.now();
       let pending = '';
       for (;;) {
+        if (session.needsPrefill && !stopRequested.has(id)) await prefill();
         if (stopRequested.has(id)) {
           session.stop();
           break;
