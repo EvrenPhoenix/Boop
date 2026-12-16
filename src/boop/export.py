@@ -61,7 +61,7 @@ def export(weights_path, tokenizer_path, out_dir, name, meta=None):
     (out_dir / bin_name).write_bytes(data)
     manifest = {
         "format": FORMAT,
-        "formatVersion": FORMAT_VERSION,
+        "formatVersion": 2 if config.get("architecture") == "rotary-pointer" else FORMAT_VERSION,
         "model": meta or {},
         "config": config,
         "tokenizer": tokenizer,

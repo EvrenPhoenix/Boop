@@ -30,7 +30,11 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
         torch.set_num_threads(threads)
     weights, tokeniser = resolve_files(model, weights, tokeniser)
     ck = torch.load(weights, map_location="cpu", weights_only=False)
-    m = Boop(BoopConfig(**ck["config"]))
+    if ck["config"].get("architecture") == "rotary-pointer":
+        from .rotary import RotaryBoop, RotaryConfig
+        m = RotaryBoop(RotaryConfig(**ck["config"]))
+    else:
+        m = Boop(BoopConfig(**ck["config"]))
     m.load_state_dict(ck["model"])
     m.eval()
     return m, CharTokeniser.load(tokeniser)
@@ -38,6 +42,11 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
 
 def complete(model, tok, prompt, max_new_chars=300, temperature=0.8, top_k=20, stop_at_newline=True, seed=None):
     """Continue `prompt` with characters sampled from the model; returns only the new text."""
+    if getattr(model.cfg, "architecture", None) == "rotary-pointer":
+        from .reference import generate
+        import secrets
+        return generate(model, tok, prompt, max_new_chars, temperature, top_k,
+                        secrets.randbits(32) if seed is None else seed, stop_at_newline).rstrip("\n")
     if seed is not None:
         torch.manual_seed(seed)
     ids = tok.encode(prompt)[-model.cfg.block_size:]

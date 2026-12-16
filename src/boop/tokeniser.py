@@ -8,6 +8,7 @@ separate training step and copes gracefully with typos and new words.
 """
 
 import json
+import re
 
 UNK_CHAR = "?"
 
@@ -45,4 +46,22 @@ class CharTokeniser:
     def load(cls, path):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        return cls(data["chars"])
+        return (WordTokeniser if data["type"] == "word-char" else cls)(data["chars"])
+
+
+class WordTokeniser(CharTokeniser):
+    """Frequent space-prefixed words plus lossless ASCII character fallback."""
+
+    def save(self, path):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"type": "word-char", "chars": self.chars}, f, indent=1)
+            f.write("\n")
+
+    def encode(self, text):
+        ids = []
+        for piece in re.findall(r" [A-Za-z]+|[A-Za-z]+|.", text, re.S):
+            if piece in self.stoi:
+                ids.append(self.stoi[piece])
+            else:
+                ids.extend(super().encode(piece))
+        return ids
