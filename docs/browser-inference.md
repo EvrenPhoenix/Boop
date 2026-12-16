@@ -42,7 +42,8 @@ easier to audit. A future, larger generation may justify revisiting this (for ex
 `scripts/make_parity_fixtures.py` runs the PyTorch model and the Python reference sampler on five cases
 (a normal question, a multi-turn joke, a prompt longer than the window, Unicode normalisation, and
 420 characters of free-running generation through the window shift) and saves the expected
-results in `web/tests/fixtures/boop-1-parity.json`. `npm test` checks the browser engine against them:
+results in `web/tests/fixtures/<model>-parity.json`, one file per model (`boop-1`, `boop-1.1`).
+`npm test` checks the browser engine against every one of them:
 
 | Check | Result |
 |---|---|

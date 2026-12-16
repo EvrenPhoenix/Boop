@@ -8,13 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: Model id (a folder in models/)
+        description: Model id (a folder in models/, e.g. boop-1.1)
         required: true
-        default: boop-1
       version:
-        description: Model version (must equal "version" in models/<id>/config.json)
+        description: Model version (must equal "version" in models/<id>/config.json, e.g. 1.1.0)
         required: true
-        default: 1.0.0
       draft:
         description: Create the release as a draft
         type: boolean
