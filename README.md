@@ -20,7 +20,7 @@
 
 Boop is an independent, open-source artificial intelligence project by Evren Phoenix, dedicated to advancing language models, conversational intelligence and creative AI experiences through research, experimentation and continuous innovation.
 
-Every Boop model is trained from scratch, published with its weights, data, training code and evaluation, and runs entirely on your own device.
+Every Boop model is trained by the project itself, either from scratch or, like Boop-1.1, from an earlier Boop. Each is published with its weights, data, training code and evaluation, and runs entirely on your own device.
 
 <p align="center">
   <img src="docs/assets/screenshots/desktop-light.png" width="72%" alt="The Boop web app on a desktop, light theme, with a short conversation">

@@ -1,5 +1,5 @@
 """
-Boop-1: a tiny GPT-style decoder-only transformer.
+The Boop-1 architecture, shared by Boop-1 and Boop-1.1: a tiny GPT-style decoder-only transformer.
 
 Default size: 5 layers, 4 heads, 128-dimensional embeddings, 256-character
 context, tied input/output embeddings, about 1.03 million parameters.
