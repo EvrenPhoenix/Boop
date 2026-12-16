@@ -5,6 +5,7 @@ flat binary file and a JSON manifest:
 
 ```bash
 boop-export --model boop-1                     # writes models/boop-1/browser/
+boop-export --model boop-1.1                   # writes models/boop-1.1/browser/
 boop-export --model boop-1 --out runs/export   # anywhere else
 boop-export --model boop-1 --weights runs/my-run/final.pt --out runs/export --name my-run
 ```

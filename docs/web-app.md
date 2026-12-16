@@ -31,7 +31,7 @@ To run the browser tests against the deployed site:
 - Streaming replies, Stop (button or Esc), Regenerate, Copy
 - Several chats, saved only in this browser (local storage), with delete and delete all
 - Temperature, top-k, maximum length and memory (how many previous exchanges Boop sees)
-- A model selector filled from the registry, ready for future generations
+- A model selector filled from the registry: Boop-1.1 (the default) and Boop-1, with the choice remembered
 - Model information: parameters, download size, engine mode, limitations, links and credit
 - Light and dark themes (following the system by default), responsive layout and reduced motion
 - Accessible: keyboard operable, labelled controls, live announcements for screen readers

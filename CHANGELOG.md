@@ -37,6 +37,15 @@ Dates are in UK format.
 - `evaluations/boop-1/evaluate.py` failed to compile (a `global` declaration came after the name's
   first use). Boop-1's published results are unaffected.
 
+### After the release
+- `boop-1-v1.1.0` was published and the site redeployed. The release files were checked against their
+  checksums, and the browser tests were run against the live site.
+- The README screenshots now show Boop-1.1. The issue template links to both model cards.
+- The guides now cover Boop-1.1: evaluation, export, parity fixtures, the release steps and
+  the new-model guide.
+- The release workflow's model and version fields start empty, so it cannot be run for Boop-1 by mistake.
+- The Python package and web app versions are now 0.2.0.
+
 ### Unchanged
 - Boop-1's weights, files, assets branch and `boop-1-v1.0.0` release.
 
