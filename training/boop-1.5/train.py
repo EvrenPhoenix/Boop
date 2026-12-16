@@ -71,7 +71,12 @@ def main():
     p.add_argument("--resume", type=Path)
     p.add_argument("--steps", type=int, default=4800)
     p.add_argument("--stop-after", type=int)
+    p.add_argument(
+        "--refine-from", type=Path, help="Start a new refinement schedule at a base checkpoint"
+    )
     args = p.parse_args()
+    if args.resume and args.refine_from:
+        p.error("Choose resume or refinement")
     out = guard_not_in_models(args.out)
     out.mkdir(exist_ok=True, parents=True)
     if not args.resume and (out / "latest.pt").exists():
@@ -82,6 +87,13 @@ def main():
     tok = CharTokeniser.load(DATA / "tokenizer.json")
     files = {f: digest(DATA / f) for f in ["train.txt", "val.txt", "tokenizer.json"]}
     data = batches("train", tok)
+    origin = args.resume or args.refine_from
+    ck = torch.load(origin, weights_only=True) if origin else None
+    refining = bool(args.refine_from or (ck and ck.get("refining")))
+    if refining:
+        data.extend(batches("refine", tok))
+        if args.refine_from and ck.get("refining"):
+            p.error("Use a base checkpoint with --refine-from")
     val = batches("val", tok)
     sizes = [max(1, 768 // b.size(2)) for b in data]
     weights = [len(b) / s for b, s in zip(data, sizes)]
@@ -102,8 +114,10 @@ def main():
     step = seen = scored = positions = elapsed = bad = 0
     best = float("inf")
     history = []
-    if args.resume:
-        ck = torch.load(args.resume, weights_only=True)
+    phase_start = 0
+    if refining and not args.refine_from:
+        files["refine.txt"] = digest(DATA / "refine.txt")
+    if ck:
         assert ck["data"] == files and ck["config"] == cfg.to_dict()
         m.load_state_dict(ck["model"])
         opt.load_state_dict(ck["optimizer"])
@@ -112,7 +126,13 @@ def main():
         step, seen, scored, positions, elapsed, best, bad, history = [
             ck[k] for k in ("step", "seen", "scored", "positions", "elapsed", "best", "bad", "history")
         ]
-        if args.steps != ck["steps"] and step < ck["steps"]:
+        if args.refine_from:
+            files["refine.txt"] = digest(DATA / "refine.txt")
+            phase_start = step
+            bad = 0
+        else:
+            phase_start = ck.get("phase_start", 0)
+        if not args.refine_from and args.steps != ck["steps"] and step < ck["steps"]:
             p.error("Resume with the original schedule")
         if step >= args.steps:
             p.error("Increase --steps to continue")
@@ -155,11 +175,15 @@ def main():
             bad=bad,
             history=history,
             seed=SEED,
+            refining=refining,
+            phase_start=phase_start,
         )
         save(out / "latest.pt", state)
         if not bad:
             save(out / "best.pt", state)
 
+    if args.refine_from:
+        save(out / "best.pt", ck)
     if step == 0:
         log(None, 0, None)
     losses = []
@@ -169,6 +193,9 @@ def main():
             if step < 160
             else 0.00007 + 0.000615 * (1 + math.cos(math.pi * (step - 160) / (args.steps - 160)))
         )
+        if refining:
+            progress = (step - phase_start) / (args.steps - phase_start)
+            lr = 0.00004 + 0.00023 * (1 + math.cos(math.pi * progress))
         for group in opt.param_groups:
             group["lr"] = lr
         i = random.choices(range(len(data)), weights)[0]
@@ -187,7 +214,7 @@ def main():
         if step % 100 == 0 or step == args.steps or step == args.stop_after:
             log(sum(losses) / len(losses), lr, grad.item())
             losses = []
-            if step == args.stop_after or bad >= 7:
+            if step == args.stop_after or bad >= (10 if refining else 7):
                 break
 
 
