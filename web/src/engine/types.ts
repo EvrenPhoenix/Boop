@@ -1,7 +1,7 @@
 /** Shapes shared by the engine, the worker and the app. */
 
 export interface BoopConfig {
-  architecture?: 'rotary-pointer';
+  architecture?: 'rotary-pointer' | 'rotary-swiglu-pointer';
   vocab_size: number;
   block_size: number;
   n_layer: number;
@@ -9,6 +9,12 @@ export interface BoopConfig {
   n_embd: number;
   dropout?: number;
   bias?: boolean;
+  /** Boop-1.7 (format version 3) only. */
+  ff_hidden?: number;
+  pointer_width?: number;
+  pointer_strength?: number;
+  rope_base?: number;
+  norm_eps?: number;
 }
 
 export interface TensorEntry {
@@ -16,8 +22,11 @@ export interface TensorEntry {
   shape: number[];
   /** Byte offset into the weights file. */
   offset: number;
-  /** Number of float32 values. */
+  /** Number of values. */
   length: number;
+  /** Format version 3: 'int8' tensors are followed by one float32 scale per row at scaleOffset. */
+  dtype?: 'float32' | 'int8';
+  scaleOffset?: number;
 }
 
 export interface BrowserManifest {
@@ -32,9 +41,11 @@ export interface BrowserManifest {
     samplingDefaults?: Partial<SamplingDefaults>;
   };
   config: BoopConfig;
-  tokenizer: { type: 'char' | 'word-char'; chars: string[] };
+  tokenizer:
+    | { type: 'char' | 'word-char'; chars: string[] }
+    | { type: 'byte-bpe'; version: number; pattern: string; normalisation: string; vocab_size: number; merges: [number, number][] };
   chat: { userPrefix: string; botPrefix: string; lineBreak: string; stopAtNewline: boolean };
-  weights: { file: string; dtype: 'float32'; byteOrder: 'little'; bytes: number; sha256: string; tiedOutput: string };
+  weights: { file: string; dtype: 'float32' | 'int8+float32'; byteOrder: 'little'; bytes: number; sha256: string; tiedOutput: string };
   source: { file: string; sha256: string };
   tensors: TensorEntry[];
 }

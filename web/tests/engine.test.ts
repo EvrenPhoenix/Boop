@@ -5,7 +5,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { BPETokenizer } from '../src/engine/bpe';
 import { BoopModel, erf } from '../src/engine/model';
+import { SwiGLUModel } from '../src/engine/model17';
 import { Mulberry32, sample } from '../src/engine/sampler';
 import { generateText } from '../src/engine/session';
 import { CharTokenizer } from '../src/engine/tokenizer';
@@ -23,7 +25,10 @@ function load(modelId: string) {
   const manifest: BrowserManifest = JSON.parse(readFileSync(resolve(dir, `${modelId}.manifest.json`), 'utf8'));
   const binBytes = readFileSync(resolve(dir, manifest.weights.file));
   const buffer = binBytes.buffer.slice(binBytes.byteOffset, binBytes.byteOffset + binBytes.byteLength);
-  return { manifest, binBytes, model: new BoopModel(manifest, buffer as ArrayBuffer) };
+  const t = manifest.tokenizer;
+  const model = t.type === 'byte-bpe' ? new SwiGLUModel(manifest, buffer as ArrayBuffer) : new BoopModel(manifest, buffer as ArrayBuffer);
+  const tok = t.type === 'byte-bpe' ? new BPETokenizer(t.merges) : new CharTokenizer(t.chars, t.type);
+  return { manifest, binBytes, model, tok };
 }
 
 it('has a parity fixture for Boop-1', () => {
@@ -44,8 +49,7 @@ describe('maths helpers', () => {
 
 for (const file of fixtureFiles) {
   const fixtures = JSON.parse(readFileSync(resolve(here, 'fixtures', file), 'utf8'));
-  const { manifest, binBytes, model } = load(fixtures.model);
-  const tok = new CharTokenizer(manifest.tokenizer.chars, manifest.tokenizer.type);
+  const { manifest, binBytes, model, tok } = load(fixtures.model);
 
   describe(`${fixtures.model}: browser weights`, () => {
     it('match the manifest checksum and the released PyTorch weights', () => {

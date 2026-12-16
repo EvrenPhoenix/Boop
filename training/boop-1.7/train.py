@@ -232,6 +232,16 @@ def train(a):
         print(f"resumed {a.role} at step {st['step']}, global v{st['version']}", flush=True)
     base = {k: v.clone() for k, v in (ck["base"] if ck else state_of(model)).items()}
     prev_bases = ck.get("prev_bases", {}) if ck else {}
+    worker_prev = ck.get("worker_prev", {}) if ck else {}
+    if ck and "last_worker" not in st:
+        # Checkpoints from before incremental merging: the resume-test file was the last merged one.
+        lw = [m for m in st["merges"] if "file" in m]
+        if lw:
+            f = ex / lw[-1]["file"] if ex else None
+            w = verified_load(f) if f else None
+            if w is not None:
+                st["last_worker"] = {"base": w["base_version"], "file": f.name, "tokens": w["tokens_since_base"]}
+                worker_prev.update({k: t.clone() for k, t in w["model"].items()})
 
     if a.role == "coordinator" and st["version"] == 0 and ex and not (ex / "global-v0.pt").exists():
         atomic_save({"model": base, "version": 0, "tokens": 0, "config": MODEL}, ex / "global-v0.pt")
@@ -239,7 +249,7 @@ def train(a):
 
     def save_checkpoint():
         atomic_save({"model": state_of(model), "opt": opt.state_dict(), "rng": rng_state(py_rng), "state": st,
-                     "base": base, "prev_bases": prev_bases, "config": MODEL, "plan": plan, "data_meta": meta,
+                     "base": base, "prev_bases": prev_bases, "worker_prev": worker_prev, "config": MODEL, "plan": plan, "data_meta": meta,
                      "role": a.role, "tokeniser_sha256": meta.get("tokeniser_sha256")}, ck_path)
 
     def adopt_global(v, g):
@@ -280,22 +290,30 @@ def train(a):
         """Coordinator: combine local progress and the newest usable worker file."""
         mine = {k: v - base[k] for k, v in state_of(model).items()}
         parts = [(mine, st["since_base"], "local", st["version"])]
-        # A worker file's change is measured from its base version, so only one file per base may be
-        # merged: a later file from the same base repeats progress that was already merged.
-        used_bases = set(m["base_version"] for m in st["merges"] if "file" in m)
-        best = None
+        # A worker file's change is measured from its base version. A later file from the same base
+        # also contains the progress of the earlier one, so only its increment over the last merged
+        # file (weights and tokens) is added.
+        last = st.get("last_worker")
+        newest = {}
         for p in sorted(ex.glob("worker-v*-s*.pt")):
             v = int(p.name.split("-v")[1].split("-")[0])
-            if v in used_bases:
+            if last and (v < last["base"] or p.name <= last["file"]):
                 continue
             if str(v) == str(st["version"]) or str(v) in prev_bases:
-                best = p  # sorted by name: the newest sequence number for the newest base wins
-        if best is not None:
-            w = verified_load(best)
-            if w is not None:
-                v = w["base_version"]
-                ref = base if v == st["version"] else prev_bases[str(v)]
-                parts.append(({k: w["model"][k] - ref[k] for k in ref}, w["tokens_since_base"], best.name, v))
+                newest[v] = p  # sorted by name: the newest sequence number for each base wins
+        for v in sorted(newest):
+            w = verified_load(newest[v])
+            if w is None:
+                break  # merge in order; a file still arriving waits for the next round
+            if last and v == last["base"]:
+                ref, done = worker_prev, last["tokens"]
+            else:
+                ref, done = (base if v == st["version"] else prev_bases[str(v)]), 0
+            if w["tokens_since_base"] > done:
+                parts.append(({k: w["model"][k] - ref[k] for k in ref}, w["tokens_since_base"] - done, newest[v].name, v))
+            last = st["last_worker"] = {"base": v, "file": newest[v].name, "tokens": w["tokens_since_base"]}
+            worker_prev.clear()
+            worker_prev.update({k: t.clone() for k, t in w["model"].items()})
         total = sum(p[1] for p in parts)
         if total == 0:
             return False
