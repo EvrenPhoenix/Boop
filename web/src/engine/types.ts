@@ -1,6 +1,7 @@
 /** Shapes shared by the engine, the worker and the app. */
 
 export interface BoopConfig {
+  architecture?: 'rotary-pointer';
   vocab_size: number;
   block_size: number;
   n_layer: number;
@@ -31,7 +32,7 @@ export interface BrowserManifest {
     samplingDefaults?: Partial<SamplingDefaults>;
   };
   config: BoopConfig;
-  tokenizer: { type: 'char'; chars: string[] };
+  tokenizer: { type: 'char' | 'word-char'; chars: string[] };
   chat: { userPrefix: string; botPrefix: string; lineBreak: string; stopAtNewline: boolean };
   weights: { file: string; dtype: 'float32'; byteOrder: 'little'; bytes: number; sha256: string; tiedOutput: string };
   source: { file: string; sha256: string };

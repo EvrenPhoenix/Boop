@@ -4,9 +4,9 @@
 //   npm run bench -- --out FILE   # also writes them as JSON
 //
 // It starts the Vite dev server, loads the real exported weights and times three things:
-//   * prefill of a full 256-character window, one character at a time into the key/value cache;
-//   * one cached generation step (what the app does for every new character);
-//   * a full-window recompute per character (what an export without a key/value cache would need).
+//   * prefill of a full context window, one token at a time into the key/value cache;
+//   * one cached generation step (what the app does for every new token);
+//   * a full-window recompute per token (what an export without a key/value cache would need).
 import { writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { chromium } from '@playwright/test';
@@ -14,7 +14,7 @@ import { createServer } from 'vite';
 
 const outIndex = process.argv.indexOf('--out');
 const outFile = outIndex > -1 ? process.argv[outIndex + 1] : null;
-const modelId = 'boop-1';
+const modelId = process.env.BOOP_MODEL ?? 'boop-1';
 
 const server = await createServer({ server: { port: 0, strictPort: false }, logLevel: 'error' });
 await server.listen();
@@ -29,6 +29,14 @@ try {
     const manifest = await (await fetch(`/models/${id}/manifest.json`)).json();
     const buffer = await (await fetch(`/models/${id}/${manifest.weights.file}`)).arrayBuffer();
     const model = new BoopModel(manifest, buffer);
+    // Count backing buffers once, even when several tensors share a buffer.
+    const buffers = new Set();
+    function collect(item) {
+      if (ArrayBuffer.isView(item)) buffers.add(item.buffer);
+      else if (item && typeof item === 'object') Object.values(item).forEach(collect);
+    }
+    collect(model);
+    const engineBytes = [...buffers].reduce((total, buf) => total + buf.byteLength, 0);
     const block = manifest.config.block_size;
     const ids = Array.from({ length: block }, (_, i) => 1 + (i * 7) % (manifest.config.vocab_size - 1));
     const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
@@ -56,14 +64,14 @@ try {
     const prefillMs = median(prefill);
     const stepMs = median(steps);
     return {
-      parameters: model.parameterCount,
+      parameters: model.parameterCount, engineBytes,
       blockSize: block,
       prefillFullWindowMs: +prefillMs.toFixed(1),
       cachedStepMs: +stepMs.toFixed(3),
-      cachedCharsPerSecond: Math.round(1000 / stepMs),
-      // Without a cache every new character re-runs the whole window.
-      recomputePerCharMs: +prefillMs.toFixed(1),
-      recomputeCharsPerSecond: +(1000 / prefillMs).toFixed(1),
+      cachedTokensPerSecond: Math.round(1000 / stepMs),
+      // Without a cache every new token re-runs the whole window.
+      recomputePerTokenMs: +prefillMs.toFixed(1),
+      recomputeTokensPerSecond: +(1000 / prefillMs).toFixed(1),
       speedup: Math.round(prefillMs / stepMs),
       userAgent: navigator.userAgent,
     };
@@ -75,7 +83,7 @@ try {
     engine: 'Boop TypeScript engine (main thread, single core, float32)',
     host: { cpu: cpus()[0]?.model ?? 'unknown', cores: cpus().length },
     ...result,
-    notes: 'recompute* figures are an estimate: one full-window pass per character, timed with this engine. '
+    notes: 'recompute* figures are an estimate: one full-window pass per token, timed with this engine. '
       + 'A batched matrix-matrix implementation (for example ONNX Runtime Web with SIMD) would do the same arithmetic faster, '
       + 'but still about block_size times more of it than a cached step.',
   };

@@ -66,3 +66,9 @@ Boop-1 needs about 4 MB for its weights and about 1.3 MB for the key/value cache
 the page stays responsive, and yields regularly so that *Stop* takes effect at once. The app has
 been tested in Chromium on desktop and on an emulated Pixel 7 screen; other browsers and real phones
 have not yet been tested systematically.
+
+## Boop-1.5
+
+For version 2 the engine rotates query/key pairs, caches the rotated keys and keeps a separate cache of pointer keys and token ids. It retains the last 512 **tokens** and re-reads the last 384 on overflow. Temperature and top-k act on tokens. The displayed response length and length slider still count characters, including when a token would cross the limit. A 512-token window is an upper bound on visible input, with shorter histories selected by the memory setting.
+
+The same worker streams text, verifies fresh and cached weights and yields while reading long prompts. Each model uses its own manifest, SHA-256 and cache key. Older tokenisers, weights and context sizes remain intact. See the [Boop-1.5 architecture](../models/boop-1.5/architecture.md) and [three-model comparison](../evaluations/boop-1.5/README.md).

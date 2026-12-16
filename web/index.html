@@ -111,12 +111,12 @@
           <div class="field">
             <label for="temperature">Temperature <output id="temperature-out"></output></label>
             <input type="range" id="temperature" min="0" max="1.5" step="0.05" />
-            <p class="field__hint">Lower is safer and more repetitive; higher is more surprising (and sillier). 0 always picks the most likely character.</p>
+            <p class="field__hint">Lower values give more predictable replies. At 0, Boop always picks the most likely token.</p>
           </div>
           <div class="field">
             <label for="top-k">Top-k <output id="top-k-out"></output></label>
             <input type="range" id="top-k" min="1" max="96" step="1" />
-            <p class="field__hint">How many of the most likely next characters Boop chooses between.</p>
+            <p class="field__hint">How many of the most likely next tokens Boop chooses between.</p>
           </div>
           <div class="field">
             <label for="max-chars">Maximum reply length <output id="max-chars-out"></output></label>
@@ -126,7 +126,7 @@
           <div class="field">
             <label for="memory">Conversation memory <output id="memory-out"></output></label>
             <input type="range" id="memory" min="0" max="6" step="1" />
-            <p class="field__hint">How many earlier exchanges Boop sees. Boop models only read the last 256 characters anyway.</p>
+            <p class="field__hint">How many earlier exchanges Boop sees. Boop-1 and Boop-1.1 read up to 256 characters. Boop-1.5 reads up to 512 tokens.</p>
           </div>
           <footer class="dialog__foot">
             <button class="btn btn--soft" type="button" id="reset-settings">Reset to model defaults</button>

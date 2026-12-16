@@ -468,6 +468,7 @@ function onEngineEvent(e: HostEvent): void {
       announce(`${currentModel()?.name ?? 'Boop'} is ready.`);
       break;
     case 'error':
+      if (e.modelId && e.modelId !== state.modelId) return;
       if (e.id) {
         finishMessage(e.id, { status: 'error', error: e.message });
       } else {
@@ -508,6 +509,7 @@ function loadModel(id: string): void {
   const m = state.models.find((x) => x.id === id) ?? state.models[0];
   state.modelId = m.id;
   state.modelState = 'loading';
+  state.loadInfo = null;
   store.saveModel(m.id);
   el.modelSelect.value = m.id;
   el.welcomeName.textContent = m.name;
