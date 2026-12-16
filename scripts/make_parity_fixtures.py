@@ -53,7 +53,17 @@ def build(model_id):
     torch.set_num_threads(1)
     model, tok = load_boop(model=model_id)
     cases = []
-    for c in CASES:
+    inputs = CASES
+    if model_id == "boop-1.5":
+        inputs = [
+            CASES[0], CASES[1], CASES[3],
+            {"name": "copy digits", "prompt": chat_prompt([], "repeat 763102"), "stop_at_newline": True},
+            {"name": "name recall", "prompt": chat_prompt([("my name is Lirva", "Hi Lirva!")], "what's my name?"),
+             "stop_at_newline": True},
+            {"name": "truncate and shift", "prompt": chat_prompt(LONG_HISTORY * 7, "who are you?"),
+             "stop_at_newline": False, "max_new_chars": 12},
+        ]
+    for c in inputs:
         max_new = c.get("max_new_chars", 200)
         ids = tok.encode(c["prompt"])[-model.cfg.block_size:]
         entry = {

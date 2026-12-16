@@ -38,6 +38,15 @@ export class CharTokenizer {
 
   encode(text: string): number[] {
     const ids: number[] = [];
+    if (this.chars.length > 96) {
+      // Match Python's case-sensitive word boundaries before ASCII fallback.
+      for (const [piece] of text.matchAll(/ ?[A-Za-z]+|./gsu)) {
+        const id = this.stoi.get(piece);
+        if (id !== undefined) ids.push(id);
+        else for (const ch of piece) ids.push(this.stoi.get(NORMALISE[ch] ?? ch) ?? this.unkId);
+      }
+      return ids;
+    }
     // for..of walks Unicode code points, like iterating a Python str
     for (const raw of text) {
       const ch = NORMALISE[raw] ?? raw;

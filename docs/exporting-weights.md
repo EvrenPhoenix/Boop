@@ -42,3 +42,14 @@ Boop-1's file is 4,146,688 bytes: exactly 1,036,672 parameters × 4 bytes.
   producing wrong output.
 - A new architecture also needs engine support in `web/src/engine/model.ts`, plus parity fixtures
   showing it matches PyTorch ([Browser inference](browser-inference.md)).
+
+## Format version 2
+
+Boop-1.5 uses the same float32 layout, tied embedding and manifest fields. A v2 reader must recognise both `config.architecture = "rotary-pointer"` and `tokenizer.type = "word-char"`. The vocabulary is still in `chars` in token-id order, now including strings of several characters. Model tensors replace the learned position table with a pointer projection. Rotation tables and the causal mask are derived, so they are absent from the state dict. See the [architecture](../models/boop-1.5/architecture.md) for the exact operations.
+
+Regenerate the new export outside the released directory with
+
+```bash
+boop-export --model boop-1.5 --out runs/export-15
+python scripts/make_parity_fixtures.py --model boop-1.5 --check
+```
