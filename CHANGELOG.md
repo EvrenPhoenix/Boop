@@ -4,6 +4,45 @@ All notable changes to this repository are recorded here. Model releases have th
 (`boop-1-v1.0.0`) and notes in [`docs/releases/`](docs/releases); see [Releasing](docs/releasing.md).
 Dates are in UK format.
 
+## [0.4.0] – 16 December 2026: Boop-1.7
+
+### Added
+- [Boop-1.7](models/boop-1.7/model-card.md) (model release `boop-1-v1.7.0`): a new model with 10,942,209 parameters, trained
+  from random initialisation with its own byte-level BPE tokeniser (3,072 entries, one token per digit), SwiGLU blocks, RMSNorm,
+  rotary attention, Boop-1.5's copy head and a 512-token context. On 225 held-out test probes it passed 72.7% of sampled replies,
+  against 53.3% for Boop-1.6 (+19.4 points, 95% interval +12.6 to +26.4). Weights, 8-bit browser export, model card,
+  checksums and the complete training state in two files; large files are on the `assets/boop-1.7` branch.
+- [Dataset v6](datasets/boop-1.7/README.md):
+  - 400,000 synthetic conversations, with train, development and test items kept apart by hash;
+  - 72 public-domain books;
+  - a focus set and a names set in which most names are invented afresh and used once.
+
+  The split audit finds no exact or near-duplicate probes and no test answers in training replies.
+- [Training on two machines](training/boop-1.7/README.md):
+  - local SGD between this project's CPU and a Camber XXSmall node (free Student allowance);
+  - weights exchanged through Camber Stash with SHA-256 checks;
+  - a keepalive that restarts the worker when the node stops;
+  - per-phase learning rates, a selection rule fixed in advance, logs and a loss plot.
+- [A five-model evaluation](evaluations/boop-1.7/README.md):
+  - 104 hand-written and 121 generated test probes, with identical seeds for every model;
+  - bits per byte on shared text, paired bootstrap intervals, style diagnostics, and every reply published;
+  - `combine.py` merges separate runs.
+- Browser engine format 3: the `rotary-swiglu-pointer` architecture, the byte-level tokeniser with streaming UTF-8 decoding,
+  int8 weights with one scale per row, a blocked matrix kernel for prompt reading (bit-identical results) and key/value cache
+  reuse between turns.
+- Parity fixtures for Boop-1.7 against PyTorch with the same int8 rounding, and tests for its files, export, configuration and
+  training state.
+
+### Changed
+- Boop-1.7 is the default model in the web app and the command-line tools, because it is clearly better overall. Its weaknesses
+  (naturally worded sums, missed feelings, few facts, less playfulness) are listed in the registry, the model card and the app's
+  model information. Boop-1, Boop-1.1, Boop-1.5 and Boop-1.6 are unchanged.
+- The parity fixture script and engine test load the browser weights the registry names.
+- The Python package and web app versions are now 0.4.0.
+
+### Unchanged
+- The weights, files, assets branches and releases of Boop-1, Boop-1.1, Boop-1.5 and Boop-1.6.
+
 ## [0.3.0] – 16 December 2026: Boop-1.6
 
 ### Added
