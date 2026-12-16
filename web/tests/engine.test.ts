@@ -20,9 +20,11 @@ const repo = resolve(here, '..', '..');
 const registry = JSON.parse(readFileSync(resolve(repo, 'models', 'registry.json'), 'utf8'));
 const fixtureFiles = readdirSync(resolve(here, 'fixtures')).filter((f) => f.endsWith('-parity.json')).sort();
 
+// The browser weights the site actually loads: the registry's manifest (float32, or int8 where adopted).
 function load(modelId: string) {
-  const dir = resolve(repo, 'models', modelId, 'browser');
-  const manifest: BrowserManifest = JSON.parse(readFileSync(resolve(dir, `${modelId}.manifest.json`), 'utf8'));
+  const path = resolve(repo, registry.models.find((m: { id: string }) => m.id === modelId).browser_manifest);
+  const dir = dirname(path);
+  const manifest: BrowserManifest = JSON.parse(readFileSync(path, 'utf8'));
   const binBytes = readFileSync(resolve(dir, manifest.weights.file));
   const buffer = binBytes.buffer.slice(binBytes.byteOffset, binBytes.byteOffset + binBytes.byteLength);
   const t = manifest.tokenizer;
