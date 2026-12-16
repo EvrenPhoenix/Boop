@@ -26,10 +26,11 @@ try {
   const page = await browser.newPage();
   await page.goto(url);
   const result = await page.evaluate(async (id) => {
-    const { BoopModel } = await import('/src/engine/model.ts');
     const manifest = await (await fetch(`/models/${id}/manifest.json`)).json();
     const buffer = await (await fetch(`/models/${id}/${manifest.weights.file}`)).arrayBuffer();
-    const model = new BoopModel(manifest, buffer);
+    const model = manifest.tokenizer.type === 'byte-bpe'
+      ? new (await import('/src/engine/model17.ts')).SwiGLUModel(manifest, buffer)
+      : new (await import('/src/engine/model.ts')).BoopModel(manifest, buffer);
     // Count backing buffers once, even when several tensors share a buffer.
     const buffers = new Set();
     function collect(item) {
@@ -83,6 +84,7 @@ try {
       recomputePerTokenMs: +prefillMs.toFixed(1),
       recomputeTokensPerSecond: +(1000 / prefillMs).toFixed(1),
       speedup: Math.round(prefillMs / stepMs),
+      weightsFileBytes: buffer.byteLength,
       userAgent: navigator.userAgent,
     };
   }, modelId);

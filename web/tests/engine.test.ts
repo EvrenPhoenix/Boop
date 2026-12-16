@@ -91,6 +91,23 @@ for (const file of fixtureFiles) {
     });
   });
 
+  if ('reuse' in model) {
+    describe(`${fixtures.model}: cache reuse between turns`, () => {
+      it('gives bit-for-bit the same logits as a fresh prefill', () => {
+        const m = model as SwiGLUModel;
+        const ids = tok.encode(fixtures.cases[fixtures.cases.length - 1].prompt).slice(0, 120);
+        const fresh = Float32Array.from(m.prefill(ids));
+        m.prefill(ids.slice(0, 70).concat([5, 6, 7])); // a different continuation in the cache
+        const start = m.reuse(ids);
+        expect(start).toBe(70);
+        let out = new Float32Array(0);
+        for (let i = start; i < ids.length; i += 32) out = Float32Array.from(m.extend(ids.slice(i, i + 32)));
+        expect(out).toEqual(fresh);
+        expect(m.reuse(ids)).toBe(ids.length - 1); // never the whole window: the last token is re-run
+      });
+    });
+  }
+
   describe(`${fixtures.model}: parity with PyTorch`, () => {
     for (const c of fixtures.cases) {
       describe(c.name, () => {
