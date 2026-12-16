@@ -1,0 +1,132 @@
+{
+ "id": "boop-1.6",
+ "name": "Boop-1.6",
+ "version": "1.6.0",
+ "creator": "Evren Phoenix",
+ "parameters": 5034369,
+ "release_tag": "boop-1-v1.6.0",
+ "licence": "MIT",
+ "date": "2026-12-16",
+ "summary": "Boop-1.5, trained further to tell you and her apart, remember what you say, notice feelings and admit when she doesn't know.",
+ "base_model": {
+  "id": "boop-1.5",
+  "weights_sha256": "c5514bcaf5dec6964e57eca923d026d099f47ff6fdaaf80c3b09d0e5a804593c"
+ },
+ "architecture": {
+  "type": "decoder-only transformer (pre-LayerNorm)",
+  "vocab_size": 1024,
+  "block_size": 512,
+  "n_layer": 6,
+  "n_head": 8,
+  "n_embd": 256,
+  "dropout": 0.0,
+  "bias": true,
+  "architecture": "rotary-pointer",
+  "feed_forward": 1024,
+  "activation": "GELU (exact)",
+  "positional_embedding": "rotary",
+  "tied_embeddings": true,
+  "pointer_width": 64
+ },
+ "tokenizer": "tokenizer.json",
+ "tokenizer_type": "word-char",
+ "chat_format": {
+  "user_prefix": "User: ",
+  "bot_prefix": "Boop:",
+  "line_break": "\n",
+  "stop_at_newline": true
+ },
+ "sampling_defaults": {
+  "temperature": 0.7,
+  "top_k": 15,
+  "max_new_chars": 300,
+  "memory_turns": 6
+ },
+ "weights": {
+  "file": "boop-1.6.pt",
+  "sha256": "10e726bb94dde4bb9fe2debc6d4827c3c034ab0635f28648fd1316001c06496f",
+  "bytes": 20163983
+ },
+ "browser": {
+  "manifest": "browser/boop-1.6.manifest.json"
+ },
+ "training": {
+  "initialised_from": "boop-1.5",
+  "seed": 1616,
+  "steps": 15300,
+  "planned_steps": 18000,
+  "phases_completed": [
+   "comprehension",
+   "context and copying",
+   "general refinement"
+  ],
+  "tokens_seen": 53722718,
+  "targets": 27759838,
+  "minutes": 111.07,
+  "dataset": "datasets/boop-1.6/v5",
+  "hardware": "Intel Xeon @ 2.30 GHz, 4 cores, 15 GiB RAM (cloud CPU, no GPU)",
+  "validation_nats_per_token": 0.1627517083771701,
+  "boop_1_5_validation_nats_per_token": 0.7303727706544635,
+  "dev_checks_greedy": 0.9285714285714286
+ },
+ "evaluation": {
+  "report": "evaluations/boop-1.6/README.md"
+ },
+ "assets": [
+  {
+   "file": "boop-1.6.pt",
+   "description": "Selected full-precision weights (step 15,300)",
+   "sha256": "10e726bb94dde4bb9fe2debc6d4827c3c034ab0635f28648fd1316001c06496f",
+   "bytes": 20163983,
+   "in_repository": true,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.6.0/boop-1.6.pt",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.6/boop-1.6.pt"
+   ]
+  },
+  {
+   "file": "boop-1.6-checkpoint-step15300.pt",
+   "description": "Complete training state at the selected step, including AdamW moments, schedule, data position, history and random states",
+   "sha256": "df69bf1f559b80fd54d0d12c32842577a64a23fc61d72ef4113c3712824d3b53",
+   "bytes": 60519528,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.6.0/boop-1.6-checkpoint-step15300.pt",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.6/boop-1.6-checkpoint-step15300.pt"
+   ]
+  },
+  {
+   "file": "boop-1.6-datasets.zip",
+   "description": "Dataset v5: training, validation and development splits, tags, builder and checksums",
+   "sha256": "5dabc3e69afe38a9738be249c470f3c0684d33a7d4764ec08ac57b8e1328781a",
+   "bytes": 6294339,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.6.0/boop-1.6-datasets.zip",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.6/boop-1.6-datasets.zip"
+   ]
+  },
+  {
+   "file": "boop-1.6-evaluation.zip",
+   "description": "Probes, scorer, every reply from all models, selection results, training logs and parity fixture",
+   "sha256": "2ba34f23a2a5dad2d06556dcb065a22c7284ed8a23798d2e2ebc149d8095c2ea",
+   "bytes": 359021,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.6.0/boop-1.6-evaluation.zip",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.6/boop-1.6-evaluation.zip"
+   ]
+  },
+  {
+   "file": "boop-1.6-training-loss.png",
+   "description": "Training, validation and development scores across all four phases",
+   "sha256": "ac3196e6aa11e4cb0edb4f72b11ecd9e878f6241035d4c81559c05c3b9bcba1f",
+   "bytes": 152306,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.6.0/boop-1.6-training-loss.png",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.6/boop-1.6-training-loss.png"
+   ]
+  }
+ ]
+}

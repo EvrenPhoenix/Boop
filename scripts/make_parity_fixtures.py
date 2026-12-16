@@ -54,7 +54,7 @@ def build(model_id):
     model, tok = load_boop(model=model_id)
     cases = []
     inputs = CASES
-    if model_id == "boop-1.5":
+    if model_id in ("boop-1.5", "boop-1.6"):  # the case set for the 512-token rotary models
         inputs = [
             CASES[0], CASES[1], CASES[3],
             {"name": "copy digits", "prompt": chat_prompt([], "repeat 763102"), "stop_at_newline": True},
