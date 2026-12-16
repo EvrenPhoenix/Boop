@@ -21,6 +21,7 @@ def normal(text):
 
 def check():
     texts = [p.read_text().lower() for p in (ROOT / "datasets").glob("*/v*/boop_dataset.txt")]
+    texts.append((DATA / "refine.txt").read_text().lower())
     users = {normal(s[6:]) for text in texts for s in text.splitlines() if s.startswith("user: ")}
     problems = []
     for group, history, last, target in cases():
@@ -32,7 +33,9 @@ def check():
         if group == "arithmetic":
             a, b = sorted(map(int, re.findall(r"\d+", last)))
             assert (a, b) in {(2, 7), (4, 6), (3, 8), (3, 9), (5, 8), (6, 9)}
-            for line in (DATA / "boop_dataset.txt").read_text().splitlines():
+            for line in (
+                (DATA / "boop_dataset.txt").read_text() + (DATA / "refine.txt").read_text()
+            ).splitlines():
                 if (
                     line.startswith("User: ")
                     and re.search(r"plus|minus|[+-]", line)
