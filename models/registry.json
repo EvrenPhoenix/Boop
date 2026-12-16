@@ -41,6 +41,24 @@
         "It reads only the last 256 characters of a conversation, so it forgets earlier messages.",
         "Its friendly personality is a learned writing style. It does not have feelings."
       ]
+    },
+    {
+      "id": "boop-1.5",
+      "name": "Boop-1.5",
+      "generation": 1,
+      "version": "1.5.0",
+      "status": "available",
+      "default": false,
+      "parameters": 5034369,
+      "path": "models/boop-1.5",
+      "browser_manifest": "models/boop-1.5/browser/boop-1.5.manifest.json",
+      "release_tag": "boop-1-v1.5.0",
+      "summary": "A small experimental chat model trained from scratch with a 512-token memory and a learned copying mechanism.",
+      "limitations": [
+        "Names, numbers and calculations can be wrong. Please check anything important.",
+        "It can miss emotional cues, repeat training lines or answer the wrong question.",
+        "It reads at most 512 tokens of recent chat. It has no real feelings or access to the internet."
+      ]
     }
   ]
 }

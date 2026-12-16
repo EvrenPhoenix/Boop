@@ -1,0 +1,121 @@
+{
+ "id": "boop-1.5",
+ "name": "Boop-1.5",
+ "version": "1.5.0",
+ "creator": "Evren Phoenix",
+ "parameters": 5034369,
+ "release_tag": "boop-1-v1.5.0",
+ "licence": "MIT",
+ "date": "2026-12-16",
+ "summary": "A small experimental chat model trained from scratch with a 512-token memory and a learned copying mechanism.",
+ "base_model": null,
+ "architecture": {
+  "type": "decoder-only transformer (pre-LayerNorm)",
+  "vocab_size": 1024,
+  "block_size": 512,
+  "n_layer": 6,
+  "n_head": 8,
+  "n_embd": 256,
+  "dropout": 0.0,
+  "bias": true,
+  "architecture": "rotary-pointer",
+  "feed_forward": 1024,
+  "activation": "GELU (exact)",
+  "positional_embedding": "rotary",
+  "tied_embeddings": true,
+  "pointer_width": 64
+ },
+ "tokenizer": "tokenizer.json",
+ "tokenizer_type": "word-char",
+ "chat_format": {
+  "user_prefix": "User: ",
+  "bot_prefix": "Boop:",
+  "line_break": "\n",
+  "stop_at_newline": true
+ },
+ "sampling_defaults": {
+  "temperature": 0.7,
+  "top_k": 15,
+  "max_new_chars": 300,
+  "memory_turns": 3
+ },
+ "weights": {
+  "file": "boop-1.5.pt",
+  "sha256": "c5514bcaf5dec6964e57eca923d026d099f47ff6fdaaf80c3b09d0e5a804593c",
+  "bytes": 20163983
+ },
+ "browser": {
+  "manifest": "browser/boop-1.5.manifest.json"
+ },
+ "training": {
+  "initialised_from": "random",
+  "seed": 1515,
+  "steps": 2200,
+  "tokens_seen": 1383496,
+  "targets": 761514,
+  "minutes": 15.91,
+  "dataset": "datasets/boop-1.5/v4",
+  "hardware": "AMD EPYC 7763, 2 CPU quota",
+  "validation_nats_per_token": 0.21204983665522048
+ },
+ "evaluation": {
+  "report": "evaluations/boop-1.5/README.md"
+ },
+ "assets": [
+  {
+   "file": "boop-1.5.pt",
+   "description": "Selected full-precision weights",
+   "sha256": "c5514bcaf5dec6964e57eca923d026d099f47ff6fdaaf80c3b09d0e5a804593c",
+   "bytes": 20163983,
+   "in_repository": true,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.5.0/boop-1.5.pt",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.5/boop-1.5.pt"
+   ]
+  },
+  {
+   "file": "boop-1.5-checkpoint-step2200.pt",
+   "description": "Complete training state, including AdamW moments, schedule, history and random states",
+   "sha256": "b86c3c07680783e5fbd5bfb6ba5015c9bf07975e5f4f58291a3c65b8d80eeb65",
+   "bytes": 60498724,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.5.0/boop-1.5-checkpoint-step2200.pt",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.5/boop-1.5-checkpoint-step2200.pt"
+   ]
+  },
+  {
+   "file": "boop-1.5-datasets.zip",
+   "description": "Dataset v4, splits, generators and tokeniser",
+   "sha256": "ee42a267d2e9db1cb1d9c5e3e82fc077f420e081e2bca9baaff43d03e031166e",
+   "bytes": 2867654,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.5.0/boop-1.5-datasets.zip",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.5/boop-1.5-datasets.zip"
+   ]
+  },
+  {
+   "file": "boop-1.5-evaluation.zip",
+   "description": "Training code, logs, comparison, score key and parity fixture",
+   "sha256": "987bfde1555a5db1d2baabb2be85ca4f1d6b6b3b6566eb3aec1b2291bfca5b48",
+   "bytes": 185155,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.5.0/boop-1.5-evaluation.zip",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.5/boop-1.5-evaluation.zip"
+   ]
+  },
+  {
+   "file": "boop-1.5-training-loss.png",
+   "description": "Training and validation loss",
+   "sha256": "9c078dbfbc12f92557da968c51fd69ea73a329bf331e7e88137c9127a45712cb",
+   "bytes": 93013,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.5.0/boop-1.5-training-loss.png",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.5/boop-1.5-training-loss.png"
+   ]
+  }
+ ]
+}

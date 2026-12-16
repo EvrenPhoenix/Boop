@@ -4,6 +4,12 @@ All notable changes to this repository are recorded here. Model releases have th
 (`boop-1-v1.0.0`) and notes in [`docs/releases/`](docs/releases); see [Releasing](docs/releasing.md).
 Dates are in UK format.
 
+## Boop-1.5 – 16 December 2026
+
+- Added [Boop-1.5](models/boop-1.5/model-card.md), 5,034,369 parameters trained from scratch with rotary attention, a learned copy head and a 512-token context.
+- Published [v4 data](datasets/boop-1.5/README.md), [CPU training logs](training/boop-1.5/README.md), and a [71-prompt comparison](evaluations/boop-1.5/README.md) with raw replies and grades.
+- Added browser format v2, cancellable prompt processing, verification of cached weights and protection against overlapping model loads. The two original models retain their v1 exports. Boop-1.1 remains the default.
+
 ## [0.2.0] – 15 December 2026
 
 ### Added
