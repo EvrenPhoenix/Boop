@@ -4,7 +4,8 @@
 //   npm run bench -- --out FILE   # also writes them as JSON
 //
 // It starts the Vite dev server, loads the real exported weights and times three things:
-//   * prefill of a full context window, one token at a time into the key/value cache;
+//   * prefill of a full context window in chunks (what the app does since Boop-1.6), and one
+//     token at a time (what it did before), both into the key/value cache;
 //   * one cached generation step (what the app does for every new token);
 //   * a full-window recompute per token (what an export without a key/value cache would need).
 import { writeFileSync } from 'node:fs';
@@ -52,6 +53,14 @@ try {
       prefill.push(performance.now() - t);
     }
 
+    const stepwise = [];
+    for (let r = 0; r < 3; r++) {
+      model.reset();
+      const t = performance.now();
+      for (const id of ids) model.step(id);
+      stepwise.push(performance.now() - t);
+    }
+
     const steps = [];
     for (let r = 0; r < 5; r++) {
       model.reset();
@@ -67,6 +76,7 @@ try {
       parameters: model.parameterCount, engineBytes,
       blockSize: block,
       prefillFullWindowMs: +prefillMs.toFixed(1),
+      prefillOneTokenAtATimeMs: +median(stepwise).toFixed(1),
       cachedStepMs: +stepMs.toFixed(3),
       cachedTokensPerSecond: Math.round(1000 / stepMs),
       // Without a cache every new token re-runs the whole window.
