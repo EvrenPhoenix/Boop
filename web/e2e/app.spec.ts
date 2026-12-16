@@ -3,7 +3,10 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 
-const fixtures = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../tests/fixtures/boop-1-parity.json'), 'utf8'));
+const fixtureDir = resolve(dirname(fileURLToPath(import.meta.url)), '../tests/fixtures');
+const fixtureFor = (id: string) => JSON.parse(readFileSync(resolve(fixtureDir, `${id}-parity.json`), 'utf8'));
+const registry = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../models/registry.json'), 'utf8'));
+const defaultModel: { id: string; name: string } = registry.models.find((m: { default?: boolean }) => m.default);
 
 /** Collect console errors and failed requests so every test can assert there were none. */
 function watch(page: Page) {
@@ -30,14 +33,15 @@ async function lastReply(page: Page) {
   return last;
 }
 
-test('loads Boop-1 and answers from the model, with no errors or failed requests', async ({ page }) => {
+test('loads the default model and answers from it, with no errors or failed requests', async ({ page }) => {
   const problems = watch(page);
   const external: string[] = [];
   page.on('request', (r) => {
     if (!r.url().startsWith(new URL(page.url() || 'http://x').origin) && !r.url().startsWith('data:')) external.push(r.url());
   });
   await ready(page);
-  await expect(page.locator('#model-select')).toContainText('Boop-1');
+  await expect(page.locator('#model-select')).toHaveValue(defaultModel.id);
+  for (const m of registry.models) await expect(page.locator('#model-select')).toContainText(m.name);
   await page.locator('#input').fill('who made you?');
   await page.locator('#send-btn').click();
   await expect(page.locator('.msg--user').last()).toHaveText('who made you?');
@@ -131,6 +135,18 @@ test('greedy generation in the browser matches the PyTorch reference', async ({ 
   await page.locator('#send-btn').click();
   const reply = await lastReply(page);
   // the PyTorch reference for this prompt ("creator" case, greedy), trimmed as the app does
-  const expected = fixtures.cases.find((c: { name: string }) => c.name === 'creator').greedy.trim();
-  await expect(reply.locator('.msg__text')).toHaveText(expected);
+  const expected = (id: string) => fixtureFor(id).cases.find((c: { name: string }) => c.name === 'creator').greedy.trim();
+  await expect(reply.locator('.msg__text')).toHaveText(expected(defaultModel.id));
+
+  // every other model in the selector also reproduces its own reference, and the choice is remembered
+  for (const m of registry.models.filter((x: { id: string }) => x.id !== defaultModel.id)) {
+    await page.locator('#model-select').selectOption(m.id);
+    await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
+    await page.locator('#input').fill('who made you?');
+    await page.locator('#send-btn').click();
+    const r = await lastReply(page);
+    await expect(r.locator('.msg__text')).toHaveText(expected(m.id));
+    await page.reload();
+    await expect(page.locator('#model-select')).toHaveValue(m.id);
+  }
 });

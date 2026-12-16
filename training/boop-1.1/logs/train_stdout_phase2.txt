@@ -1,0 +1,60 @@
+train chars: 7,407,961 (Boop's share 65.1%)  val chars: 314,038
+resumed from step 3975 (/home/user/boop/runs/boop-1.1/ckpt_latest.pt)
+parameters: 1,036,672  training to step 12000  loss on: boop
+step  4000 | val boop 0.2157 full 1.1951 | boop-1 val 0.9410 (boop 0.2558) | lr 7.77e-04
+step  4000 | loss 0.2791 (smoothed 0.2884) | 23.5s
+step  4100 | loss 0.2808 (smoothed 0.2815) | 69.8s
+step  4200 | loss 0.2795 (smoothed 0.2807) | 70.3s
+step  4250 | val boop 0.2120 full 1.2463 | boop-1 val 0.9882 (boop 0.2495) | lr 7.50e-04
+step  4300 | loss 0.2483 (smoothed 0.2719) | 73.5s
+step  4400 | loss 0.2746 (smoothed 0.2765) | 72.9s
+step  4500 | val boop 0.2099 full 1.2353 | boop-1 val 0.9868 (boop 0.2547) | lr 7.21e-04
+step  4500 | loss 0.2979 (smoothed 0.2711) | 77.3s
+step  4600 | loss 0.2694 (smoothed 0.2709) | 75.0s
+step  4700 | loss 0.2543 (smoothed 0.2682) | 75.3s
+step  4750 | val boop 0.2082 full 1.2159 | boop-1 val 0.9570 (boop 0.2469) | lr 6.92e-04
+step  4800 | loss 0.2901 (smoothed 0.2696) | 75.3s
+step  4900 | loss 0.2851 (smoothed 0.2651) | 70.4s
+step  5000 | val boop 0.2079 full 1.2387 | boop-1 val 0.9898 (boop 0.2452) | lr 6.62e-04
+step  5000 | loss 0.2760 (smoothed 0.2668) | 72.9s
+step  5100 | loss 0.2626 (smoothed 0.2613) | 71.7s
+step  5200 | loss 0.2390 (smoothed 0.2562) | 80.6s
+step  5250 | val boop 0.2059 full 1.2964 | boop-1 val 1.0368 (boop 0.2428) | lr 6.32e-04
+step  5300 | loss 0.2317 (smoothed 0.2581) | 81.3s
+step  5400 | loss 0.2838 (smoothed 0.2602) | 77.8s
+step  5500 | val boop 0.2014 full 1.3392 | boop-1 val 1.0727 (boop 0.2433) | lr 6.01e-04
+step  5500 | loss 0.2611 (smoothed 0.2556) | 85.7s
+step  5600 | loss 0.2231 (smoothed 0.2482) | 69.8s
+step  5700 | loss 0.2529 (smoothed 0.2545) | 72.9s
+step  5750 | val boop 0.2010 full 1.3156 | boop-1 val 1.0598 (boop 0.2384) | lr 5.69e-04
+step  5800 | loss 0.2679 (smoothed 0.2531) | 81.2s
+step  5900 | loss 0.2425 (smoothed 0.2480) | 67.5s
+step  6000 | val boop 0.1985 full 1.4008 | boop-1 val 1.1662 (boop 0.2362) | lr 5.38e-04
+step  6000 | loss 0.2569 (smoothed 0.2497) | 74.5s
+step  6100 | loss 0.2589 (smoothed 0.2498) | 71.8s
+step  6200 | loss 0.2412 (smoothed 0.2434) | 74.0s
+step  6250 | val boop 0.1965 full 1.3888 | boop-1 val 1.1338 (boop 0.2340) | lr 5.06e-04
+step  6300 | loss 0.2362 (smoothed 0.2449) | 79.6s
+step  6400 | loss 0.2115 (smoothed 0.2422) | 72.8s
+step  6500 | val boop 0.1963 full 1.4214 | boop-1 val 1.1671 (boop 0.2301) | lr 4.75e-04
+step  6500 | loss 0.2391 (smoothed 0.2414) | 75.2s
+step  6600 | loss 0.2346 (smoothed 0.2397) | 68.5s
+step  6700 | loss 0.2106 (smoothed 0.2420) | 72.1s
+step  6750 | val boop 0.1930 full 1.4311 | boop-1 val 1.1865 (boop 0.2305) | lr 4.43e-04
+step  6800 | loss 0.2337 (smoothed 0.2409) | 85.1s
+step  6900 | loss 0.2110 (smoothed 0.2363) | 76.1s
+step  7000 | val boop 0.1926 full 1.4455 | boop-1 val 1.2004 (boop 0.2277) | lr 4.12e-04
+step  7000 | loss 0.2196 (smoothed 0.2326) | 75.5s
+step  7100 | loss 0.2265 (smoothed 0.2364) | 75.2s
+step  7200 | loss 0.2178 (smoothed 0.2284) | 73.4s
+step  7250 | val boop 0.1909 full 1.4342 | boop-1 val 1.1806 (boop 0.2252) | lr 3.82e-04
+step  7300 | loss 0.2433 (smoothed 0.2335) | 77.4s
+step  7400 | loss 0.2616 (smoothed 0.2352) | 65.5s
+step  7500 | val boop 0.1894 full 1.4611 | boop-1 val 1.2011 (boop 0.2225) | lr 3.52e-04
+step  7500 | loss 0.2424 (smoothed 0.2297) | 71.0s
+step  7600 | loss 0.2501 (smoothed 0.2342) | 70.2s
+step  7700 | loss 0.2198 (smoothed 0.2302) | 67.7s
+step  7750 | val boop 0.1887 full 1.4977 | boop-1 val 1.2302 (boop 0.2233) | lr 3.23e-04
+step  7800 | loss 0.2281 (smoothed 0.2294) | 79.9s
+step  7900 | loss 0.2244 (smoothed 0.2284) | 75.5s
+time budget reached at step 7997; checkpoint saved. Resume with --resume

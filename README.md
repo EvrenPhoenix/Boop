@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Language models, conversational intelligence and creative AI experiences, built in the open.</strong><br>
   <a href="https://evrenphoenix.github.io/Boop/">Chat with Boop</a> ·
-  <a href="models/boop-1/model-card.md">Boop-1 model card</a> ·
+  <a href="models/boop-1.1/model-card.md">Boop-1.1 model card</a> ·
   <a href="https://github.com/EvrenPhoenix/Boop/releases">Releases</a> ·
   <a href="docs/README.md">Documentation</a>
 </p>
@@ -42,12 +42,23 @@ measured and what it could and could not do. The project values:
 
 | Model | Released | Parameters | Context | Status | Links |
 |---|---|---|---|---|---|
+| **Boop-1.1** (default) | December 2026 | 1,036,672 | 256 characters | Available | [Model card](models/boop-1.1/model-card.md) · [Files](models/boop-1.1/README.md) · [Release `boop-1-v1.1.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.1.0) |
 | **Boop-1** | December 2026 | 1,036,672 | 256 characters | Available | [Model card](models/boop-1/model-card.md) · [Files](models/boop-1/README.md) · [Release `boop-1-v1.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.0.0) |
 
 Boop-1 is a character-level, GPT-style transformer trained in 90.6 minutes on a 4-core CPU.
 It has a stable identity and a cute, playful voice, and it is a deliberately small first step:
 it cannot copy names or numbers from a conversation, and its arithmetic is unreliable.
-See the [model card](models/boop-1/model-card.md) for the full evaluation.
+
+Boop-1.1 is Boop-1 trained for a further 150 minutes on new synthetic dialogue, with the same size
+and personality. On held-out prompts it is clearly better:
+- it copies and remembers names and numbers (0% → 65%);
+- it notices feelings (11% → 32%);
+- it follows up (7% → 27%);
+- it repeats itself less.
+
+Its arithmetic is still wrong, and it is worse than Boop-1 at saying its own name when asked in an
+unfamiliar way. See the [evaluation](evaluations/boop-1.1/README.md) for both sides. Boop-1 is
+unchanged and can still be chosen in the web app.
 
 Future generations live alongside it in [`models/`](models/registry.json); the web app and the Python
 tools pick them up from the registry. See [Adding a new model generation](docs/training-new-models.md).
@@ -69,7 +80,8 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # or any PyTorch 2.1+ build
 pip install -e .
 
-boop-chat                                   # chat in the terminal (/reset, /temp 0.5, /quit)
+boop-chat                                   # chat with the default model, Boop-1.1 (/reset, /temp 0.5, /quit)
+boop-chat --model boop-1                    # or with Boop-1
 boop-generate --message "who made you?" --samples 3
 ```
 
@@ -86,6 +98,15 @@ npm run dev        # http://localhost:5173
 ## Downloads
 
 Released files are attached to each model's GitHub release and verified by `SHA256SUMS.txt`.
+Boop-1.1's release, [`boop-1-v1.1.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.1.0),
+holds:
+- `boop-1.1.pt`;
+- its browser export, tokeniser and configuration;
+- `boop-1.1-checkpoint-step11999.pt`;
+- `boop-1.1-datasets.zip` and `boop-1.1-evaluation.zip`;
+- its loss graph.
+
+Boop-1's release holds:
 
 | File | What it is |
 |---|---|
@@ -100,8 +121,9 @@ Released files are attached to each model's GitHub release and verified by `SHA2
 To fetch the large files into a clone, with checksum verification:
 
 ```bash
-python scripts/download_assets.py            # .pt files for the default model
-python scripts/download_assets.py --all      # everything
+python scripts/download_assets.py            # Boop-1's .pt files
+python scripts/download_assets.py boop-1.1   # Boop-1.1's .pt files
+python scripts/download_assets.py --all      # every Boop-1 file
 ```
 
 ## Repository structure
@@ -109,11 +131,12 @@ python scripts/download_assets.py --all      # everything
 ```
 Boop/
 ├── models/              one folder per model generation, plus registry.json
-│   └── boop-1/          weights, config, tokeniser, model card, browser export
+│   ├── boop-1/          weights, config, tokeniser, model card, browser export
+│   └── boop-1.1/        the same for Boop-1.1
 ├── src/boop/            Python package: architecture, tokeniser, inference, export, chat
-├── training/boop-1/     the training script, logs and the recipe that produced Boop-1
-├── datasets/boop-1/     dataset versions 1 and 2 and the scripts that generate them
-├── evaluations/boop-1/  evaluation script and published results
+├── training/            boop-1/ and boop-1.1/: training scripts, logs and recipes
+├── datasets/            boop-1/ (versions 1 and 2) and boop-1.1/ (version 3), with the scripts that generate them
+├── evaluations/         boop-1/ and boop-1.1/: evaluation scripts and published results
 ├── benchmarks/          CPU training and browser inference benchmarks
 ├── web/                 the web app and its in-browser inference engine (TypeScript)
 ├── tests/               Python tests (pytest)
