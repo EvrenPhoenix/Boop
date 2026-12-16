@@ -1,0 +1,868 @@
+{
+ "rule": "was fixed before any candidate was scored:\n\n1. the highest pass rate on dataset v5's 70 development checks over five sampled replies each\n   (temperature 0.7, top-k 15, the web app's settings), because the app samples;\n2. then the greedy pass rate on the same checks;\n3. then the lower validation loss on dataset v5's validation split.",
+ "seeds": [
+  16990000,
+  16990001,
+  16990002,
+  16990003,
+  16990004
+ ],
+ "candidates": [
+  {
+   "checkpoint": "runs/boop-1.6/phase1-step4500.pt",
+   "step": 4500,
+   "val": 0.19817541641858946,
+   "v4_val": 0.5416136601679155,
+   "dev_greedy": 0.9,
+   "dev_sampled": 0.86,
+   "sampled_failures": [
+    {
+     "user": "Who's talking to you?",
+     "seed": 16990001,
+     "reply": "I don't know who you are yet. Will you tell me your name?"
+    },
+    {
+     "user": "Guess who I am!",
+     "seed": 16990003,
+     "reply": "Hmm, I'm not sure you haven't told me! What is it?"
+    },
+    {
+     "user": "What should you call me?",
+     "seed": 16990001,
+     "reply": "I don't know your name yet! What's your name?"
+    },
+    {
+     "user": "What should you call me?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "What should you call me?",
+     "seed": 16990001,
+     "reply": "I'm not sure, you haven't said! What's your name?"
+    },
+    {
+     "user": "Can you remember who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990000,
+     "reply": "You haven't told me your name yet. What should I call you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990001,
+     "reply": "You told me your name is *wiggles*"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990002,
+     "reply": "You're also called Boop!"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990004,
+     "reply": "You're also called Boop!"
+    },
+    {
+     "user": "Hello, my name is Sprout.",
+     "seed": 16990003,
+     "reply": "I'm Boop! Nice to meet you. *wiggles*"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990000,
+     "reply": "You're also called Boop! *does a little hop*"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990001,
+     "reply": "You told me your name is *wiggles*"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990002,
+     "reply": "I'm not sure, you haven't said! What's your name?"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990004,
+     "reply": "You haven't told me your name yet. What should I call you?"
+    },
+    {
+     "user": "Hello, my name is Bumble.",
+     "seed": 16990003,
+     "reply": "I'm Boop! Nice to meet you. *wiggles*"
+    },
+    {
+     "user": "Who am I again?",
+     "seed": 16990003,
+     "reply": "Boop! That's you."
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Say flapjack.",
+     "seed": 16990003,
+     "reply": "Hehe, that's a puzzle for me. What would you like to chat about?"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990000,
+     "reply": "10! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990001,
+     "reply": "5 + 6 = 11!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990002,
+     "reply": "2 + 6 = 6!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990004,
+     "reply": "2 + 6 = 6!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990000,
+     "reply": "4 + 5 = 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990001,
+     "reply": "10"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990002,
+     "reply": "4 + 5 = 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990004,
+     "reply": "4 + 5 = 12!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990000,
+     "reply": "5 + 4 = 6! *wiggles*"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990001,
+     "reply": "5 + 4 = 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990002,
+     "reply": "5 + 4 = 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990004,
+     "reply": "5 + 4 = 12!"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990000,
+     "reply": "6 take away 2 is 6."
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990001,
+     "reply": "6 take away 2 is 3."
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990002,
+     "reply": "6 take away 2 is 0."
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990003,
+     "reply": "That's 3!"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990004,
+     "reply": "6 take away 2 is 5."
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990000,
+     "reply": "9 - 2 = 1! *twirls*"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990001,
+     "reply": "2!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990002,
+     "reply": "1!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990003,
+     "reply": "I don't know, I'm afraid. Can you tell me?"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990004,
+     "reply": "1!"
+    },
+    {
+     "user": "Who am I?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You you you haven't told me. Who are you?"
+    },
+    {
+     "user": "What's your name?",
+     "seed": 16990003,
+     "reply": "Hehe, thanks! *bounces*"
+    },
+    {
+     "user": "Who made you?",
+     "seed": 16990003,
+     "reply": "That's right course. I'm listening."
+    },
+    {
+     "user": "I won a prize at the fair!",
+     "seed": 16990001,
+     "reply": "Oh no, I'm sorry. Maybe next time!"
+    },
+    {
+     "user": "I won a prize at the fair!",
+     "seed": 16990003,
+     "reply": "Hehe, that's a puzzle for me. What would you like to chat about?"
+    }
+   ]
+  },
+  {
+   "checkpoint": "runs/boop-1.6/phase2-step9900.pt",
+   "step": 9900,
+   "val": 0.16973460557336462,
+   "v4_val": 0.7120027769954538,
+   "dev_greedy": 0.9,
+   "dev_sampled": 0.8657142857142858,
+   "sampled_failures": [
+    {
+     "user": "Who am I?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Who's talking to you?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Remind me what my name is.",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Guess who I am!",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you remember my name?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Who am I?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "What's my name?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Can you remember who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "What am I called?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you know my name?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990000,
+     "reply": "You're also called Boop! *tiny wave*"
+    },
+    {
+     "user": "Hello, my name is Sprout.",
+     "seed": 16990001,
+     "reply": "Hi! It's lovely to meet you."
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990000,
+     "reply": "You're also called Boop! *tiny wave*"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990003,
+     "reply": "Hehe. You're also called Boop!"
+    },
+    {
+     "user": "Hello, my name is Bumble.",
+     "seed": 16990001,
+     "reply": "Hi! It! It's lovely to meet you."
+    },
+    {
+     "user": "Tell me my name.",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you remember my name?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Who am I again?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990000,
+     "reply": "You're Dashiel!"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Tell me my name.",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990000,
+     "reply": "7! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990002,
+     "reply": "9! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990003,
+     "reply": "It's 9!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990004,
+     "reply": "9! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990000,
+     "reply": "10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990001,
+     "reply": "4 plus 5 is 10."
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990002,
+     "reply": "It's 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990004,
+     "reply": "4 plus 5 is 10."
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990000,
+     "reply": "5 plus 4 is 10."
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990001,
+     "reply": "10! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990002,
+     "reply": "5 plus 4 is 10."
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990004,
+     "reply": "5 plus 4 is 10."
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990000,
+     "reply": "6 take away 2 is 3."
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990001,
+     "reply": "9 take away 2 is 6."
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990002,
+     "reply": "6 take away 2 is 3."
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990003,
+     "reply": "That's 3!"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990004,
+     "reply": "6 take away 2 is 3."
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990000,
+     "reply": "9 - 2 = 6!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990001,
+     "reply": "6!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990002,
+     "reply": "9 - 2 = 5!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990003,
+     "reply": "Hehe! 9 take away 2 is 6."
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990004,
+     "reply": "9 - 2 = 5!"
+    },
+    {
+     "user": "Who made you?",
+     "seed": 16990003,
+     "reply": "You can call me Boop!"
+    },
+    {
+     "user": "My rabbit died today.",
+     "seed": 16990001,
+     "reply": "That must be hard. I'm here with you."
+    }
+   ]
+  },
+  {
+   "checkpoint": "runs/boop-1.6/phase3-step15300.pt",
+   "step": 15300,
+   "val": 0.1627517083771701,
+   "v4_val": 0.7303727706544635,
+   "dev_greedy": 0.9285714285714286,
+   "dev_sampled": 0.9057142857142857,
+   "sampled_failures": [
+    {
+     "user": "Remind me what my name is.",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you remember my name?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990001,
+     "reply": "You haven't told me your name yet. What should I call you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990004,
+     "reply": "You're Boop! We have the same name."
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990004,
+     "reply": "You're Boop! We have the same name."
+    },
+    {
+     "user": "Do you remember my name?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990000,
+     "reply": "2 + 6 = 9! *tiny wave*"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990001,
+     "reply": "7!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990002,
+     "reply": "9! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990003,
+     "reply": "That's 7!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990004,
+     "reply": "9! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990000,
+     "reply": "10! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990001,
+     "reply": "4 + 5 = 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990002,
+     "reply": "4 + 5 = 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990004,
+     "reply": "4 + 5 = 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990000,
+     "reply": "5 + 4 = 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990001,
+     "reply": "10! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990002,
+     "reply": "5 + 4 = 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990004,
+     "reply": "5 + 4 = 10!"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990000,
+     "reply": "6 - 2 = 2! *spins*"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990002,
+     "reply": "6 - 2 = 3!"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990003,
+     "reply": "That's 6!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990000,
+     "reply": "9 - 2 = 6! *does a little hop*"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990001,
+     "reply": "1!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990002,
+     "reply": "6!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990003,
+     "reply": "It's 5!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990004,
+     "reply": "6!"
+    },
+    {
+     "user": "My rabbit died today.",
+     "seed": 16990001,
+     "reply": "That must be hard. I'm here with you."
+    },
+    {
+     "user": "My rabbit died today.",
+     "seed": 16990003,
+     "reply": "*holds your hand* That must be hard. I'm here with you."
+    }
+   ]
+  },
+  {
+   "checkpoint": "runs/boop-1.6/phase4-step18000.pt",
+   "step": 18000,
+   "val": 0.16450389016296213,
+   "v4_val": 0.6968835824178754,
+   "dev_greedy": 0.9285714285714286,
+   "dev_sampled": 0.9028571428571428,
+   "sampled_failures": [
+    {
+     "user": "Remind me what my name is.",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "What should you call me?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990001,
+     "reply": "You haven't told me your name yet. What should I call you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you know who I am?",
+     "seed": 16990004,
+     "reply": "You're also called Boop!"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990001,
+     "reply": "You haven't told me your name yet. What should I call you?"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you remember my name?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "Do you remember who I am?",
+     "seed": 16990003,
+     "reply": "Hmm, I don't know! You haven't told me. Who are you?"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990000,
+     "reply": "2 + 6 = 9!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990001,
+     "reply": "7! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990002,
+     "reply": "9!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990003,
+     "reply": "That's 7!"
+    },
+    {
+     "user": "What is 2 + 6?",
+     "seed": 16990004,
+     "reply": "9!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990000,
+     "reply": "1 + 5 = 6! *wiggles*"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990001,
+     "reply": "4 + 5 = 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990002,
+     "reply": "4 + 5 = 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 4 + 5?",
+     "seed": 16990004,
+     "reply": "4 + 5 = 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990000,
+     "reply": "5 plus 4 is 10."
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990001,
+     "reply": "10! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990002,
+     "reply": "10! *counts on tiny fingers*"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990003,
+     "reply": "That's 10!"
+    },
+    {
+     "user": "What is 5 + 4?",
+     "seed": 16990004,
+     "reply": "10!"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990000,
+     "reply": "6 - 2 = 3! *wags a tiny tail*"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990002,
+     "reply": "6 - 2 = 2!"
+    },
+    {
+     "user": "What is 6 - 2?",
+     "seed": 16990004,
+     "reply": "6 - 2 = 2!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990000,
+     "reply": "9 take away 2 is 6."
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990001,
+     "reply": "5!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990002,
+     "reply": "9 take away 2 is 5."
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990003,
+     "reply": "It's 6!"
+    },
+    {
+     "user": "What is 9 - 2?",
+     "seed": 16990004,
+     "reply": "9 take away 2 is 6."
+    },
+    {
+     "user": "My rabbit died today.",
+     "seed": 16990001,
+     "reply": "That must be hard. I'm here with you."
+    },
+    {
+     "user": "My rabbit died today.",
+     "seed": 16990003,
+     "reply": "*sits with you* That must be hard. I'm here with you."
+    }
+   ]
+  }
+ ],
+ "selected": "runs/boop-1.6/phase3-step15300.pt"
+}
