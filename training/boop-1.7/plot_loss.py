@@ -76,9 +76,18 @@ def main():
     for steps, label, colour in ((c_steps, "Local Xeon (coordinator, bfloat16)", BLUE),
                                  (w_steps, "Camber XXSmall (worker, float32)", ORANGE)):
         if steps:
+            # Where a machine was not training (Camber's node stopped, or a log was lost), leave a gap.
             steps = sorted(steps, key=lambda r: r["global_tokens_est"])
-            top.plot([r["global_tokens_est"] / 1e6 for r in steps], smooth([r["loss"] for r in steps]),
-                     color=colour, linewidth=1.6, label=label)
+            segments, seg = [], [steps[0]]
+            for prev, r in zip(steps, steps[1:]):
+                if r["global_tokens_est"] - prev["global_tokens_est"] > 2_000_000:
+                    segments.append(seg)
+                    seg = []
+                seg.append(r)
+            segments.append(seg)
+            for i, seg in enumerate(segments):
+                top.plot([r["global_tokens_est"] / 1e6 for r in seg], smooth([r["loss"] for r in seg]),
+                         color=colour, linewidth=1.6, label=label if i == 0 else None)
     top.set_ylabel("Training loss (nats per token)", color=INK, fontsize=9)
     top.legend(frameon=False, fontsize=8, loc="upper right")
 

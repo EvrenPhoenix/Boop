@@ -30,6 +30,21 @@
     "books": 0.1
    },
    "note": "focus added at 114M tokens after the development probes showed names and arithmetic stalling (see training README)"
+  },
+  {
+   "name": "D-names",
+   "tokens": 30000000,
+   "lr": [
+    0.0003,
+    0.00015
+   ],
+   "mix": {
+    "dialogue": 0.35,
+    "names": 0.45,
+    "focus": 0.1,
+    "books": 0.1
+   },
+   "note": "added after phase C: the development probes showed new names cut short or replaced by memorised ones; names are mostly made up afresh and used once, so they can only be repeated by copying (see training README)"
   }
  ]
 }
