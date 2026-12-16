@@ -7,8 +7,10 @@
  * own files, from the same site as the app.
  */
 
+import { BPETokenizer } from './bpe';
 import { BoopModel } from './model';
-import { GenerationSession } from './session';
+import { SwiGLUModel } from './model17';
+import { GenerationSession, type SessionModel, type SessionTokenizer } from './session';
 import { CharTokenizer } from './tokenizer';
 import type { BrowserManifest, HostEvent, HostRequest } from './types';
 
@@ -16,8 +18,8 @@ const CACHE_NAME = 'boop-models-v1';
 
 interface Loaded {
   modelId: string;
-  model: BoopModel;
-  tok: CharTokenizer;
+  model: SessionModel & { parameterCount: number };
+  tok: SessionTokenizer;
 }
 
 /** Yield to the event loop quickly (lets 'stop' messages arrive mid-generation). */
@@ -116,7 +118,8 @@ export function createHost(post: (e: HostEvent) => void) {
     if (!res.ok) throw new Error(`Could not load the model description (HTTP ${res.status}).`);
     const manifest = (await res.json()) as BrowserManifest;
     const valid = (manifest.formatVersion === 1 && manifest.tokenizer.type === 'char' && !manifest.config.architecture)
-      || (manifest.formatVersion === 2 && manifest.tokenizer.type === 'word-char' && manifest.config.architecture === 'rotary-pointer');
+      || (manifest.formatVersion === 2 && manifest.tokenizer.type === 'word-char' && manifest.config.architecture === 'rotary-pointer')
+      || (manifest.formatVersion === 3 && manifest.tokenizer.type === 'byte-bpe' && manifest.config.architecture === 'rotary-swiglu-pointer');
     if (manifest.format !== 'boop-browser-weights' || !valid || manifest.model.id !== modelId) {
       throw new Error('This model uses a format this version of the app does not understand. Try reloading the page.');
     }
@@ -124,8 +127,9 @@ export function createHost(post: (e: HostEvent) => void) {
     const { buf, fromCache } = await fetchWeights(weightsUrl, manifest.weights.bytes, manifest.weights.sha256, modelId);
     if (version !== loadVersion) return;
     post({ type: 'progress', modelId, loaded: 1, total: 1, phase: 'building' });
-    const model = new BoopModel(manifest, buf);
-    const tok = new CharTokenizer(manifest.tokenizer.chars, manifest.tokenizer.type);
+    const t = manifest.tokenizer;
+    const model = t.type === 'byte-bpe' ? new SwiGLUModel(manifest, buf) : new BoopModel(manifest, buf);
+    const tok = t.type === 'byte-bpe' ? new BPETokenizer(t.merges) : new CharTokenizer(t.chars, t.type);
     loaded = { modelId, model, tok };
     post({ type: 'ready', modelId, parameters: model.parameterCount, fromCache, loadMs: performance.now() - t0 });
   }
