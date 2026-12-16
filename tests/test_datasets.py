@@ -58,10 +58,11 @@ def test_v4_regenerates_and_holds_out_final_prompts(tmp_path, root):
                  "datasets/boop-1.1/v3/boop_dataset.txt", "evaluations/boop-1.1/prompts.py"]:
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(root / path, tmp_path / path)
-    for name in ["build_dataset.py", "dialogue.txt", "validation.tsv", "test.txt"]:
+    for name in ["build_dataset.py", "dialogue.txt", "validation.tsv", "test.txt", "refine.py"]:
         (work / "v4").mkdir(parents=True, exist_ok=True)
         shutil.copy(src / "v4" / name, work / "v4" / name)
     subprocess.run([sys.executable, str(work / "v4/build_dataset.py")], check=True)
+    subprocess.run([sys.executable, str(work / "v4/refine.py")], check=True)
     for line in (src / "SHA256SUMS.txt").read_text().splitlines():
         digest, path = line.split()
         assert sha256(work / path) == digest, path
