@@ -184,24 +184,27 @@ def summarise(name, rows, seconds):
 
 
 @torch.no_grad()
-def bits_per_byte(model, tok, text, max_windows=40):
-    """Negative log-likelihood of `text` in bits per UTF-8 byte, in consecutive windows of the model's block size."""
+@torch.no_grad()
+def bits_per_byte(model, tok, text):
+    """Negative log-likelihood of `text` in bits per byte of the original UTF-8 text.
+
+    Every model reads the same text, so the byte count (the denominator) is identical whatever the
+    tokeniser. Windows of the model's block size overlap by half, and each token is scored once,
+    with at least half a window of context (except in the first window). The first token has no
+    prediction and is not scored.
+    """
     ids = tok.encode(text)
     T = model.cfg.block_size
-    nll, n_tok, n_bytes = 0.0, 0, 0
-    for w, s in enumerate(range(0, len(ids) - 1, T)):
-        if w >= max_windows:
-            break
-        chunk = ids[s: s + T + 1]
-        if len(chunk) < 2:
-            break
-        x = torch.tensor([chunk[:-1]])
-        y = torch.tensor([chunk[1:]])
-        logits, _ = model(x)
-        nll += torch.nn.functional.cross_entropy(logits[0].float(), y[0], reduction="sum").item()
-        n_tok += len(chunk) - 1
-        n_bytes += len(tok.decode(chunk[1:]).encode("utf-8"))
-    return nll / math.log(2) / max(1, n_bytes)
+    nll, done, start = 0.0, 1, 0  # targets ids[1:done] already scored
+    while done < len(ids):
+        end = min(start + T + 1, len(ids))
+        chunk = ids[start:end]
+        logits, _ = model(torch.tensor([chunk[:-1]]))
+        per = torch.nn.functional.cross_entropy(logits[0].float(), torch.tensor(chunk[1:]), reduction="none")
+        nll += per[done - (start + 1):].sum().item()
+        done = end
+        start += T // 2
+    return nll / math.log(2) / len(text.encode("utf-8"))
 
 
 def pct(x):
@@ -259,6 +262,7 @@ def main():
     ap.add_argument("--bpb", action="append", default=[], help="NAME=PATH of held-out text for bits per byte")
     ap.add_argument("--bpb-chars", type=int, default=60000)
     ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--no-probes", action="store_true", help="bits per byte only")
     ap.add_argument("--only", default=None, help="comma-separated category prefixes")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -274,11 +278,19 @@ def main():
     for spec in a.model:
         name, model, tok = load(spec)
         model.eval()
+        if a.no_probes:
+            bpb[name] = {t: bits_per_byte(model, tok, x) for t, x in texts.items()}
+            print(name, json.dumps(bpb[name]), flush=True)
+            continue
         rows, secs = evaluate(name, model, tok, probes, a.samples)
         summaries.append(summarise(name, rows, secs))
         rows_by_model[name] = rows
         bpb[name] = {t: bits_per_byte(model, tok, x) for t, x in texts.items()}
         print(json.dumps({k: v for k, v in summaries[-1].items() if k != "families"}), flush=True)
+    if a.no_probes:
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        (Path(a.out) / "bits_per_byte.json").write_text(json.dumps(bpb, indent=1) + "\n")
+        return
     write_reports(Path(a.out), summaries, rows_by_model, bpb)
 
 
