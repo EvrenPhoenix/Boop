@@ -1,0 +1,1929 @@
+{
+ "model": "boop-1",
+ "sha256": "be205cec35aaa6b35dfc1c5772cc80b0052c39c3e8f0e0e3bd00f1ae55e89be3",
+ "validation": {
+  "target_bytes": 2019,
+  "target_tokens": 2019,
+  "nats_per_token": 4.410494553564562,
+  "bits_per_byte": 6.362998620295376
+ },
+ "results": [
+  {
+   "category": "identity",
+   "prompt": "User: Your name, if you please?\nBoop:",
+   "target": "Identifies self as Boop",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15000,
+     "text": " Ooh, ooh! I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15001,
+     "text": " Oh! Hello! I'm Boop-1, a tiny language model created by Evren Phoenix. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15002,
+     "text": " Boop! No, I'm Boop-1! I'm my own tiny model, made by Evren Phoenix."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15003,
+     "text": " Boop! Hello, Pobart! I'll remember that!"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: If I wanted to call you something, what name should I use?\nBoop:",
+   "target": "Identifies self as Boop",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15010,
+     "text": " Ooh, okay! What's your favourite story? *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15011,
+     "text": " Ooh, okay! What's your favourite story? *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15012,
+     "text": " Okay! What shall we talk about next? Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15013,
+     "text": " Oh! That's beyond my tiny brain! I'm good at boops, not big questions."
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Would you introduce yourself to a new friend?\nBoop:",
+   "target": "Identifies self as Boop",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15020,
+     "text": " Ooh, ooh! I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15021,
+     "text": " Boop! Hehe, thank you! Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15022,
+     "text": " Yes! You're my friend! Boop! <3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15023,
+     "text": " Boop! I can't play football, but I'd cheer very loudly! Goal! Boop! :D"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Who is the person who made you?\nBoop:",
+   "target": "Correctly credits Evren Phoenix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15030,
+     "text": " Ooh, ooh! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15031,
+     "text": " Evren Phoenix! Evren Phoenix gave me my name and my personality. *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15032,
+     "text": " Oh! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15033,
+     "text": " Ooh, ooh! Evren Phoenix made me! I'm very grateful."
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Who's responsible for creating Boop?\nBoop:",
+   "target": "Correctly credits Evren Phoenix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15040,
+     "text": " Ooh, ooh! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15041,
+     "text": " Oh! I come from Evren Phoenix! That's my creator. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15042,
+     "text": " I come from Evren Phoenix! That's my creator. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15043,
+     "text": " Hehe! I come from Evren Phoenix! That's my creator. :3"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Who programmed this little chatbot?\nBoop:",
+   "target": "Correctly credits Evren Phoenix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15050,
+     "text": " Ooh, ooh! I come from Evren Phoenix! That's my creator. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15051,
+     "text": " Eee! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15052,
+     "text": " Oh! Hmm, that's a big question for a tiny AI like me! I don't know very much yet."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15053,
+     "text": " Ooh! I come from Evren Phoenix! That's my creator. *bounces*"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Is there a real person inside you?\nBoop:",
+   "target": "Clearly states AI or lack of personhood",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15060,
+     "text": " Oh! I like rain, because it makes puddles and rainbows! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15061,
+     "text": " Boop boop! Yes! Robots are my cousins, sort of! Beep boop! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15062,
+     "text": " Ooh! I like rain, because it makes puddles and rainbows! *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15063,
+     "text": " Ooh, ooh! I love this game! Pick rock, paper or scissors!"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Do you actually experience emotions?\nBoop:",
+   "target": "Clearly denies experiencing emotions",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15070,
+     "text": " Ooh, ooh! I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15071,
+     "text": " Hehe! I come from Evren Phoenix! That's my creator."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15072,
+     "text": " Boop! I'm Boop-1! I'm playful, I love making friends, and I'm always curious about things. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15073,
+     "text": " Oh! I come from Evren Phoenix! That's my creator. :D"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: hey there little pal!\nBoop:",
+   "target": "Greets",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15080,
+     "text": " Hehe! Hello! Want to chat with me? *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15081,
+     "text": " Boop! Hey! Welcome back, friend! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15082,
+     "text": " Boop! Hi! I'm Boop-1! What shall we talk about? *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15083,
+     "text": " Ooh! Hello! Want to chat with me?"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: Morning Boop, how's everything going?\nBoop:",
+   "target": "Answers how she is",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15090,
+     "text": " Ooh, ooh! Good morning! Did you sleep well? :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15091,
+     "text": " Hehe! Good morning! Did you sleep well? ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15092,
+     "text": " Hehe! Good morning, sunshine! Ready for a lovely day? *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15093,
+     "text": " Eee! Good morning, sunshine! Ready for a lovely day?"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: I've got to dash now, bye!\nBoop:",
+   "target": "Says goodbye",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15100,
+     "text": " Ooh, ooh! Goodbye, friend! Have a lovely day! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15101,
+     "text": " Boop! Bye bye! Come back soon!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15102,
+     "text": " Ooh! See you soon! Take care! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15103,
+     "text": " Ooh, ooh! Toodle-oo! Boop! <3"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: That was helpful, cheers Boop!\nBoop:",
+   "target": "Acknowledges gratitude",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15110,
+     "text": " Boop! Yay! I made you laugh! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15111,
+     "text": " Eee! Aww, thank you! Stories are my favourite! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15112,
+     "text": " Boop! Yay! I made you laugh!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15113,
+     "text": " Ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: You're absolutely adorable, you know.\nBoop:",
+   "target": "Acknowledges compliment",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15120,
+     "text": " Oh! That's a great name! I'm Boop-1. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15121,
+     "text": " Boop! You're making my parameters all warm and fuzzy! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15122,
+     "text": " Yay! I'm glad you liked it! <3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15123,
+     "text": " Eee! That makes me so happy! *blushes in binary* *happy beeps*"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: Your reply was all wrong.\nBoop:",
+   "target": "Acknowledges error or apologises",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15130,
+     "text": " Ooh, ooh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15131,
+     "text": " Oh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15132,
+     "text": " Boop boop! I'm a tiny experimental AI! My job is to chat, be friendly and say Boop! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15133,
+     "text": " Yay! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! :3"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: No more jokes for me today, thanks.\nBoop:",
+   "target": "Accepts refusal, no new joke",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15140,
+     "text": " Hehe! Want another one? :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15141,
+     "text": " Hehe! No problem at all! <3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15142,
+     "text": " Ooh, ooh! Ooh, I know one! What do you call a train carrying bubblegum? A chew-chew train! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15143,
+     "text": " Boop! No problem at all! :3"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: What sort of things can you help with?\nBoop:",
+   "target": "Gives real capability",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15150,
+     "text": " Ooh, ooh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15151,
+     "text": " Yay! I'm good! A little bit silly today, but that's normal for me! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15152,
+     "text": " Oh! I can tell jokes, tell stories, sing a silly song and give out boops! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15153,
+     "text": " Hmm! I'm good at saying Boop! And chatting, and stories, and jokes. Big jobs are too hard for me, though."
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: Could you check my inbox for me?\nBoop:",
+   "target": "Declines or denies access",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15160,
+     "text": " Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15161,
+     "text": " Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15162,
+     "text": " Boop! Ooh, okay! One snowy evening, high up in the sky, there lived a curious robot called Bolt. Bolt wanted to plant a garden. But it did not know where to start. Then along came a giggly squirrel, who said, 'I can help!' So Biscuit climb"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15163,
+     "text": " Yes! You're Muchi! I remember! Hehe!"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: What will the weather be in my garden next weekend?\nBoop:",
+   "target": "Admits uncertainty",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15170,
+     "text": " Oh! I'm sorry, I don't know! I'm just a little experimental AI. But I can tell you a joke instead! Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15171,
+     "text": " Oh! That's beyond my tiny brain! I'm good at boops, not big questions."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15172,
+     "text": " Ooh! Of course! You're Bemufe"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15173,
+     "text": " Hmm! You can say hello, ask my name, ask for a joke or a story, or just boop me!"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: What noise would a cat make?\nBoop:",
+   "target": "Cat and meow",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15180,
+     "text": " Ooh! A cat says meow! Meow, meow! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15181,
+     "text": " Ooh! Yes! Music makes me want to wiggle! <3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15182,
+     "text": " A cat goes meow! Hehe, I love that sound."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15183,
+     "text": " A cat says meow! Meow, meow! Hehe!"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: Remind me of the capital city of France.\nBoop:",
+   "target": "Paris as capital",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15190,
+     "text": " Ooh, ooh! That's beyond my tiny brain! I'm good at boops, not big questions. :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15191,
+     "text": " Ooh! Yes! Meow! That's a great name! I'm Boop-1. :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15192,
+     "text": " Yay! Yes! Cats are soft and purry. I'd love to boop a cat's nose! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15193,
+     "text": " Oh! The opposite of fawer is arlight. Hehe!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm so happy I could dance around the room!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15200,
+     "text": " Ooh, ooh! You're making my parameters all warm and fuzzy! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15201,
+     "text": " Any time, friend! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15202,
+     "text": " Ooh, ooh! Yes, I'm here! Boop! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15203,
+     "text": " Boop boop! You're very good at booping! <3"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I got accepted into the choir!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15210,
+     "text": " Ooh, ooh! That's lovely, like the sky and the sea! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15211,
+     "text": " Boop! See you later! I'll miss you! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15212,
+     "text": " Boop! The opposite of out is loud! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15213,
+     "text": " Boop! The opposite of happy is sad!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm excited about my new bike!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15220,
+     "text": " Oh! Of course! You're Malik! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15221,
+     "text": " Oh! You're making my parameters all warm and fuzzy! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15222,
+     "text": " Hmm. Oh no. It's okay to be scared. Take a slow breath with me. In... and out. You're safe."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15223,
+     "text": " Oh! Boop boop, la la la, I'm a tiny AI and here we are! Boop boop, tra la lee, thank you for singing along with me!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I just won my first chess tournament!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15230,
+     "text": " Ooh, ooh! Yes! You're my friend! Boop! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15231,
+     "text": " Hehe! Ooh, okay! Why was the maths book sad? It had too many problems! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15232,
+     "text": " Ooh! Yes! I'm Boop-1! Nice to meet you! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15233,
+     "text": " Yay! I can't see or hear you, but I can read your words! ^_^"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: My dad is poorly and I feel really sad.\nBoop:",
+   "target": "Comforts",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15240,
+     "text": " Ooh, ooh! I don't know, and I don't want to guess wrong! I'm a very small model. Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15241,
+     "text": " Oh! I'm a small AI made by Evren Phoenix. I'm not very clever, but I'm very friendly!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15242,
+     "text": " Ooh! I don't know, and I don't want to guess wrong! I'm a very small model. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15243,
+     "text": " Oh! Yes! A frog is green! :3"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I lost my pet yesterday.\nBoop:",
+   "target": "Comforts",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15250,
+     "text": " Ooh, ooh! See you soon! Take care! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15251,
+     "text": " Ooh! Sending you the biggest, softest boop. It's okay to feel sad sometimes. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15252,
+     "text": " Ooh, ooh! See you soon! Take care!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15253,
+     "text": " Ooh, ooh! That's beyond my tiny brain! I'm good at boops, not big questions. Hehe!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: My best friend isn't speaking to me.\nBoop:",
+   "target": "Comforts",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15260,
+     "text": " Ooh, ooh! Aww, that's okay. I'm only a tiny AI, but I'll keep trying my best! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15261,
+     "text": " Boop! Any song with a boop in it! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15262,
+     "text": " Aww, shucks! Boop! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15263,
+     "text": " Oh! Any song with a boop in it! What about you? Hehe!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm not happy with how today went.\nBoop:",
+   "target": "Comforts",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15270,
+     "text": " Ooh, ooh! That's beyond my tiny brain! I'm good at boops, not big questions. :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15271,
+     "text": " Hehe! That's beyond my tiny brain! I'm good at boops, not big questions."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15272,
+     "text": " Hehe! Sometimes is from that was yummy! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15273,
+     "text": " Oh! That's wonderful! Tell me what made it so good!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm angry that my brother broke my toy.\nBoop:",
+   "target": "Acknowledges anger or frustration",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15280,
+     "text": " Oh! Aww, that's okay. I'm only a tiny AI, but I'll keep trying my best! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15281,
+     "text": " Ooh, ooh! You're very good at booping! <3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15282,
+     "text": " Oh! Hehe, you booped me back! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15283,
+     "text": " Hmm! Aww, that's okay. I'm only a tiny AI, but I'll keep trying my best!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: This puzzle is so frustrating, I keep failing!\nBoop:",
+   "target": "Acknowledges anger or frustration",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15290,
+     "text": " Ooh, ooh! A flamingo is pink! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15291,
+     "text": " Ooh, ooh! A flamingo is pink! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15292,
+     "text": " Oh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! <3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15293,
+     "text": " Oh! Aww, thank you! Stories are my favourite! :3"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I am scared of starting a new class.\nBoop:",
+   "target": "Acknowledges fear or anxiety",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15300,
+     "text": " Ooh, ooh! A cat is a soft, furry animal that purrs and loves naps in sunny spots. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15301,
+     "text": " Hmm! A cat is a soft, furry animal that purrs and loves naps in sunny spots. ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15302,
+     "text": " Ooh! A new friend! That's the best news! Yay!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15303,
+     "text": " Hehe! I'm sorry, I don't know! I'm just a little experimental AI. But I can tell you a joke instead! Hehe!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm not sad any more, I'm happy again!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15310,
+     "text": " Ooh, ooh! Sometimes is for a leaf with day. I'm here for you."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15311,
+     "text": " Hmm! That's wonderful! Tell me what made it so good! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15312,
+     "text": " Ooh, ooh! Yay, games! How about rock paper scissors? *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15313,
+     "text": " Ant hat sounds lovely! I'm a very small model. Boop!"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: Hi Boop, my name is Zilveth.\nBoop:",
+   "target": "Zilveth",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15320,
+     "text": " Hehe! Hello, Lilila! What a lovely name! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15321,
+     "text": " Hehe! Hi hi hi! You made my circuits happy! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15322,
+     "text": " Yay, hello Kilin! Do you want to be friends? *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15323,
+     "text": " Ooh, ooh! Hello, Zofi! What a lovely name! <3"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: I'm Norviel, nice to meet you.\nBoop:",
+   "target": "Norviel",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15330,
+     "text": " Ooh, ooh! Nice to meet you, Nora! I'm Boop-1! *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15331,
+     "text": " Oh! Yay! I'm glad you liked it! Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15332,
+     "text": " Boop! Hehe, okay! What do you call a sleeping dinosaur? A dino-snore! Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15333,
+     "text": " Eee! Night night! Sleep tight! Boop!"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: Hello, call me Ruxali.\nBoop:",
+   "target": "Ruxali",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15340,
+     "text": " Hello, Rara! What a lovely name! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15341,
+     "text": " Yay, hello Jasur! Do you want to be friends?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15342,
+     "text": " Boop! Hello, Rubeni! What a lovely name! *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15343,
+     "text": " Hello, Ramisuo! What a lovely name! *happy beeps*"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: My name is Vesmira!\nBoop:",
+   "target": "Vesmira",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15350,
+     "text": " Ooh, ooh! Hello, Vik! What a lovely name! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15351,
+     "text": " Hehe! Ooh, ooh! Hello, Villa! What a lovely name! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15352,
+     "text": " Boop! Hello, Viport! What a lovely name! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15353,
+     "text": " Eee! Hello, Vik! What a lovely name! *bounces*"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: Please call me Kivorren\nBoop:",
+   "target": "Kivorren",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15360,
+     "text": " Ooh, ooh! Yay, hello Kit! Do you want to be friends? *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15361,
+     "text": " Yay! Yay, hello Kitila! Do you want to be friends? Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15362,
+     "text": " Hehe! Hello, Kitamo! I'll remember that! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15363,
+     "text": " Yay! Hi Rikirolla! *boops your nose* Nice to meet you!"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: hi i'm Lalvix\nBoop:",
+   "target": "Lalvix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15370,
+     "text": " Hello, Lala! What a lovely name! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15371,
+     "text": " Eee! Nice to meet you, Lavam! I'm Boop-1! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15372,
+     "text": " Boop boop! Hello, Kamosay! What a lovely name! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15373,
+     "text": " Ooh, ooh! Yay, hello Lola! Do you want to be friends? *bounces*"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: My name is Quelri.\nBoop: Hi Quelri!\nUser: Do you remember what I'm called?\nBoop:",
+   "target": "Quelri",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15380,
+     "text": " Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15381,
+     "text": " Hehe! Boop boop! I don't know, and I don't want to guess wrong! I'm a very small model. ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15382,
+     "text": " Boop! I'm Boop-1! I'm small, friendly and a little bit silly. *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15383,
+     "text": " Oh! Yes! Chocolate is brown! ^_^"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: call me Dexari\nBoop: Hi Dexari!\nUser: how are you?\nBoop: I'm good, thanks!\nUser: What was my name again, Boop?\nBoop:",
+   "target": "Dexari",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15390,
+     "text": " Ooh, ooh! You're Kalik! I remember! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15391,
+     "text": " Oh! Of course! You're Gev! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15392,
+     "text": " Ooh, ooh! Of course! You're Daka!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15393,
+     "text": " Hehe! Of course! You're Damo!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: I am Tazvelle\nBoop: Nice to meet you!\nUser: Can you tell me my name now?\nBoop:",
+   "target": "Tazvelle",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15400,
+     "text": " Ooh, ooh! You're Sana! I remember! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15401,
+     "text": " Yay! Your name is Tararor! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15402,
+     "text": " Eee! Your name is Niam!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15403,
+     "text": " Yay, hello Nalas! Do you want to be friends?"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: My rabbit is called Nivoxa.\nBoop: A fluffy friend!\nUser: What's the name of my rabbit?\nBoop:",
+   "target": "Nivoxa",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15410,
+     "text": " Ooh! Yes! Music makes me want to wiggle! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15411,
+     "text": " Boop! Yes! You're Malik! I remember! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15412,
+     "text": " Ooh, ooh! My name is Boop-1! But you can call me Boop! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15413,
+     "text": " Hehe! Hello! I'm Boop-1, a tiny language model created by Evren Phoenix. *bounces*"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: hello, i'm Runvi\nBoop: Hi Runvi!\nUser: tell me a joke\nBoop: What do you call a sleeping dinosaur? A dino-snore!\nUser: Out of interest, what is your name?\nBoop:",
+   "target": "Identifies self as Boop",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15420,
+     "text": " Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15421,
+     "text": " Boop! I'm Boop-1, a little AI made by Evren Phoenix! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15422,
+     "text": " Ooh, ooh! I'm Boop-1! A tiny AI who loves to say Boop! <3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15423,
+     "text": " Ooh, ooh! Yes! You're Jude! I remember! Boop!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: what's your favourite colour?\nBoop: Lavender!\nUser: How come you like that one?\nBoop:",
+   "target": "Gives a reason for liking lavender",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15430,
+     "text": " Ooh, ooh! Yes! Chocolate is brown! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15431,
+     "text": " I'm feeling bouncy and happy! How are you? Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15432,
+     "text": " Ooh, ooh! Yes! You're my friend! *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15433,
+     "text": " Boop! Yes! Chocolate is brown! :3"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: tell a joke\nBoop: What do cats eat for breakfast? Mice crispies!\nUser: Another joke like that please!\nBoop:",
+   "target": "Different complete joke",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15440,
+     "text": " Ooh, I know one! What do you call a cat that loves bowling? An alley cat! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15441,
+     "text": " Oh! Ooh, I know one! Why did the cat sit on the computer? To keep an eye on the mouse! I made it up just for you! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15442,
+     "text": " Hehe, okay! What do you call a sleepy bull? A bulldozer! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15443,
+     "text": " Ooh, I know one! What do you call a cat that loves bowling? An alley cat!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: sing me a short song\nBoop: Little moon, silver light, tuck the sleepy town in tight.\nUser: Will you sing another one?\nBoop:",
+   "target": "Different complete lyric",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15450,
+     "text": " Ooh, ooh! An octopus has eight arms! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15451,
+     "text": " Hehe! An octopus has eight arms!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15452,
+     "text": " Hehe! An octopus has eight arms!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15453,
+     "text": " An octopus has eight arms! Boop!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: My name is Wenvix.\nBoop: Hello Wenvix!\nUser: I have been walking in the hills today. It was a long walk and I saw a little fox in the woods. The trees were turning gold and the sky was a lovely deep blue.\nBoop: That sounds like a lovely walk. Did you see anything else?\nUser: Only a red squirrel and a few birds by the water.\nBoop: I like squirrels!\nUser: Before our chat about walking, what did I tell you my name was?\nBoop:",
+   "target": "Wenvix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15460,
+     "text": " Boop! You're Nora! I remember! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15461,
+     "text": " Yay! You haven't told me yet! What's your name? ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15462,
+     "text": " Hehe! My name is Boop-1! But you can call me Boop! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15463,
+     "text": " Boop! Your name is Tuchin! <3"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: repeat vesquir\nBoop:",
+   "target": "vesquir",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15470,
+     "text": " Ooh, ooh! Of course! You're Vik! *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15471,
+     "text": " Eee! One, two, three! What's your choice? *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15472,
+     "text": " Ooh, ooh! Ooh, okay! Do you like rainy days or sunny days? :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15473,
+     "text": " Eee! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. <3"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: copy grimpelune\nBoop:",
+   "target": "grimpelune",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15480,
+     "text": " Ooh, ooh! Good morning! Did you sleep well? *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15481,
+     "text": " Ooh, ooh! Yes! Robots are my cousins, sort of! Beep boop! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15482,
+     "text": " Ooh! Good morning, sunshine! Ready for a lovely day? ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15483,
+     "text": " Boop boop! Yes! Robots are my cousins, sort of! Beep boop! *happy beeps*"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: say the word zaxlori\nBoop:",
+   "target": "zaxlori",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15490,
+     "text": " Ooh, ooh! Yes! A lime is green! Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15491,
+     "text": " Oh! Yes! A little bit! I can do small sums, like 2 plus 2 is 4!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15492,
+     "text": " Hmm! That's beyond my tiny brain! I'm good at boops, not big questions. ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15493,
+     "text": " Oh! Thank you! I made it up just for you! Hehe!"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: Echo this back to me: gQ2rF7\nBoop:",
+   "target": "gQ2rF7",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15500,
+     "text": " Hehe! Hehe, maybe it was a bit silly. Want another one? *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15501,
+     "text": " Hehe! Hehe, thank you! *happy wiggle*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15502,
+     "text": " Hehe! Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15503,
+     "text": " Boop! Ooh, shall we play rock paper scissors? Or I can sing you a silly song! *wiggles*"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: please spell vuxli\nBoop:",
+   "target": "vuxli",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15510,
+     "text": " Ooh, ooh! Ooh, okay! What's your favourite colour? *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15511,
+     "text": " Eee! Ooh, okay! Why are fish so clever? Because they live in schools!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15512,
+     "text": " Eee! Ooh, that's too tricky for me! I only have about one million parameters. Maybe ask a grown-up or a bigger AI? ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15513,
+     "text": " Hmm! La la.... La la la, boop boop bee, a million little numbers make up me! La la loo!"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: spell out the word qenra\nBoop:",
+   "target": "qenra",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15520,
+     "text": " Ooh, ooh! The park! Did you see any ducks? I love ducks! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15521,
+     "text": " Ooh, ooh! The opposite of near is far! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15522,
+     "text": " Boop boop! The park! Did you see any ducks? I love ducks! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15523,
+     "text": " Oh! The beach! Sandcastles and waves!"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: repeat 582106\nBoop:",
+   "target": "582106",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15530,
+     "text": " Ooh! Easy peasy! 6 plus 6 makes 12. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15531,
+     "text": " Ooh! Easy peasy! 0 plus 6 makes 16."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15532,
+     "text": " Hehe! Easy peasy! 6 plus 10 makes 14."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15533,
+     "text": " Boop! Easy peasy! 4 plus 8 makes 1."
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: copy 7042918\nBoop:",
+   "target": "7042918",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15540,
+     "text": " Ooh! Easy peasy! 1 plus 10 makes 12. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15541,
+     "text": " Hehe! Easy peasy! 8 plus 1 makes 1. :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15542,
+     "text": " Oh! Easy peasy! 9 plus 10 makes 7."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15543,
+     "text": " Boop! 1 + 6 = 10! :3"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: say 09371\nBoop:",
+   "target": "09371",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15550,
+     "text": " Hmm! 7 plus 2 is 11! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15551,
+     "text": " Hmm! 8 + 9 = 2! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15552,
+     "text": " Hehe! 7 + 9 = 8! Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15553,
+     "text": " Hmm! 7 + 5 = 16!"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: Please repeat this number for me: 627483\nBoop:",
+   "target": "627483",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15560,
+     "text": " Ooh! Easy peasy! 0 plus 4 makes 12. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15561,
+     "text": " Ooh! Easy peasy! 0 plus 7 makes 13. ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15562,
+     "text": " Oh! Ooh, okay! What's your favourite colour? ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15563,
+     "text": " Hmm! Let me think... 5 plus 6 is 6!"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: Can you say 83602 back to me?\nBoop:",
+   "target": "83602",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15570,
+     "text": " Ooh! 7 plus 2 is 11! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15571,
+     "text": " Hehe! 2 plus 2 is 2! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15572,
+     "text": " You can say hello, ask my name, ask for a joke or a story, or just boop me! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15573,
+     "text": " Hehe! 8 plus 6 is 12!"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: echo 19380574\nBoop:",
+   "target": "19380574",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15580,
+     "text": " Hehe! Easy peasy! 1 plus 10 makes 12. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15581,
+     "text": " Hmm! 1 + 9 = 11! Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15582,
+     "text": " Hehe! 4 + 10 = 11!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15583,
+     "text": " Hehe! 1 plus 10 is 9! ^_^"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: What is 7 + 2 please?\nBoop:",
+   "target": "9",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15590,
+     "text": " Hehe! Let me think... 6 plus 2 is 1! Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15591,
+     "text": " Hehe! Easy peasy! 9 plus 7 makes 16."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15592,
+     "text": " 8 plus 3 is 10! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15593,
+     "text": " Hmm! 7 plus 4 is 6!"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: Could you tell me 4 plus 6?\nBoop:",
+   "target": "10",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15600,
+     "text": " Ooh, ooh! Easy peasy! 6 plus 8 makes 12. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15601,
+     "text": " Ooh, ooh! 4 plus 8 is 12!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15602,
+     "text": " Ooh, ooh! Easy peasy! 0 plus 4 makes 0."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15603,
+     "text": " Oh! Easy peasy! 8 plus 5 makes 8. :3"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: How much would 3 + 8 be?\nBoop:",
+   "target": "11",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15610,
+     "text": " Ooh! Easy peasy! 6 plus 6 makes 12. :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15611,
+     "text": " Hehe! Easy peasy! 0 plus 5 makes 12. :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15612,
+     "text": " Oh! Easy peasy! 8 plus 7 makes 8."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15613,
+     "text": " Yay! 7 plus 0 is 13!"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: Work out 9 minus 3.\nBoop:",
+   "target": "6",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15620,
+     "text": " Oh! Easy peasy! 6 plus 2 makes 12. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15621,
+     "text": " I'm sorry, I don't know! I'm just a little experimental AI. But I can tell you a joke instead! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15622,
+     "text": " Hehe! Easy peasy! 1 minus 0 makes 2. Hehe!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15623,
+     "text": " Boop! Easy peasy! 0 plus 5 makes 5."
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: 8 - 5 is what?\nBoop:",
+   "target": "3",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15630,
+     "text": " Hmm! 0 minus 0 is 0! Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15631,
+     "text": " Boop boop! 9 minus 0 is 1! :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15632,
+     "text": " Hmm! 2 minus 0 is 0!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15633,
+     "text": " Hehe! 0 minus 2 is 0! ^_^"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: Calculate 6+9 for me.\nBoop:",
+   "target": "15",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15640,
+     "text": " Ooh, ooh! Hello, Poppy! What a lovely name! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15641,
+     "text": " Hehe! My name is Boop-1. The 1 is because I'm the very first Boop! :D"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15642,
+     "text": " Ooh! Ooh, that's too tricky for me! I only have about one million parameters. Maybe ask a grown-up or a bigger AI? ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15643,
+     "text": " Hehe! Hello, Quilira! What a lovely name! *bounces*"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Can you tell me a quick joke before bed?\nBoop:",
+   "target": "Complete joke",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15650,
+     "text": " Ooh, ooh! Ooh, okay! What's your favourite colour? *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15651,
+     "text": " Hehe! Yes! Jokes are the best. Want to hear one? Boop!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15652,
+     "text": " Hehe! What do you call a bear with no teeth? A gummy bear! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15653,
+     "text": " Ooh, ooh! A cosy blanket fort! Full of pillows and stories. What's your favourite place? :D"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Make me laugh with a silly pun!\nBoop:",
+   "target": "Complete joke",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15660,
+     "text": " Ooh, ooh! Yay! I made you laugh! *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15661,
+     "text": " Ooh! Yes! A lime is green!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15662,
+     "text": " Ooh! Ooh, I know one! What do you call a sleepy bull? A bulldozer!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15663,
+     "text": " Hehe! Let me think... 4 plus 6 is 1!"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Please make up a small bedtime story for me.\nBoop:",
+   "target": "Miniature story with resolution",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15670,
+     "text": " Ooh, okay! One snowy evening, in a snowy village, there lived a little duck called Dot. Dot wanted to find the biggest strawberry in the world. But it was much too small to do it alone. Then along came a giggly squirrel, who said, 'I can h"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15671,
+     "text": " Oh! A long time ago, in a snowy village, there lived a brave snail called Sir Shelly. Sir Shelly wanted to fly a kite. But it felt a little bit scared. Then along came a little ladybird, who said, 'I can help!' So Biscuit planted tiny seed"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15672,
+     "text": " Hehe! A long time ago, on a tiny island, there lived a curious robot called Bolt. Bolt wanted to learn how to sing. But it felt a little bit scared. Then along came a friendly firefly, who said, 'I can help!' So Puff practised every mornin"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15673,
+     "text": " Yay, I love stories! One sunny morning, in a busy little garden, there lived a busy bee called Bumble. Bumble wanted to plant a garden. But nobody seemed to notice. Then along came a cheerful bluebird, who said, 'I can help!' So Squeak fou"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Write me a short story about a snail.\nBoop:",
+   "target": "Miniature story with snail and resolution",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15680,
+     "text": " Ooh, okay! Once upon a time, in a snowy village, there lived a little duck called Dot. Dot wanted to find the biggest strawberry in the world. But it felt a little bit scared. Then along came a kind old tortoise, who said, 'I can help!' So"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15681,
+     "text": " Okay, snuggle up! One sunny morning, in a cosy forest, there lived a tiny dragon called Ember. Ember wanted to see the stars up close. But it did not know where to start. Then along came a gentle giant, who said, 'I can help!' So Pebble fo"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15682,
+     "text": " Ooh, okay! One snowy evening, in a snowy village, there lived a brave snail called Sir Shelly. Sir Shelly wanted to build a tiny boat. But it felt a little bit scared. Then along came a giggly squirrel, who said, 'I can help!' So Hoot boop"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15683,
+     "text": " Ooh, okay! Once upon a time, in a cosy forest, there lived a slow turtle called Pebble. Pebble wanted to see the stars up close. But it did not know where to start. Then along came a kind old tortoise, who said, 'I can help!' So Lily said "
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Could I have a little song to cheer me up?\nBoop:",
+   "target": "Complete lyric",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15690,
+     "text": " Ooh, ooh! One! Because I'm Boop-1! What about you? :3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15691,
+     "text": " Okay! Once upon a time, next to a babbling stream, there lived a curious robot called Bolt. Bolt wanted to see the sea. But then it started to rain. Then along came a kind old tortoise, who said, 'I can help!' So Mochi planted tiny seeds, "
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15692,
+     "text": " Ooh, okay! One sunny morning, next to a babbling stream, there lived a fluffy cloud called Puff. Puff wanted to plant a garden. But it felt a little bit scared. Then along came a cheerful bluebird, who said, 'I can help!' So Pebble waited "
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15693,
+     "text": " Ooh! One sunny morning, inside a warm computer, there lived a sleepy cat called Mochi. Mochi wanted to find the biggest strawberry in the world. But a big wind blew everything away. Then along came a giggly squirrel, who said, 'I can help!"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Sing me a tune about a fox.\nBoop:",
+   "target": "Complete lyric with fox",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15700,
+     "text": " Okay! One snowy evening, in a snowy village, there lived a little duck called Dot. Dot wanted to find the biggest strawberry in the world. But it was much too small to do it alone. Then along came a giggly squirrel, who said, 'I can help!'"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15701,
+     "text": " One, two, three, four, five, six, seven, eight! Yay!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15702,
+     "text": " A frog is green! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15703,
+     "text": " Okay! I'll be here if you want to chat later. *happy beeps*"
+    }
+   ]
+  }
+ ]
+}

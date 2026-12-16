@@ -1,0 +1,97 @@
+{
+  "boop-1": {
+    "greedy": 0.15492957746478872,
+    "sampled": 0.1596244131455399,
+    "categories": {
+      "identity": 0.41666666666666663,
+      "conversation": 0.41666666666666663,
+      "emotion": 0.05555555555555555,
+      "name": 0,
+      "context": 0.18518518518518517,
+      "words": 0,
+      "numbers": 0,
+      "arithmetic": 0,
+      "creative": 0.1111111111111111
+    },
+    "repeated_sentence": 0.028169014084507043,
+    "signature": 0.22065727699530516,
+    "playful": 0.6854460093896714,
+    "exact_training_line": 0.40375586854460094,
+    "capped": 0.046948356807511735,
+    "excluding_creative": 0.1641025641025641,
+    "distinct_replies": 210,
+    "word_types": 473,
+    "words": 2435,
+    "validation": {
+      "target_bytes": 2019,
+      "target_tokens": 2019,
+      "nats_per_token": 4.410494553564562,
+      "bits_per_byte": 6.362998620295376
+    }
+  },
+  "boop-1.1": {
+    "greedy": 0.4225352112676056,
+    "sampled": 0.30516431924882625,
+    "categories": {
+      "identity": 0.41666666666666663,
+      "conversation": 0.3333333333333333,
+      "emotion": 0.3055555555555555,
+      "name": 0.5,
+      "context": 0.5555555555555556,
+      "words": 0.2222222222222222,
+      "numbers": 0.05555555555555555,
+      "arithmetic": 0,
+      "creative": 0.16666666666666666
+    },
+    "repeated_sentence": 0.018779342723004695,
+    "signature": 0.1267605633802817,
+    "playful": 0.5868544600938967,
+    "exact_training_line": 0.38028169014084506,
+    "capped": 0.046948356807511735,
+    "excluding_creative": 0.31794871794871793,
+    "distinct_replies": 210,
+    "word_types": 461,
+    "words": 2194,
+    "validation": {
+      "target_bytes": 2019,
+      "target_tokens": 2019,
+      "nats_per_token": 1.9445199224841423,
+      "bits_per_byte": 2.805349249077664
+    }
+  },
+  "boop-1.5": {
+    "greedy": 0.6197183098591549,
+    "sampled": 0.5821596244131455,
+    "categories": {
+      "identity": 0.29166666666666663,
+      "conversation": 0.6388888888888888,
+      "emotion": 0.5277777777777778,
+      "name": 0.8333333333333334,
+      "context": 0.5925925925925926,
+      "words": 0.7777777777777778,
+      "numbers": 0.8333333333333334,
+      "arithmetic": 0.1111111111111111,
+      "creative": 0.7222222222222222
+    },
+    "repeated_sentence": 0.004694835680751174,
+    "signature": 0.04225352112676056,
+    "playful": 0.18309859154929578,
+    "exact_training_line": 0.5727699530516432,
+    "capped": 0.004694835680751174,
+    "excluding_creative": 0.5692307692307692,
+    "distinct_replies": 134,
+    "word_types": 340,
+    "words": 1370,
+    "validation": {
+      "target_bytes": 2019,
+      "target_tokens": 1172,
+      "nats_per_token": 0.21204984188079834,
+      "bits_per_byte": 0.17758397979929857
+    }
+  },
+  "paired_difference_points_95ci": [
+    27.7,
+    15.96,
+    38.97
+  ]
+}
