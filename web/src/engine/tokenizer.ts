@@ -1,5 +1,5 @@
 /**
- * Character-level tokeniser, identical to src/boop/tokeniser.py:
+ * Character and hybrid tokenisers, identical to src/boop/tokeniser.py:
  * typographic quotes and dashes become ASCII, anything outside the
  * vocabulary becomes '?'.
  */
@@ -18,7 +18,7 @@ export class CharTokenizer {
   private readonly stoi: Map<string, number>;
   private readonly unkId: number;
 
-  constructor(chars: string[]) {
+  constructor(chars: string[], private readonly type: 'char' | 'word-char' = 'char') {
     this.chars = chars;
     this.stoi = new Map(chars.map((c, i) => [c, i]));
     const unk = this.stoi.get('?');
@@ -38,7 +38,7 @@ export class CharTokenizer {
 
   encode(text: string): number[] {
     const ids: number[] = [];
-    if (this.chars.length > 96) {
+    if (this.type === 'word-char') {
       // Match Python's case-sensitive word boundaries before ASCII fallback.
       for (const [piece] of text.matchAll(/ ?[A-Za-z]+|./gsu)) {
         const id = this.stoi.get(piece);
