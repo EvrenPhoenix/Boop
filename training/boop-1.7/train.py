@@ -130,9 +130,13 @@ def load_plan(path):
     plan = json.loads(Path(path).read_text())
     edges = 0
     for ph in plan["phases"]:
+        ph["start"] = edges
         edges += ph["tokens"]
         ph["end"] = edges
     plan["total"] = edges
+    # The warm-up/stable/decay schedule spans the phases without a learning rate of their own;
+    # a phase added later with "lr": [first, last] continues after it without re-warming.
+    plan["schedule_total"] = sum(ph["tokens"] for ph in plan["phases"] if "lr" not in ph)
     return plan
 
 
@@ -145,14 +149,19 @@ def phase_at(plan, tokens):
 
 def lr_at(plan, tokens):
     """Warm-up, then constant, then a linear decay over the final `decay_fraction` (WSD)."""
+    ph = phase_at(plan, tokens)
+    if "lr" in ph:
+        first, last = ph["lr"]
+        return first + (last - first) * min(1.0, (tokens - ph["start"]) / ph["tokens"])
     peak, floor = plan["lr"], plan["lr"] * plan.get("final_lr_ratio", 0.1)
     warm = plan.get("warmup_tokens", 2_000_000)
-    decay_start = plan["total"] * (1 - plan.get("decay_fraction", 0.2))
+    total = plan.get("schedule_total", plan["total"])
+    decay_start = total * (1 - plan.get("decay_fraction", 0.2))
     if tokens < warm:
         return peak * (tokens + 1) / warm
     if tokens < decay_start:
         return peak
-    f = min(1.0, (tokens - decay_start) / max(1, plan["total"] - decay_start))
+    f = min(1.0, (tokens - decay_start) / max(1, total - decay_start))
     return peak + (floor - peak) * f
 
 
