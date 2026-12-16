@@ -38,14 +38,19 @@ export class GenerationSession {
 
   /** Incremental prefill lets the worker process Stop during a long prompt. */
   *prefill(): Generator<void> {
-    const ids = this.tok.encode(this.prompt);
-    this.window = ids.slice(Math.max(0, ids.length - this.block));
-    if (this.window.length === 0) this.window = [this.newlineId];
+    if (this.window.length === 0) {
+      const ids = this.tok.encode(this.prompt);
+      this.window = ids.length ? ids.slice(-this.block) : [this.newlineId];
+    }
     this.model.reset();
     for (const id of this.window) {
       this.logits = this.model.step(id);
       yield;
     }
+  }
+
+  get needsPrefill(): boolean {
+    return this.logits === null && this.chars < this.params.maxNewChars;
   }
 
   start(): void {
@@ -55,15 +60,15 @@ export class GenerationSession {
   /** Generate one token; returns it, or null when generation has finished. */
   next(): string | null {
     if (this.done) return null;
-    if (!this.logits) this.start();
     if (this.chars >= this.params.maxNewChars) return this.finish('length');
+    if (!this.logits) this.start();
     const id = sample(this.logits!, this.params.temperature, this.params.topK, this.rng);
     if (this.params.stopAtNewline && id === this.newlineId) return this.finish('newline');
     this.output.push(id);
     this.window.push(id);
     if (this.window.length > this.block) {
       this.window = this.window.slice(this.window.length - this.keep);
-      this.logits = this.model.prefill(this.window);
+      this.logits = null; // re-read incrementally before the next sampling step
     } else {
       this.logits = this.model.step(id);
     }
