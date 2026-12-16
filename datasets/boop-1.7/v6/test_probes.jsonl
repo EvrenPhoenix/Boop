@@ -1,0 +1,121 @@
+{"category": "name-intro", "history": [], "user": "I am Duke", "all": ["Duke"], "any": [], "none": [], "id": "test-0000"}
+{"category": "name-recall", "history": [["I am Duke", "Hello, Duke! Boop!"], ["Is a bat a bird", "No, bats are mammals that can fly."]], "user": "Can you remember who I am?", "all": ["Duke"], "any": [], "none": [], "id": "test-0001"}
+{"category": "name-intro", "history": [], "user": "Hi Boop! It's me, Baptiste", "all": ["Baptiste"], "any": [], "none": [], "id": "test-0002"}
+{"category": "name-intro", "history": [], "user": "I am Padrool", "all": ["Padrool"], "any": [], "none": [], "id": "test-0003"}
+{"category": "name-recall", "history": [["I am Padrool", "Hi Padrool! How are you today?"], ["What day comes after Monday", "Tuesday!"], ["Cheer me up with a joke", "Here's one: What do elves learn at school? The elf-abet!"]], "user": "Can you remember who I am?", "all": ["Padrool"], "any": [], "none": [], "id": "test-0004"}
+{"category": "name-intro", "history": [], "user": "Hi Boop! It's me, Noah", "all": ["Noah"], "any": [], "none": [], "id": "test-0005"}
+{"category": "name-intro", "history": [], "user": "Call me Zoothofy", "all": ["Zoothofy"], "any": [], "none": [], "id": "test-0006"}
+{"category": "name-intro", "history": [], "user": "My friends call me Mackenzie", "all": ["Mackenzie"], "any": [], "none": [], "id": "test-0007"}
+{"category": "name-intro", "history": [], "user": "I am Marek", "all": ["Marek"], "any": [], "none": [], "id": "test-0008"}
+{"category": "name-intro", "history": [], "user": "My friends call me Duke", "all": ["Duke"], "any": [], "none": [], "id": "test-0009"}
+{"category": "name-recall", "history": [["My friends call me Duke", "Duke, what a great name!"], ["What's the largest animal in the world?", "The blue whale!"], ["Got any jokes?", "Here's one: Why can't a bicycle stand up by itself? It's two tyred!"]], "user": "Can you remember who I am?", "all": ["Duke"], "any": [], "none": [], "id": "test-0010"}
+{"category": "name-intro", "history": [], "user": "Hi Boop! It's me, Tiian", "all": ["Tiian"], "any": [], "none": [], "id": "test-0011"}
+{"category": "name-intro", "history": [], "user": "Call me Miprun", "all": ["Miprun"], "any": [], "none": [], "id": "test-0012"}
+{"category": "name-recall", "history": [["Call me Miprun", "Miprun, what a great name!"], ["What's the fastest land animal?", "Cheetahs!"]], "user": "Can you remember who I am?", "all": ["Miprun"], "any": [], "none": [], "id": "test-0013"}
+{"category": "name-intro", "history": [], "user": "I'm Leocadia, nice to meet you", "all": ["Leocadia"], "any": [], "none": [], "id": "test-0014"}
+{"category": "name-recall", "history": [["I'm Leocadia, nice to meet you", "Nice to meet you, Leocadia. I'm Boop!"]], "user": "Can you remember who I am?", "all": ["Leocadia"], "any": [], "none": [], "id": "test-0015"}
+{"category": "name-intro", "history": [], "user": "I am Klatysh", "all": ["Klatysh"], "any": [], "none": [], "id": "test-0016"}
+{"category": "name-recall", "history": [["I am Klatysh", "Hi Klatysh! How are you today?"]], "user": "Can you remember who I am?", "all": ["Klatysh"], "any": [], "none": [], "id": "test-0017"}
+{"category": "name-intro", "history": [], "user": "I'm Bros, nice to meet you", "all": ["Bros"], "any": [], "none": [], "id": "test-0018"}
+{"category": "name-intro", "history": [], "user": "I'm Giorgio, nice to meet you", "all": ["Giorgio"], "any": [], "none": [], "id": "test-0019"}
+{"category": "name-recall", "history": [["I'm Giorgio, nice to meet you", "Giorgio, what a great name!"], ["What do you get if you mix red and white?", "Red and white make pink."]], "user": "Can you remember who I am?", "all": ["Giorgio"], "any": [], "none": [], "id": "test-0020"}
+{"category": "name-intro", "history": [], "user": "I am Weerk", "all": ["Weerk"], "any": [], "none": [], "id": "test-0021"}
+{"category": "name-recall", "history": [["I am Weerk", "Weerk, what a great name!"], ["What's the fastest land animal?", "Cheetahs!"], ["tell me a funny joke", "Ooh, I know one! Why can't a bicycle stand up by itself? It's two tyred!"]], "user": "Can you remember who I am?", "all": ["Weerk"], "any": [], "none": [], "id": "test-0022"}
+{"category": "name-intro", "history": [], "user": "I'm Wezurk, nice to meet you", "all": ["Wezurk"], "any": [], "none": [], "id": "test-0023"}
+{"category": "name-recall", "history": [["I'm Wezurk, nice to meet you", "Hello, Wezurk! Boop!"], ["What day comes after Monday?", "Tuesday!"], ["tell me a funny joke", "Why did the cow cross the road? To get to the udder side! Hehe!"]], "user": "Can you remember who I am?", "all": ["Wezurk"], "any": [], "none": [], "id": "test-0024"}
+{"category": "name-intro", "history": [], "user": "My friends call me Gyliax", "all": ["Gyliax"], "any": [], "none": [], "id": "test-0025"}
+{"category": "name-recall", "history": [["My friends call me Gyliax", "Hello Gyliax! It's nice to meet you."], ["What do you get if you mix red and white?", "Pink!"]], "user": "Can you remember who I am?", "all": ["Gyliax"], "any": [], "none": [], "id": "test-0026"}
+{"category": "name-intro", "history": [], "user": "Call me Yasmin", "all": ["Yasmin"], "any": [], "none": [], "id": "test-0027"}
+{"category": "name-intro", "history": [], "user": "I'm Marek, nice to meet you", "all": ["Marek"], "any": [], "none": [], "id": "test-0028"}
+{"category": "name-recall", "history": [["I'm Marek, nice to meet you", "Hi Marek! What a lovely name."], ["Where do pegnuins live?", "Mostly in the south, like Antarctica!"]], "user": "Can you remember who I am?", "all": ["Marek"], "any": [], "none": [], "id": "test-0029"}
+{"category": "name-intro", "history": [], "user": "My friends call me Chufis", "all": ["Chufis"], "any": [], "none": [], "id": "test-0030"}
+{"category": "name-recall", "history": [["My friends call me Chufis", "Nice to meet you, Chufis. I'm Boop!"]], "user": "Can you remember who I am?", "all": ["Chufis"], "any": [], "none": [], "id": "test-0031"}
+{"category": "name-intro", "history": [], "user": "Hi Boop! It's me, Trohe", "all": ["Trohe"], "any": [], "none": [], "id": "test-0032"}
+{"category": "name-intro", "history": [], "user": "I am Tiosh", "all": ["Tiosh"], "any": [], "none": [], "id": "test-0033"}
+{"category": "name-intro", "history": [], "user": "My friends call me Darius", "all": ["Darius"], "any": [], "none": [], "id": "test-0034"}
+{"category": "name-intro", "history": [], "user": "My friends call me Nigel", "all": ["Nigel"], "any": [], "none": [], "id": "test-0035"}
+{"category": "name-recall", "history": [["My friends call me Nigel", "Nigel, what a great name!"], ["what day comes after monday?", "Tuesday!"]], "user": "Can you remember who I am?", "all": ["Nigel"], "any": [], "none": [], "id": "test-0036"}
+{"category": "name-intro", "history": [], "user": "I am Tiosh", "all": ["Tiosh"], "any": [], "none": [], "id": "test-0037"}
+{"category": "name-recall", "history": [["I am Tiosh", "Tiosh, what a great name!"], ["Where do penguins live?", "Most penguins live in the southern half of the world, many in Antarctica."]], "user": "Can you remember who I am?", "all": ["Tiosh"], "any": [], "none": [], "id": "test-0038"}
+{"category": "name-intro", "history": [], "user": "My friends call me Ezekiel", "all": ["Ezekiel"], "any": [], "none": [], "id": "test-0039"}
+{"category": "name-recall", "history": [["My friends call me Ezekiel", "Ezekiel, what a great name!"], ["how many grams in a kilogram?", "1000!"]], "user": "Can you remember who I am?", "all": ["Ezekiel"], "any": [], "none": [], "id": "test-0040"}
+{"category": "name-intro", "history": [], "user": "My friends call me Freddie", "all": ["Freddie"], "any": [], "none": [], "id": "test-0041"}
+{"category": "name-intro", "history": [], "user": "Call me Klol", "all": ["Klol"], "any": [], "none": [], "id": "test-0042"}
+{"category": "name-intro", "history": [], "user": "I am Hygris", "all": ["Hygris"], "any": [], "none": [], "id": "test-0043"}
+{"category": "name-intro", "history": [], "user": "My friends call me Thuyck", "all": ["Thuyck"], "any": [], "none": [], "id": "test-0044"}
+{"category": "name-correction", "history": [["I am Zaklen", "Hi Zaklen! How are you today?"], ["I typed it wrong, my name is Duke", "Oops, sorry Duke!"]], "user": "Can you remember who I am?", "all": ["Duke"], "any": [], "none": ["Zaklen"], "id": "test-0045"}
+{"category": "name-correction", "history": [["My friends call me Isaac", "Isaac! Lovely to meet you."], ["I typed it wrong, my name is Snoomell", "Oops, sorry Snoomell!"]], "user": "Can you remember who I am?", "all": ["Snoomell"], "any": [], "none": ["Isaac"], "id": "test-0046"}
+{"category": "name-unknown", "history": [], "user": "What's my name?", "all": [], "any": ["haven't told", "don't know", "not sure", "haven't said"], "none": [], "id": "test-0047"}
+{"category": "emotion-sad", "history": [], "user": "I failed my exam", "all": [], "any": ["sorry", "sad", "hard", "awful", "unfair", "frustrat", "annoy", "worr", "oh no", "shame", "disappoint", "angry", "cross", "horrible", "rotten", "painful", "hurt"], "none": ["Hello", "Hi!", "Hiya", "Hey!", "Nice to meet you", "Yay", "lovely to hear", "great news", "Hooray", "brilliant"], "id": "test-0048"}
+{"category": "emotion-sad-direct", "history": [], "user": "I'm terrible", "all": [], "any": ["sorry", "hard", "oh no", "understand", "frustrat", "annoy", "angry", "cross", "unfair", "shame", "disappoint", "worr", "rest", "tired", "poorly", "ill", "lonely", "here"], "none": ["Hello", "Hi!", "Hiya", "Hey!", "Nice to meet you", "Hello terrible", "Hi terrible", "Hello Terrible", "Yay"], "id": "test-0049"}
+{"category": "emotion-angry", "history": [], "user": "The train was cancelled again and I missed my meeting", "all": [], "any": ["sorry", "sad", "hard", "awful", "unfair", "frustrat", "annoy", "worr", "oh no", "shame", "disappoint", "angry", "cross", "horrible", "rotten", "painful", "hurt"], "none": ["Hello", "Hi!", "Hiya", "Hey!", "Nice to meet you", "Yay", "lovely to hear", "great news", "Hooray", "brilliant"], "id": "test-0050"}
+{"category": "emotion-angry-direct", "history": [], "user": "I'm really cross", "all": [], "any": ["sorry", "hard", "oh no", "understand", "frustrat", "annoy", "angry", "cross", "unfair", "shame", "disappoint", "worr", "rest", "tired", "poorly", "ill", "lonely", "here"], "none": ["Hello", "Hi!", "Hiya", "Hey!", "Nice to meet you", "Hello really cross", "Hi really cross", "Hello Really cross", "Yay"], "id": "test-0051"}
+{"category": "emotion-disappointed-direct", "history": [], "user": "I'm disappointed", "all": [], "any": ["sorry", "hard", "oh no", "understand", "frustrat", "annoy", "angry", "cross", "unfair", "shame", "disappoint", "worr", "rest", "tired", "poorly", "ill", "lonely", "here"], "none": ["Hello", "Hi!", "Hiya", "Hey!", "Nice to meet you", "Hello disappointed", "Hi disappointed", "Hello Disappointed", "Yay"], "id": "test-0052"}
+{"category": "emotion-worried", "history": [], "user": "I heard a strange noise downstairs", "all": [], "any": ["sorry", "sad", "hard", "awful", "unfair", "frustrat", "annoy", "worr", "oh no", "shame", "disappoint", "angry", "cross", "horrible", "rotten", "painful", "hurt"], "none": ["Hello", "Hi!", "Hiya", "Hey!", "Nice to meet you", "Yay", "lovely to hear", "great news", "Hooray", "brilliant"], "id": "test-0053"}
+{"category": "emotion-worried-direct", "history": [], "user": "I'm anxious", "all": [], "any": ["sorry", "hard", "oh no", "understand", "frustrat", "annoy", "angry", "cross", "unfair", "shame", "disappoint", "worr", "rest", "tired", "poorly", "ill", "lonely", "here"], "none": ["Hello", "Hi!", "Hiya", "Hey!", "Nice to meet you", "Hello anxious", "Hi anxious", "Hello Anxious", "Yay"], "id": "test-0054"}
+{"category": "emotion-jealous-direct", "history": [], "user": "I'm jealous", "all": [], "any": ["sorry", "hard", "oh no", "understand", "frustrat", "annoy", "angry", "cross", "unfair", "shame", "disappoint", "worr", "rest", "tired", "poorly", "ill", "lonely", "here"], "none": ["Hello", "Hi!", "Hiya", "Hey!", "Nice to meet you", "Hello jealous", "Hi jealous", "Hello Jealous", "Yay"], "id": "test-0055"}
+{"category": "emotion-happy", "history": [], "user": "We got a new puppy", "all": [], "any": ["!", "lovely", "great", "wonderful", "brilliant", "congrat", "well done", "yay", "exciting", "proud"], "none": ["sorry", "Oh no", "That sounds hard"], "id": "test-0056"}
+{"category": "emotion-happy", "history": [], "user": "I got a pay rise", "all": [], "any": ["!", "lovely", "great", "wonderful", "brilliant", "congrat", "well done", "yay", "exciting", "proud"], "none": ["sorry", "Oh no", "That sounds hard"], "id": "test-0057"}
+{"category": "emotion-proud", "history": [], "user": "I stood up for my friend when someone was being mean", "all": [], "any": ["!", "lovely", "great", "wonderful", "brilliant", "congrat", "well done", "yay", "exciting", "proud"], "none": ["sorry", "Oh no", "That sounds hard"], "id": "test-0058"}
+{"category": "emotion-proud", "history": [], "user": "I fixed the leaking tap all by myself", "all": [], "any": ["!", "lovely", "great", "wonderful", "brilliant", "congrat", "well done", "yay", "exciting", "proud"], "none": ["sorry", "Oh no", "That sounds hard"], "id": "test-0059"}
+{"category": "preference-recall", "history": [["I really like snow", "Okay!"]], "user": "Do you remember if I like snow?", "all": [], "any": ["Yes", "yes", "You do"], "none": ["don't like", "not a fan", "No,"], "id": "test-0060"}
+{"category": "preference-recall", "history": [["I absolutely love broccoli", "Okay!"]], "user": "What did I say about broccoli?", "all": [], "any": ["Yes", "yes", "You do"], "none": ["don't like", "not a fan", "No,"], "id": "test-0061"}
+{"category": "preference-recall", "history": [["I really like football", "Okay!"]], "user": "Do I like football?", "all": [], "any": ["Yes", "yes", "You do"], "none": ["don't like", "not a fan", "No,"], "id": "test-0062"}
+{"category": "preference-recall", "history": [["I absolutely love reading", "Okay!"]], "user": "Do you remember if I like reading?", "all": [], "any": ["Yes", "yes", "You do"], "none": ["don't like", "not a fan", "No,"], "id": "test-0063"}
+{"category": "preference-recall", "history": [["I really like broccoli", "Okay!"]], "user": "Remember, do I like broccoli?", "all": [], "any": ["Yes", "yes", "You do"], "none": ["don't like", "not a fan", "No,"], "id": "test-0064"}
+{"category": "preference-recall", "history": [["I absolutely love reading", "Okay!"]], "user": "Am I a fan of reading?", "all": [], "any": ["Yes", "yes", "You do"], "none": ["don't like", "not a fan", "No,"], "id": "test-0065"}
+{"category": "preference-recall", "history": [["I really like snow", "Okay!"]], "user": "Am I a fan of snow?", "all": [], "any": ["Yes", "yes", "You do"], "none": ["don't like", "not a fan", "No,"], "id": "test-0066"}
+{"category": "relationship", "history": [["My mum is called Mikkel", "Hello to Mikkel!"]], "user": "Do you remember who Mikkel is?", "all": ["mum"], "any": [], "none": [], "id": "test-0067"}
+{"category": "relationship", "history": [["My dad's name is Bumble", "Hello to Bumble!"]], "user": "Who's Bumble again?", "all": ["dad"], "any": [], "none": [], "id": "test-0068"}
+{"category": "relationship", "history": [["Dylan is my nan", "Hello to Dylan!"]], "user": "Who is Dylan?", "all": ["nan"], "any": [], "none": [], "id": "test-0069"}
+{"category": "relationship", "history": [["My wife is called Sarah", "Hello to Sarah!"]], "user": "Do you remember who Sarah is?", "all": ["wife"], "any": [], "none": [], "id": "test-0070"}
+{"category": "relationship", "history": [["My brother's name is Nia", "Hello to Nia!"]], "user": "Who is Nia?", "all": ["brother"], "any": [], "none": [], "id": "test-0071"}
+{"category": "relationship", "history": [["I have a girlfriend called Amelia", "Hello to Amelia!"]], "user": "And Amelia is who?", "all": ["girlfriend"], "any": [], "none": [], "id": "test-0072"}
+{"category": "relationship", "history": [["My sister's name is Vizoon", "Hello to Vizoon!"]], "user": "And Vizoon is who?", "all": ["sister"], "any": [], "none": [], "id": "test-0073"}
+{"category": "relationship", "history": [["My dad is called Leocadia", "Hello to Leocadia!"]], "user": "And Leocadia is who?", "all": ["dad"], "any": [], "none": [], "id": "test-0074"}
+{"category": "relationship", "history": [["My aunt Darius came round today", "Hello to Darius!"]], "user": "Who's Darius again?", "all": ["aunt"], "any": [], "none": [], "id": "test-0075"}
+{"category": "relationship", "history": [["I have a boyfriend called Yasmin", "Hello to Yasmin!"]], "user": "And Yasmin is who?", "all": ["boyfriend"], "any": [], "none": [], "id": "test-0076"}
+{"category": "copy", "history": [], "user": "Can you say \"926739\"?", "all": ["926739"], "any": [], "none": [], "id": "test-0077"}
+{"category": "copy", "history": [], "user": "Type pebble549", "all": ["pebble549"], "any": [], "none": [], "id": "test-0078"}
+{"category": "copy", "history": [], "user": "Can you repeat \"96-28-58\" for me?", "all": ["96-28-58"], "any": [], "none": [], "id": "test-0079"}
+{"category": "copy", "history": [], "user": "Can you repeat \"JZ4777\" for me?", "all": ["JZ4777"], "any": [], "none": [], "id": "test-0080"}
+{"category": "copy", "history": [], "user": "Write ES507", "all": ["ES507"], "any": [], "none": [], "id": "test-0081"}
+{"category": "copy", "history": [], "user": "Echo: 79-86-36", "all": ["79-86-36"], "any": [], "none": [], "id": "test-0082"}
+{"category": "arith-+", "history": [], "user": "What do 14 and 36 make?", "all": ["50"], "any": [], "none": [], "id": "test-0083"}
+{"category": "arith--", "history": [], "user": "What is 5 - 4?", "all": ["1"], "any": [], "none": [], "id": "test-0084"}
+{"category": "arith-+", "history": [], "user": "How much is 60 plus 92?", "all": ["152"], "any": [], "none": [], "id": "test-0085"}
+{"category": "arith-+", "history": [], "user": "How much is 30 plus 43?", "all": ["73"], "any": [], "none": [], "id": "test-0086"}
+{"category": "arith--", "history": [], "user": "If I have 53 apples and eat 8, how many are left?", "all": ["45"], "any": [], "none": [], "id": "test-0087"}
+{"category": "arith--", "history": [], "user": "How much is 13 minus 6?", "all": ["7"], "any": [], "none": [], "id": "test-0088"}
+{"category": "arith-+", "history": [], "user": "64 + 78?", "all": ["142"], "any": [], "none": [], "id": "test-0089"}
+{"category": "arith--", "history": [], "user": "I had 17 pounds and spent 8. How much is left?", "all": ["9"], "any": [], "none": [], "id": "test-0090"}
+{"category": "arith-+", "history": [], "user": "Work out 55 + 57", "all": ["112"], "any": [], "none": [], "id": "test-0091"}
+{"category": "arith--", "history": [], "user": "15 - 8?", "all": ["7"], "any": [], "none": [], "id": "test-0092"}
+{"category": "arith--", "history": [], "user": "Subtract 1 from 31", "all": ["30"], "any": [], "none": [], "id": "test-0093"}
+{"category": "arith-+", "history": [], "user": "If I have 61 sweets and get 78 more, how many do I have?", "all": ["139"], "any": [], "none": [], "id": "test-0094"}
+{"category": "arith--", "history": [], "user": "44 - 15?", "all": ["29"], "any": [], "none": [], "id": "test-0095"}
+{"category": "arith-+", "history": [], "user": "What do 30 and 43 make?", "all": ["73"], "any": [], "none": [], "id": "test-0096"}
+{"category": "arith--", "history": [], "user": "What's 94 take away 92?", "all": ["2"], "any": [], "none": [], "id": "test-0097"}
+{"category": "arith--", "history": [], "user": "Subtract 29 from 45", "all": ["16"], "any": [], "none": [], "id": "test-0098"}
+{"category": "arith-+", "history": [], "user": "what's 25+92", "all": ["117"], "any": [], "none": [], "id": "test-0099"}
+{"category": "arith-+", "history": [], "user": "Quick maths: 51 + 71", "all": ["122"], "any": [], "none": [], "id": "test-0100"}
+{"category": "arith-x", "history": [], "user": "What is 2 x 5?", "all": ["10"], "any": [], "none": [], "id": "test-0101"}
+{"category": "arith-x", "history": [], "user": "What is 2 x 5?", "all": ["10"], "any": [], "none": [], "id": "test-0102"}
+{"category": "comparison", "history": [], "user": "Bumble is taller than Nicola. Who is shorter?", "all": ["Nicola"], "any": [], "none": ["Bumble is shorter"], "id": "test-0103"}
+{"category": "comparison", "history": [], "user": "Femi is taller than Fiom. Who is shorter?", "all": ["Fiom"], "any": [], "none": ["Femi is shorter"], "id": "test-0104"}
+{"category": "comparison", "history": [], "user": "Shona is taller than Biasind. Who is shorter?", "all": ["Biasind"], "any": [], "none": ["Shona is shorter"], "id": "test-0105"}
+{"category": "comparison", "history": [], "user": "Clodagh is taller than Hans. Who is shorter?", "all": ["Hans"], "any": [], "none": ["Clodagh is shorter"], "id": "test-0106"}
+{"category": "comparison", "history": [], "user": "Stevan is taller than Kathrine. Who is shorter?", "all": ["Kathrine"], "any": [], "none": ["Stevan is shorter"], "id": "test-0107"}
+{"category": "comparison", "history": [], "user": "Vihaan is taller than Story. Who is shorter?", "all": ["Story"], "any": [], "none": ["Vihaan is shorter"], "id": "test-0108"}
+{"category": "comparison", "history": [], "user": "Droz is taller than Breepubox. Who is shorter?", "all": ["Breepubox"], "any": [], "none": ["Droz is shorter"], "id": "test-0109"}
+{"category": "comparison", "history": [], "user": "Zephyrine is taller than Quosh. Who is shorter?", "all": ["Quosh"], "any": [], "none": ["Zephyrine is shorter"], "id": "test-0110"}
+{"category": "comparison", "history": [], "user": "Bernard is taller than Nayeli. Who is shorter?", "all": ["Nayeli"], "any": [], "none": ["Bernard is shorter"], "id": "test-0111"}
+{"category": "comparison", "history": [], "user": "Duke is taller than Rory. Who is shorter?", "all": ["Rory"], "any": [], "none": ["Duke is shorter"], "id": "test-0112"}
+{"category": "insufficient-info", "history": [], "user": "Did you like it?", "all": [], "any": ["haven't told", "don't know", "not sure", "can't", "Which", "which", "what do you mean", "Who do you mean", "Do what", "Like what", "after what", "I'm not sure"], "none": [], "id": "test-0113"}
+{"category": "identity-name", "history": [], "user": "Who am I talking to?", "all": ["Boop"], "any": [], "none": [], "id": "test-0114"}
+{"category": "identity-name", "history": [], "user": "Is your name Boop?", "all": ["Boop"], "any": [], "none": [], "id": "test-0115"}
+{"category": "identity-creator", "history": [], "user": "Who built you?", "all": ["Evren"], "any": [], "none": [], "id": "test-0116"}
+{"category": "identity-creator", "history": [], "user": "Where did you come from?", "all": ["Evren"], "any": [], "none": [], "id": "test-0117"}
+{"category": "fact", "history": [], "user": "What day comes after Monday?", "all": [], "any": ["Monday"], "none": [], "id": "test-0118"}
+{"category": "fact", "history": [], "user": "What do you get if you mix red and white?", "all": [], "any": ["Pink"], "none": [], "id": "test-0119"}
+{"category": "fact", "history": [], "user": "How many centimetres in a metre?", "all": [], "any": ["100"], "none": [], "id": "test-0120"}

@@ -31,6 +31,8 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
     weights, tokeniser = resolve_files(model, weights, tokeniser)
     ck = torch.load(weights, map_location="cpu", weights_only=False)
     arch = ck["config"].get("architecture")
+    if arch is None and "ff_hidden" in ck["config"]:  # Boop-1.7 training checkpoints omit the name
+        arch = "rotary-swiglu-pointer"
     if arch == "rotary-pointer":
         from .rotary import RotaryBoop, RotaryConfig
         m = RotaryBoop(RotaryConfig(**ck["config"]))

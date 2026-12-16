@@ -1,0 +1,16 @@
+{
+ "dev": {
+  "probes": 145,
+  "exact_user_line_in_train": [],
+  "short_shared_lines": 1,
+  "near_duplicates": [],
+  "answers_seen_in_train_replies": []
+ },
+ "test": {
+  "probes": 121,
+  "exact_user_line_in_train": [],
+  "short_shared_lines": 1,
+  "near_duplicates": [],
+  "answers_seen_in_train_replies": []
+ }
+}
