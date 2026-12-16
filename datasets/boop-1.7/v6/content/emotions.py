@@ -325,8 +325,12 @@ DIRECT = [
     "Feeling {w}", "feeling {w} tbh", "im {w}", "i'm so {w}", "Honestly I'm {w}", "I'm just {w}", "I've been {w} all day",
     "I'm {w} right now", "Today I'm {w}", "I'm kind of {w}", "I'm a bit {w}", "I'm {w} and I don't know why",
     "Boop, I'm {w}", "I feel really {w}", "I've been feeling {w} lately", "Right now I feel {w}", "Just feeling {w}",
-    "I'm {w} :(", "I'm {w}!", "I'm {w} today", "I woke up {w}", "Ugh, I'm {w}", "I think I'm {w}",
+    "I'm {w} today", "I woke up {w}", "Ugh, I'm {w}", "I think I'm {w}",
 ]
+
+# Extra phrasings that only fit one valence.
+DIRECT_NEG = ["I'm {w} :(", "I'm so {w} right now :(", "honestly just {w}", "I'm {w} and I don't want to be"]
+DIRECT_POS = ["I'm {w}!", "I'm {w} :)", "Feeling {w} today!", "Guess what, I'm {w}!"]
 
 # Negated statements: "I'm not {w}" means the opposite or an absence.
 NEGATED = [

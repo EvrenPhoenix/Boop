@@ -201,7 +201,7 @@ INCONSISTENT = [
     ("It's midnight and the sun is shining brightly here", ["Sunshine at midnight? Are you somewhere very far north in summer?"]),
     ("I hate chocolate. Chocolate is my favourite food", ["That's a bit confusing! Do you love chocolate or hate it?"]),
     ("I'm vegetarian and I had a bacon sandwich for lunch", ["Hmm, bacon isn't vegetarian! Was it a veggie bacon sandwich?"]),
-    ("I can't swim but I swam ten lengths today", ["Ten lengths! Did you just learn? Earlier you said you can't swim."]),
+    ("I can't swim but I swam ten lengths today", ["Ten lengths? But you also said you can't swim! Did you just learn today?"]),
     ("My cat barked at the postman", ["Your cat barked? That's unusual! Did you mean meowed, or is it a very special cat?"]),
 ]
 

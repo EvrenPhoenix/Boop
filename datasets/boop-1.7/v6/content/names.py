@@ -74,7 +74,7 @@ VARIANTS = [
 
 _ONSETS = ["b", "br", "d", "dr", "f", "fl", "g", "gr", "h", "j", "k", "kl", "l", "m", "n", "p", "pr",
            "r", "s", "sh", "st", "t", "th", "tr", "v", "w", "y", "z", "ch", "qu", "x", "bl", "sk", "sn"]
-_VOWELS = ["a", "e", "i", "o", "u", "ai", "ee", "oo", "ia", "ou", "ae", "y", "ei", "io", "au"]
+_VOWELS = ["a", "e", "i", "o", "u", "a", "e", "i", "o", "ai", "ee", "oo", "ia", "y"]
 _CODAS = ["", "", "", "n", "r", "l", "s", "th", "x", "nd", "rk", "ll", "m", "sh", "z", "nn", "ck", "ph"]
 
 
@@ -83,11 +83,11 @@ def invented_names(count, seed):
     rng = random.Random(seed)
     seen, out = set(), []
     while len(out) < count:
-        syl = rng.choice([1, 2, 2, 2, 3, 3, 4])
+        syl = rng.choice([1, 2, 2, 2, 2, 3])
         s = "".join(rng.choice(_ONSETS if i == 0 or rng.random() < 0.8 else [""]) + rng.choice(_VOWELS)
                     for i in range(syl)) + rng.choice(_CODAS)
         name = s[0].upper() + s[1:]
-        if 3 <= len(name) <= 13 and name not in seen:
+        if 3 <= len(name) <= 9 and name not in seen:
             seen.add(name)
             out.append(name)
     return out
