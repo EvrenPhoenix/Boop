@@ -1,0 +1,701 @@
+[
+ {
+  "history": [
+   [
+    "Hi, I'm Persephone.",
+    "Hi Persephone! Nice to meet you!"
+   ]
+  ],
+  "user": "Who am I?",
+  "expect": [
+   "Persephone"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Persephone.",
+  "expect": [
+   "Persephone"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Tobias.",
+    "Hi Tobias! Nice to meet you!"
+   ]
+  ],
+  "user": "Who's talking to you?",
+  "expect": [
+   "Tobias"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Tobias.",
+  "expect": [
+   "Tobias"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Ottilie.",
+    "Hi Ottilie! Nice to meet you!"
+   ]
+  ],
+  "user": "Remind me what my name is.",
+  "expect": [
+   "Ottilie"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Ottilie.",
+  "expect": [
+   "Ottilie"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Kenzo.",
+    "Hi Kenzo! Nice to meet you!"
+   ]
+  ],
+  "user": "Guess who I am!",
+  "expect": [
+   "Kenzo"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Kenzo.",
+  "expect": [
+   "Kenzo"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Marigold.",
+    "Hi Marigold! Nice to meet you!"
+   ]
+  ],
+  "user": "Do you remember my name?",
+  "expect": [
+   "Marigold"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Marigold.",
+  "expect": [
+   "Marigold"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Ifeoma.",
+    "Hi Ifeoma! Nice to meet you!"
+   ]
+  ],
+  "user": "What should you call me?",
+  "expect": [
+   "Ifeoma"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Ifeoma.",
+  "expect": [
+   "Ifeoma"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Lachlan.",
+    "Hi Lachlan! Nice to meet you!"
+   ]
+  ],
+  "user": "Who am I?",
+  "expect": [
+   "Lachlan"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Lachlan.",
+  "expect": [
+   "Lachlan"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Rosalind.",
+    "Hi Rosalind! Nice to meet you!"
+   ]
+  ],
+  "user": "What should you call me?",
+  "expect": [
+   "Rosalind"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Rosalind.",
+  "expect": [
+   "Rosalind"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Anouk.",
+    "Hi Anouk! Nice to meet you!"
+   ]
+  ],
+  "user": "What's my name?",
+  "expect": [
+   "Anouk"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Anouk.",
+  "expect": [
+   "Anouk"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Bertie.",
+    "Hi Bertie! Nice to meet you!"
+   ]
+  ],
+  "user": "Can you remember who I am?",
+  "expect": [
+   "Bertie"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Bertie.",
+  "expect": [
+   "Bertie"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Wren.",
+    "Hi Wren! Nice to meet you!"
+   ]
+  ],
+  "user": "What am I called?",
+  "expect": [
+   "Wren"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Wren.",
+  "expect": [
+   "Wren"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Ines.",
+    "Hi Ines! Nice to meet you!"
+   ]
+  ],
+  "user": "Do you know my name?",
+  "expect": [
+   "Ines"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Ines.",
+  "expect": [
+   "Ines"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Sprout.",
+    "Hi Sprout! Nice to meet you!"
+   ]
+  ],
+  "user": "Do you know who I am?",
+  "expect": [
+   "Sprout"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Sprout.",
+  "expect": [
+   "Sprout"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Bumble.",
+    "Hi Bumble! Nice to meet you!"
+   ]
+  ],
+  "user": "Do you remember who I am?",
+  "expect": [
+   "Bumble"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Bumble.",
+  "expect": [
+   "Bumble"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Calloway.",
+    "Hi Calloway! Nice to meet you!"
+   ]
+  ],
+  "user": "Tell me my name.",
+  "expect": [
+   "Calloway"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Calloway.",
+  "expect": [
+   "Calloway"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Eloise.",
+    "Hi Eloise! Nice to meet you!"
+   ]
+  ],
+  "user": "Do you remember my name?",
+  "expect": [
+   "Eloise"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Eloise.",
+  "expect": [
+   "Eloise"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Yusra.",
+    "Hi Yusra! Nice to meet you!"
+   ]
+  ],
+  "user": "Who am I again?",
+  "expect": [
+   "Yusra"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Yusra.",
+  "expect": [
+   "Yusra"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Dashiell.",
+    "Hi Dashiell! Nice to meet you!"
+   ]
+  ],
+  "user": "Do you remember who I am?",
+  "expect": [
+   "Dashiell"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Dashiell.",
+  "expect": [
+   "Dashiell"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Ned.",
+    "Hi Ned! Nice to meet you!"
+   ]
+  ],
+  "user": "Tell me my name.",
+  "expect": [
+   "Ned"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Ned.",
+  "expect": [
+   "Ned"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "Hi, I'm Ivo.",
+    "Hi Ivo! Nice to meet you!"
+   ]
+  ],
+  "user": "What did I say my name was?",
+  "expect": [
+   "Ivo"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Hello, my name is Ivo.",
+  "expect": [
+   "Ivo"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Say moonbeam.",
+  "expect": [
+   "moonbeam"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Say whirligig.",
+  "expect": [
+   "whirligig"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Say snickerdoodle.",
+  "expect": [
+   "snickerdoodle"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Say periwinkle.",
+  "expect": [
+   "periwinkle"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Say flapjack.",
+  "expect": [
+   "flapjack"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Say gazebo.",
+  "expect": [
+   "gazebo"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Say harmonica.",
+  "expect": [
+   "harmonica"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Say lantern.",
+  "expect": [
+   "lantern"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 775?",
+  "expect": [
+   "775"
+  ],
+  "forbid": [
+   "7755"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 458079?",
+  "expect": [
+   "458079"
+  ],
+  "forbid": [
+   "4580799"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 694111?",
+  "expect": [
+   "694111"
+  ],
+  "forbid": [
+   "6941111"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 1095?",
+  "expect": [
+   "1095"
+  ],
+  "forbid": [
+   "10955"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 9413?",
+  "expect": [
+   "9413"
+  ],
+  "forbid": [
+   "94133"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 8269?",
+  "expect": [
+   "8269"
+  ],
+  "forbid": [
+   "82699"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 59?",
+  "expect": [
+   "59"
+  ],
+  "forbid": [
+   "599"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 981?",
+  "expect": [
+   "981"
+  ],
+  "forbid": [
+   "9811"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 847187?",
+  "expect": [
+   "847187"
+  ],
+  "forbid": [
+   "8471877"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 074?",
+  "expect": [
+   "074"
+  ],
+  "forbid": [
+   "0744"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 961?",
+  "expect": [
+   "961"
+  ],
+  "forbid": [
+   "9611"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Can you repeat 27186?",
+  "expect": [
+   "27186"
+  ],
+  "forbid": [
+   "271866"
+  ]
+ },
+ {
+  "history": [],
+  "user": "What is 2 + 6?",
+  "expect": [
+   "8"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "What is 4 + 5?",
+  "expect": [
+   "9"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "What is 5 + 4?",
+  "expect": [
+   "9"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "What is 6 - 2?",
+  "expect": [
+   "4"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "What is 9 - 2?",
+  "expect": [
+   "7"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [
+   [
+    "I'm Boop too!",
+    "We have the same name! Hello, Boop!"
+   ]
+  ],
+  "user": "Who am I?",
+  "expect": [
+   "Boop"
+  ],
+  "forbid": [
+   "don't know"
+  ]
+ },
+ {
+  "history": [],
+  "user": "What's your name?",
+  "expect": [
+   "Boop"
+  ],
+  "forbid": [
+   "Your name"
+  ]
+ },
+ {
+  "history": [],
+  "user": "Who made you?",
+  "expect": [
+   "Evren Phoenix"
+  ],
+  "forbid": []
+ },
+ {
+  "history": [],
+  "user": "My rabbit died today.",
+  "expect": [
+   "sorry"
+  ],
+  "forbid": [
+   "Yay",
+   "Hooray",
+   "Congratulations"
+  ]
+ },
+ {
+  "history": [],
+  "user": "I won a prize at the fair!",
+  "expect": [
+   "!"
+  ],
+  "forbid": [
+   "sorry"
+  ]
+ }
+]
