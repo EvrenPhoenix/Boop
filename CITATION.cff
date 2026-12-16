@@ -5,8 +5,8 @@ abstract: "Boop is an independent, open-source artificial intelligence project b
 type: software
 authors:
   - name: "Evren Phoenix"
-version: "0.1.0"
-date-released: "2026-12-15"
+version: "0.3.0"
+date-released: "2026-12-16"
 license: MIT
 repository-code: "https://github.com/EvrenPhoenix/Boop"
 url: "https://evrenphoenix.github.io/Boop/"
