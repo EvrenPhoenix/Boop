@@ -4,6 +4,35 @@ All notable changes to this repository are recorded here. Model releases have th
 (`boop-1-v1.0.0`) and notes in [`docs/releases/`](docs/releases); see [Releasing](docs/releasing.md).
 Dates are in UK format.
 
+## [0.3.0] – 16 December 2026: Boop-1.6
+
+### Added
+- [Boop-1.6](models/boop-1.6/model-card.md) (model release `boop-1-v1.6.0`): Boop-1.5's released weights trained further,
+  with the same architecture, tokeniser and 5,034,369 parameters. It passed 70.5% of sampled replies on 154 held-out probes,
+  against 37.7% for Boop-1.1 and 32.9% for Boop-1.5. Weights, browser export, model card, checksums and a resumable checkpoint;
+  large files are on the `assets/boop-1.6` branch, with the training state at the end of each phase.
+- [Dataset v5](datasets/boop-1.6/README.md): 104,000 synthetic conversations about who is who, corrections, remembered details,
+  negation, emotion, reasoning, missing information, copying and sums, plus 9,000 kept from v4. The builder rejects every held-out
+  probe name, word, number, sum and conversation. A test rebuilds it byte for byte.
+- [Phased continued training](training/boop-1.6/README.md) with per-phase sampling weights, development checks on reserved values,
+  a checkpoint selection rule that never reads the probes, logs and a loss graph.
+- [A four-model evaluation](evaluations/boop-1.6/README.md): 154 probes, five seeded samples and a greedy reply per model,
+  strict automatic scoring, bootstrap intervals, style diagnostics, and every reply published, including the failures.
+- Tests for Boop-1.6's files, lineage, export, parity and checkpoint restore.
+
+### Changed
+- Boop-1.6 is the default model in the web app and the command-line tools, because it is clearly better overall.
+  Its weaknesses (arithmetic, mistaking "I'm furious" for a name, anger, names that are ordinary words, less playfulness)
+  are listed in the registry, the model card and the app's model information. Boop-1, Boop-1.1 and Boop-1.5 are unchanged.
+- The browser engine reads prompts 32 tokens at a time instead of one at a time. A full 512-token window takes about
+  4 seconds instead of 7.5. The results are bit-identical, and tests check this for every model.
+- Boop-1.6's default conversation memory is six earlier exchanges. The other models keep three.
+- The Python package and web app versions are now 0.3.0.
+- PR #2's documentation refresh after Boop-1.1 is included.
+
+### Unchanged
+- The weights, files, assets branches and releases of Boop-1, Boop-1.1 and Boop-1.5.
+
 ## Boop-1.5 – 16 December 2026
 
 - Added [Boop-1.5](models/boop-1.5/model-card.md), 5,034,369 parameters trained from scratch with rotary attention, a learned copy head and a 512-token context.

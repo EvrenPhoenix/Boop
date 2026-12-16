@@ -9,5 +9,5 @@
 | [The web app](web-app.md) | Developing, testing and deploying the site |
 | [Releasing](releasing.md) | Version numbers, release contents and the release workflow |
 
-Per-model documentation lives with each model: [Boop-1.5](../models/boop-1.5/README.md), [Boop-1.1](../models/boop-1.1/README.md) and [Boop-1](../models/boop-1/README.md).
+Per-model documentation lives with each model: [Boop-1.6](../models/boop-1.6/README.md), [Boop-1.5](../models/boop-1.5/README.md), [Boop-1.1](../models/boop-1.1/README.md) and [Boop-1](../models/boop-1/README.md).
 Release notes are in [`releases/`](releases).

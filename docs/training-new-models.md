@@ -5,6 +5,8 @@ training recipe, evaluation and release. Released generations are never modified
 into a new model version or a new generation. Boop-1.1 is the worked example of a new version: Boop-1
 trained further from its released checkpoint, in its own folders (`models/boop-1.1`,
 `datasets/boop-1.1`, `training/boop-1.1`, `evaluations/boop-1.1`), and released as `boop-1-v1.1.0`.
+Boop-1.6 is a second example: Boop-1.5 trained further in phases, chosen by development checks that
+never touch the final probes, and compared with every earlier model on the same probes and seeds.
 
 ## Layout
 

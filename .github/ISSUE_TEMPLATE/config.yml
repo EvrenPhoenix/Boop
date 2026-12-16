@@ -3,7 +3,10 @@ contact_links:
   - name: Security issue
     url: https://github.com/EvrenPhoenix/Boop/security/advisories/new
     about: Please report security problems privately.
-  - name: Boop-1.1 model card (known limitations of the default model)
+  - name: Boop-1.6 model card (known limitations of the default model)
+    url: https://github.com/EvrenPhoenix/Boop/blob/main/models/boop-1.6/model-card.md
+    about: Check whether an odd answer is a known limitation before reporting it.
+  - name: Boop-1.1 model card (known limitations)
     url: https://github.com/EvrenPhoenix/Boop/blob/main/models/boop-1.1/model-card.md
     about: Check whether an odd answer is a known limitation before reporting it.
   - name: Boop-1 model card (known limitations)
