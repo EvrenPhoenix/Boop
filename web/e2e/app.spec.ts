@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test';
 const fixtureDir = resolve(dirname(fileURLToPath(import.meta.url)), '../tests/fixtures');
 const fixtureFor = (id: string) => JSON.parse(readFileSync(resolve(fixtureDir, `${id}-parity.json`), 'utf8'));
 const registry = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../models/registry.json'), 'utf8'));
-const defaultModel: { id: string; name: string } = registry.models.find((m: { default?: boolean }) => m.default);
+const defaultModel: { id: string; name: string; parameters: number } = registry.models.find((m: { default?: boolean }) => m.default);
 
 /** Collect console errors and failed requests so every test can assert there were none. */
 function watch(page: Page) {
@@ -114,7 +114,7 @@ test('settings, model information and theme', async ({ page }) => {
 
   await page.locator('#info-btn').click();
   const info = page.locator('#info-dialog');
-  await expect(info).toContainText('1,036,672');
+  await expect(info).toContainText(defaultModel.parameters.toLocaleString('en-GB'));
   await expect(info).toContainText('Evren Phoenix');
   await expect(info).toContainText('runs entirely on your device');
   await page.locator('#info-close').click();
@@ -126,9 +126,10 @@ test('settings, model information and theme', async ({ page }) => {
 });
 
 test('greedy generation in the browser matches the PyTorch reference', async ({ page }) => {
+  const problems = watch(page);
   await ready(page);
   // temperature 0 is deterministic: the browser must produce exactly the reference text
-  await page.evaluate(() => localStorage.setItem('boop.settings.v1', JSON.stringify({ temperature: 0, topK: 15, maxNewChars: 200, memoryTurns: 3 })));
+  await page.evaluate(() => localStorage.setItem('boop.settings.v1', JSON.stringify({ temperature: 0, topK: 15, maxNewChars: 200, memoryTurns: 0 })));
   await page.reload();
   await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
   await page.locator('#input').fill('who made you?');
@@ -148,5 +149,11 @@ test('greedy generation in the browser matches the PyTorch reference', async ({ 
     await expect(r.locator('.msg__text')).toHaveText(expected(m.id));
     await page.reload();
     await expect(page.locator('#model-select')).toHaveValue(m.id);
+    await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
+    await expect(page.locator('.msg--boop').last().locator('.msg__text')).toHaveText(expected(m.id));
+    await page.locator('#info-btn').click();
+    await expect(page.locator('#info-dialog')).toContainText(m.parameters.toLocaleString('en-GB'));
+    await page.locator('#info-close').click();
   }
+  expect(problems).toEqual([]);
 });

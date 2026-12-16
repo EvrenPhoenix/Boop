@@ -52,9 +52,10 @@ for (const file of fixtureFiles) {
       expect(manifest.source.sha256).toBe(fixtures.weights_sha256);
     });
 
-    it('hold exactly 1,036,672 parameters', () => {
-      expect(model.parameterCount).toBe(1036672);
-      expect(manifest.model.parameters).toBe(1036672);
+    it('hold the expected number of parameters', () => {
+      const expected = fixtures.model === 'boop-1.5' ? 5034369 : 1036672;
+      expect(model.parameterCount).toBe(expected);
+      expect(manifest.model.parameters).toBe(expected);
     });
 
     it('mulberry32 matches the Python implementation bit for bit', () => {

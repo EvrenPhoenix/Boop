@@ -5,7 +5,8 @@
  * pre-LayerNorm blocks (eps 1e-5) with causal multi-head self-attention and a
  * GELU (exact, erf-based) MLP, a final LayerNorm, and an output layer tied to
  * the token embedding. Each call to step() processes one character, so the
- * cost per generated character is roughly one multiply-add per parameter.
+ * cost per generated token is roughly one multiply-add per parameter.
+ * Version 2 instead uses rotary queries/keys and a gated causal copy head.
  */
 
 import type { BoopConfig, BrowserManifest } from './types';
@@ -64,7 +65,12 @@ export class BoopModel {
   readonly config: BoopConfig;
   readonly parameterCount: number;
   private readonly tokEmb: Float32Array;
-  private readonly posEmb: Float32Array;
+  private readonly posEmb?: Float32Array;
+  private readonly rotary?: { cos: Float32Array; sin: Float32Array };
+  private readonly pointer?: {
+    weight: Float32Array; bias: Float32Array; projection: Float32Array;
+    keys: Float32Array; ids: Uint32Array;
+  };
   private readonly lnfW: Float32Array;
   private readonly lnfB: Float32Array;
   private readonly layers: Layer[];
@@ -104,7 +110,25 @@ export class BoopModel {
     const C = cfg.n_embd;
     const T = cfg.block_size;
     this.tokEmb = get('tok_emb.weight');
-    this.posEmb = get('pos_emb.weight');
+    if (cfg.architecture === 'rotary-pointer') {
+      const width = C / cfg.n_head;
+      const cos = new Float32Array(T * width / 2);
+      const sin = new Float32Array(cos.length);
+      for (let t = 0; t < T; t++) {
+        for (let i = 0; i < width / 2; i++) {
+          const angle = Math.fround(t * Math.fround(10000 ** (-2 * i / width)));
+          cos[t * width / 2 + i] = Math.cos(angle);
+          sin[t * width / 2 + i] = Math.sin(angle);
+        }
+      }
+      this.rotary = { cos, sin };
+      this.pointer = {
+        weight: get('pointer.weight'), bias: get('pointer.bias'),
+        projection: new Float32Array(129), keys: new Float32Array(64 * T), ids: new Uint32Array(T),
+      };
+    } else {
+      this.posEmb = get('pos_emb.weight');
+    }
     this.lnfW = get('ln_f.weight');
     this.lnfB = get('ln_f.bias');
     this.layers = [];
@@ -159,13 +183,26 @@ export class BoopModel {
     const { x, h, qkv, att, tmp, ff, scores } = this;
     const te = id * C;
     const pe = pos * C;
-    for (let i = 0; i < C; i++) x[i] = this.tokEmb[te + i] + this.posEmb[pe + i];
+    for (let i = 0; i < C; i++) x[i] = this.tokEmb[te + i] + (this.posEmb ? this.posEmb[pe + i] : 0);
     const scale = 1 / Math.sqrt(hs);
 
     for (const L of this.layers) {
       // attention
       layerNorm(x, L.ln1w, L.ln1b, h);
       matVec(L.qkvW, L.qkvB, h, qkv, C, 3 * C);
+      if (this.rotary) {
+        const { cos, sin } = this.rotary;
+        const half = hs / 2;
+        // Split each query and key head into its real and imaginary halves.
+        for (let off = 0; off < 2 * C; off += hs) {
+          for (let i = 0; i < half; i++) {
+            const a = qkv[off + i], b = qkv[off + half + i];
+            const c = cos[pos * half + i], s = sin[pos * half + i];
+            qkv[off + i] = a * c - b * s;
+            qkv[off + half + i] = b * c + a * s;
+          }
+        }
+      }
       L.k.set(qkv.subarray(C, 2 * C), pe);
       L.v.set(qkv.subarray(2 * C, 3 * C), pe);
       for (let hd = 0; hd < H; hd++) {
@@ -202,6 +239,26 @@ export class BoopModel {
     }
     layerNorm(x, this.lnfW, this.lnfB, h);
     matVec(this.tokEmb, null, h, this.logits, C, cfg.vocab_size);
+    if (this.pointer) {
+      const { weight, bias, projection, keys, ids } = this.pointer;
+      matVec(weight, bias, h, projection, C, 129);
+      ids[pos] = id;
+      keys.set(projection.subarray(64, 128), pos * 64);
+      let max = -Infinity;
+      for (let t = 0; t <= pos; t++) {
+        let sum = 0;
+        for (let i = 0; i < 64; i++) sum += projection[i] * keys[t * 64 + i];
+        scores[t] = sum / 8;
+        max = Math.max(max, scores[t]);
+      }
+      let denom = 0;
+      for (let t = 0; t <= pos; t++) {
+        scores[t] = Math.exp(scores[t] - max);
+        denom += scores[t];
+      }
+      const strength = 16 / (1 + Math.exp(-projection[128]));
+      for (let t = 0; t <= pos; t++) this.logits[ids[t]] += strength * scores[t] / denom;
+    }
     this.len = pos + 1;
     return this.logits;
   }

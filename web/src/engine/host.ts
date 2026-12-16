@@ -50,6 +50,7 @@ async function openCache(): Promise<Cache | null> {
 }
 
 export function createHost(post: (e: HostEvent) => void) {
+  let loadVersion = 0;
   let loaded: Loaded | null = null;
   let loading: Promise<void> | null = null;
   const stopRequested = new Set<string>();
@@ -62,7 +63,8 @@ export function createHost(post: (e: HostEvent) => void) {
       const hit = await cache.match(key);
       if (hit) {
         const buf = await hit.arrayBuffer();
-        if (buf.byteLength === expectedBytes) return { buf, fromCache: true };
+        if (buf.byteLength === expectedBytes && await sha256Hex(buf) === sha) return { buf, fromCache: true };
+        await cache.delete(key);
       }
     }
     const res = await fetch(url);
@@ -107,17 +109,20 @@ export function createHost(post: (e: HostEvent) => void) {
     return { buf, fromCache: false };
   }
 
-  async function load(modelId: string, manifestUrl: string) {
+  async function load(modelId: string, manifestUrl: string, version: number) {
     const t0 = performance.now();
     post({ type: 'progress', modelId, loaded: 0, total: 1, phase: 'manifest' });
     const res = await fetch(manifestUrl, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`Could not load the model description (HTTP ${res.status}).`);
     const manifest = (await res.json()) as BrowserManifest;
-    if (manifest.format !== 'boop-browser-weights' || manifest.formatVersion !== 1) {
+    const valid = (manifest.formatVersion === 1 && manifest.tokenizer.type === 'char' && !manifest.config.architecture)
+      || (manifest.formatVersion === 2 && manifest.tokenizer.type === 'word-char' && manifest.config.architecture === 'rotary-pointer');
+    if (manifest.format !== 'boop-browser-weights' || !valid || manifest.model.id !== modelId) {
       throw new Error('This model uses a format this version of the app does not understand. Try reloading the page.');
     }
     const weightsUrl = new URL(manifest.weights.file, new URL(manifestUrl, self.location.href)).href;
     const { buf, fromCache } = await fetchWeights(weightsUrl, manifest.weights.bytes, manifest.weights.sha256, modelId);
+    if (version !== loadVersion) return;
     post({ type: 'progress', modelId, loaded: 1, total: 1, phase: 'building' });
     const model = new BoopModel(manifest, buf);
     const tok = new CharTokenizer(manifest.tokenizer.chars);
@@ -138,7 +143,14 @@ export function createHost(post: (e: HostEvent) => void) {
     try {
       const t0 = performance.now();
       const session = new GenerationSession(loaded.model, loaded.tok, prompt, params);
-      session.start();
+      let lastYield = t0;
+      for (const _ of session.prefill()) {
+        if (performance.now() - lastYield > 20) {
+          await yieldNow();
+          if (stopRequested.has(id)) break;
+          lastYield = performance.now();
+        }
+      }
       const prefillMs = performance.now() - t0;
       let sliceStart = performance.now();
       let pending = '';
@@ -159,7 +171,7 @@ export function createHost(post: (e: HostEvent) => void) {
         }
       }
       if (pending) post({ type: 'token', id, text: pending });
-      post({ type: 'done', id, reason: session.reason ?? 'stopped', chars: session.output.length,
+      post({ type: 'done', id, reason: session.reason ?? 'stopped', chars: session.chars,
         ms: performance.now() - t0, prefillMs });
     } catch (err) {
       post({ type: 'error', id, message: `Generation failed: ${(err as Error).message}`, recoverable: true });
@@ -178,10 +190,13 @@ export function createHost(post: (e: HostEvent) => void) {
             return;
           }
           loaded = null;
-          loading = load(msg.modelId, msg.manifestUrl)
-            .catch((err: Error) => post({ type: 'error', modelId: msg.modelId, message: err.message, recoverable: true }))
+          const version = ++loadVersion;
+          loading = load(msg.modelId, msg.manifestUrl, version)
+            .catch((err: Error) => {
+              if (version === loadVersion) post({ type: 'error', modelId: msg.modelId, message: err.message, recoverable: true });
+            })
             .finally(() => {
-              loading = null;
+              if (version === loadVersion) loading = null;
             });
           break;
         case 'generate':
