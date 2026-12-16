@@ -2,7 +2,7 @@
 
 Evren Phoenix's Boop project, MIT licence. Claude (Anthropic) wrote every generator, template, fact, joke, story part and probe in this folder under Evren's direction, writing them directly as part of the work. No external inference service, pretrained model, crawled web text or real chat history was used. The only reused text is public-domain books and Boop's own earlier MIT-licensed synthetic data (for the tokeniser only).
 
-Boop-1.7 learns from two sources:
+Boop-1.7 learns from two sources, plus two weighted sets drawn from the same dialogue generator (see [focus and names sets](#focus-and-names-sets)):
 
 | Source | What it is | Licence | Size (characters) | Tokens (Boop-1.7 tokeniser) |
 |---|---|---|---:|---:|
@@ -109,6 +109,38 @@ Every author and translator died before 1956, so the texts are in the public dom
 
 Some candidates were left out on purpose: The Story of Doctor Dolittle, The Water-Babies, Kim and The Thirty-Nine Steps (racist or antisemitic passages), Kidnapped and Wuthering Heights (mostly dialect) and Poe and Conrad (too dark or adult in tone).
 
+## Focus and names sets
+
+Two further sets come from the same generator ([build_dataset.py](v6/build_dataset.py)), with different episode weights. Both were added during training after decisions based on the development probes; see the [training recipe](../../training/boop-1.7/README.md#schedule).
+
+| Set | Builder | Used in | Conversations (train / val) | Characters (train) | Tokens (train) | SHA-256 of train.txt |
+|---|---|---|---:|---:|---:|---|
+| Focus | [build_focus.py](v6/build_focus.py) | Phases C and D | 99,999 / 2,000 | 29,562,736 | 11,590,219 | e0f577a69048fc459b7a0b3f17b8fa7b1bbeb6676d838d5036ed0c28e24493f6 |
+| Names | [build_names.py](v6/build_names.py) | Phase D | 149,998 / 2,000 | 45,544,773 | 17,292,323 | 8c8600ebf3fefbef1fd836eea62fd6eaeb1657d9ba7bad566a655aca56045316 |
+
+- **Focus** shifts weight towards the skills that had stopped improving during phase B:
+  - repeating names exactly (introductions, recall, corrections, spelling);
+  - copying codes and strings;
+  - sums.
+
+  It uses training-split items only, with its own seed.
+- **Names** weights conversations towards anything that needs a name repeated exactly: introductions, recall after other turns, corrections, spelling and pets.
+  - Three quarters of user names, and half of pet names, are made up afresh. Each fresh name is used once (231,582 in the training file).
+  - Fresh names are invented syllable names, splices of two training names, or training names with a letter changed, doubled or dropped ("Biiill", "Lakshki", "Chssida"). Some are deliberately odd.
+  - The rest come from the training pools.
+  - Dataset v6's fixed pool of about 1,700 training names let the model learn names as whole units. A name used once can only be repeated by copying it.
+
+Both sets drop any conversation containing a code or string that a development or test probe expects: 1 conversation from focus and 2 from names. Both also exclude every development and test item:
+- **Focus:** by using training-split pools only.
+- **Names:** fresh names are also checked, ignoring case, against every development and test name pool (real and invented names, pet names) and every word a development or test probe expects (596 words). The validation file's fresh names are kept out of training too.
+
+[check_split.py](v6/check_split.py), run on training + focus + names together, still finds no leaks ([split_check_with_focus_and_names.json](v6/split_check_with_focus_and_names.json)): every check in the table above is unchanged. Statistics: [names_stats.json](v6/names_stats.json).
+
+```
+python datasets/boop-1.7/v6/build_focus.py --out FOCUS --probes-dir datasets/boop-1.7/v6
+python datasets/boop-1.7/v6/build_names.py --out NAMES --probes-dir datasets/boop-1.7/v6
+```
+
 ## Tokeniser data
 
 The byte-level BPE tokeniser ([models/boop-1.7/tokenizer.json](../../models/boop-1.7/tokenizer.json)) was trained on the book corpus plus Boop-1.6's v5 training dialogue (MIT, SHA-256 checked against Boop-1.6's published checksums). It never saw v6, so it carries no information about v6's dev or test items. See [models/boop-1.7/architecture.md](../../models/boop-1.7/architecture.md).
@@ -119,6 +151,6 @@ The byte-level BPE tokeniser ([models/boop-1.7/tokenizer.json](../../models/boop
 - **Greetings dominate the most frequent lines.** Seven greeting replies appear about 20,000 times each (about 140,000 of 1.8 million exchanges, 7.7%), because many conversations start with a greeting.
 - **Arithmetic is small.** Operands are small whole numbers, and a 10-million-parameter model learns arithmetic patterns, not a reliable method.
 - **Old books carry their era's attitudes.** The worst cases were excluded, but the books still reflect 19th and early 20th-century views on class, gender, race and empire, and some American spelling. The dialogue, which Boop learns to imitate, is in British English.
-- **Names.** Pools mix British, Irish and world names, but far from all naming traditions are covered, and names in non-Latin scripts are not included.
+- **Names.** Pools mix British, Irish and world names, but far from all naming traditions are covered, and names in non-Latin scripts are not included. The names set's invented names use Latin letters only.
 - **A few repeated exchanges.** Episodes are drawn independently, so occasionally the same exchange appears twice in a row (132 times in 1.8 million exchanges, 0.007%).
 - **One persona.** All of Boop's replies follow one personality; the data is not suitable for training a general assistant.
