@@ -1,6 +1,7 @@
 name: Release a model
 
-# Publishes a model generation's GitHub release, e.g. boop-1-v1.0.0.
+# Publishes a model's GitHub release under the tag in its config.json, e.g. boop-1-v1.0.0
+# for models/boop-1 and boop-1-v1.1.0 for models/boop-1.1.
 # Large files (weights, checkpoints, archives) are kept on the assets/<model> branch;
 # this workflow verifies every file against its checksum before uploading it.
 on:
@@ -36,11 +37,14 @@ jobs:
 
       - name: Check inputs
         run: |
-          [[ "$MODEL" =~ ^[a-z0-9-]+$ ]] || { echo "invalid model id"; exit 1; }
+          [[ "$MODEL" =~ ^[a-z0-9][a-z0-9.-]*$ ]] || { echo "invalid model id"; exit 1; }
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version must be MAJOR.MINOR.PATCH"; exit 1; }
+          test -f "models/$MODEL/config.json" || { echo "no models/$MODEL/config.json"; exit 1; }
           configured=$(python3 -c "import json,sys; print(json.load(open(f'models/{sys.argv[1]}/config.json'))['version'])" "$MODEL")
           [ "$configured" = "$VERSION" ] || { echo "config.json says version $configured"; exit 1; }
-          TAG="$MODEL-v$VERSION"
+          # The tag names the generation, not the folder: boop-1.1 is released as boop-1-v1.1.0.
+          TAG=$(python3 -c "import json,sys; print(json.load(open(f'models/{sys.argv[1]}/config.json'))['release_tag'])" "$MODEL")
+          [[ "$TAG" =~ ^boop-[0-9]+-v${VERSION//./\\.}$ ]] || { echo "release_tag $TAG does not match version $VERSION"; exit 1; }
           test -f "docs/releases/$TAG.md" || { echo "write docs/releases/$TAG.md first"; exit 1; }
           if gh release view "$TAG" >/dev/null 2>&1; then echo "release $TAG already exists"; exit 1; fi
           echo "TAG=$TAG" >> "$GITHUB_ENV"
@@ -51,6 +55,9 @@ jobs:
           git fetch --depth 1 origin "assets/$MODEL"
           git archive FETCH_HEAD | tar -x -C release
           rm -f release/README.md
+          # Only top-level files are released; folders such as progress/ (per-phase training
+          # checkpoints) stay on the assets branch.
+          find release -mindepth 1 -type d -prune -exec rm -rf {} +
           (cd release && sha256sum --check --strict SHA256SUMS.txt)
           cp "models/$MODEL/browser/$MODEL.weights.bin" "models/$MODEL/browser/$MODEL.manifest.json" release/
           cp "models/$MODEL/tokenizer.json" "release/$MODEL-tokenizer.json"

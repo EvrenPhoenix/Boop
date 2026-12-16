@@ -134,6 +134,7 @@ def training_user_lines():
 
 
 def main():
+    global OUT_DIR
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--weights", default=os.path.join(ROOT, "models", "boop-1", "boop-1.pt"))
@@ -141,7 +142,6 @@ def main():
     ap.add_argument("--allow-overwrite-published", action="store_true",
                     help="permit writing into evaluations/ (the published reports)")
     args = ap.parse_args()
-    global OUT_DIR
     OUT_DIR = str(guard_not_in_models(args.out))
     published = os.path.join(ROOT, "evaluations")
     if os.path.abspath(OUT_DIR).startswith(published) and not args.allow_overwrite_published:

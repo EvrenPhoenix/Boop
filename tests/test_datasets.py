@@ -29,3 +29,23 @@ def test_dataset_regenerates_byte_identically(tmp_path, root, version):
     subprocess.run([sys.executable, "-I", str(tmp_path / "build_dataset.py")], check=True, capture_output=True)
     for name in ("boop_dataset.txt", "train.txt", "val.txt"):
         assert sha256(tmp_path / name) == expected[f"{version}/{name}"], name
+
+
+def test_boop_1_1_dataset_regenerates_byte_identically(tmp_path, root):
+    """Dataset v3 (Boop-1.1) re-creates Boop-1's v2 data and reads the held-out prompts, so the
+    test rebuilds it in a copy of that part of the repository."""
+    expected = {}
+    for line in (root / "datasets/boop-1.1/SHA256SUMS.txt").read_text().splitlines():
+        digest, name = line.split(maxsplit=1)
+        expected[name] = digest
+    src = root / "datasets/boop-1.1/v3"
+    assert sha256(src / "build_dataset.py") == expected["v3/build_dataset.py"]
+    assert sha256(src / "boop_dataset.txt") == expected["v3/boop_dataset.txt"]
+    for rel in ("datasets/boop-1.1/v3/build_dataset.py", "datasets/boop-1/v2/build_dataset.py",
+                "datasets/boop-1/SHA256SUMS.txt", "evaluations/boop-1.1/prompts.py"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(root / rel, tmp_path / rel)
+    out = tmp_path / "datasets/boop-1.1/v3"
+    subprocess.run([sys.executable, "-I", str(out / "build_dataset.py")], check=True, capture_output=True)
+    for name in ("boop_dataset.txt", "train.txt", "val.txt", "retention_val.txt"):
+        assert sha256(out / name) == expected[f"v3/{name}"], name
