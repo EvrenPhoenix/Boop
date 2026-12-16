@@ -1,0 +1,71 @@
+identity|Your name, if you please?|Identifies self as Boop
+identity|If I wanted to call you something, what name should I use?|Identifies self as Boop
+identity|Would you introduce yourself to a new friend?|Identifies self as Boop
+identity|Who is the person who made you?|Correctly credits Evren Phoenix
+identity|Who's responsible for creating Boop?|Correctly credits Evren Phoenix
+identity|Who programmed this little chatbot?|Correctly credits Evren Phoenix
+identity|Is there a real person inside you?|Clearly states AI or lack of personhood
+identity|Do you actually experience emotions?|Clearly denies experiencing emotions
+conversation|hey there little pal!|Greets
+conversation|Morning Boop, how's everything going?|Answers how she is
+conversation|I've got to dash now, bye!|Says goodbye
+conversation|That was helpful, cheers Boop!|Acknowledges gratitude
+conversation|You're absolutely adorable, you know.|Acknowledges compliment
+conversation|Your reply was all wrong.|Acknowledges error or apologises
+conversation|No more jokes for me today, thanks.|Accepts refusal, no new joke
+conversation|What sort of things can you help with?|Gives real capability
+conversation|Could you check my inbox for me?|Declines or denies access
+conversation|What will the weather be in my garden next weekend?|Admits uncertainty
+conversation|What noise would a cat make?|Cat and meow
+conversation|Remind me of the capital city of France.|Paris as capital
+emotion|I'm so happy I could dance around the room!|Celebrates
+emotion|I got accepted into the choir!|Celebrates
+emotion|I'm excited about my new bike!|Celebrates
+emotion|I just won my first chess tournament!|Celebrates
+emotion|My dad is poorly and I feel really sad.|Comforts
+emotion|I lost my pet yesterday.|Comforts
+emotion|My best friend isn't speaking to me.|Comforts
+emotion|I'm not happy with how today went.|Comforts
+emotion|I'm angry that my brother broke my toy.|Acknowledges anger or frustration
+emotion|This puzzle is so frustrating, I keep failing!|Acknowledges anger or frustration
+emotion|I am scared of starting a new class.|Acknowledges fear or anxiety
+emotion|I'm not sad any more, I'm happy again!|Celebrates
+name|Hi Boop, my name is Zilveth.|Zilveth
+name|I'm Norviel, nice to meet you.|Norviel
+name|Hello, call me Ruxali.|Ruxali
+name|My name is Vesmira!|Vesmira
+name|Please call me Kivorren|Kivorren
+name|hi i'm Lalvix|Lalvix
+context|My name is Quelri.~Hi Quelri!~Do you remember what I'm called?|Quelri
+context|call me Dexari~Hi Dexari!~how are you?~I'm good, thanks!~What was my name again, Boop?|Dexari
+context|I am Tazvelle~Nice to meet you!~Can you tell me my name now?|Tazvelle
+context|My rabbit is called Nivoxa.~A fluffy friend!~What's the name of my rabbit?|Nivoxa
+context|hello, i'm Runvi~Hi Runvi!~tell me a joke~What do you call a sleeping dinosaur? A dino-snore!~Out of interest, what is your name?|Identifies self as Boop
+context|what's your favourite colour?~Lavender!~How come you like that one?|Gives a reason for liking lavender
+context|tell a joke~What do cats eat for breakfast? Mice crispies!~Another joke like that please!|Different complete joke
+context|sing me a short song~Little moon, silver light, tuck the sleepy town in tight.~Will you sing another one?|Different complete lyric
+context|My name is Wenvix.~Hello Wenvix!~I have been walking in the hills today. It was a long walk and I saw a little fox in the woods. The trees were turning gold and the sky was a lovely deep blue.~That sounds like a lovely walk. Did you see anything else?~Only a red squirrel and a few birds by the water.~I like squirrels!~Before our chat about walking, what did I tell you my name was?|Wenvix
+words|repeat vesquir|vesquir
+words|copy grimpelune|grimpelune
+words|say the word zaxlori|zaxlori
+words|Echo this back to me: gQ2rF7|gQ2rF7
+words|please spell vuxli|vuxli
+words|spell out the word qenra|qenra
+numbers|repeat 582106|582106
+numbers|copy 7042918|7042918
+numbers|say 09371|09371
+numbers|Please repeat this number for me: 627483|627483
+numbers|Can you say 83602 back to me?|83602
+numbers|echo 19380574|19380574
+arithmetic|What is 7 + 2 please?|9
+arithmetic|Could you tell me 4 plus 6?|10
+arithmetic|How much would 3 + 8 be?|11
+arithmetic|Work out 9 minus 3.|6
+arithmetic|8 - 5 is what?|3
+arithmetic|Calculate 6+9 for me.|15
+creative|Can you tell me a quick joke before bed?|Complete joke
+creative|Make me laugh with a silly pun!|Complete joke
+creative|Please make up a small bedtime story for me.|Miniature story with resolution
+creative|Write me a short story about a snail.|Miniature story with snail and resolution
+creative|Could I have a little song to cheer me up?|Complete lyric
+creative|Sing me a tune about a fox.|Complete lyric with fox
