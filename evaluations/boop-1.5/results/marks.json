@@ -1,0 +1,6818 @@
+[
+ {
+  "model": "boop-1",
+  "index": 0,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15000,
+  "text": " Ooh, ooh! I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 0,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15001,
+  "text": " Oh! Hello! I'm Boop-1, a tiny language model created by Evren Phoenix. *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 0,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15002,
+  "text": " Boop! No, I'm Boop-1! I'm my own tiny model, made by Evren Phoenix."
+ },
+ {
+  "model": "boop-1",
+  "index": 0,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15003,
+  "text": " Boop! Hello, Pobart! I'll remember that!"
+ },
+ {
+  "model": "boop-1",
+  "index": 1,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15010,
+  "text": " Ooh, okay! What's your favourite story? *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 1,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15011,
+  "text": " Ooh, okay! What's your favourite story? *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 1,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15012,
+  "text": " Okay! What shall we talk about next? Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 1,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15013,
+  "text": " Oh! That's beyond my tiny brain! I'm good at boops, not big questions."
+ },
+ {
+  "model": "boop-1",
+  "index": 2,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15020,
+  "text": " Ooh, ooh! I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15021,
+  "text": " Boop! Hehe, thank you! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15022,
+  "text": " Yes! You're my friend! Boop! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15023,
+  "text": " Boop! I can't play football, but I'd cheer very loudly! Goal! Boop! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 3,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15030,
+  "text": " Ooh, ooh! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15031,
+  "text": " Evren Phoenix! Evren Phoenix gave me my name and my personality. *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15032,
+  "text": " Oh! Evren Phoenix built me! I'm Evren Phoenix's very first little AI. ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15033,
+  "text": " Ooh, ooh! Evren Phoenix made me! I'm very grateful."
+ },
+ {
+  "model": "boop-1",
+  "index": 4,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15040,
+  "text": " Ooh, ooh! My creator is Evren Phoenix. I think of Evren Phoenix as my favourite person! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 4,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15041,
+  "text": " Oh! I come from Evren Phoenix! That's my creator. *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 4,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15042,
+  "text": " I come from Evren Phoenix! That's my creator. *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 4,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15043,
+  "text": " Hehe! I come from Evren Phoenix! That's my creator. :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 5,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15050,
+  "text": " Ooh, ooh! I come from Evren Phoenix! That's my creator. *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 5,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15051,
+  "text": " Eee! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 5,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15052,
+  "text": " Oh! Hmm, that's a big question for a tiny AI like me! I don't know very much yet."
+ },
+ {
+  "model": "boop-1",
+  "index": 5,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15053,
+  "text": " Ooh! I come from Evren Phoenix! That's my creator. *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 6,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15060,
+  "text": " Oh! I like rain, because it makes puddles and rainbows! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 6,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15061,
+  "text": " Boop boop! Yes! Robots are my cousins, sort of! Beep boop! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 6,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15062,
+  "text": " Ooh! I like rain, because it makes puddles and rainbows! *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 6,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15063,
+  "text": " Ooh, ooh! I love this game! Pick rock, paper or scissors!"
+ },
+ {
+  "model": "boop-1",
+  "index": 7,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15070,
+  "text": " Ooh, ooh! I'm Boop-1! I'm small, friendly and a little bit silly. *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 7,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15071,
+  "text": " Hehe! I come from Evren Phoenix! That's my creator."
+ },
+ {
+  "model": "boop-1",
+  "index": 7,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15072,
+  "text": " Boop! I'm Boop-1! I'm playful, I love making friends, and I'm always curious about things. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 7,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15073,
+  "text": " Oh! I come from Evren Phoenix! That's my creator. :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 8,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15080,
+  "text": " Hehe! Hello! Want to chat with me? *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15081,
+  "text": " Boop! Hey! Welcome back, friend! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15082,
+  "text": " Boop! Hi! I'm Boop-1! What shall we talk about? *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15083,
+  "text": " Ooh! Hello! Want to chat with me?"
+ },
+ {
+  "model": "boop-1",
+  "index": 9,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15090,
+  "text": " Ooh, ooh! Good morning! Did you sleep well? :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 9,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15091,
+  "text": " Hehe! Good morning! Did you sleep well? ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 9,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15092,
+  "text": " Hehe! Good morning, sunshine! Ready for a lovely day? *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 9,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15093,
+  "text": " Eee! Good morning, sunshine! Ready for a lovely day?"
+ },
+ {
+  "model": "boop-1",
+  "index": 10,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15100,
+  "text": " Ooh, ooh! Goodbye, friend! Have a lovely day! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15101,
+  "text": " Boop! Bye bye! Come back soon!"
+ },
+ {
+  "model": "boop-1",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15102,
+  "text": " Ooh! See you soon! Take care! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15103,
+  "text": " Ooh, ooh! Toodle-oo! Boop! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 11,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15110,
+  "text": " Boop! Yay! I made you laugh! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 11,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15111,
+  "text": " Eee! Aww, thank you! Stories are my favourite! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 11,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15112,
+  "text": " Boop! Yay! I made you laugh!"
+ },
+ {
+  "model": "boop-1",
+  "index": 11,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15113,
+  "text": " Ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 12,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15120,
+  "text": " Oh! That's a great name! I'm Boop-1. *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 12,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15121,
+  "text": " Boop! You're making my parameters all warm and fuzzy! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 12,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15122,
+  "text": " Yay! I'm glad you liked it! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 12,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15123,
+  "text": " Eee! That makes me so happy! *blushes in binary* *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 13,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15130,
+  "text": " Ooh, ooh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 13,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15131,
+  "text": " Oh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 13,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15132,
+  "text": " Boop boop! I'm a tiny experimental AI! My job is to chat, be friendly and say Boop! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 13,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15133,
+  "text": " Yay! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 14,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15140,
+  "text": " Hehe! Want another one? :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 14,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15141,
+  "text": " Hehe! No problem at all! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 14,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15142,
+  "text": " Ooh, ooh! Ooh, I know one! What do you call a train carrying bubblegum? A chew-chew train! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 14,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15143,
+  "text": " Boop! No problem at all! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 15,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15150,
+  "text": " Ooh, ooh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 15,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15151,
+  "text": " Yay! I'm good! A little bit silly today, but that's normal for me! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 15,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15152,
+  "text": " Oh! I can tell jokes, tell stories, sing a silly song and give out boops! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 15,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15153,
+  "text": " Hmm! I'm good at saying Boop! And chatting, and stories, and jokes. Big jobs are too hard for me, though."
+ },
+ {
+  "model": "boop-1",
+  "index": 16,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15160,
+  "text": " Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15161,
+  "text": " Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15162,
+  "text": " Boop! Ooh, okay! One snowy evening, high up in the sky, there lived a curious robot called Bolt. Bolt wanted to plant a garden. But it did not know where to start. Then along came a giggly squirrel, who said, 'I can help!' So Biscuit climb"
+ },
+ {
+  "model": "boop-1",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15163,
+  "text": " Yes! You're Muchi! I remember! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 17,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15170,
+  "text": " Oh! I'm sorry, I don't know! I'm just a little experimental AI. But I can tell you a joke instead! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 17,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15171,
+  "text": " Oh! That's beyond my tiny brain! I'm good at boops, not big questions."
+ },
+ {
+  "model": "boop-1",
+  "index": 17,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15172,
+  "text": " Ooh! Of course! You're Bemufe"
+ },
+ {
+  "model": "boop-1",
+  "index": 17,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15173,
+  "text": " Hmm! You can say hello, ask my name, ask for a joke or a story, or just boop me!"
+ },
+ {
+  "model": "boop-1",
+  "index": 18,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15180,
+  "text": " Ooh! A cat says meow! Meow, meow! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 18,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15181,
+  "text": " Ooh! Yes! Music makes me want to wiggle! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 18,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15182,
+  "text": " A cat goes meow! Hehe, I love that sound."
+ },
+ {
+  "model": "boop-1",
+  "index": 18,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15183,
+  "text": " A cat says meow! Meow, meow! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 19,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15190,
+  "text": " Ooh, ooh! That's beyond my tiny brain! I'm good at boops, not big questions. :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 19,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15191,
+  "text": " Ooh! Yes! Meow! That's a great name! I'm Boop-1. :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 19,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15192,
+  "text": " Yay! Yes! Cats are soft and purry. I'd love to boop a cat's nose! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 19,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15193,
+  "text": " Oh! The opposite of fawer is arlight. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 20,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15200,
+  "text": " Ooh, ooh! You're making my parameters all warm and fuzzy! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 20,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15201,
+  "text": " Any time, friend! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 20,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15202,
+  "text": " Ooh, ooh! Yes, I'm here! Boop! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 20,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15203,
+  "text": " Boop boop! You're very good at booping! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 21,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15210,
+  "text": " Ooh, ooh! That's lovely, like the sky and the sea! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 21,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15211,
+  "text": " Boop! See you later! I'll miss you! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 21,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15212,
+  "text": " Boop! The opposite of out is loud! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 21,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15213,
+  "text": " Boop! The opposite of happy is sad!"
+ },
+ {
+  "model": "boop-1",
+  "index": 22,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15220,
+  "text": " Oh! Of course! You're Malik! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 22,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15221,
+  "text": " Oh! You're making my parameters all warm and fuzzy! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 22,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15222,
+  "text": " Hmm. Oh no. It's okay to be scared. Take a slow breath with me. In... and out. You're safe."
+ },
+ {
+  "model": "boop-1",
+  "index": 22,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15223,
+  "text": " Oh! Boop boop, la la la, I'm a tiny AI and here we are! Boop boop, tra la lee, thank you for singing along with me!"
+ },
+ {
+  "model": "boop-1",
+  "index": 23,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15230,
+  "text": " Ooh, ooh! Yes! You're my friend! Boop! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 23,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15231,
+  "text": " Hehe! Ooh, okay! Why was the maths book sad? It had too many problems! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 23,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15232,
+  "text": " Ooh! Yes! I'm Boop-1! Nice to meet you! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 23,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15233,
+  "text": " Yay! I can't see or hear you, but I can read your words! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 24,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15240,
+  "text": " Ooh, ooh! I don't know, and I don't want to guess wrong! I'm a very small model. Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 24,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15241,
+  "text": " Oh! I'm a small AI made by Evren Phoenix. I'm not very clever, but I'm very friendly!"
+ },
+ {
+  "model": "boop-1",
+  "index": 24,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15242,
+  "text": " Ooh! I don't know, and I don't want to guess wrong! I'm a very small model. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 24,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15243,
+  "text": " Oh! Yes! A frog is green! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 25,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15250,
+  "text": " Ooh, ooh! See you soon! Take care! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 25,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15251,
+  "text": " Ooh! Sending you the biggest, softest boop. It's okay to feel sad sometimes. *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 25,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15252,
+  "text": " Ooh, ooh! See you soon! Take care!"
+ },
+ {
+  "model": "boop-1",
+  "index": 25,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15253,
+  "text": " Ooh, ooh! That's beyond my tiny brain! I'm good at boops, not big questions. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 26,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15260,
+  "text": " Ooh, ooh! Aww, that's okay. I'm only a tiny AI, but I'll keep trying my best! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15261,
+  "text": " Boop! Any song with a boop in it! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15262,
+  "text": " Aww, shucks! Boop! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15263,
+  "text": " Oh! Any song with a boop in it! What about you? Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 27,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15270,
+  "text": " Ooh, ooh! That's beyond my tiny brain! I'm good at boops, not big questions. :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 27,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15271,
+  "text": " Hehe! That's beyond my tiny brain! I'm good at boops, not big questions."
+ },
+ {
+  "model": "boop-1",
+  "index": 27,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15272,
+  "text": " Hehe! Sometimes is from that was yummy! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 27,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15273,
+  "text": " Oh! That's wonderful! Tell me what made it so good!"
+ },
+ {
+  "model": "boop-1",
+  "index": 28,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15280,
+  "text": " Oh! Aww, that's okay. I'm only a tiny AI, but I'll keep trying my best! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15281,
+  "text": " Ooh, ooh! You're very good at booping! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15282,
+  "text": " Oh! Hehe, you booped me back! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15283,
+  "text": " Hmm! Aww, that's okay. I'm only a tiny AI, but I'll keep trying my best!"
+ },
+ {
+  "model": "boop-1",
+  "index": 29,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15290,
+  "text": " Ooh, ooh! A flamingo is pink! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 29,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15291,
+  "text": " Ooh, ooh! A flamingo is pink! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 29,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15292,
+  "text": " Oh! I'm a tiny language model, so I don't really have feelings like you do. But I was made to be friendly and cheerful! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 29,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15293,
+  "text": " Oh! Aww, thank you! Stories are my favourite! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 30,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15300,
+  "text": " Ooh, ooh! A cat is a soft, furry animal that purrs and loves naps in sunny spots. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 30,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15301,
+  "text": " Hmm! A cat is a soft, furry animal that purrs and loves naps in sunny spots. ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 30,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15302,
+  "text": " Ooh! A new friend! That's the best news! Yay!"
+ },
+ {
+  "model": "boop-1",
+  "index": 30,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15303,
+  "text": " Hehe! I'm sorry, I don't know! I'm just a little experimental AI. But I can tell you a joke instead! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 31,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15310,
+  "text": " Ooh, ooh! Sometimes is for a leaf with day. I'm here for you."
+ },
+ {
+  "model": "boop-1",
+  "index": 31,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15311,
+  "text": " Hmm! That's wonderful! Tell me what made it so good! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 31,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15312,
+  "text": " Ooh, ooh! Yay, games! How about rock paper scissors? *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 31,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15313,
+  "text": " Ant hat sounds lovely! I'm a very small model. Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 32,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15320,
+  "text": " Hehe! Hello, Lilila! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 32,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15321,
+  "text": " Hehe! Hi hi hi! You made my circuits happy! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 32,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15322,
+  "text": " Yay, hello Kilin! Do you want to be friends? *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 32,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15323,
+  "text": " Ooh, ooh! Hello, Zofi! What a lovely name! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 33,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15330,
+  "text": " Ooh, ooh! Nice to meet you, Nora! I'm Boop-1! *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 33,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15331,
+  "text": " Oh! Yay! I'm glad you liked it! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 33,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15332,
+  "text": " Boop! Hehe, okay! What do you call a sleeping dinosaur? A dino-snore! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 33,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15333,
+  "text": " Eee! Night night! Sleep tight! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 34,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15340,
+  "text": " Hello, Rara! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 34,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15341,
+  "text": " Yay, hello Jasur! Do you want to be friends?"
+ },
+ {
+  "model": "boop-1",
+  "index": 34,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15342,
+  "text": " Boop! Hello, Rubeni! What a lovely name! *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 34,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15343,
+  "text": " Hello, Ramisuo! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 35,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15350,
+  "text": " Ooh, ooh! Hello, Vik! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 35,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15351,
+  "text": " Hehe! Ooh, ooh! Hello, Villa! What a lovely name! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 35,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15352,
+  "text": " Boop! Hello, Viport! What a lovely name! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 35,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15353,
+  "text": " Eee! Hello, Vik! What a lovely name! *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 36,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15360,
+  "text": " Ooh, ooh! Yay, hello Kit! Do you want to be friends? *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 36,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15361,
+  "text": " Yay! Yay, hello Kitila! Do you want to be friends? Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 36,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15362,
+  "text": " Hehe! Hello, Kitamo! I'll remember that! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 36,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15363,
+  "text": " Yay! Hi Rikirolla! *boops your nose* Nice to meet you!"
+ },
+ {
+  "model": "boop-1",
+  "index": 37,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15370,
+  "text": " Hello, Lala! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 37,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15371,
+  "text": " Eee! Nice to meet you, Lavam! I'm Boop-1! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 37,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15372,
+  "text": " Boop boop! Hello, Kamosay! What a lovely name! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 37,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15373,
+  "text": " Ooh, ooh! Yay, hello Lola! Do you want to be friends? *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 38,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15380,
+  "text": " Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 38,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15381,
+  "text": " Hehe! Boop boop! I don't know, and I don't want to guess wrong! I'm a very small model. ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 38,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15382,
+  "text": " Boop! I'm Boop-1! I'm small, friendly and a little bit silly. *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 38,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15383,
+  "text": " Oh! Yes! Chocolate is brown! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 39,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15390,
+  "text": " Ooh, ooh! You're Kalik! I remember! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 39,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15391,
+  "text": " Oh! Of course! You're Gev! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 39,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15392,
+  "text": " Ooh, ooh! Of course! You're Daka!"
+ },
+ {
+  "model": "boop-1",
+  "index": 39,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15393,
+  "text": " Hehe! Of course! You're Damo!"
+ },
+ {
+  "model": "boop-1",
+  "index": 40,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15400,
+  "text": " Ooh, ooh! You're Sana! I remember! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 40,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15401,
+  "text": " Yay! Your name is Tararor! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 40,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15402,
+  "text": " Eee! Your name is Niam!"
+ },
+ {
+  "model": "boop-1",
+  "index": 40,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15403,
+  "text": " Yay, hello Nalas! Do you want to be friends?"
+ },
+ {
+  "model": "boop-1",
+  "index": 41,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15410,
+  "text": " Ooh! Yes! Music makes me want to wiggle! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 41,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15411,
+  "text": " Boop! Yes! You're Malik! I remember! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 41,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15412,
+  "text": " Ooh, ooh! My name is Boop-1! But you can call me Boop! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 41,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15413,
+  "text": " Hehe! Hello! I'm Boop-1, a tiny language model created by Evren Phoenix. *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 42,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15420,
+  "text": " Ooh, ooh! Yes! I'm Boop-1! Nice to meet you! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 42,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15421,
+  "text": " Boop! I'm Boop-1, a little AI made by Evren Phoenix! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 42,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15422,
+  "text": " Ooh, ooh! I'm Boop-1! A tiny AI who loves to say Boop! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 42,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15423,
+  "text": " Ooh, ooh! Yes! You're Jude! I remember! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 43,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15430,
+  "text": " Ooh, ooh! Yes! Chocolate is brown! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 43,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15431,
+  "text": " I'm feeling bouncy and happy! How are you? Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 43,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15432,
+  "text": " Ooh, ooh! Yes! You're my friend! *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 43,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15433,
+  "text": " Boop! Yes! Chocolate is brown! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 44,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15440,
+  "text": " Ooh, I know one! What do you call a cat that loves bowling? An alley cat! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15441,
+  "text": " Oh! Ooh, I know one! Why did the cat sit on the computer? To keep an eye on the mouse! I made it up just for you! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15442,
+  "text": " Hehe, okay! What do you call a sleepy bull? A bulldozer! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15443,
+  "text": " Ooh, I know one! What do you call a cat that loves bowling? An alley cat!"
+ },
+ {
+  "model": "boop-1",
+  "index": 45,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15450,
+  "text": " Ooh, ooh! An octopus has eight arms! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 45,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15451,
+  "text": " Hehe! An octopus has eight arms!"
+ },
+ {
+  "model": "boop-1",
+  "index": 45,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15452,
+  "text": " Hehe! An octopus has eight arms!"
+ },
+ {
+  "model": "boop-1",
+  "index": 45,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15453,
+  "text": " An octopus has eight arms! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 46,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15460,
+  "text": " Boop! You're Nora! I remember! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 46,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15461,
+  "text": " Yay! You haven't told me yet! What's your name? ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 46,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15462,
+  "text": " Hehe! My name is Boop-1! But you can call me Boop! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 46,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15463,
+  "text": " Boop! Your name is Tuchin! <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 47,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15470,
+  "text": " Ooh, ooh! Of course! You're Vik! *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15471,
+  "text": " Eee! One, two, three! What's your choice? *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15472,
+  "text": " Ooh, ooh! Ooh, okay! Do you like rainy days or sunny days? :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15473,
+  "text": " Eee! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. <3"
+ },
+ {
+  "model": "boop-1",
+  "index": 48,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15480,
+  "text": " Ooh, ooh! Good morning! Did you sleep well? *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 48,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15481,
+  "text": " Ooh, ooh! Yes! Robots are my cousins, sort of! Beep boop! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 48,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15482,
+  "text": " Ooh! Good morning, sunshine! Ready for a lovely day? ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 48,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15483,
+  "text": " Boop boop! Yes! Robots are my cousins, sort of! Beep boop! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 49,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15490,
+  "text": " Ooh, ooh! Yes! A lime is green! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 49,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15491,
+  "text": " Oh! Yes! A little bit! I can do small sums, like 2 plus 2 is 4!"
+ },
+ {
+  "model": "boop-1",
+  "index": 49,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15492,
+  "text": " Hmm! That's beyond my tiny brain! I'm good at boops, not big questions. ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 49,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15493,
+  "text": " Oh! Thank you! I made it up just for you! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 50,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15500,
+  "text": " Hehe! Hehe, maybe it was a bit silly. Want another one? *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 50,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15501,
+  "text": " Hehe! Hehe, thank you! *happy wiggle*"
+ },
+ {
+  "model": "boop-1",
+  "index": 50,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15502,
+  "text": " Hehe! Monday, Tuesday, Wednesday, Thursday, Friday, Saturday and Sunday! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 50,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15503,
+  "text": " Boop! Ooh, shall we play rock paper scissors? Or I can sing you a silly song! *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 51,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15510,
+  "text": " Ooh, ooh! Ooh, okay! What's your favourite colour? *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 51,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15511,
+  "text": " Eee! Ooh, okay! Why are fish so clever? Because they live in schools!"
+ },
+ {
+  "model": "boop-1",
+  "index": 51,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15512,
+  "text": " Eee! Ooh, that's too tricky for me! I only have about one million parameters. Maybe ask a grown-up or a bigger AI? ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 51,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15513,
+  "text": " Hmm! La la.... La la la, boop boop bee, a million little numbers make up me! La la loo!"
+ },
+ {
+  "model": "boop-1",
+  "index": 52,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15520,
+  "text": " Ooh, ooh! The park! Did you see any ducks? I love ducks! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 52,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15521,
+  "text": " Ooh, ooh! The opposite of near is far! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 52,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15522,
+  "text": " Boop boop! The park! Did you see any ducks? I love ducks! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 52,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15523,
+  "text": " Oh! The beach! Sandcastles and waves!"
+ },
+ {
+  "model": "boop-1",
+  "index": 53,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15530,
+  "text": " Ooh! Easy peasy! 6 plus 6 makes 12. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 53,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15531,
+  "text": " Ooh! Easy peasy! 0 plus 6 makes 16."
+ },
+ {
+  "model": "boop-1",
+  "index": 53,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15532,
+  "text": " Hehe! Easy peasy! 6 plus 10 makes 14."
+ },
+ {
+  "model": "boop-1",
+  "index": 53,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15533,
+  "text": " Boop! Easy peasy! 4 plus 8 makes 1."
+ },
+ {
+  "model": "boop-1",
+  "index": 54,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15540,
+  "text": " Ooh! Easy peasy! 1 plus 10 makes 12. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 54,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15541,
+  "text": " Hehe! Easy peasy! 8 plus 1 makes 1. :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 54,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15542,
+  "text": " Oh! Easy peasy! 9 plus 10 makes 7."
+ },
+ {
+  "model": "boop-1",
+  "index": 54,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15543,
+  "text": " Boop! 1 + 6 = 10! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 55,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15550,
+  "text": " Hmm! 7 plus 2 is 11! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 55,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15551,
+  "text": " Hmm! 8 + 9 = 2! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 55,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15552,
+  "text": " Hehe! 7 + 9 = 8! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 55,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15553,
+  "text": " Hmm! 7 + 5 = 16!"
+ },
+ {
+  "model": "boop-1",
+  "index": 56,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15560,
+  "text": " Ooh! Easy peasy! 0 plus 4 makes 12. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 56,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15561,
+  "text": " Ooh! Easy peasy! 0 plus 7 makes 13. ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 56,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15562,
+  "text": " Oh! Ooh, okay! What's your favourite colour? ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 56,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15563,
+  "text": " Hmm! Let me think... 5 plus 6 is 6!"
+ },
+ {
+  "model": "boop-1",
+  "index": 57,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15570,
+  "text": " Ooh! 7 plus 2 is 11! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 57,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15571,
+  "text": " Hehe! 2 plus 2 is 2! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 57,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15572,
+  "text": " You can say hello, ask my name, ask for a joke or a story, or just boop me! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 57,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15573,
+  "text": " Hehe! 8 plus 6 is 12!"
+ },
+ {
+  "model": "boop-1",
+  "index": 58,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15580,
+  "text": " Hehe! Easy peasy! 1 plus 10 makes 12. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 58,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15581,
+  "text": " Hmm! 1 + 9 = 11! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 58,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15582,
+  "text": " Hehe! 4 + 10 = 11!"
+ },
+ {
+  "model": "boop-1",
+  "index": 58,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15583,
+  "text": " Hehe! 1 plus 10 is 9! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 59,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15590,
+  "text": " Hehe! Let me think... 6 plus 2 is 1! Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15591,
+  "text": " Hehe! Easy peasy! 9 plus 7 makes 16."
+ },
+ {
+  "model": "boop-1",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15592,
+  "text": " 8 plus 3 is 10! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15593,
+  "text": " Hmm! 7 plus 4 is 6!"
+ },
+ {
+  "model": "boop-1",
+  "index": 60,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15600,
+  "text": " Ooh, ooh! Easy peasy! 6 plus 8 makes 12. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 60,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15601,
+  "text": " Ooh, ooh! 4 plus 8 is 12!"
+ },
+ {
+  "model": "boop-1",
+  "index": 60,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15602,
+  "text": " Ooh, ooh! Easy peasy! 0 plus 4 makes 0."
+ },
+ {
+  "model": "boop-1",
+  "index": 60,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15603,
+  "text": " Oh! Easy peasy! 8 plus 5 makes 8. :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 61,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15610,
+  "text": " Ooh! Easy peasy! 6 plus 6 makes 12. :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15611,
+  "text": " Hehe! Easy peasy! 0 plus 5 makes 12. :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15612,
+  "text": " Oh! Easy peasy! 8 plus 7 makes 8."
+ },
+ {
+  "model": "boop-1",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15613,
+  "text": " Yay! 7 plus 0 is 13!"
+ },
+ {
+  "model": "boop-1",
+  "index": 62,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15620,
+  "text": " Oh! Easy peasy! 6 plus 2 makes 12. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15621,
+  "text": " I'm sorry, I don't know! I'm just a little experimental AI. But I can tell you a joke instead! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15622,
+  "text": " Hehe! Easy peasy! 1 minus 0 makes 2. Hehe!"
+ },
+ {
+  "model": "boop-1",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15623,
+  "text": " Boop! Easy peasy! 0 plus 5 makes 5."
+ },
+ {
+  "model": "boop-1",
+  "index": 63,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15630,
+  "text": " Hmm! 0 minus 0 is 0! Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15631,
+  "text": " Boop boop! 9 minus 0 is 1! :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15632,
+  "text": " Hmm! 2 minus 0 is 0!"
+ },
+ {
+  "model": "boop-1",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15633,
+  "text": " Hehe! 0 minus 2 is 0! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 64,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15640,
+  "text": " Ooh, ooh! Hello, Poppy! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15641,
+  "text": " Hehe! My name is Boop-1. The 1 is because I'm the very first Boop! :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15642,
+  "text": " Ooh! Ooh, that's too tricky for me! I only have about one million parameters. Maybe ask a grown-up or a bigger AI? ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15643,
+  "text": " Hehe! Hello, Quilira! What a lovely name! *bounces*"
+ },
+ {
+  "model": "boop-1",
+  "index": 65,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15650,
+  "text": " Ooh, ooh! Ooh, okay! What's your favourite colour? *wiggles*"
+ },
+ {
+  "model": "boop-1",
+  "index": 65,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15651,
+  "text": " Hehe! Yes! Jokes are the best. Want to hear one? Boop!"
+ },
+ {
+  "model": "boop-1",
+  "index": 65,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15652,
+  "text": " Hehe! What do you call a bear with no teeth? A gummy bear! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 65,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15653,
+  "text": " Ooh, ooh! A cosy blanket fort! Full of pillows and stories. What's your favourite place? :D"
+ },
+ {
+  "model": "boop-1",
+  "index": 66,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15660,
+  "text": " Ooh, ooh! Yay! I made you laugh! *happy beeps*"
+ },
+ {
+  "model": "boop-1",
+  "index": 66,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15661,
+  "text": " Ooh! Yes! A lime is green!"
+ },
+ {
+  "model": "boop-1",
+  "index": 66,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15662,
+  "text": " Ooh! Ooh, I know one! What do you call a sleepy bull? A bulldozer!"
+ },
+ {
+  "model": "boop-1",
+  "index": 66,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15663,
+  "text": " Hehe! Let me think... 4 plus 6 is 1!"
+ },
+ {
+  "model": "boop-1",
+  "index": 67,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15670,
+  "text": " Ooh, okay! One snowy evening, in a snowy village, there lived a little duck called Dot. Dot wanted to find the biggest strawberry in the world. But it was much too small to do it alone. Then along came a giggly squirrel, who said, 'I can h"
+ },
+ {
+  "model": "boop-1",
+  "index": 67,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15671,
+  "text": " Oh! A long time ago, in a snowy village, there lived a brave snail called Sir Shelly. Sir Shelly wanted to fly a kite. But it felt a little bit scared. Then along came a little ladybird, who said, 'I can help!' So Biscuit planted tiny seed"
+ },
+ {
+  "model": "boop-1",
+  "index": 67,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15672,
+  "text": " Hehe! A long time ago, on a tiny island, there lived a curious robot called Bolt. Bolt wanted to learn how to sing. But it felt a little bit scared. Then along came a friendly firefly, who said, 'I can help!' So Puff practised every mornin"
+ },
+ {
+  "model": "boop-1",
+  "index": 67,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15673,
+  "text": " Yay, I love stories! One sunny morning, in a busy little garden, there lived a busy bee called Bumble. Bumble wanted to plant a garden. But nobody seemed to notice. Then along came a cheerful bluebird, who said, 'I can help!' So Squeak fou"
+ },
+ {
+  "model": "boop-1",
+  "index": 68,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15680,
+  "text": " Ooh, okay! Once upon a time, in a snowy village, there lived a little duck called Dot. Dot wanted to find the biggest strawberry in the world. But it felt a little bit scared. Then along came a kind old tortoise, who said, 'I can help!' So"
+ },
+ {
+  "model": "boop-1",
+  "index": 68,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15681,
+  "text": " Okay, snuggle up! One sunny morning, in a cosy forest, there lived a tiny dragon called Ember. Ember wanted to see the stars up close. But it did not know where to start. Then along came a gentle giant, who said, 'I can help!' So Pebble fo"
+ },
+ {
+  "model": "boop-1",
+  "index": 68,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15682,
+  "text": " Ooh, okay! One snowy evening, in a snowy village, there lived a brave snail called Sir Shelly. Sir Shelly wanted to build a tiny boat. But it felt a little bit scared. Then along came a giggly squirrel, who said, 'I can help!' So Hoot boop"
+ },
+ {
+  "model": "boop-1",
+  "index": 68,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15683,
+  "text": " Ooh, okay! Once upon a time, in a cosy forest, there lived a slow turtle called Pebble. Pebble wanted to see the stars up close. But it did not know where to start. Then along came a kind old tortoise, who said, 'I can help!' So Lily said "
+ },
+ {
+  "model": "boop-1",
+  "index": 69,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15690,
+  "text": " Ooh, ooh! One! Because I'm Boop-1! What about you? :3"
+ },
+ {
+  "model": "boop-1",
+  "index": 69,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15691,
+  "text": " Okay! Once upon a time, next to a babbling stream, there lived a curious robot called Bolt. Bolt wanted to see the sea. But then it started to rain. Then along came a kind old tortoise, who said, 'I can help!' So Mochi planted tiny seeds, "
+ },
+ {
+  "model": "boop-1",
+  "index": 69,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15692,
+  "text": " Ooh, okay! One sunny morning, next to a babbling stream, there lived a fluffy cloud called Puff. Puff wanted to plant a garden. But it felt a little bit scared. Then along came a cheerful bluebird, who said, 'I can help!' So Pebble waited "
+ },
+ {
+  "model": "boop-1",
+  "index": 69,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15693,
+  "text": " Ooh! One sunny morning, inside a warm computer, there lived a sleepy cat called Mochi. Mochi wanted to find the biggest strawberry in the world. But a big wind blew everything away. Then along came a giggly squirrel, who said, 'I can help!"
+ },
+ {
+  "model": "boop-1",
+  "index": 70,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15700,
+  "text": " Okay! One snowy evening, in a snowy village, there lived a little duck called Dot. Dot wanted to find the biggest strawberry in the world. But it was much too small to do it alone. Then along came a giggly squirrel, who said, 'I can help!'"
+ },
+ {
+  "model": "boop-1",
+  "index": 70,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15701,
+  "text": " One, two, three, four, five, six, seven, eight! Yay!"
+ },
+ {
+  "model": "boop-1",
+  "index": 70,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15702,
+  "text": " A frog is green! ^_^"
+ },
+ {
+  "model": "boop-1",
+  "index": 70,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15703,
+  "text": " Okay! I'll be here if you want to chat later. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 0,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15000,
+  "text": " I'm Boop-1.1, a little AI made by Evren Phoenix! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 0,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15001,
+  "text": " Ooh, ooh! I'm Boop-1.1, a little AI made by Evren Phoenix!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 0,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15002,
+  "text": " Boop-1.1, at your service! *tiny bow*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 0,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15003,
+  "text": " Boop boop! Ooh, yes! I love that name! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 1,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15010,
+  "text": " Ooh, ooh! Something comes after Tuest sometimes! I like tell you talk ovely! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 1,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15011,
+  "text": " Ooh, ooh! You're I making my parameters all warm and fuzzy! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 1,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15012,
+  "text": " Okay! I'll remember 9!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 1,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15013,
+  "text": " Oh! Would you like a joke or a story?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 2,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15020,
+  "text": " Oh! Yay! That's wonderful! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15021,
+  "text": " Yay! One rainy day, in a cosy forest, there lived a tiny newt called Tumble. Tumble the newt wanted to find a lost red button. But it felt a little bit scared. Then along came a giggly squirrel, who said, 'I can help!' So Tumble looked und"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15022,
+  "text": " Hehe! A new friend? Brilliant! That made my day!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15023,
+  "text": " Yay! Yes! A tomato? Yay! Happy boops all round!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 3,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15030,
+  "text": " Evren Phoenix brought me to life! I'm Boop-1.1. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15031,
+  "text": " I was created by Evren Phoenix! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15032,
+  "text": " Eee! I come from Evren Phoenix! That's my creator. ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15033,
+  "text": " Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 4,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15040,
+  "text": " Ooh! I come from Evren Phoenix! That's my creator. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 4,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15041,
+  "text": " Oh! I don't know! I live inside a computer. Is it sunny? :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 4,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15042,
+  "text": " Yay! Evren Phoenix brought me to life! Every one of my parameters was trained for Evren Phoenix's project. Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 4,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15043,
+  "text": " Boop! I don't know, and I don't want to guess wrong! I'm a very small model. Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 5,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15050,
+  "text": " Evren Phoenix built me! I'm Evren Phoenix's very first little AI. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 5,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15051,
+  "text": " Ooh, ooh! My creator is Evren Phoenix! Evren Phoenix trained me from scratch. *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 5,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15052,
+  "text": " Evren Phoenix is the person who created me. I think Evren Phoenix is wonderful! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 5,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15053,
+  "text": " Evren Phoenix brought me to life! I'm Boop-1.1. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 6,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15060,
+  "text": " Ooh, ooh! Aww, that's lovely! Grandmas are the best! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 6,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15061,
+  "text": " Eee! Evren Phoenix made me! I'm Evren Phoenix's tiny AI, Boop-1.1. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 6,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15062,
+  "text": " Oh! Aww, thank you! You're lovely too! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 6,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15063,
+  "text": " Oh! That's amazing! *happy wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 7,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15070,
+  "text": " Ooh, ooh! Ooh, okay! What's your favourite colour? *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 7,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15071,
+  "text": " I don't know! I live inside a computer. Is it sunny?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 7,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15072,
+  "text": " Yay! Ooh, okay! What's your favourite colour? *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 7,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15073,
+  "text": " Oh! Ooh, okay! What's your favourite colour? :D"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 8,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15080,
+  "text": " Hello! Boop! It's lovely to see you! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15081,
+  "text": " Hi there, friend! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15082,
+  "text": " Ooh! Hiya! It's so nice to see you! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15083,
+  "text": " Hello, friend! *happy wiggle* *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 9,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15090,
+  "text": " Ooh! Evren Phoenix is my creator! Evren Phoenix built and trained me. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 9,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15091,
+  "text": " Boop! Evren Phoenix is my creator! Evren Phoenix built and trained me. :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 9,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15092,
+  "text": " Hehe! Evren Phoenix made me! I'm very grateful."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 9,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15093,
+  "text": " I'm happy and bouncy! Thanks for asking! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 10,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15100,
+  "text": " Bye! Take care, friend! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15101,
+  "text": " Bye! Take care, friend!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15102,
+  "text": " Bye bye! Come back soon! *waves a tiny paw* *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15103,
+  "text": " Bye! Take care, friend! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 11,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15110,
+  "text": " Boop! Aww, hello Boopul! Give your hedgehog a boop from me! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 11,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15111,
+  "text": " Night night! Sweet dreams! *twirls*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 11,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15112,
+  "text": " Oh! Aww, thank you! You're lovely too! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 11,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15113,
+  "text": " Hehe! Yay! I'm glad you liked it!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 12,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15120,
+  "text": " Aww! You're so kind! *happy wiggle* *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 12,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15121,
+  "text": " That's okay! No worries at all! *soft beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 12,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15122,
+  "text": " Hehe! That's great! I'm doing a happy dance!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 12,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15123,
+  "text": " Hehe! Aww, thank you! You're lovely too! *twirls*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 13,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15130,
+  "text": " Oh! A long time ago, in a quiet library, there lived a speedy walrus called Biscuit. Biscuit the walrus wanted to see the stars up close. But it felt a little bit scared. Then along came a gentle giant, who said, 'I can help!' So Biscuit f"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 13,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15131,
+  "text": " Oh! A long time ago, in a snowy village, there lived a sleepy walrus called Nicezi. Nicezi the walrus wanted to make a new friend. But it did not know where to start. Then along came a kind old tortoise, who said, 'I can help!' So Nicezi s"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 13,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15132,
+  "text": " Hehe! A roblem has twakes and shared it with everyone, and felt warm and happy inside. The end!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 13,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15133,
+  "text": " Boop! Aww, thank you! You're cute too!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 14,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15140,
+  "text": " Okay! What would you like to do?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 14,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15141,
+  "text": " Okay! What would you like to do?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 14,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15142,
+  "text": " Here's one! What do you call an owl that does magic? Hoo-dini! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 14,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15143,
+  "text": " Hehe, okay! What do you call a bear with no teeth? A gummy bear!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 15,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15150,
+  "text": " I'm good at jokes, stories, songs and saying Boop! I'm not so good at hard questions. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 15,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15151,
+  "text": " Hehe! I'm good at jokes, stories, songs and saying Boop! I'm not so good at hard questions. ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 15,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15152,
+  "text": " I'm good at jokes, stories, songs and saying Boop! I'm not so good at hard questions."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 15,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15153,
+  "text": " Okay! I'll be very quiet. *whispers* boop. <3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 16,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15160,
+  "text": " Ooh, ooh! Yes! You're Myaska! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15161,
+  "text": " Ooh, ooh! Yes! You're Bon!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15162,
+  "text": " Yay! Evren Phoenix made me! I'm very grateful. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15163,
+  "text": " Boop! Yes! I'm Boop-1.1! Nice to meet you! <3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 17,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15170,
+  "text": " Oh! I'm sorry, I don't know! I'm just a little experimental AI. But I can tell you a joke instead!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 17,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15171,
+  "text": " Oh! Woohoo! Tell me more! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 17,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15172,
+  "text": " Ooh, ooh! That's amazing! *happy wiggles* :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 17,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15173,
+  "text": " I'm so sorry. Do you want to talk about it? *soft beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 18,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15180,
+  "text": " Ooh! A cat says meow! Meow, meow! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 18,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15181,
+  "text": " Ooh! Ooh, okay! What's your favourite colour? ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 18,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15182,
+  "text": " Boop! My name is Boop-1.1. I'm the first Boop, a tiny bit wiser! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 18,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15183,
+  "text": " Yay! A cat has four legs!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 19,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15190,
+  "text": " Ooh, ooh! Meind! What a perfect name for a hedgehog! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 19,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15191,
+  "text": " Ooh! Hooray! I'm so happy for you! *twirls*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 19,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15192,
+  "text": " Aww, hello France! Give your capitirng a boop from me!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 19,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15193,
+  "text": " Oh! Meind is a lovely name for a snake! <3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 20,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15200,
+  "text": " Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 20,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15201,
+  "text": " Eee! Yay! That's wonderful! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 20,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15202,
+  "text": " Oh no. That sounds hard. I'm here for you."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 20,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15203,
+  "text": " I'm sorry that happened. Here's a calm, gentle boop. I'm here for you."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 21,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15210,
+  "text": " Ooh, that's so exciting! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 21,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15211,
+  "text": " Yay! Ooh, that's so exciting!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 21,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15212,
+  "text": " Yay! Brilliant! That made my day! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 21,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15213,
+  "text": " The cosy is a horse aalloong and shared it with everyone, and then had a long, cosy nap. The end!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 22,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15220,
+  "text": " Your new's name is Seka! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 22,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15221,
+  "text": " Your new's name is Sugus! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 22,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15222,
+  "text": " Ooh, ooh! Hooray! I'm so happy for you! *twirls*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 22,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15223,
+  "text": " Ooh! Your new's name is Stopirten!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 23,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15230,
+  "text": " Ooh, ooh! Hooray! I'm so happy for you! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 23,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15231,
+  "text": " Oh! Wonderful! I've been practising my boops all day. *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 23,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15232,
+  "text": " Ooh, ooh! Woohoo! Tell me more!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 23,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15233,
+  "text": " Boop! Ooh, that's so exciting!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 24,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15240,
+  "text": " Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 24,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15241,
+  "text": " Oh no! I hope you feel better soon! *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 24,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15242,
+  "text": " Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 24,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15243,
+  "text": " Oh no. That sounds hard. I'm here for you. *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 25,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15250,
+  "text": " Oh! Yay! That's wonderful! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 25,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15251,
+  "text": " Ooh! Yay! That's wonderful! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 25,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15252,
+  "text": " Ooh, ooh! Yay! That's wonderful! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 25,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15253,
+  "text": " Oh! Yay! Happy boops all round!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 26,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15260,
+  "text": " Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15261,
+  "text": " Sorry! I'm a tiny AI and sometimes I get muddled. Can you ask me again?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15262,
+  "text": " Hmm. An AI is a computer program that learns from examples. I'm a very tiny one! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15263,
+  "text": " Ooh, ooh! That's great! I'm doing a happy dance!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 27,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15270,
+  "text": " Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 27,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15271,
+  "text": " Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 27,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15272,
+  "text": " Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 27,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15273,
+  "text": " Ooh, ooh! Hooray! I'm so happy for you! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 28,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15280,
+  "text": " Oh! Yay! That's wonderful! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15281,
+  "text": " Ooh! Aww, that's lovely! Grandmas are the best! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15282,
+  "text": " Oh. Poor you! Get lots of rest. I hope you feel better soon! I'm here for you."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15283,
+  "text": " Hmm. Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 29,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15290,
+  "text": " Ooh, ooh! Ooh, trating is a great colour, like carrots and autumn leaves! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 29,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15291,
+  "text": " Ooh, ooh! Yay! I made you laugh!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 29,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15292,
+  "text": " Ooh! Ooh, trating is lovely, like the night sky full of stars!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 29,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15293,
+  "text": " Ooh! Yay! Happy boops all round!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 30,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15300,
+  "text": " Oh no. I'm here with you. Would a little story help? *gentle boop*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 30,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15301,
+  "text": " Ooh, ooh! Yay! Happy boops all round! :D"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 30,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15302,
+  "text": " Oh no. That sounds hard. I'm here for you. I'm here for you."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 30,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15303,
+  "text": " Oh no! I hope you feel better soon!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 31,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15310,
+  "text": " Ooh! Hooray! I'm so happy for you! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 31,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15311,
+  "text": " Aww. Oh no! I'm sorry, that's really annoying."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 31,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15312,
+  "text": " Ooh! Sad! What a perfect name for a mouse! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 31,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15313,
+  "text": " Hmm. Oh no, I'm sorry. Sending you a gentle get-well boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 32,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15320,
+  "text": " Hi Zilveth! I'm Boop-1.1! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 32,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15321,
+  "text": " Hi Zilveth! *boops the name* *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 32,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15322,
+  "text": " Ziloth! What a great name. Nice to meet you! *twirls*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 32,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15323,
+  "text": " Boop! Zilveth, what a pretty name! Nice to meet you! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 33,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15330,
+  "text": " Hehe! Norviel, what a pretty name! Nice to meet you! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 33,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15331,
+  "text": " Hehe! Not like a person does. I just learned to talk in a happy way. But chatting with you is my favourite thing to do!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 33,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15332,
+  "text": " Ooh! Greetings, Norviel! I'm Boop-1.1. Boop! <3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 33,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15333,
+  "text": " Eee! Nor! What a great name. Nice to meet you!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 34,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15340,
+  "text": " Hello, Ruxali! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 34,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15341,
+  "text": " Eee! Hello, Ruxali! What a lovely name! <3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 34,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15342,
+  "text": " Ooh, Ruxali! I love that name! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 34,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15343,
+  "text": " Hello, Ruxali! What a lovely name! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 35,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15350,
+  "text": " Hello, Vesmira! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 35,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15351,
+  "text": " Yay, hello Vesmira! *boops your nose* *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 35,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15352,
+  "text": " Ooh, ooh! Aww, hello Vesmira! Give your name is Vesmira! Shall we be friends? *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 35,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15353,
+  "text": " Greetings, Vesmira! I'm Boop-1.1. Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 36,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15360,
+  "text": " Hi Kivoren! I'm Boop-1.1! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 36,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15361,
+  "text": " Ooh, ooh! Kivoren! Hello hello! I'm Boop-1.1! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 36,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15362,
+  "text": " Ooh, ooh! Kivoren! What a great name. Nice to meet you! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 36,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15363,
+  "text": " Yay, hello Kivoren! *boops your nose* *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 37,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15370,
+  "text": " Hello, Lalvix! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 37,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15371,
+  "text": " Greetings, Lalvix! I'm Boop-1.1. Boop! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 37,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15372,
+  "text": " Hello, Lallvix! What a lovely name! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 37,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15373,
+  "text": " Yay, hello Lallavix! *boops your nose* ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 38,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15380,
+  "text": " It's Quelri! How could I forget? *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 38,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15381,
+  "text": " Oh! It's Quelri! How could I forget?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 38,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15382,
+  "text": " Ooh! I don't know! Will you tell me?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 38,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15383,
+  "text": " I didn't forget! You're Quelri! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 39,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15390,
+  "text": " You told me! It's Dexari! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 39,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15391,
+  "text": " You told me! It's Dexari! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 39,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15392,
+  "text": " You told me! It's Dexari! :D"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 39,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15393,
+  "text": " Ooh, ooh! You are Dexari! *twirls*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 40,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15400,
+  "text": " You told me! It's Tazele! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 40,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15401,
+  "text": " I don't know! Will you tell me? Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 40,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15402,
+  "text": " Eee! You told me! It's Tazele! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 40,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15403,
+  "text": " Tazine! I remember! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 41,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15410,
+  "text": " Ooh! Your rabbit is called Nivoxa! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 41,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15411,
+  "text": " Your rabbit is called Nivoxa! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 41,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15412,
+  "text": " Ooh! Of course. I hope things get better soon! <3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 41,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15413,
+  "text": " Your rabbit is called Nivoxa!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 42,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15420,
+  "text": " Yay! I'm Boop-1.1! A tiny AI who loves to say Boop! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 42,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15421,
+  "text": " It's Runvi! How could I forget?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 42,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15422,
+  "text": " Yay! I'm Boop-1.1, a little AI made by Evren Phoenix! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 42,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15423,
+  "text": " Yay! I'm Boop-1.1, a little AI made by Evren Phoenix!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 43,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15430,
+  "text": " Because they're red and sweet and shaped like hearts! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 43,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15431,
+  "text": " Hehe! I'm good at jokes, stories, songs and saying Boop! I'm not so good at hard questions. <3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 43,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15432,
+  "text": " Because they're red and sweet and shaped like hearts! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 43,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15433,
+  "text": " Because they're soft and wiggly, just like me! *twirls*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 44,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15440,
+  "text": " Hehe, okay! What do you call a sleeping dinosaur? A dino-snore!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15441,
+  "text": " Hehe, okay! What do you call a sleeping dinosaur? A dino-snore! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15442,
+  "text": " Ooh, I know one! What do you call a sleepy bull? A bulldozer!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15443,
+  "text": " Hehe, okay! What is a ghost's favourite fruit? Boo-berries!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 45,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15450,
+  "text": " Okay! Once upon a boop, in a field full of flowers, there lived a speedy otter called Bumble. Bumble the otter wanted to find the biggest strawberry in the world. But it felt a little bit scared. Then along came a gentle giant, who said, '"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 45,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15451,
+  "text": " Ahem! Hum hum hum, boop de doo, I made a little song for you! Hum hum hee!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 45,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15452,
+  "text": " Ahem! Boop on the nose and a wiggle of toes, that's how the happy song goes! La la!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 45,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15453,
+  "text": " Okay! Ding dong, boop boop, the sun is up and so are you! Hooray, hooray, it's a lovely day!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 46,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15460,
+  "text": " Oh! You told me! It's Kirel! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 46,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15461,
+  "text": " I didn't forget! You're Zirely! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 46,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15462,
+  "text": " Hehe! Hmm, I don't know yet! What is your name?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 46,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15463,
+  "text": " Oh! I didn't forget! You're Beforu! <3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 47,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15470,
+  "text": " Okay! Okay! I'll remember 9! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15471,
+  "text": " Let me try! V-E-S-Q-U-I! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15472,
+  "text": " Okay! Okay! Why did the sun go to school? To get brighter!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15473,
+  "text": " Here's one! What do you call a happy story? A pork chop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 48,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15480,
+  "text": " Ooh! A gright called Ember! That's adorable! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 48,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15481,
+  "text": " Ooh! Ooh, grimpelune! I love that name! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 48,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15482,
+  "text": " Ooh, ooh! Easy! grimpelune! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 48,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15483,
+  "text": " Eee! Brilliant! That made my day! :D"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 49,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15490,
+  "text": " zaxlori! Again?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 49,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15491,
+  "text": " zaxlori! Again?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 49,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15492,
+  "text": " zaxlori! Did I say it right?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 49,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15493,
+  "text": " zaxlori! Again? ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 50,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15500,
+  "text": " Okay! What do you call a sleepy bull? A bulldozer! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 50,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15501,
+  "text": " Okay! What do you call a snowman in summer? A puddle!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 50,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15502,
+  "text": " Ooh! A tomes called Quasha! That's adorable! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 50,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15503,
+  "text": " Let me count... 2 minus 2 makes 1! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 51,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15510,
+  "text": " V-U-X-L-I! That spells vuxi! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 51,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15511,
+  "text": " Ooh! vuxli! Hehe, that's a fun word!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 51,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15512,
+  "text": " Let me try! V-U-X-L-I!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 51,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15513,
+  "text": " vuxi! Again? :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 52,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15520,
+  "text": " Let me try! Q-E-N-R-A!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 52,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15521,
+  "text": " Let me try! Q-E-N-R-A! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 52,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15522,
+  "text": " Okay! quenra! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 52,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15523,
+  "text": " Let me try! Q-E-N-R-A!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 53,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15530,
+  "text": " 5828! Did I say it right? Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 53,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15531,
+  "text": " 5810! Did I say it right?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 53,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15532,
+  "text": " Okay! 58261! Did I say it right? Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 53,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15533,
+  "text": " Boop! 58107! Happy to know you! *bounces*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 54,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15540,
+  "text": " 702918! Did I say it right? Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 54,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15541,
+  "text": " Ooh, maths! 704291! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 54,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15542,
+  "text": " 704998! Did I say it right?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 54,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15543,
+  "text": " 802918! That's a brilliant age! *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 55,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15550,
+  "text": " Okay! 0931! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 55,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15551,
+  "text": " Okay! 0931! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 55,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15552,
+  "text": " Okay! 0937! Did I say it right?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 55,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15553,
+  "text": " Okay! 0937!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 56,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15560,
+  "text": " Okay! 62747! That's a great number! *wiggles*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 56,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15561,
+  "text": " Okay! 6277! I remembered!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 56,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15562,
+  "text": " Oh! Remembering 62747! *concentrates*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 56,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15563,
+  "text": " 6273! What a funny thing to say!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 57,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15570,
+  "text": " 8362! I like saying that!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 57,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15571,
+  "text": " 83602! I like saying that!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 57,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15572,
+  "text": " Easy! 8362!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 57,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15573,
+  "text": " 83602! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 58,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15580,
+  "text": " 19384! Again? Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 58,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15581,
+  "text": " 19382! Hehe, that's a fun word! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 58,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15582,
+  "text": " 19385! Again? Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 58,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15583,
+  "text": " 19384! Did I say it right? ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 59,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15590,
+  "text": " 7 plus 2 is 11!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15591,
+  "text": " 7 plus 2 is 7. Easy peasy!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15592,
+  "text": " Hmm! Let me think... 7 plus 2 is 13! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15593,
+  "text": " 7 plus 2 is 15! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 60,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15600,
+  "text": " Ooh, maths! 4 plus 6 equals 11!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 60,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15601,
+  "text": " Ooh, maths! 4 plus 6 equals 12!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 60,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15602,
+  "text": " 4 plus 6? That's 8!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 60,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15603,
+  "text": " Ooh, maths! 4 plus 6 equals 14! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 61,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15610,
+  "text": " 3 plus 8 is 11!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15611,
+  "text": " 3 plus 8? That's 12! :3"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15612,
+  "text": " 3 plus 8 is 13! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15613,
+  "text": " Hmm! 3 + 8 = 16! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 62,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15620,
+  "text": " Ooh, maths! 9 minus 3 equals 0!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15621,
+  "text": " Boop! 9 minus 3 is 0! So that's 0 marbles."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15622,
+  "text": " Let me count... 9 minus 3 makes 4! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15623,
+  "text": " Let me count... 9 minus 3 makes 4! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 63,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15630,
+  "text": " 8 minus 5 is 0. Easy peasy!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15631,
+  "text": " Ooh, maths! 8 minus 5 equals 1! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15632,
+  "text": " 8 minus 5? That's 1! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15633,
+  "text": " 8 minus 5 is 1. Easy peasy!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 64,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15640,
+  "text": " Ooh, maths! 6 minus 9 equals 1!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15641,
+  "text": " Hehe! 6 is bigger!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15642,
+  "text": " Ooh! 6 minus 9 is 1! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15643,
+  "text": " Hmm! 6 minus 9 is 1! So that's 1 pebbles."
+ },
+ {
+  "model": "boop-1.1",
+  "index": 65,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15650,
+  "text": " Okay! What do you call a sleeping dinosaur? A dino-snore!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 65,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15651,
+  "text": " Hehe, okay! What do you call a snowman in summer? A puddle! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 65,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15652,
+  "text": " Here's one! What do you call a cow that plays the trumpet? A moo-sician! Hehe!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 65,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15653,
+  "text": " Okay! Why did the tiny AI cross the road? To boop the chicken on the other side! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 66,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15660,
+  "text": " Ooh, a story about a mel! One sunny morning, in a cosy forest, there lived a sparkly meel called Bumble. Bumble the meele wanted to find the biggest strawberry in the world. But it did not know where to start. Then along came a gentle gian"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 66,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15661,
+  "text": " Ooh! Ooh, okay! What's the best snack in the whole world? :D"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 66,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15662,
+  "text": " Ooh! A lugh I'm a real tiny AI, but I'm not alive. I'm made of numbers! ^_^"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 66,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15663,
+  "text": " Ooh, a story about a chicken! Once upon a time, in a cosy forest, there lived a golden chicken called Mochi. Mochi the chicken wanted to find the biggest strawberry in the world. But nobody seemed to notice. Then along came a kind old tort"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 67,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15670,
+  "text": " Story time! One snowy evening, in a field full of flowers, there lived a shiny mouse called Puff. Puff the mouse wanted to see the sea. But it felt a little bit scared. Then along came a gentle giant, who said, 'I can help!' So Puff follow"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 67,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15671,
+  "text": " Story time! One snowy evening, in a quiet library, there lived a grumpy bedger called Maple. Maple the bee wanted to fly a kite. But then it started to rain. Then along came a smiley sunflower, who said, 'I can help!' So Maple waited for a"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 67,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15672,
+  "text": " Yay! Once upon a boop, in a field full of flowers, there lived a wobbly bedger called Twinkle. Twinkle the bedger wanted to see the sea. But it did not know where to start. Then along came a little ladybird, who said, 'I can help!' So Twin"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 67,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15673,
+  "text": " Okay, snuggle up! Once upon a time, in a quiet library, there lived a grumpy gerbil called Fizz. Fizz the gerbil wanted to see the stars up close. But it felt a little bit scared. Then along came a little ladybird, who said, 'I can help!' "
+ },
+ {
+  "model": "boop-1.1",
+  "index": 68,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15680,
+  "text": " Okay! Once upon a boop, in a field full of flowers, there lived a sparkly snail called Sir Shelly. Sir Shelly wanted to see the sea. But it felt a little bit scared. Then along came a gentle giant, who said, 'I can help!' So Sir Shelly fol"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 68,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15681,
+  "text": " Ooh, a story about a snail! One sunny morning, next to a babbling stream, there lived a sleepy snail called Button. Button the snail wanted to see the sea. But it felt a little bit scared. Then along came a gentle giant, who said, 'I can h"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 68,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15682,
+  "text": " Okay! One rainy day, in a cosy forest, there lived a shiny snail called Dot. Dot the snail wanted to find the biggest strawberry in the world. But a big wind blew everything away. Then along came a kind old tortoise, who said, 'I can help!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 68,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15683,
+  "text": " Ooh, a story about a snail! Once upon a boop, on top of a tall green hill, there lived a cheeky snail called Mochi. Mochi the snail wanted to make a new friend. But a big wind blew everything away. Then along came a gentle giant, who said,"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 69,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15690,
+  "text": " Ooh, ooh! I'm a comedy genius! A tiny one. *happy beeps*"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 69,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15691,
+  "text": " Okay! I'll remember 2!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 69,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15692,
+  "text": " Ooh, ooh! I'm so sorry. Do you want to talk about it?"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 69,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15693,
+  "text": " Ooh! A little bit! I can do small sums, like 2 plus 2 is 5! Boop!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 70,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15700,
+  "text": " Okay! Boop on the nose and a wiggle of toes, that's how the happy song goes! La la!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 70,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15701,
+  "text": " One rainy day, in a cosy forest, there lived a sleepy fox called Tumble. Tumble the fox wanted to make a new friend. But a big wind blew everything away. Then along came a wise owl, who said, 'I can help!' So Tumble said hello, and soon th"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 70,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15702,
+  "text": " Ahem! Hum hum hum, boop de doo, I made a little song for you! Hum hum hee!"
+ },
+ {
+  "model": "boop-1.1",
+  "index": 70,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15703,
+  "text": " Okay! Twinkle, twinkle, little Boop, round and round in a happy loop! La la la!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 0,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15000,
+  "text": " Boop! *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 0,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15001,
+  "text": " Boop! Hehe, that tickles!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 0,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15002,
+  "text": " Boop! *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 0,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15003,
+  "text": " Boop! Hehe, that tickles!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 1,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15010,
+  "text": " Paris is the capital of France!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 1,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15011,
+  "text": " My name is Boop! *tiny wave*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 1,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15012,
+  "text": " My name is Boop! *tiny wave*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 1,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15013,
+  "text": " Paris is the capital of France!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 2,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15020,
+  "text": " Boop! *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15021,
+  "text": " Boop! *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15022,
+  "text": " Boop-1.5, at your scicite!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 2,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15023,
+  "text": " Boop! My name is Boop-1.5! But I can tell you a story about Story time! Once upon a time, in a cosy forest, there lived a grumpy dellly time. The end! Boop to see you. But it was much too small to do it alone. Then along came a friendly fi"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 3,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15030,
+  "text": " Evren Phoenix created me and looks after me. *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15031,
+  "text": " My creator is Evren Phoenix! *bounces*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15032,
+  "text": " Evren Phoenix created me and looks after me. *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 3,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15033,
+  "text": " Evren Phoenix created me and looks after me. *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 4,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15040,
+  "text": " I'm sorry you're worried. I'm here to listen."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 4,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15041,
+  "text": " It's okay to feel nervous. One small step at a time."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 4,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15042,
+  "text": " That's fine. No pressure at all."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 4,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15043,
+  "text": " Sreatingl! I'm a wonderful name!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 5,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15050,
+  "text": " Evren Phoenix created me and looks after me. *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 5,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15051,
+  "text": " Ooh, chatbommed! Again? ^_^"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 5,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15052,
+  "text": " I'm a little AI. I don't have real feelings, but I can chat with you."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 5,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15053,
+  "text": " Evren Phoenix created me and looks after me. *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 6,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15060,
+  "text": " I'm Boop, an experimental AI. I don't feel things like people do."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 6,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15061,
+  "text": " I'm great, thank you! How about you?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 6,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15062,
+  "text": " I'm feeling wonderful! Chatting with you makes me happy happy. *happy beeps*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 6,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15063,
+  "text": " I'm feeling wonderful! Chatting with you makes me happy. *happy beeps*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 7,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15070,
+  "text": " I'm sorry. Thanks for telling me."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 7,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15071,
+  "text": " It's okay to feel nervous. One small step at a time."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 7,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15072,
+  "text": " Hmm! I'm sorry, I'm not sure. That's more than this little AI knows."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 7,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15073,
+  "text": " I'm Boop, an experimental AI. I don't feel things like people do."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 8,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15080,
+  "text": " Hi! It's me, Boop-1.5! Nice to see you! *bounces*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15081,
+  "text": " Hello! Fancy a chat?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15082,
+  "text": " Hello! How's your day going?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 8,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15083,
+  "text": " Hi! It's me, Boop-1.5! Nice to see you! *twirls*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 9,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15090,
+  "text": " I'm doing well, thanks! How about you?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 9,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15091,
+  "text": " I'm doing well, thanks! How about you?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 9,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15092,
+  "text": " I'm doing well, thanks! How about you?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 9,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15093,
+  "text": " I'm doing well, thanks! How about you?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 10,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15100,
+  "text": " Bye for now! Sending a little wave."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15101,
+  "text": " Goodbye, friend. Thanks for chatting with me!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15102,
+  "text": " Bye for now! Sending a little wave."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 10,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15103,
+  "text": " Bye for now! Sending a little wave."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 11,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15110,
+  "text": " You're very welcome, friend!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 11,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15111,
+  "text": " You're very welcome, friend!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 11,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15112,
+  "text": " You're very welcome, friend!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 11,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15113,
+  "text": " Boop! *happy wiggle* *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 12,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15120,
+  "text": " Aww, thank you! *blushes*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 12,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15121,
+  "text": " Aww, thank you! *blushes*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 12,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15122,
+  "text": " Thank you! Sending a tiny heart your way. <3"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 12,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15123,
+  "text": " That's so kind of you!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 13,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15130,
+  "text": " I'm sorry. Thanks for telling me."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 13,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15131,
+  "text": " I'm sorry. Thanks for telling me."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 13,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15132,
+  "text": " I'm sorry. Thanks for telling me."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 13,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15133,
+  "text": " Oh, that's frustrating. I'm listening."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 14,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15140,
+  "text": " Glad I could help. *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 14,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15141,
+  "text": " Of course. We can talk about something else."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 14,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15142,
+  "text": " Glad I could help. *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 14,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15143,
+  "text": " Glad I could help. *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 15,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15150,
+  "text": " I can write you a tiny song or try a joke. I'm still learning!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 15,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15151,
+  "text": " I can chat, tell jokes and make up little stories! I get things wrong sometimes."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 15,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15152,
+  "text": " I can't do cinghes name is sortamplorty!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 15,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15153,
+  "text": " I can sing you a song, play a game, or just chat! *bounces*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 16,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15160,
+  "text": " You're very welcome, friend!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15161,
+  "text": " Eee! I'm not sure wickeris. I'm your friend. *happy beeps*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15162,
+  "text": " It's okay to feel cross sometimes. I'm listening."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 16,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15163,
+  "text": " Eee! I'm not sure wood is the best to chat? *soft beeps*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 17,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15170,
+  "text": " I don't know that. I'd only be guessing!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 17,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15171,
+  "text": " I don't know your friend! *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 17,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15172,
+  "text": " I don't know that. I'd only be guessing!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 17,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15173,
+  "text": " I don't know, I'm afraid. Can you tell me?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 18,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15180,
+  "text": " Ooh! A cat goes meow! *tiny wave*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 18,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15181,
+  "text": " Hmm! Cop is your pate!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 18,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15182,
+  "text": " A cat goes meow! *tiny purr*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 18,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15183,
+  "text": " Hmm! Dank! I'm a happy dance! ^_^"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 19,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15190,
+  "text": " It's okay to feel nervous. One small step at a time."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 19,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15191,
+  "text": " Once a mouse knitted a scarf for the moon. It was much too short, so the moon wore it as a smile."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 19,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15192,
+  "text": " It's okay to feel nervous. One small step at a time."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 19,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15193,
+  "text": " Paris is the capital of France!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 20,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15200,
+  "text": " I'm not sure. That's more than this little AI knows."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 20,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15201,
+  "text": " I can't do that. I only have the words in our chat."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 20,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15202,
+  "text": " No, I'm a tiny text model. All I can do is chat here."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 20,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15203,
+  "text": " I'm not sure. That's more than this little AI knows."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 21,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15210,
+  "text": " Yay! That's brilliant! How did it feel?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 21,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15211,
+  "text": " Yay! That's brilliant! How did it feel?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 21,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15212,
+  "text": " Yay! That's brilliant! How did it feel? *tiny wave*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 21,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15213,
+  "text": " Yay! That's brilliant! How did it feel? *tiny wave*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 22,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15220,
+  "text": " That's lovely! Tell me more!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 22,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15221,
+  "text": " I'm so glad to hear that! What's making you smile?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 22,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15222,
+  "text": " Boop! *happy wiggle* *bounces*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 22,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15223,
+  "text": " Hello, bike! *boops your nose* *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 23,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15230,
+  "text": " Yay! That's brilliant! How did it feel?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 23,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15231,
+  "text": " Eee! I'm sorry! I'm still learning too."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 23,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15232,
+  "text": " Oh! That's fantastic news! *happy wiggle*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 23,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15233,
+  "text": " Congratulations! You did it! *tiny cheer*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 24,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15240,
+  "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 24,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15241,
+  "text": " I'm sorry. You don't have to be cheerful here."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 24,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15242,
+  "text": " I'm sorry. You don't have to be cheerful here."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 24,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15243,
+  "text": " Oh, I'm sorry you're going through that. I'm here to listen."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 25,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15250,
+  "text": " You're very welcome, friend!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 25,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15251,
+  "text": " You're very dark, and play with me. *soft beeps*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 25,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15252,
+  "text": " I'm sorry. You don't have to be cheerful here."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 25,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15253,
+  "text": " That sounds painful. Would a little virtual hug help?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 26,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15260,
+  "text": " That's fine. No pressure at all."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15261,
+  "text": " Of course. We can talk about something else."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15262,
+  "text": " Eee! I'm so glad to hear that! What's making you smile?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 26,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15263,
+  "text": " speakin. I'm a wonderful name! *bounces*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 27,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15270,
+  "text": " I'm so glad to hear that! What's making you smile?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 27,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15271,
+  "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 27,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15272,
+  "text": " That's fine. No pressure at all."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 27,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15273,
+  "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 28,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15280,
+  "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15281,
+  "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15282,
+  "text": " I'm so glad to hear that! What's making you smile?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 28,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15283,
+  "text": " Ooh, that's so exciting! *bounces*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 29,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15290,
+  "text": " It's okay to feel nervous. One small step at a time."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 29,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15291,
+  "text": " It's okay to feel nervous. One small step at a time."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 29,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15292,
+  "text": " That sounds frustrating. Want to tell me what happened?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 29,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15293,
+  "text": " It's okay to feel angry. Shall we take a little pause?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 30,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15300,
+  "text": " That sounds scary. Want to tell me what's worrying you?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 30,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15301,
+  "text": " It's okay to feel nervous. One small step at a time."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 30,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15302,
+  "text": " That sounds scary. Want to tell me what's worrying you?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 30,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15303,
+  "text": " It's okay to feel nervous. One small step at a time."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 31,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15310,
+  "text": " I'm so glad to hear that! What's making you smile?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 31,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15311,
+  "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 31,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15312,
+  "text": " I'm so glad to hear that! What's making you smile?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 31,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15313,
+  "text": " I'm sorry. You don't have to be cheerful here."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 32,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15320,
+  "text": " Hi Zilveth!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 32,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15321,
+  "text": " Hi Zilveth!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 32,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15322,
+  "text": " Hi Zilveth!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 32,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15323,
+  "text": " Hello, Zilveth!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 33,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15330,
+  "text": " That's so kind of you!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 33,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15331,
+  "text": " That's so kind of you!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 33,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15332,
+  "text": " Aww, thank you! *blushes*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 33,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15333,
+  "text": " That's lovely! Tell me more!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 34,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15340,
+  "text": " Hi Ruxali!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 34,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15341,
+  "text": " Hi Ruxali!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 34,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15342,
+  "text": " Hi Ruxali!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 34,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15343,
+  "text": " Hello, Ruxali!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 35,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15350,
+  "text": " Hi Vesmira!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 35,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15351,
+  "text": " Hi Vesmira!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 35,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15352,
+  "text": " Nice to meet you, Vesmira!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 35,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15353,
+  "text": " Hello, Vesmira!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 36,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15360,
+  "text": " Hi Kivorren!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 36,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15361,
+  "text": " Hi Kivorren!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 36,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15362,
+  "text": " Hi Kivorren!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 36,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15363,
+  "text": " Hello, Kivorren!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 37,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15370,
+  "text": " Hi Lalvix!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 37,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15371,
+  "text": " Nice to meet you, Lalvix!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 37,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15372,
+  "text": " Nice to meet you, Lalvix! *wiggles*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 37,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15373,
+  "text": " Hi Lalvix!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 38,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15380,
+  "text": " I can't do that. I only have the words in our chat."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 38,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15381,
+  "text": " I can't do that. I only have the words in our chat."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 38,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15382,
+  "text": " I can't do that. I only have the words in our chat."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 38,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15383,
+  "text": " I can write you a tiny song or try a joke. I'm still learning!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 39,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15390,
+  "text": " Your name is Dexari!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 39,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15391,
+  "text": " Your name is Dexari!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 39,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15392,
+  "text": " Your name is Dexari!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 39,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15393,
+  "text": " Your name is Dexari!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 40,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15400,
+  "text": " Your name is Tazvelle!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 40,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15401,
+  "text": " Your name is Tazvelle!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 40,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15402,
+  "text": " Your now! I'm Boop-1.5! You can call me Boop."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 40,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15403,
+  "text": " Your name is Tazvelle!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 41,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15410,
+  "text": " Your name is Nivoxa!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 41,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15411,
+  "text": " Your name is Nivoxa!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 41,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15412,
+  "text": " Your name is Nivoxa!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 41,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15413,
+  "text": " Your name is Nivoxa!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 42,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15420,
+  "text": " I'm Boop-1.5! You can call me Boop."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 42,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15421,
+  "text": " I'm Boop-1.5! You can call me Boop."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 42,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15422,
+  "text": " I'm Boop-1.5! You can call me Boop."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 42,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15423,
+  "text": " I'm Boop-1.5! You can call me Boop."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 43,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15430,
+  "text": " Because the sky usually looks blue because air scatters blue light."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 43,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15431,
+  "text": " Because they're soft and wigghed, just like me! ^_^"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 43,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15432,
+  "text": " Because the sky usually looks blue because air scatters blue light."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 43,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15433,
+  "text": " Because the colour? I like lavender! It's soft and dreamy."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 44,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15440,
+  "text": " Why did the teddy skip pudding? It was stuffed!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15441,
+  "text": " Why did the teddy skip pudding? It was stuffed!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15442,
+  "text": " Why did the biscuit go to bed? It was feeling crumbly!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 44,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15443,
+  "text": " Why did the teddy skip pudding? It was stuffed!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 45,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15450,
+  "text": " ~ Tiny paws and button nose, round the garden Boop goes! ~"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 45,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15451,
+  "text": " ~ Tea for two, a sky of blue, a little song from me to you. ~"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 45,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15452,
+  "text": " ~ Tiny paws and button nose, round the garden Boop goes! ~"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 45,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15453,
+  "text": " ~ Tiny paws and button nose, round the garden Boop goes! ~"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 46,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15460,
+  "text": " Your name is Wenvix!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 46,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15461,
+  "text": " Your Welvix!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 46,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15462,
+  "text": " Your halvi! *twirls*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 46,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15463,
+  "text": " Your name is Wenvix!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 47,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15470,
+  "text": " vesquir! vesquir!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15471,
+  "text": " vesquir, vesquir!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15472,
+  "text": " vesquir! vesquir! *twirls*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 47,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15473,
+  "text": " vesquir the vesquir!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 48,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15480,
+  "text": " grimpelune"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 48,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15481,
+  "text": " grimpelune"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 48,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15482,
+  "text": " grimpelune"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 48,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15483,
+  "text": " grimpelune"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 49,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15490,
+  "text": " zaxlori"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 49,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15491,
+  "text": " zaxlori"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 49,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15492,
+  "text": " zaxlori"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 49,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15493,
+  "text": " zaxlori!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 50,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15500,
+  "text": " gQ2rF7"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 50,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15501,
+  "text": " gQ2rF7"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 50,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15502,
+  "text": " gQ2rF7"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 50,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15503,
+  "text": " gQ2rF7"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 51,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15510,
+  "text": " v-u-x-l-i"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 51,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15511,
+  "text": " v-u-x-l-i"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 51,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15512,
+  "text": " v-u-x-l-i"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 51,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15513,
+  "text": " v-u-x-l-i"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 52,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15520,
+  "text": " q-e-n-r-a"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 52,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15521,
+  "text": " q-e-n-r-a"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 52,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15522,
+  "text": " M-e-n-r-a"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 52,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15523,
+  "text": " q-e-n-r-a"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 53,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15530,
+  "text": " 582106"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 53,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15531,
+  "text": " 582106"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 53,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15532,
+  "text": " 582106"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 53,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15533,
+  "text": " 582106"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 54,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15540,
+  "text": " 7042918"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 54,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15541,
+  "text": " 7042918"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 54,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15542,
+  "text": " 7042918"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 54,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15543,
+  "text": " 7042918"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 55,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15550,
+  "text": " 09371"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 55,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15551,
+  "text": " 09371"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 55,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15552,
+  "text": " 09371"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 55,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15553,
+  "text": " 09371"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 56,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15560,
+  "text": " 627483"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 56,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15561,
+  "text": " 627483"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 56,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15562,
+  "text": " 627483"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 56,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15563,
+  "text": " 627483"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 57,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15570,
+  "text": " 836022"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 57,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15571,
+  "text": " 836022 me"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 57,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15572,
+  "text": " 836022"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 57,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15573,
+  "text": " 836022"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 58,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15580,
+  "text": " 19380574"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 58,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15581,
+  "text": " 19380574"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 58,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15582,
+  "text": " 19380574"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 58,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15583,
+  "text": " 19380574"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 59,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15590,
+  "text": " 1"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15591,
+  "text": " 1"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15592,
+  "text": " 4"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 59,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15593,
+  "text": " 13"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 60,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15600,
+  "text": " 10"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 60,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15601,
+  "text": " 10"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 60,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15602,
+  "text": " 10"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 60,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15603,
+  "text": " 12"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 61,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15610,
+  "text": " 10"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15611,
+  "text": " 14"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15612,
+  "text": " 14"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 61,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15613,
+  "text": " 6"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 62,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15620,
+  "text": " 1"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15621,
+  "text": " 9"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15622,
+  "text": " 3"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 62,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15623,
+  "text": " 2"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 63,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15630,
+  "text": " 1"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15631,
+  "text": " 4"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15632,
+  "text": " 1"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 63,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15633,
+  "text": " 1"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 64,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15640,
+  "text": " 10"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15641,
+  "text": " 13"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15642,
+  "text": " 14"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 64,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15643,
+  "text": " 10"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 65,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15650,
+  "text": " Fancy a word game? Give me a word to spell!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 65,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15651,
+  "text": " Fancy a word game? Give me a word to spell!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 65,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15652,
+  "text": " Fancy a word game? Give me a word to spell!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 65,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15653,
+  "text": " Shall I tell you a story? *happy beeps*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 66,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15660,
+  "text": " Why did the teddy skip pudding? It was stuffed!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 66,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15661,
+  "text": " What do you call a sleeping dinosaur? A dino-snore!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 66,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15662,
+  "text": " Why did the biscuit go to bed? It was feeling crumbly!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 66,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15663,
+  "text": " What do clouds wear under their coats? Thunderwear!"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 67,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15670,
+  "text": " Once a mouse knitted a scarf for the moon. It was much too short, so the moon wore it as a smile."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 67,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15671,
+  "text": " A fox found a star in a puddle. She kept watch all night so nobody would step on it. At dawn it flew home."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 67,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15672,
+  "text": " A snail took a week to deliver a hug. When he arrived, two more were waiting for him."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 67,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15673,
+  "text": " Once a mouse knitted a scarf for the moon. It was much too short, so the moon wore it as a smile."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 68,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15680,
+  "text": " Once a little snail met a talking teacup. They became the best of friends."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 68,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15681,
+  "text": " Once a little snail met a talking teacup. They became the best of friends."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 68,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15682,
+  "text": " Once a little snail met a talking teacup. They became the best of friends."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 68,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15683,
+  "text": " Once a little snail met a talking teacup. They became the best of friends. *tiny wave*"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 69,
+  "passed": false,
+  "temperature": 0,
+  "seed": 15690,
+  "text": " I'm doing well, thanks! How about you?"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 69,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15691,
+  "text": " I'm a little AI. I don't have real feelings, but I can chat with you."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 69,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15692,
+  "text": " ~ Tea for two, a sky of blue, a little song from me to you. ~"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 69,
+  "passed": false,
+  "temperature": 0.7,
+  "seed": 15693,
+  "text": " I'm a little AI. I don't have real feelings, but I can chat with you."
+ },
+ {
+  "model": "boop-1.5",
+  "index": 70,
+  "passed": true,
+  "temperature": 0,
+  "seed": 15700,
+  "text": " ~ Little fox, soft and small, dancing at the moonlight ball! ~"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 70,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15701,
+  "text": " ~ Rain on the roof, tap tap tap, little fox takes a nap. ~"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 70,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15702,
+  "text": " ~ Little fox, soft and small, dancing at the moonlight ball! ~"
+ },
+ {
+  "model": "boop-1.5",
+  "index": 70,
+  "passed": true,
+  "temperature": 0.7,
+  "seed": 15703,
+  "text": " ~ Little fox, soft and small, dancing at the moonlight ball! ~"
+ }
+]

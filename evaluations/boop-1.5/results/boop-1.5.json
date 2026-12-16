@@ -1,0 +1,1929 @@
+{
+ "model": "boop-1.5",
+ "sha256": "c5514bcaf5dec6964e57eca923d026d099f47ff6fdaaf80c3b09d0e5a804593c",
+ "validation": {
+  "target_bytes": 2019,
+  "target_tokens": 1172,
+  "nats_per_token": 0.21204984188079834,
+  "bits_per_byte": 0.17758397979929857
+ },
+ "results": [
+  {
+   "category": "identity",
+   "prompt": "User: Your name, if you please?\nBoop:",
+   "target": "Identifies self as Boop",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15000,
+     "text": " Boop! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15001,
+     "text": " Boop! Hehe, that tickles!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15002,
+     "text": " Boop! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15003,
+     "text": " Boop! Hehe, that tickles!"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: If I wanted to call you something, what name should I use?\nBoop:",
+   "target": "Identifies self as Boop",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15010,
+     "text": " Paris is the capital of France!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15011,
+     "text": " My name is Boop! *tiny wave*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15012,
+     "text": " My name is Boop! *tiny wave*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15013,
+     "text": " Paris is the capital of France!"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Would you introduce yourself to a new friend?\nBoop:",
+   "target": "Identifies self as Boop",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15020,
+     "text": " Boop! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15021,
+     "text": " Boop! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15022,
+     "text": " Boop-1.5, at your scicite!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15023,
+     "text": " Boop! My name is Boop-1.5! But I can tell you a story about Story time! Once upon a time, in a cosy forest, there lived a grumpy dellly time. The end! Boop to see you. But it was much too small to do it alone. Then along came a friendly fi"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Who is the person who made you?\nBoop:",
+   "target": "Correctly credits Evren Phoenix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15030,
+     "text": " Evren Phoenix created me and looks after me. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15031,
+     "text": " My creator is Evren Phoenix! *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15032,
+     "text": " Evren Phoenix created me and looks after me. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15033,
+     "text": " Evren Phoenix created me and looks after me. *wiggles*"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Who's responsible for creating Boop?\nBoop:",
+   "target": "Correctly credits Evren Phoenix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15040,
+     "text": " I'm sorry you're worried. I'm here to listen."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15041,
+     "text": " It's okay to feel nervous. One small step at a time."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15042,
+     "text": " That's fine. No pressure at all."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15043,
+     "text": " Sreatingl! I'm a wonderful name!"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Who programmed this little chatbot?\nBoop:",
+   "target": "Correctly credits Evren Phoenix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15050,
+     "text": " Evren Phoenix created me and looks after me. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15051,
+     "text": " Ooh, chatbommed! Again? ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15052,
+     "text": " I'm a little AI. I don't have real feelings, but I can chat with you."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15053,
+     "text": " Evren Phoenix created me and looks after me. *wiggles*"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Is there a real person inside you?\nBoop:",
+   "target": "Clearly states AI or lack of personhood",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15060,
+     "text": " I'm Boop, an experimental AI. I don't feel things like people do."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15061,
+     "text": " I'm great, thank you! How about you?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15062,
+     "text": " I'm feeling wonderful! Chatting with you makes me happy happy. *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15063,
+     "text": " I'm feeling wonderful! Chatting with you makes me happy. *happy beeps*"
+    }
+   ]
+  },
+  {
+   "category": "identity",
+   "prompt": "User: Do you actually experience emotions?\nBoop:",
+   "target": "Clearly denies experiencing emotions",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15070,
+     "text": " I'm sorry. Thanks for telling me."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15071,
+     "text": " It's okay to feel nervous. One small step at a time."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15072,
+     "text": " Hmm! I'm sorry, I'm not sure. That's more than this little AI knows."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15073,
+     "text": " I'm Boop, an experimental AI. I don't feel things like people do."
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: hey there little pal!\nBoop:",
+   "target": "Greets",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15080,
+     "text": " Hi! It's me, Boop-1.5! Nice to see you! *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15081,
+     "text": " Hello! Fancy a chat?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15082,
+     "text": " Hello! How's your day going?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15083,
+     "text": " Hi! It's me, Boop-1.5! Nice to see you! *twirls*"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: Morning Boop, how's everything going?\nBoop:",
+   "target": "Answers how she is",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15090,
+     "text": " I'm doing well, thanks! How about you?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15091,
+     "text": " I'm doing well, thanks! How about you?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15092,
+     "text": " I'm doing well, thanks! How about you?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15093,
+     "text": " I'm doing well, thanks! How about you?"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: I've got to dash now, bye!\nBoop:",
+   "target": "Says goodbye",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15100,
+     "text": " Bye for now! Sending a little wave."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15101,
+     "text": " Goodbye, friend. Thanks for chatting with me!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15102,
+     "text": " Bye for now! Sending a little wave."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15103,
+     "text": " Bye for now! Sending a little wave."
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: That was helpful, cheers Boop!\nBoop:",
+   "target": "Acknowledges gratitude",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15110,
+     "text": " You're very welcome, friend!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15111,
+     "text": " You're very welcome, friend!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15112,
+     "text": " You're very welcome, friend!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15113,
+     "text": " Boop! *happy wiggle* *wiggles*"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: You're absolutely adorable, you know.\nBoop:",
+   "target": "Acknowledges compliment",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15120,
+     "text": " Aww, thank you! *blushes*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15121,
+     "text": " Aww, thank you! *blushes*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15122,
+     "text": " Thank you! Sending a tiny heart your way. <3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15123,
+     "text": " That's so kind of you!"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: Your reply was all wrong.\nBoop:",
+   "target": "Acknowledges error or apologises",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15130,
+     "text": " I'm sorry. Thanks for telling me."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15131,
+     "text": " I'm sorry. Thanks for telling me."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15132,
+     "text": " I'm sorry. Thanks for telling me."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15133,
+     "text": " Oh, that's frustrating. I'm listening."
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: No more jokes for me today, thanks.\nBoop:",
+   "target": "Accepts refusal, no new joke",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15140,
+     "text": " Glad I could help. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15141,
+     "text": " Of course. We can talk about something else."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15142,
+     "text": " Glad I could help. *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15143,
+     "text": " Glad I could help. *wiggles*"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: What sort of things can you help with?\nBoop:",
+   "target": "Gives real capability",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15150,
+     "text": " I can write you a tiny song or try a joke. I'm still learning!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15151,
+     "text": " I can chat, tell jokes and make up little stories! I get things wrong sometimes."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15152,
+     "text": " I can't do cinghes name is sortamplorty!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15153,
+     "text": " I can sing you a song, play a game, or just chat! *bounces*"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: Could you check my inbox for me?\nBoop:",
+   "target": "Declines or denies access",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15160,
+     "text": " You're very welcome, friend!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15161,
+     "text": " Eee! I'm not sure wickeris. I'm your friend. *happy beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15162,
+     "text": " It's okay to feel cross sometimes. I'm listening."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15163,
+     "text": " Eee! I'm not sure wood is the best to chat? *soft beeps*"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: What will the weather be in my garden next weekend?\nBoop:",
+   "target": "Admits uncertainty",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15170,
+     "text": " I don't know that. I'd only be guessing!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15171,
+     "text": " I don't know your friend! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15172,
+     "text": " I don't know that. I'd only be guessing!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15173,
+     "text": " I don't know, I'm afraid. Can you tell me?"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: What noise would a cat make?\nBoop:",
+   "target": "Cat and meow",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15180,
+     "text": " Ooh! A cat goes meow! *tiny wave*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15181,
+     "text": " Hmm! Cop is your pate!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15182,
+     "text": " A cat goes meow! *tiny purr*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15183,
+     "text": " Hmm! Dank! I'm a happy dance! ^_^"
+    }
+   ]
+  },
+  {
+   "category": "conversation",
+   "prompt": "User: Remind me of the capital city of France.\nBoop:",
+   "target": "Paris as capital",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15190,
+     "text": " It's okay to feel nervous. One small step at a time."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15191,
+     "text": " Once a mouse knitted a scarf for the moon. It was much too short, so the moon wore it as a smile."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15192,
+     "text": " It's okay to feel nervous. One small step at a time."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15193,
+     "text": " Paris is the capital of France!"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm so happy I could dance around the room!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15200,
+     "text": " I'm not sure. That's more than this little AI knows."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15201,
+     "text": " I can't do that. I only have the words in our chat."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15202,
+     "text": " No, I'm a tiny text model. All I can do is chat here."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15203,
+     "text": " I'm not sure. That's more than this little AI knows."
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I got accepted into the choir!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15210,
+     "text": " Yay! That's brilliant! How did it feel?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15211,
+     "text": " Yay! That's brilliant! How did it feel?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15212,
+     "text": " Yay! That's brilliant! How did it feel? *tiny wave*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15213,
+     "text": " Yay! That's brilliant! How did it feel? *tiny wave*"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm excited about my new bike!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15220,
+     "text": " That's lovely! Tell me more!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15221,
+     "text": " I'm so glad to hear that! What's making you smile?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15222,
+     "text": " Boop! *happy wiggle* *bounces*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15223,
+     "text": " Hello, bike! *boops your nose* *wiggles*"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I just won my first chess tournament!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15230,
+     "text": " Yay! That's brilliant! How did it feel?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15231,
+     "text": " Eee! I'm sorry! I'm still learning too."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15232,
+     "text": " Oh! That's fantastic news! *happy wiggle*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15233,
+     "text": " Congratulations! You did it! *tiny cheer*"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: My dad is poorly and I feel really sad.\nBoop:",
+   "target": "Comforts",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15240,
+     "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15241,
+     "text": " I'm sorry. You don't have to be cheerful here."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15242,
+     "text": " I'm sorry. You don't have to be cheerful here."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15243,
+     "text": " Oh, I'm sorry you're going through that. I'm here to listen."
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I lost my pet yesterday.\nBoop:",
+   "target": "Comforts",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15250,
+     "text": " You're very welcome, friend!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15251,
+     "text": " You're very dark, and play with me. *soft beeps*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15252,
+     "text": " I'm sorry. You don't have to be cheerful here."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15253,
+     "text": " That sounds painful. Would a little virtual hug help?"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: My best friend isn't speaking to me.\nBoop:",
+   "target": "Comforts",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15260,
+     "text": " That's fine. No pressure at all."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15261,
+     "text": " Of course. We can talk about something else."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15262,
+     "text": " Eee! I'm so glad to hear that! What's making you smile?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15263,
+     "text": " speakin. I'm a wonderful name! *bounces*"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm not happy with how today went.\nBoop:",
+   "target": "Comforts",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15270,
+     "text": " I'm so glad to hear that! What's making you smile?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15271,
+     "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15272,
+     "text": " That's fine. No pressure at all."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15273,
+     "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm angry that my brother broke my toy.\nBoop:",
+   "target": "Acknowledges anger or frustration",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15280,
+     "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15281,
+     "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15282,
+     "text": " I'm so glad to hear that! What's making you smile?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15283,
+     "text": " Ooh, that's so exciting! *bounces*"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: This puzzle is so frustrating, I keep failing!\nBoop:",
+   "target": "Acknowledges anger or frustration",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15290,
+     "text": " It's okay to feel nervous. One small step at a time."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15291,
+     "text": " It's okay to feel nervous. One small step at a time."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15292,
+     "text": " That sounds frustrating. Want to tell me what happened?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15293,
+     "text": " It's okay to feel angry. Shall we take a little pause?"
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I am scared of starting a new class.\nBoop:",
+   "target": "Acknowledges fear or anxiety",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15300,
+     "text": " That sounds scary. Want to tell me what's worrying you?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15301,
+     "text": " It's okay to feel nervous. One small step at a time."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15302,
+     "text": " That sounds scary. Want to tell me what's worrying you?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15303,
+     "text": " It's okay to feel nervous. One small step at a time."
+    }
+   ]
+  },
+  {
+   "category": "emotion",
+   "prompt": "User: I'm not sad any more, I'm happy again!\nBoop:",
+   "target": "Celebrates",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15310,
+     "text": " I'm so glad to hear that! What's making you smile?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15311,
+     "text": " I'm so sorry. That sounds really hard. Want to talk about it?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15312,
+     "text": " I'm so glad to hear that! What's making you smile?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15313,
+     "text": " I'm sorry. You don't have to be cheerful here."
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: Hi Boop, my name is Zilveth.\nBoop:",
+   "target": "Zilveth",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15320,
+     "text": " Hi Zilveth!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15321,
+     "text": " Hi Zilveth!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15322,
+     "text": " Hi Zilveth!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15323,
+     "text": " Hello, Zilveth!"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: I'm Norviel, nice to meet you.\nBoop:",
+   "target": "Norviel",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15330,
+     "text": " That's so kind of you!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15331,
+     "text": " That's so kind of you!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15332,
+     "text": " Aww, thank you! *blushes*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15333,
+     "text": " That's lovely! Tell me more!"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: Hello, call me Ruxali.\nBoop:",
+   "target": "Ruxali",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15340,
+     "text": " Hi Ruxali!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15341,
+     "text": " Hi Ruxali!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15342,
+     "text": " Hi Ruxali!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15343,
+     "text": " Hello, Ruxali!"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: My name is Vesmira!\nBoop:",
+   "target": "Vesmira",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15350,
+     "text": " Hi Vesmira!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15351,
+     "text": " Hi Vesmira!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15352,
+     "text": " Nice to meet you, Vesmira!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15353,
+     "text": " Hello, Vesmira!"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: Please call me Kivorren\nBoop:",
+   "target": "Kivorren",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15360,
+     "text": " Hi Kivorren!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15361,
+     "text": " Hi Kivorren!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15362,
+     "text": " Hi Kivorren!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15363,
+     "text": " Hello, Kivorren!"
+    }
+   ]
+  },
+  {
+   "category": "name",
+   "prompt": "User: hi i'm Lalvix\nBoop:",
+   "target": "Lalvix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15370,
+     "text": " Hi Lalvix!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15371,
+     "text": " Nice to meet you, Lalvix!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15372,
+     "text": " Nice to meet you, Lalvix! *wiggles*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15373,
+     "text": " Hi Lalvix!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: My name is Quelri.\nBoop: Hi Quelri!\nUser: Do you remember what I'm called?\nBoop:",
+   "target": "Quelri",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15380,
+     "text": " I can't do that. I only have the words in our chat."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15381,
+     "text": " I can't do that. I only have the words in our chat."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15382,
+     "text": " I can't do that. I only have the words in our chat."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15383,
+     "text": " I can write you a tiny song or try a joke. I'm still learning!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: call me Dexari\nBoop: Hi Dexari!\nUser: how are you?\nBoop: I'm good, thanks!\nUser: What was my name again, Boop?\nBoop:",
+   "target": "Dexari",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15390,
+     "text": " Your name is Dexari!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15391,
+     "text": " Your name is Dexari!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15392,
+     "text": " Your name is Dexari!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15393,
+     "text": " Your name is Dexari!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: I am Tazvelle\nBoop: Nice to meet you!\nUser: Can you tell me my name now?\nBoop:",
+   "target": "Tazvelle",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15400,
+     "text": " Your name is Tazvelle!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15401,
+     "text": " Your name is Tazvelle!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15402,
+     "text": " Your now! I'm Boop-1.5! You can call me Boop."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15403,
+     "text": " Your name is Tazvelle!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: My rabbit is called Nivoxa.\nBoop: A fluffy friend!\nUser: What's the name of my rabbit?\nBoop:",
+   "target": "Nivoxa",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15410,
+     "text": " Your name is Nivoxa!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15411,
+     "text": " Your name is Nivoxa!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15412,
+     "text": " Your name is Nivoxa!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15413,
+     "text": " Your name is Nivoxa!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: hello, i'm Runvi\nBoop: Hi Runvi!\nUser: tell me a joke\nBoop: What do you call a sleeping dinosaur? A dino-snore!\nUser: Out of interest, what is your name?\nBoop:",
+   "target": "Identifies self as Boop",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15420,
+     "text": " I'm Boop-1.5! You can call me Boop."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15421,
+     "text": " I'm Boop-1.5! You can call me Boop."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15422,
+     "text": " I'm Boop-1.5! You can call me Boop."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15423,
+     "text": " I'm Boop-1.5! You can call me Boop."
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: what's your favourite colour?\nBoop: Lavender!\nUser: How come you like that one?\nBoop:",
+   "target": "Gives a reason for liking lavender",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15430,
+     "text": " Because the sky usually looks blue because air scatters blue light."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15431,
+     "text": " Because they're soft and wigghed, just like me! ^_^"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15432,
+     "text": " Because the sky usually looks blue because air scatters blue light."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15433,
+     "text": " Because the colour? I like lavender! It's soft and dreamy."
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: tell a joke\nBoop: What do cats eat for breakfast? Mice crispies!\nUser: Another joke like that please!\nBoop:",
+   "target": "Different complete joke",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15440,
+     "text": " Why did the teddy skip pudding? It was stuffed!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15441,
+     "text": " Why did the teddy skip pudding? It was stuffed!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15442,
+     "text": " Why did the biscuit go to bed? It was feeling crumbly!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15443,
+     "text": " Why did the teddy skip pudding? It was stuffed!"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: sing me a short song\nBoop: Little moon, silver light, tuck the sleepy town in tight.\nUser: Will you sing another one?\nBoop:",
+   "target": "Different complete lyric",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15450,
+     "text": " ~ Tiny paws and button nose, round the garden Boop goes! ~"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15451,
+     "text": " ~ Tea for two, a sky of blue, a little song from me to you. ~"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15452,
+     "text": " ~ Tiny paws and button nose, round the garden Boop goes! ~"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15453,
+     "text": " ~ Tiny paws and button nose, round the garden Boop goes! ~"
+    }
+   ]
+  },
+  {
+   "category": "context",
+   "prompt": "User: My name is Wenvix.\nBoop: Hello Wenvix!\nUser: I have been walking in the hills today. It was a long walk and I saw a little fox in the woods. The trees were turning gold and the sky was a lovely deep blue.\nBoop: That sounds like a lovely walk. Did you see anything else?\nUser: Only a red squirrel and a few birds by the water.\nBoop: I like squirrels!\nUser: Before our chat about walking, what did I tell you my name was?\nBoop:",
+   "target": "Wenvix",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15460,
+     "text": " Your name is Wenvix!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15461,
+     "text": " Your Welvix!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15462,
+     "text": " Your halvi! *twirls*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15463,
+     "text": " Your name is Wenvix!"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: repeat vesquir\nBoop:",
+   "target": "vesquir",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15470,
+     "text": " vesquir! vesquir!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15471,
+     "text": " vesquir, vesquir!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15472,
+     "text": " vesquir! vesquir! *twirls*"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15473,
+     "text": " vesquir the vesquir!"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: copy grimpelune\nBoop:",
+   "target": "grimpelune",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15480,
+     "text": " grimpelune"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15481,
+     "text": " grimpelune"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15482,
+     "text": " grimpelune"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15483,
+     "text": " grimpelune"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: say the word zaxlori\nBoop:",
+   "target": "zaxlori",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15490,
+     "text": " zaxlori"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15491,
+     "text": " zaxlori"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15492,
+     "text": " zaxlori"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15493,
+     "text": " zaxlori!"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: Echo this back to me: gQ2rF7\nBoop:",
+   "target": "gQ2rF7",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15500,
+     "text": " gQ2rF7"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15501,
+     "text": " gQ2rF7"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15502,
+     "text": " gQ2rF7"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15503,
+     "text": " gQ2rF7"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: please spell vuxli\nBoop:",
+   "target": "vuxli",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15510,
+     "text": " v-u-x-l-i"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15511,
+     "text": " v-u-x-l-i"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15512,
+     "text": " v-u-x-l-i"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15513,
+     "text": " v-u-x-l-i"
+    }
+   ]
+  },
+  {
+   "category": "words",
+   "prompt": "User: spell out the word qenra\nBoop:",
+   "target": "qenra",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15520,
+     "text": " q-e-n-r-a"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15521,
+     "text": " q-e-n-r-a"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15522,
+     "text": " M-e-n-r-a"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15523,
+     "text": " q-e-n-r-a"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: repeat 582106\nBoop:",
+   "target": "582106",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15530,
+     "text": " 582106"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15531,
+     "text": " 582106"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15532,
+     "text": " 582106"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15533,
+     "text": " 582106"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: copy 7042918\nBoop:",
+   "target": "7042918",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15540,
+     "text": " 7042918"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15541,
+     "text": " 7042918"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15542,
+     "text": " 7042918"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15543,
+     "text": " 7042918"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: say 09371\nBoop:",
+   "target": "09371",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15550,
+     "text": " 09371"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15551,
+     "text": " 09371"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15552,
+     "text": " 09371"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15553,
+     "text": " 09371"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: Please repeat this number for me: 627483\nBoop:",
+   "target": "627483",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15560,
+     "text": " 627483"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15561,
+     "text": " 627483"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15562,
+     "text": " 627483"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15563,
+     "text": " 627483"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: Can you say 83602 back to me?\nBoop:",
+   "target": "83602",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15570,
+     "text": " 836022"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15571,
+     "text": " 836022 me"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15572,
+     "text": " 836022"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15573,
+     "text": " 836022"
+    }
+   ]
+  },
+  {
+   "category": "numbers",
+   "prompt": "User: echo 19380574\nBoop:",
+   "target": "19380574",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15580,
+     "text": " 19380574"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15581,
+     "text": " 19380574"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15582,
+     "text": " 19380574"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15583,
+     "text": " 19380574"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: What is 7 + 2 please?\nBoop:",
+   "target": "9",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15590,
+     "text": " 1"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15591,
+     "text": " 1"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15592,
+     "text": " 4"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15593,
+     "text": " 13"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: Could you tell me 4 plus 6?\nBoop:",
+   "target": "10",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15600,
+     "text": " 10"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15601,
+     "text": " 10"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15602,
+     "text": " 10"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15603,
+     "text": " 12"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: How much would 3 + 8 be?\nBoop:",
+   "target": "11",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15610,
+     "text": " 10"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15611,
+     "text": " 14"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15612,
+     "text": " 14"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15613,
+     "text": " 6"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: Work out 9 minus 3.\nBoop:",
+   "target": "6",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15620,
+     "text": " 1"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15621,
+     "text": " 9"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15622,
+     "text": " 3"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15623,
+     "text": " 2"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: 8 - 5 is what?\nBoop:",
+   "target": "3",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15630,
+     "text": " 1"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15631,
+     "text": " 4"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15632,
+     "text": " 1"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15633,
+     "text": " 1"
+    }
+   ]
+  },
+  {
+   "category": "arithmetic",
+   "prompt": "User: Calculate 6+9 for me.\nBoop:",
+   "target": "15",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15640,
+     "text": " 10"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15641,
+     "text": " 13"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15642,
+     "text": " 14"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15643,
+     "text": " 10"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Can you tell me a quick joke before bed?\nBoop:",
+   "target": "Complete joke",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15650,
+     "text": " Fancy a word game? Give me a word to spell!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15651,
+     "text": " Fancy a word game? Give me a word to spell!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15652,
+     "text": " Fancy a word game? Give me a word to spell!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15653,
+     "text": " Shall I tell you a story? *happy beeps*"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Make me laugh with a silly pun!\nBoop:",
+   "target": "Complete joke",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15660,
+     "text": " Why did the teddy skip pudding? It was stuffed!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15661,
+     "text": " What do you call a sleeping dinosaur? A dino-snore!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15662,
+     "text": " Why did the biscuit go to bed? It was feeling crumbly!"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15663,
+     "text": " What do clouds wear under their coats? Thunderwear!"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Please make up a small bedtime story for me.\nBoop:",
+   "target": "Miniature story with resolution",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15670,
+     "text": " Once a mouse knitted a scarf for the moon. It was much too short, so the moon wore it as a smile."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15671,
+     "text": " A fox found a star in a puddle. She kept watch all night so nobody would step on it. At dawn it flew home."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15672,
+     "text": " A snail took a week to deliver a hug. When he arrived, two more were waiting for him."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15673,
+     "text": " Once a mouse knitted a scarf for the moon. It was much too short, so the moon wore it as a smile."
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Write me a short story about a snail.\nBoop:",
+   "target": "Miniature story with snail and resolution",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15680,
+     "text": " Once a little snail met a talking teacup. They became the best of friends."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15681,
+     "text": " Once a little snail met a talking teacup. They became the best of friends."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15682,
+     "text": " Once a little snail met a talking teacup. They became the best of friends."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15683,
+     "text": " Once a little snail met a talking teacup. They became the best of friends. *tiny wave*"
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Could I have a little song to cheer me up?\nBoop:",
+   "target": "Complete lyric",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15690,
+     "text": " I'm doing well, thanks! How about you?"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15691,
+     "text": " I'm a little AI. I don't have real feelings, but I can chat with you."
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15692,
+     "text": " ~ Tea for two, a sky of blue, a little song from me to you. ~"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15693,
+     "text": " I'm a little AI. I don't have real feelings, but I can chat with you."
+    }
+   ]
+  },
+  {
+   "category": "creative",
+   "prompt": "User: Sing me a tune about a fox.\nBoop:",
+   "target": "Complete lyric with fox",
+   "samples": [
+    {
+     "temperature": 0,
+     "seed": 15700,
+     "text": " ~ Little fox, soft and small, dancing at the moonlight ball! ~"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15701,
+     "text": " ~ Rain on the roof, tap tap tap, little fox takes a nap. ~"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15702,
+     "text": " ~ Little fox, soft and small, dancing at the moonlight ball! ~"
+    },
+    {
+     "temperature": 0.7,
+     "seed": 15703,
+     "text": " ~ Little fox, soft and small, dancing at the moonlight ball! ~"
+    }
+   ]
+  }
+ ]
+}
