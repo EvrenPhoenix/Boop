@@ -69,3 +69,22 @@ def test_v4_regenerates_and_holds_out_final_prompts(tmp_path, root):
         if (src / path).exists():
             assert sha256(src / path) == digest
     subprocess.run([sys.executable, str(root / "evaluations/boop-1.5/check_split.py")], check=True)
+
+
+def test_v5_regenerates_byte_identically(tmp_path, root):
+    """Dataset v5 (Boop-1.6) reads the held-out probes, the v3 word filter, v4's conversations and
+    Boop-1.5's tokeniser, so it is rebuilt in a copy of exactly those parts of the repository."""
+    src = root / "datasets/boop-1.6"
+    for rel in ("datasets/boop-1/v2/build_dataset.py", "datasets/boop-1.1/v3/build_dataset.py",
+                "evaluations/boop-1.1/prompts.py", "datasets/boop-1.5/v4/boop_dataset.txt",
+                "evaluations/boop-1.6/probes.py", "datasets/boop-1.6/v5/build_dataset.py",
+                "models/boop-1.5/tokenizer.json"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(root / rel, tmp_path / rel)
+    out = tmp_path / "datasets/boop-1.6"
+    subprocess.run([sys.executable, "-I", str(out / "v5/build_dataset.py")], check=True, capture_output=True)
+    for line in (src / "SHA256SUMS.txt").read_text().splitlines():
+        digest, path = line.split()
+        assert sha256(out / path) == digest, path
+        if (src / path).exists():
+            assert sha256(src / path) == digest, path

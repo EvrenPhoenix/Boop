@@ -1,0 +1,6 @@
+python 3.13.18, torch 2.15.0+cpu, 4 threads, x86_64
+width  64 x 64 rows: 0.432 s per update, 9,486 positions/s
+width 128 x 32 rows: 0.425 s per update, 9,635 positions/s
+width 192 x 21 rows: 0.464 s per update, 8,698 positions/s
+width 256 x 16 rows: 0.466 s per update, 8,799 positions/s
+width 512 x  8 rows: 0.496 s per update, 8,251 positions/s

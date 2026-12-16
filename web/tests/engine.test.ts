@@ -15,6 +15,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..', '..');
 
 // One fixture per released model: web/tests/fixtures/<model id>-parity.json.
+const registry = JSON.parse(readFileSync(resolve(repo, 'models', 'registry.json'), 'utf8'));
 const fixtureFiles = readdirSync(resolve(here, 'fixtures')).filter((f) => f.endsWith('-parity.json')).sort();
 
 function load(modelId: string) {
@@ -52,8 +53,8 @@ for (const file of fixtureFiles) {
       expect(manifest.source.sha256).toBe(fixtures.weights_sha256);
     });
 
-    it('hold the expected number of parameters', () => {
-      const expected = fixtures.model === 'boop-1.5' ? 5034369 : 1036672;
+    it('hold the number of parameters given in the registry', () => {
+      const expected = registry.models.find((m: { id: string }) => m.id === fixtures.model).parameters;
       expect(model.parameterCount).toBe(expected);
       expect(manifest.model.parameters).toBe(expected);
     });
@@ -62,6 +63,26 @@ for (const file of fixtureFiles) {
       for (const [seed, values] of Object.entries(fixtures.mulberry32 as Record<string, number[]>)) {
         const r = new Mulberry32(Number(seed));
         expect(values.map(() => r.next())).toEqual(values);
+      }
+    });
+  });
+
+  describe(`${fixtures.model}: chunked prefill`, () => {
+    it('gives bit-for-bit the same logits as one token at a time, for any chunk size', () => {
+      const ids = tok.encode(fixtures.cases[fixtures.cases.length - 1].prompt).slice(-manifest.config.block_size).slice(0, 150);
+      model.reset();
+      let single = new Float32Array(0);
+      for (const id of ids) single = Float32Array.from(model.step(id));
+      for (const chunk of [2, 7, 32, 150]) {
+        model.reset();
+        let out = new Float32Array(0);
+        for (let i = 0; i < ids.length; i += chunk) out = Float32Array.from(model.extend(ids.slice(i, i + chunk)));
+        expect(out).toEqual(single);
+        // The cache must match too: continuing one token from either state gives identical logits.
+        const next = Float32Array.from(model.step(ids[0]));
+        model.reset();
+        for (const id of ids) model.step(id);
+        expect(Float32Array.from(model.step(ids[0]))).toEqual(next);
       }
     });
   });
