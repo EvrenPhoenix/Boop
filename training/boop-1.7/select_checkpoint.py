@@ -46,7 +46,7 @@ def main():
                             "--bpb", f"dialogue={args.dialogue_val}", "--threads", str(args.threads),
                             "--out", str(dest)], check=True)
         res = json.loads((dest / "results.json").read_text())
-        s = res["summaries"][name]
+        s = next(x for x in res["summaries"] if x["model"] == name)
         row = dict(checkpoint=str(path), sampled=s["sampled"], greedy=s["greedy"],
                    dialogue_bpb=res["bits_per_byte"][name]["dialogue"])
         rows.append(row)
