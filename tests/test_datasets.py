@@ -49,3 +49,22 @@ def test_boop_1_1_dataset_regenerates_byte_identically(tmp_path, root):
     subprocess.run([sys.executable, "-I", str(out / "build_dataset.py")], check=True, capture_output=True)
     for name in ("boop_dataset.txt", "train.txt", "val.txt", "retention_val.txt"):
         assert sha256(out / name) == expected[f"v3/{name}"], name
+
+
+def test_v4_regenerates_and_holds_out_final_prompts(tmp_path, root):
+    src = root / "datasets/boop-1.5"
+    work = tmp_path / "datasets/boop-1.5"
+    for path in ["datasets/boop-1/v2/build_dataset.py", "datasets/boop-1.1/v3/build_dataset.py",
+                 "datasets/boop-1.1/v3/boop_dataset.txt", "evaluations/boop-1.1/prompts.py"]:
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(root / path, tmp_path / path)
+    for name in ["build_dataset.py", "dialogue.txt", "validation.tsv", "test.txt"]:
+        (work / "v4").mkdir(parents=True, exist_ok=True)
+        shutil.copy(src / "v4" / name, work / "v4" / name)
+    subprocess.run([sys.executable, str(work / "v4/build_dataset.py")], check=True)
+    for line in (src / "SHA256SUMS.txt").read_text().splitlines():
+        digest, path = line.split()
+        assert sha256(work / path) == digest, path
+        if (src / path).exists():
+            assert sha256(src / path) == digest
+    subprocess.run([sys.executable, str(root / "evaluations/boop-1.5/check_split.py")], check=True)
