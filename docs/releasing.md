@@ -7,7 +7,7 @@ app's or the repository's:
 
 | What | Tag | Example | Meaning |
 |---|---|---|---|
-| A model | `<model>-v<MAJOR>.<MINOR>.<PATCH>` | `boop-1-v1.0.0` | The generation is part of the name (Boop-1, Boop-2…); the version describes that generation's files |
+| A model | `boop-<generation>-v<MAJOR>.<MINOR>.<PATCH>` | `boop-1-v1.0.0`, `boop-1-v1.1.0` | The generation is part of the name (Boop-1, Boop-2…); the version describes that generation's files |
 | The repository, web app and Python package | `v<MAJOR>.<MINOR>.<PATCH>` | `v0.1.0` | Code and site |
 
 For a model:
@@ -18,6 +18,11 @@ For a model:
 
 A larger change of approach is a new generation (`boop-2`), not a new version of `boop-1`.
 Released files are never replaced. A tag, once published, always points at the same files.
+
+Each released set of weights has its own model id and folder, so an earlier version is never
+overwritten: `models/boop-1` is released as `boop-1-v1.0.0`, and the refined weights in
+`models/boop-1.1` as `boop-1-v1.1.0`. The tag is the `release_tag` in the folder's `config.json`,
+and the large files live on the branch `assets/<model id>` (`assets/boop-1`, `assets/boop-1.1`).
 
 ## What a model release contains
 
@@ -33,12 +38,12 @@ is the source the release workflow builds from, and a fallback download location
 
 ## Steps
 
-1. Commit the large files to `assets/<model>` with a `SHA256SUMS.txt`.
+1. Commit the large files to `assets/<model id>` with a `SHA256SUMS.txt`.
 2. Make sure `models/<model>/config.json` lists every asset with its checksum and URLs, and that
    CI passes on `main`.
-3. Write the notes in `docs/releases/<model>-v<version>.md` and add the release to `CHANGELOG.md`.
+3. Write the notes in `docs/releases/<release_tag>.md` and add the release to `CHANGELOG.md`.
 4. In GitHub, open **Actions → Release a model → Run workflow**, and enter the model id and version.
-   The workflow checks the version against `config.json`, verifies every file against its checksum,
+   The workflow checks the version and the `release_tag` against `config.json`, verifies every file against its checksum,
    writes a fresh `SHA256SUMS.txt` and publishes the release with the notes.
 5. Check the release page, and run `python scripts/download_assets.py --all` in a fresh clone to
    confirm that the downloads verify.
