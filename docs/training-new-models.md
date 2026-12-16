@@ -2,7 +2,11 @@
 
 Each generation (Boop-1, Boop-2, Boop-3…) is a self-contained experiment with its own data,
 training recipe, evaluation and release. Released generations are never modified; improvements go
-into a new model version or a new generation.
+into a new model version or a new generation. Boop-1.1 is the worked example of a new version: Boop-1
+trained further from its released checkpoint, in its own folders (`models/boop-1.1`,
+`datasets/boop-1.1`, `training/boop-1.1`, `evaluations/boop-1.1`), and released as `boop-1-v1.1.0`.
+Boop-1.6 is a second example: Boop-1.5 trained further in phases, chosen by development checks that
+never touch the final probes, and compared with every earlier model on the same probes and seeds.
 
 ## Layout
 
@@ -33,9 +37,9 @@ new configuration option. Do not change the behaviour of code that loads an exis
 5. **Publish the files.**
    - Copy the final weights into `models/boop-2/` (weights over about 20 MB go only in the release
      and the `assets/boop-2` branch; set `"in_repository": false` in `config.json`).
-   - Write `config.json` with every asset's SHA-256, size and download URLs (copy Boop-1's as a template).
+   - Write `config.json` with every asset's SHA-256, size and download URLs (copy Boop-1.1's as a template).
    - Export for the browser: `boop-export --model boop-2` ([format](exporting-weights.md)).
-   - Regenerate parity fixtures for the web engine (adapt `scripts/make_parity_fixtures.py`).
+   - Generate parity fixtures for the web engine: `python scripts/make_parity_fixtures.py --model boop-2`.
 6. **Register** the model in `models/registry.json` with `"status": "available"`. The web app's
    model selector and the Python tools pick it up from there. Move `"default": true` only when the
    new model is better for most people.

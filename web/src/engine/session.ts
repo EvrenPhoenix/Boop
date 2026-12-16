@@ -7,7 +7,7 @@
  * block) and re-run, so positions restart from zero, as in training.
  */
 
-import { BoopModel } from './model';
+import { BoopModel, PREFILL_CHUNK } from './model';
 import { Mulberry32, sample } from './sampler';
 import { CharTokenizer } from './tokenizer';
 import type { GenerateParams, StopReason } from './types';
@@ -43,8 +43,9 @@ export class GenerationSession {
       this.window = ids.length ? ids.slice(-this.block) : [this.newlineId];
     }
     this.model.reset();
-    for (const id of this.window) {
-      this.logits = this.model.step(id);
+    // Chunks give the same logits as one token at a time (see BoopModel.extend), several times faster.
+    for (let i = 0; i < this.window.length; i += PREFILL_CHUNK) {
+      this.logits = this.model.extend(this.window.slice(i, i + PREFILL_CHUNK));
       yield;
     }
   }

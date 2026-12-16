@@ -1,12 +1,32 @@
 {
   "models": [
     {
+      "id": "boop-1.6",
+      "name": "Boop-1.6",
+      "generation": 1,
+      "version": "1.6.0",
+      "status": "available",
+      "default": true,
+      "parameters": 5034369,
+      "path": "models/boop-1.6",
+      "browser_manifest": "models/boop-1.6/browser/boop-1.6.manifest.json",
+      "release_tag": "boop-1-v1.6.0",
+      "summary": "Boop-1.5, trained further to tell you and her apart, remember what you say, notice feelings and admit when she doesn't know.",
+      "limitations": [
+        "Sums are usually wrong, even with single digits. Please don't rely on its arithmetic.",
+        "Names that are also ordinary words (such as Clover or Ember) are often mixed up with 'Boop', and long names can be cut short.",
+        "It can mistake a feeling for a name ('I'm furious' gets 'You're furious!'), and it often misses anger and some happy news.",
+        "It knows few facts, invents words when a request is unfamiliar, and is less playful than Boop-1.1.",
+        "It reads at most 512 tokens of recent chat. It has no real feelings or access to the internet."
+      ]
+    },
+    {
       "id": "boop-1.1",
       "name": "Boop-1.1",
       "generation": 1,
       "version": "1.1.0",
       "status": "available",
-      "default": true,
+      "default": false,
       "parameters": 1036672,
       "path": "models/boop-1.1",
       "browser_manifest": "models/boop-1.1/browser/boop-1.1.manifest.json",

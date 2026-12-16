@@ -42,7 +42,8 @@ easier to audit. A future, larger generation may justify revisiting this (for ex
 `scripts/make_parity_fixtures.py` runs the PyTorch model and the Python reference sampler on five cases
 (a normal question, a multi-turn joke, a prompt longer than the window, Unicode normalisation, and
 420 characters of free-running generation through the window shift) and saves the expected
-results in `web/tests/fixtures/boop-1-parity.json`. `npm test` checks the browser engine against them:
+results in `web/tests/fixtures/<model>-parity.json`, one file per model (`boop-1`, `boop-1.1`).
+`npm test` checks the browser engine against every one of them:
 
 | Check | Result |
 |---|---|
@@ -72,3 +73,13 @@ have not yet been tested systematically.
 For version 2 the engine rotates query/key pairs, caches the rotated keys and keeps a separate cache of pointer keys and token ids. It retains the last 512 **tokens** and re-reads the last 384 on overflow. Temperature and top-k act on tokens. The displayed response length and length slider still count characters, including when a token would cross the limit. A 512-token window is an upper bound on visible input, with shorter histories selected by the memory setting.
 
 The same worker streams text, verifies fresh and cached weights and yields while reading long prompts. Each model uses its own manifest, SHA-256 and cache key. Older tokenisers, weights and context sizes remain intact. See the [Boop-1.5 architecture](../models/boop-1.5/architecture.md) and [three-model comparison](../evaluations/boop-1.5/README.md).
+
+## Boop-1.6 and chunked prompt reading
+
+Boop-1.6 uses the version 2 engine unchanged, with its own weights, manifest and checksum.
+
+From this release the engine reads the prompt in chunks of 32 tokens (`PREFILL_CHUNK` in `model.ts`). For every model, each chunk goes through each layer as one batch. Each weight row is used for all the chunk's tokens at once, instead of once per token. Logits come only from the last position. The pointer keys and the key/value cache are filled for every position.
+
+The arithmetic for each position is the same as before, in the same order, so the result is bit-identical to reading one token at a time. `web/tests/engine.test.ts` checks this for every model's fixture with chunks of 2, 7, 32 and 150 tokens, comparing the logits and the cache exactly. The worker still yields between chunks, so *Stop* still takes effect quickly.
+
+In headless Chromium on a four-core cloud CPU, a full 512-token window took 4.2 s instead of 7.5 s ([Boop-1.6 evaluation](../evaluations/boop-1.6/README.md#inference-performance)). Cached generation is unchanged at about 70 tokens a second.
