@@ -6,8 +6,30 @@
  "decay_fraction": 0.2,
  "weight_decay": 0.1,
  "phases": [
-  {"name": "A-language", "tokens": 30000000, "mix": {"books": 1.0}},
-  {"name": "B-conversation", "tokens": 150000000, "mix": {"dialogue": 0.85, "books": 0.15}},
-  {"name": "C-consolidation", "tokens": 70000000, "mix": {"dialogue": 0.9, "books": 0.1}}
+  {
+   "name": "A-language",
+   "tokens": 30000000,
+   "mix": {
+    "books": 1.0
+   }
+  },
+  {
+   "name": "B-conversation",
+   "tokens": 150000000,
+   "mix": {
+    "dialogue": 0.85,
+    "books": 0.15
+   }
+  },
+  {
+   "name": "C-consolidation",
+   "tokens": 70000000,
+   "mix": {
+    "dialogue": 0.7,
+    "focus": 0.2,
+    "books": 0.1
+   },
+   "note": "focus added at 114M tokens after the development probes showed names and arithmetic stalling (see training README)"
+  }
  ]
 }
