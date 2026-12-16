@@ -30,9 +30,13 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
         torch.set_num_threads(threads)
     weights, tokeniser = resolve_files(model, weights, tokeniser)
     ck = torch.load(weights, map_location="cpu", weights_only=False)
-    if ck["config"].get("architecture") == "rotary-pointer":
+    arch = ck["config"].get("architecture")
+    if arch == "rotary-pointer":
         from .rotary import RotaryBoop, RotaryConfig
         m = RotaryBoop(RotaryConfig(**ck["config"]))
+    elif arch == "rotary-swiglu-pointer":
+        from .swiglu import SwiGLUBoop, SwiGLUConfig
+        m = SwiGLUBoop(SwiGLUConfig(**ck["config"]))
     else:
         m = Boop(BoopConfig(**ck["config"]))
     m.load_state_dict(ck["model"])
@@ -42,7 +46,7 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
 
 def complete(model, tok, prompt, max_new_chars=300, temperature=0.8, top_k=20, stop_at_newline=True, seed=None):
     """Continue `prompt` with characters sampled from the model; returns only the new text."""
-    if getattr(model.cfg, "architecture", None) == "rotary-pointer":
+    if getattr(model.cfg, "architecture", None) in ("rotary-pointer", "rotary-swiglu-pointer"):
         from .reference import generate
         import secrets
         return generate(model, tok, prompt, max_new_chars, temperature, top_k,

@@ -58,6 +58,9 @@ class BPETokeniser:
         for a, b in self.merges:
             self.vocab.append(self.vocab[a] + self.vocab[b])
         self.stoi = {"\n": 10}  # what earlier generations' code reads for the stop token
+        # Text of each token, for code that counts generated characters (a token that is part of a
+        # multi-byte character counts as one).
+        self.chars = [b.decode("utf-8", errors="replace") for b in self.vocab]
         self._cache = {}
 
     @property
