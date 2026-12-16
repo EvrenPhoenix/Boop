@@ -21,6 +21,7 @@ models/*/checkpoints/
 datasets/*/*/train.txt
 datasets/*/*/val.txt
 datasets/*/*/retention_val.txt
+datasets/*/*/train_tags.txt
 
 # Web app
 web/node_modules/

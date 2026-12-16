@@ -61,6 +61,26 @@ function matVec(w: Float32Array, b: Float32Array | null, x: Float32Array, out: F
   }
 }
 
+/**
+ * out[t] = W x[t] + b for each of n rows, with the same summation order as matVec, so each row's
+ * result is identical to matVec's. The weight row stays in the CPU cache across all n rows.
+ */
+function matMat(w: Float32Array, b: Float32Array | null, x: Float32Array, out: Float32Array, nIn: number, nOut: number, n: number): void {
+  for (let o = 0; o < nOut; o++) {
+    const base = o * nIn;
+    const bias = b ? b[o] : 0;
+    for (let t = 0; t < n; t++) {
+      let s = bias;
+      const xb = t * nIn;
+      for (let i = 0; i < nIn; i++) s += w[base + i] * x[xb + i];
+      out[t * nOut + o] = s;
+    }
+  }
+}
+
+/** Tokens processed together by prefill(); small enough to keep the worker responsive to Stop. */
+export const PREFILL_CHUNK = 32;
+
 export class BoopModel {
   readonly config: BoopConfig;
   readonly parameterCount: number;
@@ -168,8 +188,129 @@ export class BoopModel {
     if (ids.length > this.config.block_size) throw new Error('prefill longer than the context window');
     this.reset();
     let out = this.logits;
-    for (const id of ids) out = this.step(id);
+    for (let i = 0; i < ids.length; i += PREFILL_CHUNK) out = this.extend(ids.slice(i, i + PREFILL_CHUNK));
     return out;
+  }
+
+  /**
+   * Feed several tokens at the next positions and return the logits after the last one.
+   *
+   * Gives bit-for-bit the same cache and logits as calling step() once per token: every output is
+   * the same sum of the same products in the same order. The difference is speed. step() reads all
+   * the weights once per token; extend() multiplies each weight row by every token of the chunk
+   * while the row is in the CPU cache, and computes output logits only for the last token.
+   */
+  extend(ids: number[]): Float32Array {
+    const n = ids.length;
+    if (n === 0) throw new Error('extend needs at least one id');
+    if (n === 1) return this.step(ids[0]);
+    const cfg = this.config;
+    const C = cfg.n_embd;
+    const H = cfg.n_head;
+    const hs = C / H;
+    const start = this.len;
+    if (start + n > cfg.block_size) throw new Error('context window is full; call prefill with a shorter window');
+    const X = new Float32Array(n * C);
+    const Hn = new Float32Array(n * C);
+    const QKV = new Float32Array(n * 3 * C);
+    const ATT = new Float32Array(n * C);
+    const TMP = new Float32Array(n * C);
+    const FF = new Float32Array(n * 4 * C);
+    const { scores } = this;
+    for (let t = 0; t < n; t++) {
+      const te = ids[t] * C;
+      const pe = (start + t) * C;
+      for (let i = 0; i < C; i++) X[t * C + i] = this.tokEmb[te + i] + (this.posEmb ? this.posEmb[pe + i] : 0);
+    }
+    const scale = 1 / Math.sqrt(hs);
+    const row = (a: Float32Array, t: number, w: number) => a.subarray(t * w, (t + 1) * w);
+
+    for (const L of this.layers) {
+      for (let t = 0; t < n; t++) layerNorm(row(X, t, C), L.ln1w, L.ln1b, row(Hn, t, C));
+      matMat(L.qkvW, L.qkvB, Hn, QKV, C, 3 * C, n);
+      for (let t = 0; t < n; t++) {
+        const pos = start + t;
+        const qkv = row(QKV, t, 3 * C);
+        if (this.rotary) {
+          const { cos, sin } = this.rotary;
+          const half = hs / 2;
+          for (let off = 0; off < 2 * C; off += hs) {
+            for (let i = 0; i < half; i++) {
+              const a = qkv[off + i], b = qkv[off + half + i];
+              const c = cos[pos * half + i], s = sin[pos * half + i];
+              qkv[off + i] = a * c - b * s;
+              qkv[off + half + i] = b * c + a * s;
+            }
+          }
+        }
+        L.k.set(qkv.subarray(C, 2 * C), pos * C);
+        L.v.set(qkv.subarray(2 * C, 3 * C), pos * C);
+      }
+      for (let t = 0; t < n; t++) {
+        const pos = start + t;
+        const qkv = row(QKV, t, 3 * C);
+        const att = row(ATT, t, C);
+        for (let hd = 0; hd < H; hd++) {
+          const off = hd * hs;
+          let max = -Infinity;
+          for (let u = 0; u <= pos; u++) {
+            let s = 0;
+            const kb = u * C + off;
+            for (let i = 0; i < hs; i++) s += qkv[off + i] * L.k[kb + i];
+            s *= scale;
+            scores[u] = s;
+            if (s > max) max = s;
+          }
+          let sum = 0;
+          for (let u = 0; u <= pos; u++) {
+            const e = Math.exp(scores[u] - max);
+            scores[u] = e;
+            sum += e;
+          }
+          for (let i = 0; i < hs; i++) {
+            let acc = 0;
+            for (let u = 0; u <= pos; u++) acc += scores[u] * L.v[u * C + off + i];
+            att[off + i] = acc / sum;
+          }
+        }
+      }
+      matMat(L.projW, L.projB, ATT, TMP, C, C, n);
+      for (let i = 0; i < n * C; i++) X[i] += TMP[i];
+      for (let t = 0; t < n; t++) layerNorm(row(X, t, C), L.ln2w, L.ln2b, row(Hn, t, C));
+      matMat(L.fcW, L.fcB, Hn, FF, C, 4 * C, n);
+      for (let i = 0; i < n * 4 * C; i++) FF[i] = gelu(FF[i]);
+      matMat(L.fc2W, L.fc2B, FF, TMP, 4 * C, C, n);
+      for (let i = 0; i < n * C; i++) X[i] += TMP[i];
+    }
+    for (let t = 0; t < n; t++) layerNorm(row(X, t, C), this.lnfW, this.lnfB, row(Hn, t, C));
+    const h = row(Hn, n - 1, C);
+    matVec(this.tokEmb, null, h, this.logits, C, cfg.vocab_size);
+    if (this.pointer) {
+      const { weight, bias, projection, keys, ids: pids } = this.pointer;
+      // Every position needs its pointer key; only the last needs its pointer scores.
+      for (let t = 0; t < n; t++) {
+        matVec(weight, bias, row(Hn, t, C), projection, C, 129);
+        pids[start + t] = ids[t];
+        keys.set(projection.subarray(64, 128), (start + t) * 64);
+      }
+      const pos = start + n - 1;
+      let max = -Infinity;
+      for (let u = 0; u <= pos; u++) {
+        let sum = 0;
+        for (let i = 0; i < 64; i++) sum += projection[i] * keys[u * 64 + i];
+        scores[u] = sum / 8;
+        max = Math.max(max, scores[u]);
+      }
+      let denom = 0;
+      for (let u = 0; u <= pos; u++) {
+        scores[u] = Math.exp(scores[u] - max);
+        denom += scores[u];
+      }
+      const strength = 16 / (1 + Math.exp(-projection[128]));
+      for (let u = 0; u <= pos; u++) this.logits[pids[u]] += strength * scores[u] / denom;
+    }
+    this.len = start + n;
+    return this.logits;
   }
 
   /** Feed one token at the next position; returns the logits for the following token. */
