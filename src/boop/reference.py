@@ -82,12 +82,14 @@ def generate(model, tok, prompt, max_new_chars=300, temperature=0.7, top_k=15, s
     ids = tok.encode(prompt)[-block:]
     newline = tok.stoi["\n"]
     out = []
-    for _ in range(max_new_chars):
+    remaining = max_new_chars
+    while remaining > 0:
         nxt = sample(last_logits(model, ids), temperature, top_k, rng)
         if stop_at_newline and nxt == newline:
             break
         out.append(nxt)
+        remaining -= len(tok.chars[nxt])
         ids = ids + [nxt]
         if len(ids) > block:
             ids = ids[-keep:]
-    return tok.decode(out)
+    return tok.decode(out)[:max_new_chars]
