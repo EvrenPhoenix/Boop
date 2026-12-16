@@ -1,0 +1,4 @@
+5034369 2.8.0+cpu
+64 2903 tokens/s 562944 KiB peak RSS
+128 2375 tokens/s 568092 KiB peak RSS
+512 1710 tokens/s 572388 KiB peak RSS
