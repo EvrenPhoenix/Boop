@@ -1,0 +1,158 @@
+{
+ "id": "boop-1.7",
+ "name": "Boop-1.7",
+ "version": "1.7.0",
+ "creator": "Evren Phoenix",
+ "parameters": 10942209,
+ "release_tag": "boop-1-v1.7.0",
+ "licence": "MIT",
+ "date": "2026-12-16",
+ "summary": "A new 10.9M-parameter Boop trained from scratch with its own byte-level tokeniser: far better at sums, remembering what you said and noticing feelings.",
+ "base_model": null,
+ "architecture": {
+  "type": "decoder-only transformer (pre-RMSNorm)",
+  "architecture": "rotary-swiglu-pointer",
+  "vocab_size": 3072,
+  "block_size": 512,
+  "n_layer": 8,
+  "n_head": 5,
+  "n_embd": 320,
+  "feed_forward": 864,
+  "activation": "SwiGLU",
+  "normalisation": "RMSNorm (eps 1e-5)",
+  "bias": false,
+  "positional_embedding": "rotary (base 10,000)",
+  "tied_embeddings": true,
+  "pointer_width": 64,
+  "pointer_strength": 16.0,
+  "dropout": 0.0,
+  "trained_sequence_length": 512
+ },
+ "tokenizer": "tokenizer.json",
+ "tokenizer_type": "byte-bpe",
+ "chat_format": {
+  "user_prefix": "User: ",
+  "bot_prefix": "Boop:",
+  "line_break": "\n",
+  "stop_at_newline": true
+ },
+ "sampling_defaults": {
+  "temperature": 0.7,
+  "top_k": 15,
+  "max_new_chars": 300,
+  "memory_turns": 6
+ },
+ "weights": {
+  "file": "boop-1.7.pt",
+  "sha256": "43d98f6332474e4a1fd3937d42f512c741cd943704b684d9e9c21d4529bea826",
+  "bytes": 47720239
+ },
+ "browser": {
+  "manifest": "browser/boop-1.7.manifest.json",
+  "weights_dtype": "int8+float32",
+  "weights_bytes": 11078216
+ },
+ "training": {
+  "initialised_from": null,
+  "seed": 17,
+  "selected": "global-v19.pt",
+  "global_version": 19,
+  "tokens_seen": 264912896,
+  "camber_worker_tokens": 73613312,
+  "coordinator_steps": 23340,
+  "worker_steps": 9240,
+  "planned_tokens": 280000000,
+  "final_tokens": 279387648,
+  "final_coordinator_step": 24928,
+  "phases": [
+   "A-language (30M tokens)",
+   "B-conversation (150M)",
+   "C-consolidation (70M)",
+   "D-names (30M)"
+  ],
+  "started_utc": "2026-12-16T09:49Z",
+  "selected_merged_utc": "2026-12-16T19:28Z",
+  "finished_utc": "2026-12-16T20:04Z",
+  "dataset": "datasets/boop-1.7/v6",
+  "hardware": [
+   "Intel Xeon (Sapphire Rapids), 4 cores, 15 GiB RAM, cloud CPU, no GPU: coordinator, bfloat16, 3 threads",
+   "Camber XXSmall notebook node (AMD EPYC 7R13, 3.5 CPUs, 14 GiB), free Student allowance: worker, float32, 4 threads"
+  ],
+  "dev_sampled": 0.7822736030828517,
+  "dev_greedy": 0.791907514450867
+ },
+ "evaluation": {
+  "report": "evaluations/boop-1.7/README.md",
+  "test_sampled": 0.7274074074074074,
+  "test_greedy": 0.7377777777777778,
+  "boop_1_6_test_sampled": 0.5333333333333333
+ },
+ "assets": [
+  {
+   "file": "boop-1.7.pt",
+   "description": "Selected full-precision weights (global v19, 264.9M tokens)",
+   "sha256": "43d98f6332474e4a1fd3937d42f512c741cd943704b684d9e9c21d4529bea826",
+   "bytes": 47720239,
+   "in_repository": true,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.7.0/boop-1.7.pt",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.7/boop-1.7.pt"
+   ]
+  },
+  {
+   "file": "boop-1.7-checkpoint-step24928.pt",
+   "description": "Training state at the end of training (coordinator step 24,928): weights, merge base, schedule, data and random states, history",
+   "sha256": "d814afe09101d264ac3d776c2b9311ac489966e325b7772f2fba5a3bc353219d",
+   "bytes": 95587615,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.7.0/boop-1.7-checkpoint-step24928.pt",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.7/boop-1.7-checkpoint-step24928.pt"
+   ]
+  },
+  {
+   "file": "boop-1.7-optimiser-step24928.pt",
+   "description": "AdamW moments for the same training state (combine with the checkpoint to resume)",
+   "sha256": "af7bb5f76353a4829b2dce4821ed24c2ff18ca7437e3b646b06b160026773b8e",
+   "bytes": 87590873,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.7.0/boop-1.7-optimiser-step24928.pt",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.7/boop-1.7-optimiser-step24928.pt"
+   ]
+  },
+  {
+   "file": "boop-1.7-datasets.zip",
+   "description": "Dataset v6 (training, validation, development and test probes), the focus and names sets, and the book text",
+   "sha256": "1b6bfb10d74e9e8764c3303bd28a6f5d2cb2c59672ac06b92fd278d79afdd752",
+   "bytes": 62853027,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.7.0/boop-1.7-datasets.zip",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.7/boop-1.7-datasets.zip"
+   ]
+  },
+  {
+   "file": "boop-1.7-evaluation.zip",
+   "description": "Probes, scorer, every reply from all five models, development and selection results, INT8 study, parity fixture and both machines' training logs",
+   "sha256": "4c0d3f63ba2fa42e726b8044361cb6dde799cfd1c70f593904a263bdedaaf4fa",
+   "bytes": 946026,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.7.0/boop-1.7-evaluation.zip",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.7/boop-1.7-evaluation.zip"
+   ]
+  },
+  {
+   "file": "boop-1.7-training-loss.png",
+   "description": "Training loss of both machines and held-out bits per byte across all four phases",
+   "sha256": "082d7c19757c149a80e205c15e4aa3eb009a94f71d2dd927dce90cfcc0ac320e",
+   "bytes": 137001,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-1-v1.7.0/boop-1.7-training-loss.png",
+    "https://raw.githubusercontent.com/EvrenPhoenix/Boop/refs/heads/assets/boop-1.7/boop-1.7-training-loss.png"
+   ]
+  }
+ ]
+}

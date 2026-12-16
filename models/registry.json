@@ -1,12 +1,32 @@
 {
   "models": [
     {
+      "id": "boop-1.7",
+      "name": "Boop-1.7",
+      "generation": 1,
+      "version": "1.7.0",
+      "status": "available",
+      "default": true,
+      "parameters": 10942209,
+      "path": "models/boop-1.7",
+      "browser_manifest": "models/boop-1.7/browser/boop-1.7.manifest.json",
+      "release_tag": "boop-1-v1.7.0",
+      "summary": "A new, larger Boop trained from scratch with its own tokeniser: much better at sums, remembering what you said and noticing feelings.",
+      "limitations": [
+        "Sums are right more often than not, but not always. Please check any calculation.",
+        "It can still miss a feeling or answer cheerfully to sad news, so it is not suitable for emotional support.",
+        "It knows few facts and can answer a question with a fact about something else.",
+        "It is less playful than earlier Boops and sometimes repeats lines from its training.",
+        "It reads at most 512 tokens (about 1,500 characters) of recent chat. It has no real feelings or access to the internet."
+      ]
+    },
+    {
       "id": "boop-1.6",
       "name": "Boop-1.6",
       "generation": 1,
       "version": "1.6.0",
       "status": "available",
-      "default": true,
+      "default": false,
       "parameters": 5034369,
       "path": "models/boop-1.6",
       "browser_manifest": "models/boop-1.6/browser/boop-1.6.manifest.json",
