@@ -120,4 +120,5 @@ The byte-level BPE tokeniser ([models/boop-1.7/tokenizer.json](../../models/boop
 - **Arithmetic is small.** Operands are small whole numbers, and a 10-million-parameter model learns arithmetic patterns, not a reliable method.
 - **Old books carry their era's attitudes.** The worst cases were excluded, but the books still reflect 19th and early 20th-century views on class, gender, race and empire, and some American spelling. The dialogue, which Boop learns to imitate, is in British English.
 - **Names.** Pools mix British, Irish and world names, but far from all naming traditions are covered, and names in non-Latin scripts are not included.
+- **A few repeated exchanges.** Episodes are drawn independently, so occasionally the same exchange appears twice in a row (132 times in 1.8 million exchanges, 0.007%).
 - **One persona.** All of Boop's replies follow one personality; the data is not suitable for training a general assistant.
