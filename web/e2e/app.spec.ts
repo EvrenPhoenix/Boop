@@ -150,6 +150,10 @@ test('greedy generation in the browser matches the PyTorch reference', async ({ 
     await page.reload();
     await expect(page.locator('#model-select')).toHaveValue(m.id);
     await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
+    // On reload the app starts at the welcome screen. Reopen the saved conversation.
+    const menu = page.locator('#menu-btn');
+    if (await menu.isVisible()) await menu.click();
+    await page.locator('.chat-item__open').first().click();
     await expect(page.locator('.msg--boop').last().locator('.msg__text')).toHaveText(expected(m.id));
     await page.locator('#info-btn').click();
     await expect(page.locator('#info-dialog')).toContainText(m.parameters.toLocaleString('en-GB'));
