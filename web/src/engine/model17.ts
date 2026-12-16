@@ -82,10 +82,13 @@ function matMat(w: Float32Array, x: Float32Array, out: Float32Array, nIn: number
   }
 }
 
-function readTensor(e: TensorEntry, buffer: ArrayBuffer): Float32Array {
+function readTensor(e: TensorEntry, buffer: ArrayBuffer, copy: boolean): Float32Array {
   if (!e.dtype || e.dtype === 'float32') {
     if (e.offset % 4 !== 0) throw new Error(`Bad tensor entry ${e.name}`);
-    return new Float32Array(buffer, e.offset, e.length);
+    const view = new Float32Array(buffer, e.offset, e.length);
+    // In an int8 file every matrix is copied out anyway: copying the small float32 tensors too
+    // lets the downloaded buffer be freed.
+    return copy ? view.slice() : view;
   }
   if (e.dtype === 'int8' && e.scaleOffset !== undefined) {
     const rows = e.shape[0];
@@ -128,7 +131,7 @@ export class SwiGLUModel {
     let count = 0;
     for (const e of manifest.tensors) {
       if (e.shape.reduce((a, b) => a * b, 1) !== e.length) throw new Error(`Bad tensor entry ${e.name}`);
-      t.set(e.name, readTensor(e, buffer));
+      t.set(e.name, readTensor(e, buffer, manifest.weights.dtype === 'int8+float32'));
       count += e.length;
     }
     this.parameterCount = count;
