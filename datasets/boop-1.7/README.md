@@ -20,7 +20,7 @@ Training reads the books first (language foundation), then mostly dialogue; see 
 | Development probes ([dev_probes.jsonl](v6/dev_probes.jsonl)) | 145 probes | — | — | Checkpoint selection |
 | Test probes ([test_probes.jsonl](v6/test_probes.jsonl)) | 121 probes | — | — | Final evaluation only, never used for any decision |
 
-Plus 103 hand-written test probes and 28 hand-written development probes in [evaluations/boop-1.7/handwritten.py](../../evaluations/boop-1.7/handwritten.py), written before any Boop-1.7 output existed.
+Plus 104 hand-written test probes and 28 hand-written development probes in [evaluations/boop-1.7/handwritten.py](../../evaluations/boop-1.7/handwritten.py), written before any Boop-1.7 output existed.
 
 Training conversations average 4.56 exchanges and 379 characters. The training file holds 395,113 distinct conversations (1.2% are exact repeats, mostly short greeting-only ones), 308,393 distinct user lines and 272,719 distinct Boop lines. Full statistics, including the most frequent lines and split sizes per item pool, are in [v6/stats.json](v6/stats.json).
 
