@@ -15,6 +15,8 @@ import type { BoopConfig, GenerateParams, StopReason } from './types';
 export interface SessionModel {
   readonly config: BoopConfig;
   reset(): void;
+  /** Optional: keep the cached prefix shared with `ids`, return its length (SwiGLUModel). */
+  reuse?(ids: number[]): number;
   extend(ids: number[]): Float32Array;
   step(id: number): Float32Array;
 }
@@ -80,9 +82,11 @@ export class GenerationSession {
       const ids = this.tok.encode(this.prompt);
       this.window = ids.length ? ids.slice(-this.block) : [this.newlineId];
     }
-    this.model.reset();
+    // A model that can reuse its cache only runs the tokens after the part it already holds (the
+    // conversation so far); the logits are identical to a full prefill.
+    const start = this.model.reuse ? this.model.reuse(this.window) : (this.model.reset(), 0);
     // Chunks give the same logits as one token at a time (see BoopModel.extend), several times faster.
-    for (let i = 0; i < this.window.length; i += PREFILL_CHUNK) {
+    for (let i = start; i < this.window.length; i += PREFILL_CHUNK) {
       this.logits = this.model.extend(this.window.slice(i, i + PREFILL_CHUNK));
       yield;
     }

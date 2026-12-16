@@ -28,15 +28,56 @@ function rmsNorm(x: Float32Array, w: Float32Array, eps: number, out: Float32Arra
   for (let i = 0; i < n; i++) out[i] = x[i] * inv * w[i];
 }
 
-/** out[t] = W x[t] for n rows, W row-major [nOut][nIn]. */
+/**
+ * out[t] = W x[t] for n rows, W row-major [nOut][nIn].
+ *
+ * Several rows or tokens are computed together so each weight is loaded once for several sums, but
+ * every sum still adds the same products in the same order (i = 0, 1, ...), so the result is
+ * bit-for-bit the same whatever n is: chunked prefill and single steps agree exactly.
+ */
 function matMat(w: Float32Array, x: Float32Array, out: Float32Array, nIn: number, nOut: number, n: number): void {
-  for (let o = 0; o < nOut; o++) {
-    const base = o * nIn;
-    for (let t = 0; t < n; t++) {
+  let t = 0;
+  for (; t + 4 <= n; t += 4) {
+    const x0 = t * nIn, x1 = x0 + nIn, x2 = x1 + nIn, x3 = x2 + nIn;
+    for (let o = 0; o < nOut; o++) {
+      const base = o * nIn;
+      let s0 = 0, s1 = 0, s2 = 0, s3 = 0;
+      for (let i = 0; i < nIn; i++) {
+        const wi = w[base + i];
+        s0 += wi * x[x0 + i];
+        s1 += wi * x[x1 + i];
+        s2 += wi * x[x2 + i];
+        s3 += wi * x[x3 + i];
+      }
+      out[t * nOut + o] = s0;
+      out[(t + 1) * nOut + o] = s1;
+      out[(t + 2) * nOut + o] = s2;
+      out[(t + 3) * nOut + o] = s3;
+    }
+  }
+  for (; t < n; t++) {
+    const xb = t * nIn, ob = t * nOut;
+    let o = 0;
+    for (; o + 4 <= nOut; o += 4) {
+      const b0 = o * nIn, b1 = b0 + nIn, b2 = b1 + nIn, b3 = b2 + nIn;
+      let s0 = 0, s1 = 0, s2 = 0, s3 = 0;
+      for (let i = 0; i < nIn; i++) {
+        const xi = x[xb + i];
+        s0 += w[b0 + i] * xi;
+        s1 += w[b1 + i] * xi;
+        s2 += w[b2 + i] * xi;
+        s3 += w[b3 + i] * xi;
+      }
+      out[ob + o] = s0;
+      out[ob + o + 1] = s1;
+      out[ob + o + 2] = s2;
+      out[ob + o + 3] = s3;
+    }
+    for (; o < nOut; o++) {
+      const base = o * nIn;
       let s = 0;
-      const xb = t * nIn;
       for (let i = 0; i < nIn; i++) s += w[base + i] * x[xb + i];
-      out[t * nOut + o] = s;
+      out[ob + o] = s;
     }
   }
 }
@@ -134,6 +175,20 @@ export class SwiGLUModel {
 
   reset(): void {
     this.len = 0;
+  }
+
+  /**
+   * Keep the longest cached prefix of `ids` (never all of it, so the last token is always run
+   * again and gives fresh logits) and return its length: the caller extends from there. The cache
+   * of a position depends only on the tokens up to it, so this gives exactly the state a full
+   * prefill would.
+   */
+  reuse(ids: number[]): number {
+    const limit = Math.min(this.len, ids.length - 1);
+    let n = 0;
+    while (n < limit && this.ptrIds[n] === ids[n]) n++;
+    this.len = n;
+    return n;
   }
 
   /** Clear the cache and run `ids` (at most block_size of them); returns logits after the last one. */
