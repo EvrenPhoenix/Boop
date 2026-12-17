@@ -175,3 +175,36 @@ def test_checkpoint_integrity_and_fallback(tmp_path):
     assert m["progress"]["update"] == 2 and float(s["model"]["w"][0]) == 2.0
     s, m = ckpt.load_best_available([tmp_path], dict(fp, tokenizer_sha256="other"), log=lambda *a: None)
     assert s is None
+
+
+def test_eval_generation_loop_and_scoring():
+    """eval2.generate with a stand-in adapter: greedy stops at the stop id, limits hold, and seeded
+    sampling is reproducible. (The real models only run on the TPU.)"""
+    ev = load(ROOT / "evaluations/boop-2/eval2.py", "eval2")
+
+    class Fake:
+        stop = {5}
+        name = "fake"
+
+        def last_logits(self, ids, lens):
+            out = np.zeros((ids.shape[0], 16), np.float32)
+            for r in range(ids.shape[0]):
+                last = ids[r, lens[r] - 1]
+                out[r, (last + 1) % 16] = 5.0  # count upwards; 5 is the stop id
+                out[r, 9] = 4.5
+            return out
+
+        def decode(self, ids):
+            return " ".join(map(str, ids))
+
+        def piece_chars(self, i):
+            return len(str(i)) + 1
+
+    jobs = [{"prompt": [1, 2], "seed": None}, {"prompt": [6], "seed": None}, {"prompt": [7], "seed": 3}, {"prompt": [7], "seed": 3}]
+    out = ev.generate(Fake(), jobs)
+    assert out[0] == "3 4"  # stops before 5
+    assert len(out[1].split()) == ev.MAX_NEW or len(out[1]) <= ev.MAX_CHARS  # never stops: bounded by the limits
+    assert out[2] == out[3]  # same seed, same reply
+    import score
+    probe = {"all": ["cat"], "any": [], "none": ["dog"], "re": [], "nre": []}
+    assert score.passes("My cat is fine", probe)[0] and not score.passes("cats and dogs", probe)[0]
