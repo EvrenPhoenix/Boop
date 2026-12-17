@@ -71,7 +71,7 @@ const state = {
   models: [] as ModelEntry[],
   modelId: '',
   modelState: 'loading' as 'loading' | 'ready' | 'error',
-  loadInfo: null as null | { fromCache: boolean; loadMs: number },
+  loadInfo: null as null | { fromCache: boolean; loadMs: number; backend?: string },
   conversations: [] as Conversation[],
   currentId: null as string | null,
   generating: null as null | { convId: string; msgId: string },
@@ -523,6 +523,10 @@ function finishMessage(msgId: string, update: Partial<Message>): void {
   if (msg.text) announce(`Boop says: ${msg.text}`);
 }
 
+const BACKEND_NAMES: Record<string, string> = { webgpu: 'the graphics processor (WebGPU)', 'wasm-simd': 'the processor (WebAssembly SIMD)', js: 'the processor (JavaScript)' };
+/** ?backend=wasm or ?backend=webgpu overrides the automatic choice (for comparisons and testing). */
+const BACKEND_CHOICE = ((b) => (b === 'wasm' || b === 'webgpu' ? b : 'auto'))(new URLSearchParams(location.search).get('backend')) as 'auto' | 'wasm' | 'webgpu';
+
 function onEngineEvent(e: HostEvent): void {
   switch (e.type) {
     case 'progress': {
@@ -549,9 +553,17 @@ function onEngineEvent(e: HostEvent): void {
       if (e.stored) store.markDownloaded(e.modelId, true);
       el.loaderCancel.hidden = true;
       state.modelState = 'ready';
-      state.loadInfo = { fromCache: e.fromCache, loadMs: e.loadMs };
+      state.loadInfo = { fromCache: e.fromCache, loadMs: e.loadMs, backend: e.backend };
+      el.app.dataset.backend = e.backend ?? '';
       updateModelState();
       announce(`${currentModel()?.name ?? 'Boop'} is ready.`);
+      break;
+    case 'reloading':
+      if (e.modelId !== state.modelId) return;
+      state.modelState = 'loading';
+      el.loaderLabel.textContent = 'Switching Boop to the processor…';
+      el.loaderPct.textContent = '';
+      updateModelState();
       break;
     case 'error':
       if (e.modelId && e.modelId !== state.modelId) return;
@@ -620,7 +632,7 @@ async function loadModel(id: string): Promise<void> {
   el.loaderLabel.textContent = 'Waking Boop up…';
   el.loaderPct.textContent = '';
   updateModelState();
-  engine.send({ type: 'load', modelId: m.id, manifestUrl: new URL(BASE + m.manifest, location.href).href });
+  engine.send({ type: 'load', modelId: m.id, manifestUrl: new URL(BASE + m.manifest, location.href).href, backend: BACKEND_CHOICE });
 }
 
 function cancelLoad(): void {
@@ -682,7 +694,8 @@ function renderInfo(): void {
   const li = (s: string) => `<li>${s}</li>`;
   const mb = (m.weightsBytes / 1e6).toFixed(1);
   const load = state.loadInfo
-    ? `Loaded ${state.loadInfo.fromCache ? 'from this browser\'s cache' : 'from the web'} in ${(state.loadInfo.loadMs / 1000).toFixed(1)} s.`
+    ? `Loaded ${state.loadInfo.fromCache ? 'from this browser\'s cache' : 'from the web'} in ${(state.loadInfo.loadMs / 1000).toFixed(1)} s` +
+      (state.loadInfo.backend ? `, running on ${BACKEND_NAMES[state.loadInfo.backend] ?? state.loadInfo.backend}.` : '.')
     : 'Not loaded yet.';
   el.infoBody.innerHTML = `
     <div class="info-hero">${mascotSvg({ size: 64, label: '' })}
