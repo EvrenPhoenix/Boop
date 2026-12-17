@@ -1,0 +1,42 @@
+{
+ "rule": "was fixed before any candidate was scored:\n\n1. the highest sampled pass rate on the development probes (the 28 hand-written development probes\n   plus dataset v6's 145 generated ones; three replies each at temperature 0.7 and top-k 15, the\n   web app's settings), because the app samples;\n2. then the greedy pass rate on the same probes;\n3. then the lower bits per byte on dataset v6's validation dialogue.",
+ "candidates": [
+  {
+   "checkpoint": "runs/boop-1.7/exchange/global-v15.pt",
+   "sampled": 0.5375722543352601,
+   "greedy": 0.5664739884393064,
+   "dialogue_bpb": 1.6959375571379776
+  },
+  {
+   "checkpoint": "runs/boop-1.7/exchange/global-v16.pt",
+   "sampled": 0.5375722543352601,
+   "greedy": 0.5433526011560693,
+   "dialogue_bpb": 1.7007405557196267
+  },
+  {
+   "checkpoint": "runs/boop-1.7/exchange/global-v17.pt",
+   "sampled": 0.6088631984585742,
+   "greedy": 0.5780346820809249,
+   "dialogue_bpb": 1.738384051877463
+  },
+  {
+   "checkpoint": "runs/boop-1.7/exchange/global-v18.pt",
+   "sampled": 0.6184971098265896,
+   "greedy": 0.6242774566473989,
+   "dialogue_bpb": 1.7849581641511
+  },
+  {
+   "checkpoint": "runs/boop-1.7/exchange/global-v19.pt",
+   "sampled": 0.7822736030828517,
+   "greedy": 0.791907514450867,
+   "dialogue_bpb": 1.7497301482704728
+  },
+  {
+   "checkpoint": "runs/boop-1.7/exchange/global-v20.pt",
+   "sampled": 0.7552986512524085,
+   "greedy": 0.7803468208092486,
+   "dialogue_bpb": 1.7836215062437621
+  }
+ ],
+ "selected": "runs/boop-1.7/exchange/global-v19.pt"
+}

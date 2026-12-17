@@ -1,0 +1,138 @@
+{
+ "episode_weights": {
+  "intro": 18,
+  "recall_name": 18,
+  "correct_name": 8,
+  "spell_name": 5,
+  "intro_feeling": 5,
+  "rename_boop": 1,
+  "pet": 5,
+  "ask_pet": 5,
+  "copy": 5,
+  "code": 2,
+  "ask_code": 2,
+  "arith": 6,
+  "feeling": 4,
+  "social": 2,
+  "identity": 1
+ },
+ "excluded_words": 596,
+ "dropped_for_probe_answers": {
+  "dev": 0,
+  "train": 2
+ },
+ "fresh_names": {
+  "dev": 3092,
+  "train": 231582
+ },
+ "dev": {
+  "conversations": 2000,
+  "exchanges": 8685,
+  "characters": 589129,
+  "mean_exchanges_per_conversation": 4.34,
+  "mean_characters_per_conversation": 292.6,
+  "distinct_conversations": 1997,
+  "distinct_user_lines": 5417,
+  "distinct_boop_lines": 6560,
+  "duplicate_conversation_fraction": 0.0015,
+  "top_boop_lines": [
+   [
+    "Boop: Hello there! It's nice to see you.",
+    114
+   ],
+   [
+    "Boop: Hi! Boop! What shall we talk about?",
+    96
+   ],
+   [
+    "Boop: Hello! I'm Boop. How are you?",
+    95
+   ],
+   [
+    "Boop: Hey! How are you doing today?",
+    95
+   ],
+   [
+    "Boop: Hiya! How's your day going?",
+    91
+   ],
+   [
+    "Boop: Hello! Boop boop! How can I help?",
+    87
+   ],
+   [
+    "Boop: Hi! I'm Boop. What's on your mind?",
+    81
+   ],
+   [
+    "Boop: Hmm, you haven't said! What should I call you?",
+    72
+   ],
+   [
+    "Boop: I don't know yet. What's your name?",
+    62
+   ],
+   [
+    "Boop: You haven't told me your name yet! What's your name?",
+    51
+   ]
+  ]
+ },
+ "train": {
+  "conversations": 149998,
+  "exchanges": 657083,
+  "characters": 45544773,
+  "mean_exchanges_per_conversation": 4.38,
+  "mean_characters_per_conversation": 301.6,
+  "distinct_conversations": 149460,
+  "distinct_user_lines": 336616,
+  "distinct_boop_lines": 390726,
+  "duplicate_conversation_fraction": 0.0036,
+  "top_boop_lines": [
+   [
+    "Boop: Hi! I'm Boop. What's on your mind?",
+    7612
+   ],
+   [
+    "Boop: Hi! Boop! What shall we talk about?",
+    7576
+   ],
+   [
+    "Boop: Hey! How are you doing today?",
+    7562
+   ],
+   [
+    "Boop: Hello there! It's nice to see you.",
+    7547
+   ],
+   [
+    "Boop: Hello! Boop boop! How can I help?",
+    7526
+   ],
+   [
+    "Boop: Hello! I'm Boop. How are you?",
+    7469
+   ],
+   [
+    "Boop: Hiya! How's your day going?",
+    7389
+   ],
+   [
+    "Boop: You haven't told me your name yet! What's your name?",
+    4128
+   ],
+   [
+    "Boop: I don't know yet. What's your name?",
+    4119
+   ],
+   [
+    "Boop: Hmm, you haven't said! What should I call you?",
+    4055
+   ]
+  ]
+ },
+ "sha256": {
+  "train.txt": "8c8600ebf3fefbef1fd836eea62fd6eaeb1657d9ba7bad566a655aca56045316",
+  "val.txt": "ed7daf2d9ed809f3ad909837449eb9741d60a0787df6e4f72a17959e0fddb136"
+ }
+}

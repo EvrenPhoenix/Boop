@@ -7,6 +7,8 @@ trained further from its released checkpoint, in its own folders (`models/boop-1
 `datasets/boop-1.1`, `training/boop-1.1`, `evaluations/boop-1.1`), and released as `boop-1-v1.1.0`.
 Boop-1.6 is a second example: Boop-1.5 trained further in phases, chosen by development checks that
 never touch the final probes, and compared with every earlier model on the same probes and seeds.
+Boop-1.7 is the example of a new model trained from scratch with its own tokeniser and architecture,
+which needed a new browser format (version 3), and of training split across two machines.
 
 ## Layout
 
