@@ -186,7 +186,9 @@ Counts and checksums are in `datasets/boop-2/build-summary.json`, and licences i
 `datasets/boop-2/DATA_LICENSES.md`. No document text goes into git or logs. To rebuild, run
 `python training/kaggle/make_kernel.py --stage data-build --out DIR` and push that folder; this is CPU
 only. Rebuilt data has a new `SHA256SUMS.txt`: update `data.sha256sums_sha256` in the model config
-deliberately.
+deliberately. The tokeniser was trained with `tokenizers` 0.23.3. Version 1.0 moved the trainer API, so a
+rebuild needs a 0.x release (pinned in `requirements-training.txt`); `build.py` stops at once if the
+image lacks it.
 
 ## Monitoring compute
 

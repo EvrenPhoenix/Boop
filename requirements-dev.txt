@@ -2,4 +2,4 @@
 pytest>=7
 matplotlib>=3.7   # training/boop-1/plot_loss.py
 numpy>=1.26
-tokenizers>=0.22    # Boop 2 tokeniser and data tests (tests/test_boop_2_host.py)
+tokenizers>=0.22,<1.0  # Boop 2 tokeniser and data tests; the tokeniser was trained with 0.23.3 (1.0 moved the trainer API)
