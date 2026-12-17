@@ -223,6 +223,6 @@ Evaluate first with `evaluations/boop-2/eval2.py` on either back-end
 | SIGTERM handling when Kaggle stops a session | yes | no | **no** |
 | TPU back-end (torch_xla in the Kaggle image, eight-chip checks, flash attention, calibration) | yes | the engine builds on CPU; checkpoint portability | **no**: TPU sessions have never run |
 | GPU <-> TPU checkpoint and weights portability | yes | yes | **no** |
-| Notebooks inert by default; push guards | yes | yes | Quick Save behaviour taken from the Kaggle CLI's documentation |
+| Notebooks inert by default; push guards | yes | yes | Quick Save checked on 17 Dec 2026: Kaggle renders the notebook to HTML on a CPU for about 7 s, executes no cell, attaches no accelerator; quota unchanged |
 | A notebook attaching its own previous output | documented | no | **no** |
 | Evaluation on GPU (`eval2.py --backend gpu`) | yes | generation loop only | **no** |

@@ -150,7 +150,7 @@ def notebook(kind, settings=None, bundle=None):
             src = src.replace("BUNDLE_SHA256 = None", f'BUNDLE_SHA256 = "{sha}"', 1)
             src = src.replace("BUNDLE_GIT = None", f'BUNDLE_GIT = "{git}"', 1)
             src = src.replace("BUNDLE = None", f'BUNDLE = "{b64(blob)}"', 1)
-        c = {"cell_type": t, "metadata": {}, "source": src.splitlines(keepends=True)}
+        c = {"cell_type": t, "id": f"boop-{kind}-{i}", "metadata": {}, "source": src.splitlines(keepends=True)}
         if t == "code":
             c.update(execution_count=None, outputs=[])
         out.append(c)
