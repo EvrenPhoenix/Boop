@@ -1,3 +1,5 @@
 -r requirements.txt
 pytest>=7
 matplotlib>=3.7   # training/boop-1/plot_loss.py
+numpy>=1.26
+tokenizers>=0.22    # Boop 2 tokeniser and data tests (tests/test_boop_2_host.py)
