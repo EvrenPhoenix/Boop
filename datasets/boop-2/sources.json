@@ -1,0 +1,225 @@
+{
+ "format": 1,
+ "note": "Pinned upstream inputs for Boop 2. Hashes are Hugging Face LFS SHA-256 values; acquire.py verifies them.",
+ "licence_policy": {
+  "admit": [
+   "Public Domain",
+   "Creative Commons Zero",
+   "Creative Commons - Attribution - (exactly CC BY, any version)",
+   "Open Parliament Licence",
+   "Open Government Licence",
+   "Apache-2.0 (OpenAssistant oasst2 dataset)"
+  ],
+  "reject": [
+   "any Share-Alike, NonCommercial or NoDerivatives licence",
+   "unknown or missing licence",
+   "other"
+  ]
+ },
+ "sources": {
+  "OpenAssistant/oasst2": {
+   "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+   "url": "https://huggingface.co/datasets/OpenAssistant/oasst2",
+   "role": "dialogue",
+   "cap_tokens": null,
+   "files": [
+    {
+     "path": "data/train-00000-of-00001-88ba0162028a73fc.parquet",
+     "size": 63494018,
+     "sha256": "9638227b41b0a4fb69afa5d5c4b52e3fb6abfd56c9870d81bae32c9981e769b1"
+    },
+    {
+     "path": "data/validation-00000-of-00001-1deeef95c3248fe0.parquet",
+     "size": 3180111,
+     "sha256": "fd46c63babc0756909a957ee40975bcf5610d58c5d1ab5ff2c57c0f57be1f273"
+    }
+   ]
+  },
+  "common-pile/project_gutenberg_filtered": {
+   "revision": "3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7",
+   "url": "https://huggingface.co/datasets/common-pile/project_gutenberg_filtered",
+   "role": "prose",
+   "cap_tokens": 450000000,
+   "files": [
+    {
+     "path": "project_gutenberg-dolma-0000.json.gz",
+     "size": 570083371,
+     "sha256": "f7e3716e1e2be607a044920ffec69d1395598cca178d4ccbbd343f206b31effb"
+    },
+    {
+     "path": "project_gutenberg-dolma-0007.json.gz",
+     "size": 527124662,
+     "sha256": "09c5d91204d18f15986a4d0b0166eaabac6933fcb426931c70df1d299ba8a303"
+    }
+   ]
+  },
+  "common-pile/pre_1929_books_filtered": {
+   "revision": "23f9d96dbb1db3324bbc9fbfe1f8299cc799c4d1",
+   "url": "https://huggingface.co/datasets/common-pile/pre_1929_books_filtered",
+   "role": "prose",
+   "cap_tokens": 150000000,
+   "max_year": 1900,
+   "files": [
+    {
+     "path": "public_library_1929_dolma-0000.json.gz",
+     "size": 636276158,
+     "sha256": "7f48e83a54c6cc151cc893f14131a4ed896b0c14eed337bff5af0c93475c51a9"
+    },
+    {
+     "path": "public_library_1929_dolma-0013.json.gz",
+     "size": 658282313,
+     "sha256": "da7e9bc0fa69bbadc5b7ea6e4a6628b3b4da869013ca3b1ab097b2d1372a2338"
+    }
+   ]
+  },
+  "common-pile/library_of_congress_filtered": {
+   "revision": "56725c7aa1bb320703e22eb5f42903173d5bac3d",
+   "url": "https://huggingface.co/datasets/common-pile/library_of_congress_filtered",
+   "role": "prose",
+   "cap_tokens": 100000000,
+   "max_year": 1900,
+   "files": [
+    {
+     "path": "loc_books_dolma-0000.json.gz",
+     "size": 509505674,
+     "sha256": "f3e84d3268701acf5e7525757a9c3d97ec6c3245caf05b7c26cc644de04b69ba"
+    }
+   ]
+  },
+  "common-pile/uk_hansard_filtered": {
+   "revision": "c88adc44309aa255a41b51cef93ba783f775fe23",
+   "url": "https://huggingface.co/datasets/common-pile/uk_hansard_filtered",
+   "role": "debate",
+   "cap_tokens": 250000000,
+   "files": [
+    {
+     "path": "uk_hansard-0000.json.gz",
+     "size": 930329219,
+     "sha256": "ce9c35eb800d385f2f163a190227ed4031f9b6d73d386098ad5a4b76b1829812"
+    },
+    {
+     "path": "uk_hansard-0002.json.gz",
+     "size": 920256831,
+     "sha256": "35ef9c775a3bcc8f551159b75afa35d9a515f86cfb570711491e617968c1fe8c"
+    }
+   ]
+  },
+  "common-pile/usgpo_filtered": {
+   "revision": "b150cc22211de4d57f1b7f570097a00e65042424",
+   "url": "https://huggingface.co/datasets/common-pile/usgpo_filtered",
+   "role": "factual",
+   "cap_tokens": 100000000,
+   "files": [
+    {
+     "path": "usgpo-0000.json.gz",
+     "size": 760402814,
+     "sha256": "4b99b5043d40e205e578b26e0827f86541bd86f4f11bd04868f61e4259fe4c20"
+    }
+   ]
+  },
+  "common-pile/doab_filtered": {
+   "revision": "defb24ca72ef6aba6ce0228b669eec06dcfbffbc",
+   "url": "https://huggingface.co/datasets/common-pile/doab_filtered",
+   "role": "explanation",
+   "cap_tokens": 200000000,
+   "files": [
+    {
+     "path": "doab-0000.json.gz",
+     "size": 773832701,
+     "sha256": "accc516500948254b21255c02c3b5582436e796f264b4268380179a3b222753c"
+    }
+   ]
+  },
+  "common-pile/pressbooks_filtered": {
+   "revision": "1a1d3b50d77f834370f8eb4c0d174668dd1676bb",
+   "url": "https://huggingface.co/datasets/common-pile/pressbooks_filtered",
+   "role": "explanation",
+   "cap_tokens": null,
+   "files": [
+    {
+     "path": "pressbooks-0000.json.gz",
+     "size": 191725499,
+     "sha256": "dd251acfa9b535a0aadeb7f61743a61934a1783bd1bdac947d4d136781b22d22"
+    }
+   ]
+  },
+  "common-pile/libretexts_filtered": {
+   "revision": "70388bca52b4a93515e14b1d56618fd7944988fd",
+   "url": "https://huggingface.co/datasets/common-pile/libretexts_filtered",
+   "role": "explanation",
+   "cap_tokens": null,
+   "files": [
+    {
+     "path": "libretexts-0000.json.gz",
+     "size": 115037937,
+     "sha256": "71851a2b5acfccf80659729a0eccd07ab6ed737f0edc659a662aa9c1cd2194db"
+    }
+   ]
+  },
+  "common-pile/oercommons_filtered": {
+   "revision": "506b6159dadcbc0dc67611cea024eedb04232fb2",
+   "url": "https://huggingface.co/datasets/common-pile/oercommons_filtered",
+   "role": "explanation",
+   "cap_tokens": null,
+   "files": [
+    {
+     "path": "oercommons-0000.json.gz",
+     "size": 17028282,
+     "sha256": "e1c5fcbd9232183cbbd3d1967f637cc0371fcc6fce3e14d9da7f75ee2c66bec5"
+    }
+   ]
+  },
+  "common-pile/news_filtered": {
+   "revision": "59aaa8f104e189e6fb8033f0ed319c5c343a03b1",
+   "url": "https://huggingface.co/datasets/common-pile/news_filtered",
+   "role": "factual",
+   "cap_tokens": null,
+   "files": [
+    {
+     "path": "news-dolma-0000.json.gz",
+     "size": 98092770,
+     "sha256": "ade98699a88ef29390fad9dbbdf5d310fc3f3ccb2d9210f9d8fcc1de3ca09755"
+    }
+   ]
+  },
+  "common-pile/foodista_filtered": {
+   "revision": "bf2c7aaa2d32be1e7d4d4779a6017407236831de",
+   "url": "https://huggingface.co/datasets/common-pile/foodista_filtered",
+   "role": "explanation",
+   "cap_tokens": null,
+   "files": [
+    {
+     "path": "foodista-dolma-0000.json.gz",
+     "size": 33786046,
+     "sha256": "c39b3e7efc54ec03a38fbf2aa0e471d9bcb898879b2df1ff1e6646fdbcc4476f"
+    }
+   ]
+  },
+  "common-pile/peS2o_filtered": {
+   "revision": "297747513bfb0ff1fbf61ddad3b03319d0f04597",
+   "url": "https://huggingface.co/datasets/common-pile/peS2o_filtered",
+   "role": "explanation",
+   "cap_tokens": 150000000,
+   "files": [
+    {
+     "path": "peS2o-0000.json.gz",
+     "size": 652928967,
+     "sha256": "27707c0abf0929a9319841d3e34acd16206ab11349f312e1c224359941ae4fef"
+    }
+   ]
+  },
+  "common-pile/arxiv_abstracts_filtered": {
+   "revision": "dc1ceab4755eb037ec61e49cf1350dab7ceee6e7",
+   "url": "https://huggingface.co/datasets/common-pile/arxiv_abstracts_filtered",
+   "role": "explanation",
+   "cap_tokens": 50000000,
+   "files": [
+    {
+     "path": "arxiv-abstracts-dolma-0000.json.gz",
+     "size": 892766221,
+     "sha256": "2aa4dba7c362a977853619239655f073205346978931d6ad070026c7dfa1c4d2"
+    }
+   ]
+  }
+ }
+}
