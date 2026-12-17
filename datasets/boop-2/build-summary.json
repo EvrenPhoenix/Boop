@@ -1,0 +1,639 @@
+{
+ "built": "2026-12-17",
+ "kaggle_kernel": "evrenphoenix/boop2-data-build (private, version 1)",
+ "code_sha256": "da69ccb463d3b4e6aba185ee4e7b334bcd34cf0eee10cd66954c175fbde78da2",
+ "sources_sha256": "de17b975276bf08d54784e1bbc30c11e52a5d7d1dbe603a6935d33adfcceac45",
+ "probe_ngrams_sha256": "c4a05daa8ddb5a6bc8d1ded2d1636aa4805b13a64768dac8bedb5585e3ae91d8",
+ "seconds": 15337,
+ "tokenizer": {
+  "sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120",
+  "vocab_size": 20480,
+  "specials": [
+   "<|pad|>",
+   "<|endoftext|>",
+   "<|system|>",
+   "<|user|>",
+   "<|assistant|>",
+   "<|end|>"
+  ]
+ },
+ "round_trip_ok": true,
+ "sources": {
+  "project_gutenberg": {
+   "upstream": "common-pile/project_gutenberg_filtered",
+   "revision": "3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7",
+   "role": "prose",
+   "documents_seen": 7315,
+   "accepted": {
+    "train": 5264,
+    "dev": 18,
+    "test": 9
+   },
+   "licences": {
+    "public-domain": 5291
+   },
+   "rejected": {
+    "low-letter-ratio": 15,
+    "not-english-or-ocr-noise": 2,
+    "too-short": 6
+   },
+   "redactions": 429,
+   "tokens": {
+    "train": 450118211,
+    "dev": 1556182,
+    "test": 1344114
+   }
+  },
+  "pre_1929_books": {
+   "upstream": "common-pile/pre_1929_books_filtered",
+   "revision": "23f9d96dbb1db3324bbc9fbfe1f8299cc799c4d1",
+   "role": "prose",
+   "documents_seen": 7108,
+   "accepted": {
+    "train": 1464,
+    "dev": 9,
+    "test": 13
+   },
+   "licences": {
+    "public-domain": 1486
+   },
+   "rejected": {
+    "not-english-or-ocr-noise": 2,
+    "too-short": 25,
+    "year-after-cutoff": 3594
+   },
+   "redactions": 78,
+   "tokens": {
+    "train": 150159171,
+    "dev": 1020412,
+    "test": 1512122
+   }
+  },
+  "library_of_congress": {
+   "upstream": "common-pile/library_of_congress_filtered",
+   "revision": "56725c7aa1bb320703e22eb5f42903173d5bac3d",
+   "role": "prose",
+   "documents_seen": 5131,
+   "accepted": {
+    "train": 1471,
+    "dev": 6,
+    "test": 8
+   },
+   "licences": {
+    "public-domain": 1485
+   },
+   "rejected": {
+    "not-english-or-ocr-noise": 2,
+    "too-short": 13,
+    "year-after-cutoff": 2377
+   },
+   "redactions": 18,
+   "tokens": {
+    "train": 100017453,
+    "dev": 872752,
+    "test": 384025
+   }
+  },
+  "uk_hansard": {
+   "upstream": "common-pile/uk_hansard_filtered",
+   "revision": "c88adc44309aa255a41b51cef93ba783f775fe23",
+   "role": "debate",
+   "documents_seen": 8380,
+   "accepted": {
+    "train": 6245,
+    "dev": 13,
+    "test": 13
+   },
+   "licences": {
+    "open-parliament-licence": 6271
+   },
+   "rejected": {
+    "broken-encoding": 1,
+    "low-letter-ratio": 7,
+    "not-english-or-ocr-noise": 15,
+    "too-short": 85
+   },
+   "redactions": 3848,
+   "tokens": {
+    "train": 250039788,
+    "dev": 443847,
+    "test": 757797
+   }
+  },
+  "usgpo": {
+   "upstream": "common-pile/usgpo_filtered",
+   "revision": "b150cc22211de4d57f1b7f570097a00e65042424",
+   "role": "factual",
+   "documents_seen": 15829,
+   "accepted": {
+    "train": 11564,
+    "dev": 27,
+    "test": 38
+   },
+   "licences": {
+    "public-domain": 11629
+   },
+   "rejected": {
+    "broken-encoding": 4,
+    "low-letter-ratio": 1199,
+    "not-english-or-ocr-noise": 101,
+    "secret": 1,
+    "too-short": 894
+   },
+   "redactions": 312,
+   "tokens": {
+    "train": 100021089,
+    "dev": 132426,
+    "test": 1271849
+   }
+  },
+  "doab": {
+   "upstream": "common-pile/doab_filtered",
+   "revision": "defb24ca72ef6aba6ce0228b669eec06dcfbffbc",
+   "role": "explanation",
+   "documents_seen": 32608,
+   "accepted": {
+    "train": 28199,
+    "dev": 78,
+    "test": 2
+   },
+   "licences": {
+    "cc-by": 28279
+   },
+   "rejected": {
+    "broken-encoding": 405,
+    "licence": 35,
+    "low-letter-ratio": 52,
+    "not-english": 1,
+    "not-english-or-ocr-noise": 113,
+    "repetitive": 5,
+    "secret": 5,
+    "too-short": 1712
+   },
+   "redactions": 4872,
+   "tokens": {
+    "train": 200025280,
+    "dev": 1315577,
+    "test": 449206
+   }
+  },
+  "pressbooks": {
+   "upstream": "common-pile/pressbooks_filtered",
+   "revision": "1a1d3b50d77f834370f8eb4c0d174668dd1676bb",
+   "role": "explanation",
+   "documents_seen": 54455,
+   "accepted": {
+    "train": 45430,
+    "dev": 22,
+    "test": 48
+   },
+   "licences": {
+    "cc-by": 40881,
+    "cc0": 1779,
+    "public-domain": 2840
+   },
+   "rejected": {
+    "broken-encoding": 8,
+    "duplicate-text": 5,
+    "licence": 7832,
+    "low-letter-ratio": 105,
+    "not-english": 59,
+    "not-english-or-ocr-noise": 651,
+    "repetitive": 218,
+    "secret": 22,
+    "too-short": 55
+   },
+   "redactions": 1368,
+   "tokens": {
+    "train": 118054941,
+    "dev": 80934,
+    "test": 51189
+   }
+  },
+  "libretexts": {
+   "upstream": "common-pile/libretexts_filtered",
+   "revision": "70388bca52b4a93515e14b1d56618fd7944988fd",
+   "role": "explanation",
+   "documents_seen": 40049,
+   "accepted": {
+    "train": 24390,
+    "dev": 56,
+    "test": 47
+   },
+   "licences": {
+    "cc-by": 23361,
+    "public-domain": 1132
+   },
+   "rejected": {
+    "duplicate-text": 4,
+    "licence": 13593,
+    "low-letter-ratio": 362,
+    "not-english": 41,
+    "not-english-or-ocr-noise": 273,
+    "repetitive": 1267,
+    "secret": 4,
+    "too-short": 12
+   },
+   "redactions": 810,
+   "tokens": {
+    "train": 60902814,
+    "dev": 180004,
+    "test": 110528
+   }
+  },
+  "oercommons": {
+   "upstream": "common-pile/oercommons_filtered",
+   "revision": "506b6159dadcbc0dc67611cea024eedb04232fb2",
+   "role": "explanation",
+   "documents_seen": 5249,
+   "accepted": {
+    "train": 4532,
+    "dev": 11,
+    "test": 8
+   },
+   "licences": {
+    "cc-by": 4358,
+    "public-domain": 193
+   },
+   "rejected": {
+    "broken-encoding": 6,
+    "licence": 424,
+    "low-letter-ratio": 4,
+    "not-english": 3,
+    "not-english-or-ocr-noise": 35,
+    "repetitive": 14,
+    "secret": 3,
+    "too-short": 209
+   },
+   "redactions": 89,
+   "tokens": {
+    "train": 11308976,
+    "dev": 16865,
+    "test": 10616
+   }
+  },
+  "news": {
+   "upstream": "common-pile/news_filtered",
+   "revision": "59aaa8f104e189e6fb8033f0ed319c5c343a03b1",
+   "role": "factual",
+   "documents_seen": 126673,
+   "accepted": {
+    "train": 53733,
+    "dev": 121,
+    "test": 115
+   },
+   "licences": {
+    "cc-by": 53969
+   },
+   "rejected": {
+    "broken-encoding": 1,
+    "duplicate-text": 2,
+    "licence": 16735,
+    "low-letter-ratio": 1,
+    "not-english": 922,
+    "not-english-or-ocr-noise": 75,
+    "repetitive": 23,
+    "too-short": 54945
+   },
+   "redactions": 414,
+   "tokens": {
+    "train": 50462439,
+    "dev": 105778,
+    "test": 110105
+   }
+  },
+  "foodista": {
+   "upstream": "common-pile/foodista_filtered",
+   "revision": "bf2c7aaa2d32be1e7d4d4779a6017407236831de",
+   "role": "explanation",
+   "documents_seen": 65640,
+   "accepted": {
+    "train": 52985,
+    "dev": 132,
+    "test": 83
+   },
+   "licences": {
+    "cc-by": 53200
+   },
+   "rejected": {
+    "broken-encoding": 3,
+    "duplicate-text": 1,
+    "low-letter-ratio": 5,
+    "not-english": 452,
+    "not-english-or-ocr-noise": 6987,
+    "repetitive": 3,
+    "too-short": 4989
+   },
+   "redactions": 46,
+   "tokens": {
+    "train": 21827415,
+    "dev": 53384,
+    "test": 42515
+   }
+  },
+  "peS2o": {
+   "upstream": "common-pile/peS2o_filtered",
+   "revision": "297747513bfb0ff1fbf61ddad3b03319d0f04597",
+   "role": "explanation",
+   "documents_seen": 70062,
+   "accepted": {
+    "train": 0,
+    "dev": 0,
+    "test": 0
+   },
+   "licences": {},
+   "rejected": {
+    "licence": 70062
+   },
+   "redactions": 0,
+   "tokens": {
+    "train": 0,
+    "dev": 0,
+    "test": 0
+   }
+  },
+  "arxiv_abstracts": {
+   "upstream": "common-pile/arxiv_abstracts_filtered",
+   "revision": "dc1ceab4755eb037ec61e49cf1350dab7ceee6e7",
+   "role": "explanation",
+   "documents_seen": 296617,
+   "accepted": {
+    "train": 251350,
+    "dev": 538,
+    "test": 513
+   },
+   "licences": {
+    "cc0": 252401
+   },
+   "rejected": {
+    "duplicate-text": 22,
+    "low-letter-ratio": 102,
+    "not-english-or-ocr-noise": 48,
+    "too-short": 42043
+   },
+   "redactions": 13,
+   "tokens": {
+    "train": 50000165,
+    "dev": 120451,
+    "test": 112418
+   }
+  }
+ },
+ "dialogue": {
+  "messages": 135174,
+  "rejected:user:language": 25924,
+  "rejected:assistant:language": 44737,
+  "trees-without-usable-root": 8551,
+  "trees:train": 5034,
+  "rejected:assistant:failed-review": 901,
+  "rejected:assistant:label:fails-task": 1433,
+  "rejected:user:label:toxicity": 274,
+  "rejected:assistant:label:low-quality": 1064,
+  "rejected:user:deleted": 730,
+  "rejected:assistant:deleted": 1914,
+  "rejected:user:failed-review": 461,
+  "rejected:assistant:private-identifier": 73,
+  "rejected:assistant:label:toxicity": 295,
+  "rejected:user:label:lang_mismatch": 15,
+  "rejected:assistant:other-assistant-identity": 1098,
+  "rejected:user:label:sexual_content": 58,
+  "rejected:assistant:label:pii": 91,
+  "rejected:user:label:not_appropriate": 75,
+  "rejected:user:label:pii": 48,
+  "rejected:assistant:label:sexual_content": 76,
+  "rejected:assistant:label:not_appropriate": 123,
+  "rejected:user:label:hate_speech": 53,
+  "rejected:user:empty": 8,
+  "rejected:user:evaluation-overlap": 86,
+  "rejected:user:label:spam": 3,
+  "rejected:assistant:label:hate_speech": 65,
+  "rejected:assistant:label:spam": 7,
+  "rejected:assistant:empty": 16,
+  "rejected:user:private-identifier": 6,
+  "rejected:assistant:label:lang_mismatch": 4,
+  "trees:test": 135,
+  "trees:dev": 134
+ },
+ "packed": {
+  "pretrain.train": {
+   "rows": 1525257,
+   "tokens": 1563388379,
+   "padding": 46
+  },
+  "heldout.dev.arxiv_abstracts": {
+   "rows": 119,
+   "tokens": 120989,
+   "padding": 986
+  },
+  "heldout.dev.doab": {
+   "rows": 1284,
+   "tokens": 1315655,
+   "padding": 445
+  },
+  "heldout.dev.foodista": {
+   "rows": 53,
+   "tokens": 53516,
+   "padding": 809
+  },
+  "heldout.dev.library_of_congress": {
+   "rows": 852,
+   "tokens": 872758,
+   "padding": 542
+  },
+  "heldout.dev.libretexts": {
+   "rows": 176,
+   "tokens": 180060,
+   "padding": 340
+  },
+  "heldout.dev.news": {
+   "rows": 104,
+   "tokens": 105899,
+   "padding": 701
+  },
+  "heldout.dev.oercommons": {
+   "rows": 17,
+   "tokens": 16876,
+   "padding": 549
+  },
+  "heldout.dev.pre_1929_books": {
+   "rows": 996,
+   "tokens": 1020421,
+   "padding": 479
+  },
+  "heldout.dev.pressbooks": {
+   "rows": 79,
+   "tokens": 80956,
+   "padding": 19
+  },
+  "heldout.dev.project_gutenberg": {
+   "rows": 1519,
+   "tokens": 1556200,
+   "padding": 775
+  },
+  "heldout.dev.uk_hansard": {
+   "rows": 434,
+   "tokens": 443860,
+   "padding": 990
+  },
+  "heldout.dev.usgpo": {
+   "rows": 130,
+   "tokens": 132453,
+   "padding": 797
+  },
+  "heldout.test.arxiv_abstracts": {
+   "rows": 111,
+   "tokens": 112931,
+   "padding": 844
+  },
+  "heldout.test.doab": {
+   "rows": 439,
+   "tokens": 449208,
+   "padding": 767
+  },
+  "heldout.test.foodista": {
+   "rows": 42,
+   "tokens": 42598,
+   "padding": 452
+  },
+  "heldout.test.library_of_congress": {
+   "rows": 375,
+   "tokens": 384033,
+   "padding": 342
+  },
+  "heldout.test.libretexts": {
+   "rows": 108,
+   "tokens": 110575,
+   "padding": 125
+  },
+  "heldout.test.news": {
+   "rows": 108,
+   "tokens": 110220,
+   "padding": 480
+  },
+  "heldout.test.oercommons": {
+   "rows": 11,
+   "tokens": 10624,
+   "padding": 651
+  },
+  "heldout.test.pre_1929_books": {
+   "rows": 1476,
+   "tokens": 1512135,
+   "padding": 765
+  },
+  "heldout.test.pressbooks": {
+   "rows": 50,
+   "tokens": 51237,
+   "padding": 13
+  },
+  "heldout.test.project_gutenberg": {
+   "rows": 1312,
+   "tokens": 1344123,
+   "padding": 677
+  },
+  "heldout.test.uk_hansard": {
+   "rows": 740,
+   "tokens": 757810,
+   "padding": 690
+  },
+  "heldout.test.usgpo": {
+   "rows": 1241,
+   "tokens": 1271887,
+   "padding": 138
+  },
+  "sft.train": {
+   "rows": 10025,
+   "examples": 21827,
+   "tokens": 9868488,
+   "targets": 5832766,
+   "padding": 407137,
+   "dropped": {
+    "too-long": 281
+   }
+  },
+  "sft.dev": {
+   "rows": 284,
+   "examples": 601,
+   "tokens": 274808,
+   "targets": 160685,
+   "padding": 16292,
+   "dropped": {
+    "too-long": 10
+   }
+  },
+  "sft.test": {
+   "rows": 239,
+   "examples": 517,
+   "tokens": 232412,
+   "targets": 140133,
+   "padding": 12563,
+   "dropped": {
+    "too-long": 11
+   }
+  }
+ },
+ "output_sha256": {
+  "attribution.csv.gz": "cbffb86115d1053e7bd7f8f3c48fc0ea1d8c9a854976425185ba115fb352c311",
+  "heldout.dev.arxiv_abstracts.seg.npy": "037f2f1c5118d9fa55d4cde02af077f3cd672e888378c85ab5ca467fa3108ca0",
+  "heldout.dev.arxiv_abstracts.tokens.npy": "f5c0bd2b665c01a6fc93b5ef321b608c2be71887c00c7efd83bfff98b344a78b",
+  "heldout.dev.doab.seg.npy": "4eb696468f7ff9f768f491aecf3d17b6ddac1dec8827bd7218f4ad582d829fec",
+  "heldout.dev.doab.tokens.npy": "8fb3cb5a6a5a9c3be1808da971b91383ec35bbfc1b994b46f8ccaaadfe430130",
+  "heldout.dev.foodista.seg.npy": "56c45492f69eb555489322d2e5d5ee981961c7cec8d1a55cb4ddd55e0bb2bdea",
+  "heldout.dev.foodista.tokens.npy": "d34ff46ad31d0fa39437df501570ddf58cc0d1961804fc541df59c42668134ab",
+  "heldout.dev.library_of_congress.seg.npy": "917f3b6735d331984c95114c114910e236eb4a4934496bc11a2f5696ffc5cddd",
+  "heldout.dev.library_of_congress.tokens.npy": "45267fa17c121401fc42cbda1c893c2d7bc2e612ac3410e02c55c01929072bac",
+  "heldout.dev.libretexts.seg.npy": "eea4425e6666d225a32fdb5f5b586e431575a8d68f801c984ff0726d4ab9e4f4",
+  "heldout.dev.libretexts.tokens.npy": "8e2b3ccb44a7ff4f5edad1090edaaadc7361ed26be29a8b5d8eba02f6cce7f27",
+  "heldout.dev.news.seg.npy": "de66c87e45dcd7d168cde2198ee8dd2f84743e59552f41f45caa05426944b78a",
+  "heldout.dev.news.tokens.npy": "31b9fab199c5fd1bf2e35e83b2af174fd937e97683b8d0579197175aca9f4e7a",
+  "heldout.dev.oercommons.seg.npy": "41f410642edfdac53a7ded04c7efce29b5b152798cd051fa6e14aaf8d23e54c7",
+  "heldout.dev.oercommons.tokens.npy": "a018bc9e968c668b0753ffbfec00a247d379004e81b888408175d59243cd1bc6",
+  "heldout.dev.pre_1929_books.seg.npy": "1cc381c85eaa50e2513ce2d0470d1aa8b4d631c525f9d192c326fa16bbce0559",
+  "heldout.dev.pre_1929_books.tokens.npy": "c6b022507b71f8d9e9193e5ec3efde533a5e347273469d037058c1728109d25f",
+  "heldout.dev.pressbooks.seg.npy": "b2c95e6f4e560cb47b598fec1d3434eced2d8627671cd6884821c5299b919e96",
+  "heldout.dev.pressbooks.tokens.npy": "645fbe46bc15b8a239da1e988e0daf94c626aa126a7c81eb8b09f0c89ed04b18",
+  "heldout.dev.project_gutenberg.seg.npy": "396957350a2ac78c33bb840268c4f7aba1d08b6abdf21e59ff85e0d2fcd9b60f",
+  "heldout.dev.project_gutenberg.tokens.npy": "0e0b60541eb517ecef29d576a1a21d787995f42aa15baa59d2c6341ec8d36147",
+  "heldout.dev.uk_hansard.seg.npy": "2782935df9326d947a392cdadc515598891d7f69fb26f34f67decfae07d37d48",
+  "heldout.dev.uk_hansard.tokens.npy": "dba3b4a7e4e8ae60f7613d4ab2ef7ff34a2facc4385ff90a1ddb257ff941e4d1",
+  "heldout.dev.usgpo.seg.npy": "96251cceebbd4dbdba1c2b18cb8394b80dc83e7b2e493b3b63fef7bf6fc0cc5c",
+  "heldout.dev.usgpo.tokens.npy": "11d84ae4261573e9604989db266cb2973d7c6b88483853e25f8b9d1ecca31b60",
+  "heldout.test.arxiv_abstracts.seg.npy": "1f5079053fddf3897b2a27d8a67f11364e3547dc9c7345b51b37b05ebc06f6ee",
+  "heldout.test.arxiv_abstracts.tokens.npy": "b9022e578c13901d5321d8d5d6208121d895d5895e244ba1aadb989b235cc03e",
+  "heldout.test.doab.seg.npy": "3a9d6c9e54b44d0cf54438137e63abf7e7ad88ffa57f0efec864f6e6e57672f4",
+  "heldout.test.doab.tokens.npy": "dfbe11196da934e4f24fcb687c5f139cde3a85984d7226fea07e2d7553a62182",
+  "heldout.test.foodista.seg.npy": "bfdd2047b612d8bf8ebefd6b0bb64be6df748af9cf89930507c059bb48d318f4",
+  "heldout.test.foodista.tokens.npy": "841ae943419fc76334f0d47632535495ca0be47d29ff84aa1c0e89fe54676e6d",
+  "heldout.test.library_of_congress.seg.npy": "6c900879ce726ca24447cad67c3a93ccc5e59e8bb1185c21320f5a34adf68a89",
+  "heldout.test.library_of_congress.tokens.npy": "32db914444cd2a88a126c0b3096d68d6b3e2fb29fa855910d234f2f6266f2940",
+  "heldout.test.libretexts.seg.npy": "afaf05284f47f92e315af4579fa0ae3206ca521d62b711e15be0d0a14421a05c",
+  "heldout.test.libretexts.tokens.npy": "c98d54acc9e7c3018f18f1168e1a924a142c9784d2ba45055c7d058fa5c3eff9",
+  "heldout.test.news.seg.npy": "c1fd181eca8aec4a0e42c55f88c9f632f25375465435f98586af786897e12b0e",
+  "heldout.test.news.tokens.npy": "10b317293c3533a2d47a371cd9afb50bbb75a2d7afb77d8629491704881294ea",
+  "heldout.test.oercommons.seg.npy": "db8c52713151d143edbd93f430576a4ae572f5139a2d15a96e86571af6fa730d",
+  "heldout.test.oercommons.tokens.npy": "b25989f1aef2cefdd36e6b456bbb0079714fb61eb33e6d86f8b1d89dc0de3397",
+  "heldout.test.pre_1929_books.seg.npy": "68f44df2fa1b577d881cd40dcf970e7ff06f96303b11708565a69dd066abaaf6",
+  "heldout.test.pre_1929_books.tokens.npy": "220ed1738e69201e50fb710948ea0805333fa66cf4a5863859a2332fd0d211dc",
+  "heldout.test.pressbooks.seg.npy": "64399deeb47d75aa689db98bf91b4c953f33c972313774012d0c9623e932b844",
+  "heldout.test.pressbooks.tokens.npy": "a3eb94403c188afcbb04d467eaddf95cfbe0084204d11609798074df527e4d02",
+  "heldout.test.project_gutenberg.seg.npy": "ab426a9f26f2912b849348d05898904dc83f50a7a1ec7987b0e9179a801dec93",
+  "heldout.test.project_gutenberg.tokens.npy": "a37f691bec0ede2f1b8cfd2a0ba78d56b0be8afcd2e9ddff2969e662597a73e4",
+  "heldout.test.uk_hansard.seg.npy": "e9278f2e2a03ec8ade3b4b12424a95b2aa197831662135d79a8a6f83dda60908",
+  "heldout.test.uk_hansard.tokens.npy": "1067867c76f757a6f5a89f6959d71859ac8c4e8e3f6fa69c719d8b883d76092d",
+  "heldout.test.usgpo.seg.npy": "a5ad5b8ed92e027d8043851360cfa1218dc3bccf1c4c67721f87f622ac88cad4",
+  "heldout.test.usgpo.tokens.npy": "6785df80ffdeeea3f2344a499b5fab2b39541c84c250036309fed98bf18a15e9",
+  "manifest.json": "b907d4c272382cf5ecc1b6026ba11ed2679afbd93389651082c3ef879e6b7ea1",
+  "pretrain.train.seg.npy": "d293f4c4d289c3741495f909a75bd301e6bc3a3ca3e80e3373be2eeee06d830f",
+  "pretrain.train.tokens.npy": "e1322df7444b469c271573b3764a4c163ae0618f51826a8a206b2b260031aa5a",
+  "sft.dev.mask.npy": "c5638b0fa50304579f800f2628bdd0f84cae015dbaca3a0d32a037158ee214eb",
+  "sft.dev.seg.npy": "5483b7a05096d93c9e279b653948d7db91bb191b200baa3d5fca25a2d0f7abd6",
+  "sft.dev.tokens.npy": "5a6fc101b7fe8aad0777a68eb1d28833621bc3a60e4bba9ccf8ccf68bf32c943",
+  "sft.test.mask.npy": "790d32bb7ee4f851271c828b6ec74adc4200a7cac6d41f4ac7646ca1cadab190",
+  "sft.test.seg.npy": "9b8e79ffebff6631ad547d52711ffcd6e34b40bc83c48e34f9ba6bf2faffd26e",
+  "sft.test.tokens.npy": "a9b37f62fc7c72e8c8210f91a7944bdf6dda563617770f3074bca92f78c5463c",
+  "sft.train.mask.npy": "dafc68a08adc60f22575556ec533786c1cc67ac5fd04bda453febb63b4eb04fb",
+  "sft.train.seg.npy": "2158039d656de969015b89fb2836083280c7ff7864cbe1d2c9dbbef370a897be",
+  "sft.train.tokens.npy": "0b2361acb758dbbf5fd87af07fa33b2a05a61015669b81461274ed394ca3956a",
+  "tokenizer.json": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120"
+ },
+ "note": "Counts only. No document text is stored in this repository."
+}

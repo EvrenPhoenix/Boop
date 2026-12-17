@@ -105,3 +105,26 @@ dialogue prompt identical to a probe, was dropped. Only hashes of the probes rea
 
 Accepted and rejected counts per source and reason, token counts per split, and packing statistics
 are in [build-summary.json](build-summary.json).
+
+| Source | Licences admitted | Train documents | Train tokens | Rejected |
+|---|---|---:|---:|---:|
+| project_gutenberg | public-domain (5,291) | 5,264 | 450,118,211 | 23 |
+| uk_hansard | open-parliament-licence (6,271) | 6,245 | 250,039,788 | 108 |
+| doab | cc-by (28,279) | 28,199 | 200,025,280 | 2,328 |
+| pre_1929_books | public-domain (1,486) | 1,464 | 150,159,171 | 3,621 |
+| pressbooks | cc-by (40,881), cc0 (1,779), public-domain (2,840) | 45,430 | 118,054,941 | 8,955 |
+| usgpo | public-domain (11,629) | 11,564 | 100,021,089 | 2,199 |
+| library_of_congress | public-domain (1,485) | 1,471 | 100,017,453 | 2,392 |
+| libretexts | cc-by (23,361), public-domain (1,132) | 24,390 | 60,902,814 | 15,556 |
+| news | cc-by (53,969) | 53,733 | 50,462,439 | 72,704 |
+| arxiv_abstracts | cc0 (252,401) | 251,350 | 50,000,165 | 42,215 |
+| foodista | cc-by (53,200) | 52,985 | 21,827,415 | 12,440 |
+| oercommons | cc-by (4,358), public-domain (193) | 4,532 | 11,308,976 | 698 |
+| peS2o | none | 0 | 0 | 70,062 |
+
+Pretraining: 1,563,388,379 tokens in 1,525,257 rows of 1,024.
+Dialogue (OASST2, English, Apache-2.0): 21,827 training conversations,
+5,832,766 assistant target tokens; 601 dev and 517 test conversations.
+Every peS2o document was rejected: none carried a per-document licence in the admitted set, so the
+source contributes nothing. Tokeniser: 20,480 entries, SHA-256 `a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120`.
+
