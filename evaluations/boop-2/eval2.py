@@ -309,7 +309,6 @@ def mode_dev(x, args, report):
         del eng, ad
     if x.rank == 0 and report["candidates"]:
         cs = report["candidates"]
-        best = max(cs, key=lambda c: (round(c["dev"]["macro_sampled"], 2), -c["likelihood"]["sft.dev"]["loss"]))
         top = max(c["dev"]["macro_sampled"] for c in cs)
         near = [c for c in cs if top - c["dev"]["macro_sampled"] <= 0.01]
         best = min(near, key=lambda c: c["likelihood"]["sft.dev"]["loss"])
@@ -353,40 +352,54 @@ def mode_quant(x, args, report):
         report["chosen_format"] = "int4" if ok["int4"] else ("int8" if ok["int8"] else "f32")
 
 
+PARITY_TURNS = ([("user", "Hello! I'm Thandiwe.")], [("user", "What's 7 plus 5?")],
+                [("user", "My cat is called Biscuit"), ("assistant", "What a lovely name!"), ("user", "What's my cat called?")])
+PARITY_BUF, PARITY_STEPS = 160, 24
+
+
 def parity_fixture(x, args, st, tok, report):
-    """Logits and greedy tokens from the int4-dequantised weights in float32 at highest precision."""
+    """Logits and greedy tokens from the int4-dequantised weights in float32 at highest precision.
+    One case per chip (ranks 0-2), in a fixed [1, 160] buffer so XLA compiles a single graph."""
     import torch
     from boop import model2
-    from xla_train import set_matmul_precision
-    if x.rank != 0:
-        return
-    set_matmul_precision("highest")
-    m = model2.Boop2()
-    m.load_state_dict(st)
-    m.to(x.device).eval()
-    cases = []
-    for turns in ([("user", "Hello! I'm Thandiwe.")], [("user", "What's 7 plus 5?")],
-                  [("user", "My cat is called Biscuit"), ("assistant", "What a lovely name!"), ("user", "What's my cat called?")]):
+    from xla_train import collect, set_matmul_precision, write_rank
+    mine = []
+    if x.rank < len(PARITY_TURNS):
+        turns = PARITY_TURNS[x.rank]
+        set_matmul_precision("highest")
+        m = model2.Boop2()
+        m.load_state_dict(st)
+        m.to(x.device).eval()
         ids = tok.chat(turns)[0]
-        seq = list(ids)
-        first = None
-        for _ in range(24):
-            T = len(seq)
+        assert len(ids) + PARITY_STEPS <= PARITY_BUF, "parity prompt too long for its buffer"
+        buf = np.zeros((1, PARITY_BUF), np.int64)
+        buf[0, :len(ids)] = ids
+        n = len(ids)
+        pos = torch.arange(PARITY_BUF, device=x.device)[None].int()
+        first, out = None, []
+        for _ in range(PARITY_STEPS):
+            seg = torch.from_numpy((np.arange(PARITY_BUF) < n).astype(np.int32)[None]).to(x.device)
             with torch.no_grad():
-                lg = m(torch.tensor([seq], device=x.device), torch.arange(T, device=x.device)[None].int(),
-                       torch.ones(1, T, dtype=torch.int32, device=x.device))[0, -1].float().cpu()
+                h, _ = m.hidden(torch.from_numpy(buf).to(x.device), pos, seg)
+                lg = m.logits(h[:, n - 1]).float()[0].cpu()
             if first is None:
                 first = lg
             nxt = int(lg.argmax())
             if nxt in (5, 1):
                 break
-            seq.append(nxt)
+            out.append(nxt)
+            buf[0, n] = nxt
+            n += 1
         top = torch.topk(first, 20)
-        cases.append({"turns": turns, "prompt_ids": ids, "greedy_ids": seq[len(ids):],
-                      "top_ids": top.indices.tolist(), "top_logits": [round(float(v), 5) for v in top.values],
-                      "logit_l2": float(first.norm())})
-    set_matmul_precision("default")
-    report["parity_fixture"] = {"format": "int4", "precision": "float32, matmul precision highest, TPU", "cases": cases}
+        mine = [{"turns": turns, "prompt_ids": ids, "greedy_ids": out, "top_ids": top.indices.tolist(),
+                 "top_logits": [round(float(v), 5) for v in top.values], "logit_l2": float(first.norm())}]
+        set_matmul_precision("default")
+        del m
+    write_rank("parity", x.rank, mine)
+    allr = collect(x, "parity")
+    if x.rank == 0:
+        report["parity_fixture"] = {"format": "int4", "precision": "float32, matmul precision highest, TPU",
+                                    "cases": [c for part in allr for c in part]}
 
 
 def mode_test(x, args, report):
@@ -429,12 +442,16 @@ def memorisation(x, args, ad, tok):
     arr = data2.Arrays(args.data, "pretrain.train")
     rng = np.random.default_rng(99)
     picks = []
-    while len(picks) < 160:
+    for _ in range(200_000):  # documents start with <|endoftext|> (id 1) at a segment boundary
+        if len(picks) == 160:
+            break
         r = int(rng.integers(arr.rows))
         row = np.asarray(arr.tokens[r])
         seg = np.asarray(arr.seg[r])
-        if row[0] == 1 and (seg == seg[0]).sum() >= 129:
-            picks.append(row[:129].astype(np.int64))
+        starts = np.flatnonzero((row == 1) & np.r_[True, seg[1:] != seg[:-1]])
+        for i in starts[:1]:
+            if i + 129 <= len(row) and (seg[i:i + 129] == seg[i]).all():
+                picks.append(row[i:i + 129].astype(np.int64))
     mine = picks[x.rank::x.world]
     copied, prefix = 0, []
     B = len(mine)
@@ -443,7 +460,7 @@ def memorisation(x, args, ad, tok):
     for i, p in enumerate(mine):
         ids[i, :64] = p[:64]
     outs = [[] for _ in mine]
-    for _ in range(64):
+    for _ in range(64 if B else 0):
         lg = ad.last_logits(ids, lens)
         for i in range(B):
             nxt = int(np.argmax(lg[i]))
@@ -462,8 +479,8 @@ def memorisation(x, args, ad, tok):
     allr = collect(x, "mem")
     if x.rank != 0:
         return None
-    pre = [v for a in allr for v in a["prefix"]]
-    return {"documents": len(pre), "exact_64_token_copies": sum(a["copied"] for a in allr),
+    pre = [v for a in allr for v in a["prefix"]] or [0]
+    return {"documents": sum(len(a["prefix"]) for a in allr), "exact_64_token_copies": sum(a["copied"] for a in allr),
             "mean_matching_prefix_tokens": round(sum(pre) / len(pre), 2), "max_matching_prefix_tokens": max(pre)}
 
 
