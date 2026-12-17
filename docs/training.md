@@ -226,3 +226,23 @@ Evaluate first with `evaluations/boop-2/eval2.py` on either back-end
 | Notebooks inert by default; push guards | yes | yes | Quick Save checked on 17 Dec 2026: Kaggle renders the notebook to HTML on a CPU for about 7 s, executes no cell, attaches no accelerator; quota unchanged |
 | A notebook attaching its own previous output | documented | no | **no** |
 | Evaluation on GPU (`eval2.py --backend gpu`) | yes | generation loop only | **no** |
+
+## Pending hardware validation
+
+Each item below needs an accelerator session, so it waits for the owner's explicit permission. Nothing
+here has been run. Run them in this order; each later one depends on the earlier ones.
+
+| # | Session | Command (add `--run --owner-authorised` only when authorised) | Expected cost | Passes when |
+|---|---|---|---|---|
+| 1 | GPU pre-flight | `notebooks.py push gpu --out DIR --set ACTION=preflight --set START=fresh` | about 10 min of GPU | `gpu_report.json`: `ok`, every pre-flight item `ok`, `device_check` complete (normalisation under 1e-4, float16 within 0.5%, replicas equal, reload exact, corrupt checkpoint rejected) |
+| 2 | GPU throughput | as 1 with `ACTION=train`, `MAX_UPDATES=60` | about 15–30 min of GPU | `calibration` lists eager and compiled; `timing.steady50.tokens_per_s` recorded; checkpoint and phase-weights files written; the outputs persist after the session |
+| 3 | GPU resume | `START=resume`, `SKIP_DEVICE_CHECK=True`, `--resume-from evrenphoenix/boop-gpu-trainer`, `MAX_UPDATES=20` | about 10 min of GPU | `resumed_from` names step 2's checkpoint; the loss continues smoothly; if a notebook cannot attach its own output, use the separately named kernel route above |
+| 4 | Stop handling | during a run, *Stop session* in the Kaggle UI | minutes | the log shows `interrupt signal: saving and stopping` and a checkpoint (if Kaggle gives no grace period, record that) |
+| 5 | TPU pre-flight | `notebooks.py push tpu --out DIR --set ACTION=preflight --set START=fresh` | about 15–30 min of TPU | `tpu_report.json`: `torch_xla` present, 8 workers, collectives, normalisation, flash attention `ok` (or plain attention chosen), a calibration choice, exact resume |
+| 6 | Cross-hardware resume | TPU `START=resume` from a GPU checkpoint (and the reverse) | about 15 min each | resumes at the right update with a smooth loss (not bit-identical: float16 and bfloat16 differ) |
+| 7 | Evaluation on GPU | `make_kernel.py --stage eval-dev-gpu` | about 30 min of GPU | `eval_dev.json` written; probe generation and bits per byte complete |
+| 8 | Browser WebGPU on real GPUs | the site with `?backend=webgpu` on named devices | none (not Kaggle) | tokens per second recorded per device and browser; equal greedy text to WebAssembly |
+
+Only once steps 1–3 pass is a production run worth starting. Its length then follows from the measured
+throughput: 1.56 billion pretraining tokens plus the dialogue phase, within the 12-hour GPU sessions and
+the weekly allowance shown by `kaggle quota`.
