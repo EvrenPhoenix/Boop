@@ -1,0 +1,91 @@
+{
+ "format": 2,
+ "name": "boop-2",
+ "architecture": "boop2",
+ "frozen_on": "2026-12-17",
+ "notes": "Hardware-independent definition of Boop 2: architecture, tokeniser, data and training recipe. Checkpoints record the SHA-256 of the canonical 'model', 'tokenizer', 'data' and 'training' sections, so they resume on any back-end. Hardware settings live in configs/gpu and configs/tpu.",
+ "model": {
+  "vocab": 20480,
+  "width": 768,
+  "layers": 12,
+  "heads": 12,
+  "head_dim": 64,
+  "ffn": 2048,
+  "context": 1024,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-05,
+  "parameters": 100682496,
+  "init_seed": 2026
+ },
+ "tokenizer": {
+  "vocab": 20480,
+  "sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120"
+ },
+ "data": {
+  "kaggle_kernel": "evrenphoenix/boop2-data-build",
+  "sha256sums_sha256": "b0583c2783e55da4e0eb894500b084b2ad2d0203faf1193eff4c689d705c38cb",
+  "summary": "datasets/boop-2/build-summary.json",
+  "train_arrays": [
+   "pretrain.train",
+   "sft.train"
+  ]
+ },
+ "training": {
+  "seq": 1024,
+  "global_positions_per_update": 131072,
+  "global_rows_per_update": 128,
+  "data_seed": 20261217,
+  "optimizer": {
+   "name": "AdamW (decoupled)",
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "eps": 1e-08,
+   "weight_decay": 0.1,
+   "decay_applies_to": "2-D projection matrices in attention and feed-forward; not the tied embedding, not norm scales",
+   "clip_global_norm": 1.0,
+   "clip_after": "one averaging all-reduce of gradients (xm.reduce_gradients), then clip, then a plain optimiser step"
+  },
+  "loss": "sum of token cross-entropy over valid targets, scaled per rank by world_size / global valid targets of the whole update; gradients averaged across 8 replicas",
+  "phases": [
+   {
+    "name": "pretrain",
+    "data": "pretrain.train",
+    "epochs": 1,
+    "peak_lr": 0.0003,
+    "warmup_updates": 400,
+    "final_lr_fraction": 0.1,
+    "schedule": "linear warm-up, then cosine decay over the phase's updates (equivalently its input positions)"
+   },
+   {
+    "name": "sft",
+    "data": "sft.train",
+    "epochs": 3,
+    "replay": {
+     "data": "pretrain.train",
+     "rows_per_update": 32,
+     "seed_offset": 7
+    },
+    "peak_lr": 0.0001,
+    "warmup_updates": 20,
+    "final_lr_fraction": 0.1,
+    "schedule": "linear warm-up, then cosine; 96 dialogue rows and 32 replayed prose rows per update",
+    "snapshots": 3,
+    "eval_every": 50
+   }
+  ],
+  "checkpoint": {
+   "every_minutes": 22,
+   "keep_verified": 2,
+   "best": "model-only file per phase, rewritten when the phase's development metric improves (pretrain: mean held-out dev bits per byte; sft: dialogue dev loss)"
+  },
+  "eval": {
+   "every_updates": 1000,
+   "heldout_rows_per_source": 32,
+   "sft_dev_rows": 256
+  },
+  "precision": "mixed: half-precision forward matmuls (bfloat16 on TPU, float16 with dynamic loss scaling on GPU); float32 master weights, optimiser state, norms, softmax statistics and loss",
+  "long_context_phase": "not planned for v1.0.0: the app supplies at most 1,024 tokens"
+ }
+}

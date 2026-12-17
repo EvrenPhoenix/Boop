@@ -12,7 +12,9 @@ import { BoopModel } from './model';
 import { SwiGLUModel } from './model17';
 import { GenerationSession, type SessionModel, type SessionTokenizer } from './session';
 import { CharTokenizer } from './tokenizer';
-import type { BrowserManifest, HostEvent, HostRequest } from './types';
+import { type BackendChoice, generateV4, loadV4, type Loaded2 } from './host2';
+import type { GpuBoop2Model } from './gpu2';
+import type { BrowserManifest, HostEvent, HostRequest, ManifestV4 } from './types';
 
 const CACHE_NAME = 'boop-models-v1';
 
@@ -54,18 +56,40 @@ async function openCache(): Promise<Cache | null> {
 export function createHost(post: (e: HostEvent) => void) {
   let loadVersion = 0;
   let loaded: Loaded | null = null;
+  let loaded2: Loaded2 | null = null;
+  let abort: AbortController | null = null;
   let loading: Promise<void> | null = null;
   const stopRequested = new Set<string>();
   let busy = false;
+  let current: { modelId: string; manifestUrl: string } | null = null;
+  let prefer: BackendChoice = 'auto';
 
-  async function fetchWeights(url: string, expectedBytes: number, sha: string, modelId: string): Promise<{ buf: ArrayBuffer; fromCache: boolean }> {
+  /** The WebGPU engine failed (device lost or an error): rebuild the model on WebAssembly. */
+  function fallbackToWasm(why: string) {
+    if (!loaded2 || loaded2.backend !== 'webgpu' || !current) return;
+    const { modelId, manifestUrl } = current;
+    loaded2.model.dispose?.();
+    loaded2 = null;
+    prefer = 'wasm';
+    post({ type: 'reloading', modelId, message: why });
+    const version = ++loadVersion;
+    loading = load(modelId, manifestUrl, version)
+      .catch((err: Error) => {
+        if (version === loadVersion) post({ type: 'error', modelId, message: err.message, recoverable: true });
+      })
+      .finally(() => {
+        if (version === loadVersion) loading = null;
+      });
+  }
+
+  async function fetchWeights(url: string, expectedBytes: number, sha: string, modelId: string): Promise<{ buf: ArrayBuffer; fromCache: boolean; stored: boolean }> {
     const cache = await openCache();
     const key = `${url}?sha256=${sha}`;
     if (cache) {
       const hit = await cache.match(key);
       if (hit) {
         const buf = await hit.arrayBuffer();
-        if (buf.byteLength === expectedBytes && await sha256Hex(buf) === sha) return { buf, fromCache: true };
+        if (buf.byteLength === expectedBytes && await sha256Hex(buf) === sha) return { buf, fromCache: true, stored: true };
         await cache.delete(key);
       }
     }
@@ -101,14 +125,16 @@ export function createHost(post: (e: HostEvent) => void) {
     if (digest !== null && digest !== sha) {
       throw new Error('The model file failed its integrity check. It may be corrupted or out of date.');
     }
+    let stored = false;
     if (cache) {
       try {
         await cache.put(key, new Response(buf.slice(0), { headers: { 'Content-Type': 'application/octet-stream' } }));
+        stored = true;
       } catch {
         /* storage full or unavailable: fine, we just won't cache */
       }
     }
-    return { buf, fromCache: false };
+    return { buf, fromCache: false, stored };
   }
 
   async function load(modelId: string, manifestUrl: string, version: number) {
@@ -116,7 +142,21 @@ export function createHost(post: (e: HostEvent) => void) {
     post({ type: 'progress', modelId, loaded: 0, total: 1, phase: 'manifest' });
     const res = await fetch(manifestUrl, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`Could not load the model description (HTTP ${res.status}).`);
-    const manifest = (await res.json()) as BrowserManifest;
+    const raw = await res.json();
+    if (raw.format_version === 4) {
+      abort = new AbortController();
+      const r = await loadV4(modelId, manifestUrl, raw as ManifestV4, abort.signal, post, prefer);
+      if (version !== loadVersion) {
+        r.model.dispose?.();
+        return;
+      }
+      loaded2 = r;
+      if (r.backend === 'webgpu') (r.model as GpuBoop2Model).onLost = (why) => { if (!busy) fallbackToWasm(why); };
+      post({ type: 'ready', modelId, parameters: r.parameterCount, fromCache: r.fromCache, loadMs: performance.now() - t0,
+        stored: r.stored, backend: r.backend, note: r.gpuNote });
+      return;
+    }
+    const manifest = raw as BrowserManifest;
     const valid = (manifest.formatVersion === 1 && manifest.tokenizer.type === 'char' && !manifest.config.architecture)
       || (manifest.formatVersion === 2 && manifest.tokenizer.type === 'word-char' && manifest.config.architecture === 'rotary-pointer')
       || (manifest.formatVersion === 3 && manifest.tokenizer.type === 'byte-bpe' && manifest.config.architecture === 'rotary-swiglu-pointer');
@@ -124,14 +164,51 @@ export function createHost(post: (e: HostEvent) => void) {
       throw new Error('This model uses a format this version of the app does not understand. Try reloading the page.');
     }
     const weightsUrl = new URL(manifest.weights.file, new URL(manifestUrl, self.location.href)).href;
-    const { buf, fromCache } = await fetchWeights(weightsUrl, manifest.weights.bytes, manifest.weights.sha256, modelId);
+    const { buf, fromCache, stored } = await fetchWeights(weightsUrl, manifest.weights.bytes, manifest.weights.sha256, modelId);
     if (version !== loadVersion) return;
     post({ type: 'progress', modelId, loaded: 1, total: 1, phase: 'building' });
     const t = manifest.tokenizer;
     const model = t.type === 'byte-bpe' ? new SwiGLUModel(manifest, buf) : new BoopModel(manifest, buf);
     const tok = t.type === 'byte-bpe' ? new BPETokenizer(t.merges) : new CharTokenizer(t.chars, t.type);
     loaded = { modelId, model, tok };
-    post({ type: 'ready', modelId, parameters: model.parameterCount, fromCache, loadMs: performance.now() - t0 });
+    post({ type: 'ready', modelId, parameters: model.parameterCount, fromCache, loadMs: performance.now() - t0, stored });
+  }
+
+  async function generate2(id: string, req: Extract<HostRequest, { type: 'generate' }>) {
+    if (busy) {
+      post({ type: 'error', id, message: 'Boop is still answering. Stop it first or wait a moment.', recoverable: true });
+      return;
+    }
+    busy = true;
+    const t0 = performance.now();
+    try {
+      const it = generateV4(loaded2!, req.turns ?? [{ role: 'user', text: req.prompt }], req.params, () => stopRequested.has(id), yieldNow);
+      let pending = '';
+      let slice = performance.now();
+      let r = await it.next();
+      while (!r.done) {
+        pending += r.value;
+        if (performance.now() - slice > 12) {
+          post({ type: 'token', id, text: pending });
+          pending = '';
+          slice = performance.now();
+        }
+        r = await it.next();
+      }
+      if (pending) post({ type: 'token', id, text: pending });
+      post({ type: 'done', id, reason: r.value.reason, chars: r.value.chars, ms: performance.now() - t0, prefillMs: r.value.prefillMs });
+    } catch (err) {
+      loaded2?.model.reset(); // never reuse a cache left half-written
+      const gpu = loaded2?.backend === 'webgpu';
+      post({ type: 'error', id, recoverable: true, message: gpu
+        ? 'The graphics processor stopped responding, so Boop is switching to its processor engine. Try again in a moment.'
+        : `Generation failed: ${(err as Error).message}` });
+      busy = false;
+      if (gpu) fallbackToWasm((err as Error).message);
+    } finally {
+      busy = false;
+      stopRequested.delete(id);
+    }
   }
 
   async function generate(id: string, prompt: string, params: Extract<HostRequest, { type: 'generate' }>['params']) {
@@ -197,7 +274,16 @@ export function createHost(post: (e: HostEvent) => void) {
             post({ type: 'ready', modelId: msg.modelId, parameters: loaded.model.parameterCount, fromCache: true, loadMs: 0 });
             return;
           }
+          if (loaded2?.modelId === msg.modelId) {
+            post({ type: 'ready', modelId: msg.modelId, parameters: loaded2.parameterCount, fromCache: true, loadMs: 0, backend: loaded2.backend });
+            return;
+          }
+          abort?.abort();
           loaded = null;
+          loaded2?.model.dispose?.();
+          loaded2 = null; // only one model in memory at a time
+          current = { modelId: msg.modelId, manifestUrl: msg.manifestUrl };
+          if (msg.backend) prefer = msg.backend;
           const version = ++loadVersion;
           loading = load(msg.modelId, msg.manifestUrl, version)
             .catch((err: Error) => {
@@ -208,10 +294,19 @@ export function createHost(post: (e: HostEvent) => void) {
             });
           break;
         case 'generate':
-          void (loading ?? Promise.resolve()).then(() => generate(msg.id, msg.prompt, msg.params));
+          void (loading ?? Promise.resolve()).then(() => (loaded2 ? generate2(msg.id, msg) : generate(msg.id, msg.prompt, msg.params)));
+          break;
+        case 'cancel-load':
+          abort?.abort();
+          loadVersion++;
+          loading = null;
+          post({ type: 'error', modelId: msg.modelId, message: 'Download cancelled.', recoverable: true });
           break;
         case 'stop':
           stopRequested.add(msg.id);
+          break;
+        case 'simulate-gpu-loss':
+          if (loaded2?.backend === 'webgpu') (loaded2.model as GpuBoop2Model).loseForTest();
           break;
       }
     },

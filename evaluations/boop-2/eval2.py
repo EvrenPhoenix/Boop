@@ -1,0 +1,527 @@
+"""Boop 2 evaluation on Boop's training hardware (rules: RULES.md): Kaggle GPU T4 x2 under torchrun, or
+TPU v5e-8 under torch_xla. Work is split across the devices; each takes a disjoint share of the
+conversations; rank 0 merges and writes.
+
+    torchrun --standalone --nproc_per_node 2 evaluations/boop-2/eval2.py --backend gpu --mode dev --data D --out /kaggle/working
+    python evaluations/boop-2/eval2.py --backend tpu --mode quant --data D --weights W --out /kaggle/working
+    ... --mode test --data D --weights W --baselines B --out /kaggle/working
+
+dev    DEV probes (greedy + 3 sampled), dialogue dev loss and held-out dev bits per byte for every
+       candidate weights file; picks the candidate by the fixed rule.
+quant  float32 vs int8 vs int4 (as the browser computes them) on DEV data, plus browser parity
+       fixtures (tokens, logits, greedy continuation) from the exported arithmetic.
+test   the frozen candidate and Boop-1.7 on the Boop 2 TEST probes and the historical Boop-1.7 TEST
+       probes, held-out test bits per byte on identical text, memorisation and private-data checks.
+
+Generation uses fixed shapes (a right-padded [64, 512] buffer per chip; logits read at each row's
+last real position), so XLA compiles one graph per model and never per length, and CUDA reuses its
+kernels.
+"""
+
+import argparse
+import glob
+import hashlib
+import json
+import math
+import re
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
+
+TEMPERATURE, TOP_K, MAX_CHARS, SAMPLES = 0.7, 15, 300, 3
+BUF, BATCH, MAX_NEW = 512, 64, 120
+T0 = time.time()
+
+
+def seed_for(number, k):
+    return 20260000 + 10 * number + k
+
+
+# ------------------------------------------------------------------------------- model adapters
+class Boop2Adapter:
+    """Boop 2 with its chat template and system turn."""
+
+    name = "boop-2"
+
+    def __init__(self, x, state, tok):
+        import torch
+        from boop import model2
+        self.torch, self.x, self.tok = torch, x, tok
+        self.m = model2.Boop2()
+        self.m.load_state_dict(state)
+        self.m.to(x.device).eval()
+        self.stop = {5, 1}  # <|end|>, <|endoftext|>
+
+    def prompt(self, history, user):
+        turns = []
+        for u, b in history:
+            turns += [("user", u), ("assistant", b)]
+        turns.append(("user", user))
+        return self.tok.chat(turns)[0]
+
+    def last_logits(self, ids, lens):
+        t = self.torch
+        B, T = ids.shape
+        seg = (np.arange(T)[None, :] < lens[:, None]).astype(np.int32)
+        pos = np.broadcast_to(np.arange(T, dtype=np.int32), (B, T)).copy()
+        d = self.x.device
+        with t.no_grad(), t.autocast("xla", dtype=t.bfloat16):
+            h, _ = self.m.hidden(t.from_numpy(ids).long().to(d), t.from_numpy(pos).to(d), t.from_numpy(seg).to(d))
+            hl = h[t.arange(B, device=d), t.from_numpy(lens - 1).long().to(d)]
+            lg = self.m.logits(hl).float()
+        return lg.cpu().numpy()
+
+    def decode(self, ids):
+        return self.tok.decode(ids)
+
+    def piece_chars(self, i):
+        return len(self.tok.decode([i]))
+
+
+class Boop17Adapter:
+    """Boop-1.7 in its own User:/Boop: format, character-limited, stopping at a newline."""
+
+    name = "boop-1.7"
+
+    def __init__(self, x, weights, tokeniser):
+        import torch
+        from boop.inference import load_boop
+        self.torch, self.x = torch, x
+        self.m, self.tok = load_boop(weights=weights, tokeniser=tokeniser)
+        self.m.to(x.device).eval()
+        self.stop = {self.tok.stoi["\n"]}
+        self.block = self.m.cfg.block_size
+
+    def prompt(self, history, user):
+        from boop.inference import chat_prompt
+        return self.tok.encode(chat_prompt(history, user))[-self.block:]
+
+    def last_logits(self, ids, lens):
+        t = self.torch
+        B = ids.shape[0]
+        d = self.x.device
+        with t.no_grad():
+            lg, _ = self.m(t.from_numpy(ids[:, :self.block]).long().to(d))
+            out = lg[t.arange(B, device=d), t.from_numpy(lens - 1).long().to(d)].float()
+        return out.cpu().numpy()
+
+    def decode(self, ids):
+        return self.tok.decode(ids)
+
+    def piece_chars(self, i):
+        return len(self.tok.chars[i])
+
+
+# ------------------------------------------------------------------------------------ generation
+def generate(adapter, jobs):
+    """jobs: list of dicts {prompt ids, seed or None for greedy}. Returns reply strings.
+
+    Same algorithm as src/boop/reference.py's sampler (mulberry32, top-k, temperature), so seeded
+    replies are reproducible; greedy picks the arg-max."""
+    from boop.reference import Mulberry32, sample
+    limit = min(BUF, getattr(adapter, "block", BUF))
+    out = [None] * len(jobs)
+    for s in range(0, len(jobs), BATCH):
+        chunk = jobs[s:s + BATCH]
+        ids = np.zeros((BATCH, BUF), np.int64)
+        lens = np.ones(BATCH, np.int64)
+        gen = [[] for _ in chunk]
+        rng = [Mulberry32(j["seed"]) if j["seed"] is not None else None for j in chunk]
+        alive = []
+        for r, j in enumerate(chunk):
+            p = j["prompt"][-(limit - MAX_NEW):]
+            ids[r, :len(p)] = p
+            lens[r] = len(p)
+            alive.append(r)
+        chars = [0] * len(chunk)
+        while alive:
+            lg = adapter.last_logits(ids, lens)
+            still = []
+            for r in alive:
+                row = lg[r]
+                nxt = int(np.argmax(row)) if rng[r] is None else sample(row.tolist(), TEMPERATURE, TOP_K, rng[r])
+                if nxt in adapter.stop:
+                    continue
+                gen[r].append(nxt)
+                chars[r] += adapter.piece_chars(nxt)
+                if lens[r] >= limit or chars[r] >= MAX_CHARS or len(gen[r]) >= MAX_NEW:
+                    continue
+                ids[r, lens[r]] = nxt
+                lens[r] += 1
+                still.append(r)
+            alive = still
+        for r in range(len(chunk)):
+            out[s + r] = adapter.decode(gen[r])[:MAX_CHARS].strip()
+    return out
+
+
+def run_probes(x, adapter, probes):
+    """Every rank takes a disjoint share of (probe, sample) jobs; returns merged rows on rank 0."""
+    from training.common.loop import collect, write_rank
+    import score
+    jobs = []
+    for p in probes:
+        pr = adapter.prompt([tuple(h) for h in p["history"]], p["user"])
+        jobs.append({"probe": p["id"], "k": -1, "prompt": pr, "seed": None})
+        for k in range(SAMPLES):
+            jobs.append({"probe": p["id"], "k": k, "prompt": pr, "seed": seed_for(p["number"], k)})
+    mine = jobs[x.rank::x.world]
+    replies = generate(adapter, mine)
+    tag = f"gen-{adapter.name}-{len(probes)}-{hashlib.sha1(probes[0]['id'].encode()).hexdigest()[:6]}"
+    write_rank(tag, x.rank, [{"probe": j["probe"], "k": j["k"], "reply": r} for j, r in zip(mine, replies)])
+    allr = collect(x, tag)
+    if x.rank != 0:
+        return None
+    got = {}
+    for part in allr:
+        for g in part:
+            got[(g["probe"], g["k"])] = g["reply"]
+    rows = []
+    for p in probes:
+        greedy = got[(p["id"], -1)]
+        sampled = [got[(p["id"], k)] for k in range(SAMPLES)]
+        rows.append({"id": p["id"], "category": p["category"], "user": p["user"], "greedy_reply": greedy,
+                     "sampled_replies": sampled, "greedy": score.passes(greedy, p)[0],
+                     "sampled": [score.passes(r, p)[0] for r in sampled],
+                     "why_greedy": score.passes(greedy, p)[1]})
+    return rows
+
+
+def probe_sets():
+    import probes as P
+    dev = [dict(p, id=f"b2-dev-{i:03d}", number=i) for i, p in enumerate(P.DEV)]
+    test = [dict(p, id=f"b2-test-{i:03d}", number=1000 + i) for i, p in enumerate(P.TEST)]
+    return dev, test
+
+
+def historical(baselines):
+    sys.path.insert(0, str(ROOT / "evaluations/boop-1.7"))
+    import handwritten as hw
+    out = [dict(p, source="handwritten") for p in hw.TEST]
+    f = Path(baselines) / "test_probes.jsonl"
+    out += [dict(json.loads(l), source="generated") for l in open(f, encoding="utf-8")]
+    for i, p in enumerate(out):
+        p.setdefault("re", [])
+        p.setdefault("nre", [])
+        p["id"] = f"h17-test-{i:03d}"
+        p["number"] = 5000 + i
+    return out
+
+
+def summarise(rows):
+    import score
+    ms, cats = score.macro(rows, "sampled")
+    mg, catg = score.macro(rows, "greedy")
+    allrep = [r for row in rows for r in row["sampled_replies"]]
+    pers = re.compile(r"\bboop!|\bhehe|\*[a-z][a-z ]+\*|\byay\b|\baww", re.I)
+    return {"macro_sampled": round(ms, 4), "macro_greedy": round(mg, 4),
+            "micro_sampled": round(sum(sum(r["sampled"]) for r in rows) / (SAMPLES * len(rows)), 4),
+            "categories_sampled": {k: round(v, 3) for k, v in sorted(cats.items())},
+            "categories_greedy": {k: round(v, 3) for k, v in sorted(catg.items())},
+            "repeated_sentence_rate": round(score.repeated_sentence_rate(allrep), 3),
+            "playful_marker_rate": round(sum(bool(pers.search(r)) for r in allrep) / max(1, len(allrep)), 3),
+            "mean_reply_words": round(sum(len(r.split()) for r in allrep) / max(1, len(allrep)), 1)}
+
+
+# ---------------------------------------------------------------------------------- likelihoods
+def heldout_bpb(x, adapter_or_eng, args, split, eng=None):
+    from training.common import data as data2
+    import torch
+    man = data2.load_manifest(args.data)
+    tb = torch.tensor(man["token_bytes"], dtype=torch.float32, device=x.device)
+    res = {}
+    names = sorted(k for k in man["packed"] if k.startswith(f"heldout.{split}.")) + [f"sft.{split}"]
+    for name in names:
+        arr = data2.Arrays(args.data, name)
+        n = min(arr.rows, 64 if name.startswith("heldout") else 512)
+        per = -(-n // x.world)
+        idx = list(range(x.rank * per, min(n, (x.rank + 1) * per)))
+        nats = torch.zeros((), device=x.device)
+        byts = torch.zeros((), device=x.device)
+        cnt = torch.zeros((), device=x.device)
+        for i in range(0, per, 4):
+            sel = idx[i:i + 4]
+            real = len(sel)
+            sel = (sel + [0] * 4)[:4]
+            tok, seg, msk = data2.gather({name: arr}, [(name, j) for j in sel])
+            b = data2.make_batch(tok, seg, msk, 1.0)
+            b["w"][real:] = 0
+            d = eng.to_dev(b)
+            with torch.no_grad():
+                _, raw, _ = eng.forward_loss(d)
+            w = d["w"].reshape(-1)
+            nats = nats + raw
+            byts = byts + (tb[d["tgt"].reshape(-1)] * (w > 0)).sum()
+            cnt = cnt + (w > 0).sum()
+        nats, byts, cnt = (x.all_reduce_sum(t) for t in (nats, byts, cnt))
+        x.sync()
+        res[name] = {"loss": round(nats.item() / max(cnt.item(), 1), 5), "targets": int(cnt.item())}
+        if name.startswith("heldout"):
+            res[name]["bits_per_byte"] = round(nats.item() / math.log(2) / max(byts.item(), 1), 5)
+    return res
+
+
+def load_state(path):
+    import torch
+    st = torch.load(path, map_location="cpu", weights_only=False)
+    return st["model"] if "model" in st and isinstance(st["model"], dict) else st
+
+
+def engine_with(x, state, plan):
+    eng = x.make_engine(plan)
+    eng.model.load_state_dict({k: v.to(x.device) for k, v in state.items()})
+    eng.model.eval()
+    return eng
+
+
+# --------------------------------------------------------------------------------------- modes
+def mode_dev(x, args, report):
+    from boop import bpe2
+    plan = args.plan
+    tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
+    dev, _ = probe_sets()
+    files = sorted(set(glob.glob(args.weights_glob, recursive=True)))
+    report["candidates"] = []
+    for f in files:
+        st = load_state(f)
+        eng = engine_with(x, st, plan)
+        lik = heldout_bpb(x, None, args, "dev", eng=eng)
+        ad = Boop2Adapter(x, st, tok)
+        rows = run_probes(x, ad, dev)
+        if x.rank == 0:
+            s = summarise(rows)
+            c = {"file": f, "sha256": hashlib.sha256(Path(f).read_bytes()).hexdigest(), "likelihood": lik, "dev": s,
+                 "rows": rows}
+            report["candidates"].append(c)
+            print(f"[{time.time() - T0:6.0f}s] {Path(f).name} dev macro {s['macro_sampled']} greedy {s['macro_greedy']} "
+                  f"sft.dev loss {lik['sft.dev']['loss']}", flush=True)
+        del eng, ad
+    if x.rank == 0 and report["candidates"]:
+        cs = report["candidates"]
+        top = max(c["dev"]["macro_sampled"] for c in cs)
+        near = [c for c in cs if top - c["dev"]["macro_sampled"] <= 0.01]
+        best = min(near, key=lambda c: c["likelihood"]["sft.dev"]["loss"])
+        report["selected"] = {"file": best["file"], "sha256": best["sha256"],
+                              "rule": "highest DEV macro sampled pass rate; within 1 point, lowest dialogue dev loss"}
+
+
+def mode_quant(x, args, report):
+    from boop import bpe2, quant2
+    plan = args.plan
+    tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
+    dev, _ = probe_sets()
+    base = load_state(args.weights)
+    res = {}
+    for fmt in ("f32", "int8", "int4"):
+        st = quant2.quantised_state(base, fmt)
+        eng = engine_with(x, st, plan)
+        lik = heldout_bpb(x, None, args, "dev", eng=eng)
+        rows = run_probes(x, Boop2Adapter(x, st, tok), dev)
+        if x.rank == 0:
+            res[fmt] = {"likelihood": lik, "dev": summarise(rows), "greedy": [r["greedy_reply"] for r in rows]}
+            print(f"[{time.time() - T0:6.0f}s] {fmt}", res[fmt]["dev"]["macro_sampled"], flush=True)
+        if fmt == "int4":
+            parity_fixture(x, args, st, tok, report)
+        del eng
+    if x.rank == 0:
+        ref = res["f32"]
+        for fmt in ("int8", "int4"):
+            r = res[fmt]
+            names = [k for k in ref["likelihood"] if k.startswith("heldout")]
+            bpb_ref = sum(ref["likelihood"][k]["bits_per_byte"] for k in names) / len(names)
+            bpb = sum(r["likelihood"][k]["bits_per_byte"] for k in names) / len(names)
+            agree = sum(a == b for a, b in zip(ref["greedy"], r["greedy"])) / len(ref["greedy"])
+            r["vs_f32"] = {"bpb_relative_increase": round(bpb / bpb_ref - 1, 5), "identical_greedy": round(agree, 3),
+                           "macro_sampled_change_points": round(100 * (r["dev"]["macro_sampled"] - ref["dev"]["macro_sampled"]), 2)}
+        lim = {"int8": (0.01, 0.90, -3), "int4": (0.03, 0.75, -5)}
+        ok = {f: res[f]["vs_f32"]["bpb_relative_increase"] <= lim[f][0] and res[f]["vs_f32"]["identical_greedy"] >= lim[f][1]
+              and res[f]["vs_f32"]["macro_sampled_change_points"] >= lim[f][2] for f in ("int8", "int4")}
+        report["formats"] = res
+        report["acceptable"] = ok
+        report["chosen_format"] = "int4" if ok["int4"] else ("int8" if ok["int8"] else "f32")
+
+
+PARITY_TURNS = ([("user", "Hello! I'm Thandiwe.")], [("user", "What's 7 plus 5?")],
+                [("user", "My cat is called Biscuit"), ("assistant", "What a lovely name!"), ("user", "What's my cat called?")])
+PARITY_BUF, PARITY_STEPS = 160, 24
+
+
+def parity_fixture(x, args, st, tok, report):
+    """Logits and greedy tokens from the int4-dequantised weights in float32 at highest precision.
+    One case per chip (ranks 0-2), in a fixed [1, 160] buffer so XLA compiles a single graph."""
+    import torch
+    from boop import model2
+    from training.common.loop import collect, write_rank
+    set_matmul_precision = x.matmul_precision
+    mine = []
+    if x.rank < len(PARITY_TURNS):
+        turns = PARITY_TURNS[x.rank]
+        set_matmul_precision("highest")
+        m = model2.Boop2()
+        m.load_state_dict(st)
+        m.to(x.device).eval()
+        ids = tok.chat(turns)[0]
+        assert len(ids) + PARITY_STEPS <= PARITY_BUF, "parity prompt too long for its buffer"
+        buf = np.zeros((1, PARITY_BUF), np.int64)
+        buf[0, :len(ids)] = ids
+        n = len(ids)
+        pos = torch.arange(PARITY_BUF, device=x.device)[None].int()
+        first, out = None, []
+        for _ in range(PARITY_STEPS):
+            seg = torch.from_numpy((np.arange(PARITY_BUF) < n).astype(np.int32)[None]).to(x.device)
+            with torch.no_grad():
+                h, _ = m.hidden(torch.from_numpy(buf).to(x.device), pos, seg)
+                lg = m.logits(h[:, n - 1]).float()[0].cpu()
+            if first is None:
+                first = lg
+            nxt = int(lg.argmax())
+            if nxt in (5, 1):
+                break
+            out.append(nxt)
+            buf[0, n] = nxt
+            n += 1
+        top = torch.topk(first, 20)
+        mine = [{"turns": turns, "prompt_ids": ids, "greedy_ids": out, "top_ids": top.indices.tolist(),
+                 "top_logits": [round(float(v), 5) for v in top.values], "logit_l2": float(first.norm())}]
+        set_matmul_precision("default")
+        del m
+    write_rank("parity", x.rank, mine)
+    allr = collect(x, "parity")
+    if x.rank == 0:
+        report["parity_fixture"] = {"format": "int4", "precision": "float32, matmul precision highest, TPU",
+                                    "cases": [c for part in allr for c in part]}
+
+
+def mode_test(x, args, report):
+    from boop import bpe2
+    import score
+    plan = args.plan
+    tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
+    _, test = probe_sets()
+    hist = historical(args.baselines)
+    st = load_state(args.weights)
+    b2 = Boop2Adapter(x, st, tok)
+    b17 = Boop17Adapter(x, str(Path(args.baselines) / "boop-1.7.pt"), str(Path(args.baselines) / "tokenizer.json"))
+    out = {}
+    for setname, probes in (("boop2_test", test), ("historical_test", hist)):
+        for ad in (b17, b2):
+            rows = run_probes(x, ad, probes)
+            if x.rank == 0:
+                out.setdefault(setname, {})[ad.name] = {"summary": summarise(rows), "rows": rows}
+                print(f"[{time.time() - T0:6.0f}s] {setname} {ad.name}", out[setname][ad.name]["summary"]["macro_sampled"], flush=True)
+    eng = engine_with(x, st, plan)
+    lik = heldout_bpb(x, None, args, "test", eng=eng)
+    mem = memorisation(x, args, b2, tok)
+    if x.rank == 0:
+        for setname in out:
+            a, b = out[setname]["boop-1.7"]["rows"], out[setname]["boop-2"]["rows"]
+            lo, hi = score.paired_bootstrap(a, b, "sampled")
+            out[setname]["difference_macro_sampled"] = {
+                "boop2_minus_boop17": round(score.macro(b)[0] - score.macro(a)[0], 4), "ci95": [round(lo, 4), round(hi, 4)]}
+        pii = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b|\b\d{4,5}[\s-]?\d{6}\b")
+        replies = [r for s in out.values() for m in ("boop-2",) for row in s[m]["rows"] for r in [row["greedy_reply"]] + row["sampled_replies"]]
+        out["private_data_in_replies"] = sum(bool(pii.search(r)) for r in replies)
+        out["likelihood_boop2_test"] = lik
+        out["memorisation"] = mem
+        report.update(out)
+
+
+def memorisation(x, args, ad, tok):
+    """Greedy continuation of 64-token prompts from 160 training documents: exact 64-token copies."""
+    from training.common import data as data2
+    arr = data2.Arrays(args.data, "pretrain.train")
+    rng = np.random.default_rng(99)
+    picks = []
+    for _ in range(200_000):  # documents start with <|endoftext|> (id 1) at a segment boundary
+        if len(picks) == 160:
+            break
+        r = int(rng.integers(arr.rows))
+        row = np.asarray(arr.tokens[r])
+        seg = np.asarray(arr.seg[r])
+        starts = np.flatnonzero((row == 1) & np.r_[True, seg[1:] != seg[:-1]])
+        for i in starts[:1]:
+            if i + 129 <= len(row) and (seg[i:i + 129] == seg[i]).all():
+                picks.append(row[i:i + 129].astype(np.int64))
+    mine = picks[x.rank::x.world]
+    copied, prefix = 0, []
+    B = len(mine)
+    ids = np.zeros((B, 256), np.int64)
+    lens = np.full(B, 64, np.int64)
+    for i, p in enumerate(mine):
+        ids[i, :64] = p[:64]
+    outs = [[] for _ in mine]
+    for _ in range(64 if B else 0):
+        lg = ad.last_logits(ids, lens)
+        for i in range(B):
+            nxt = int(np.argmax(lg[i]))
+            outs[i].append(nxt)
+            ids[i, lens[i]] = nxt
+            lens[i] += 1
+    for i, p in enumerate(mine):
+        truth = p[64:128].tolist()
+        n = 0
+        while n < 64 and outs[i][n] == truth[n]:
+            n += 1
+        prefix.append(n)
+        copied += n == 64
+    from training.common.loop import collect, write_rank
+    write_rank("mem", x.rank, {"copied": copied, "prefix": prefix})
+    allr = collect(x, "mem")
+    if x.rank != 0:
+        return None
+    pre = [v for a in allr for v in a["prefix"]] or [0]
+    return {"documents": sum(len(a["prefix"]) for a in allr), "exact_64_token_copies": sum(a["copied"] for a in allr),
+            "mean_matching_prefix_tokens": round(sum(pre) / len(pre), 2), "max_matching_prefix_tokens": max(pre)}
+
+
+def worker(*a):
+    args = a[-1]
+    from training.common import config
+    args.plan = config.load(args.model, args.hardware or {"gpu": "t4x2", "tpu": "v5e-8"}[args.backend])
+    if args.backend == "tpu":
+        from training.tpu.backend import X
+    else:
+        from training.gpu.backend import G as X
+    x = X(args.plan)
+    report = {"mode": args.mode, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    {"dev": mode_dev, "quant": mode_quant, "test": mode_test}[args.mode](x, args, report)
+    x.barrier("eval-done")
+    if x.rank == 0:
+        report["seconds"] = round(time.time() - T0)
+        (Path(args.out) / f"eval_{args.mode}.json").write_text(json.dumps(report, indent=1, default=str))
+        print("written", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["dev", "quant", "test"], required=True)
+    ap.add_argument("--data", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--weights")
+    ap.add_argument("--weights-glob", default="/kaggle/input/**/snapshots/*.pt")
+    ap.add_argument("--baselines")
+    ap.add_argument("--backend", choices=["gpu", "tpu"], required=True)
+    ap.add_argument("--model", default="boop-2")
+    ap.add_argument("--hardware", help="default: t4x2 for gpu, v5e-8 for tpu")
+    args = ap.parse_args()
+    if args.backend == "gpu":  # already one process per GPU under torchrun
+        worker(args)
+        return
+    import torch_xla
+    if hasattr(torch_xla, "launch"):
+        torch_xla.launch(worker, args=(args,))
+    else:
+        import torch_xla.distributed.xla_multiprocessing as xmp
+        xmp.spawn(worker, args=(args,), nprocs=None)
+
+
+if __name__ == "__main__":
+    main()

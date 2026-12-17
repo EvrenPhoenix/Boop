@@ -1,0 +1,38 @@
+{
+ "format": 1,
+ "name": "t4x2",
+ "kaggle_machine_shape": "NvidiaTeslaT4",
+ "device_name_contains": "T4",
+ "devices": 2,
+ "hardware": "Kaggle GPU T4 x2: two NVIDIA Tesla T4 (Turing, compute capability 7.5, 15 GB usable each), PCIe, no NVLink",
+ "framework": "PyTorch + CUDA, torch.distributed (NCCL), launched with torchrun",
+ "precision": "float16 autocast for forward matmuls (T4 has no bfloat16); float32 master weights, optimiser state, RMSNorm, RoPE, softmax statistics and loss; backward outside autocast",
+ "loss_scale": {
+  "initial": 32768,
+  "growth_every": 500,
+  "max": 16777216,
+  "on_overflow": "skip the update on both ranks, halve the scale"
+ },
+ "all_reduce": "one flattened float32 NCCL all-reduce per update, averaged over the 2 ranks",
+ "nccl_env": {
+  "NCCL_P2P_DISABLE": "1"
+ },
+ "attention": "torch scaled_dot_product_attention with a boolean segment mask; the memory-efficient kernel serves it on Turing (verified on Kaggle 17 Dec 2026); FlashAttention-2 needs Ampere or newer",
+ "candidates": [
+  [
+   8,
+   false
+  ],
+  [
+   8,
+   true
+  ]
+ ],
+ "candidates_note": "[micro-batch rows per GPU, torch.compile]; each is timed on throw-away updates and the fastest that works is used",
+ "min_free_gpu_bytes": 12000000000,
+ "min_host_ram_bytes": 12000000000,
+ "session": {
+  "cap_hours": 12.0,
+  "safety_margin_minutes": 40
+ }
+}

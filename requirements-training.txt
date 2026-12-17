@@ -1,0 +1,8 @@
+# The shared Boop trainer (training/common, gpu, tpu) and the Boop 2 data build.
+# Kaggle's GPU and TPU images already provide these; install locally for tests and tooling.
+-r requirements.txt
+numpy>=1.26
+tokenizers>=0.22,<1.0  # byte-level BPE (datasets/boop-2, src/boop/bpe2.py); trained with 0.23.3, 1.0 moved the trainer API
+pyarrow>=15         # reading the Common Pile parquet shards in the data build
+kaggle>=2.0         # launching and monitoring sessions (credentials stay in the CLI's own config)
+# TPU only, provided by the Kaggle TPU image: torch_xla (with libtpu)

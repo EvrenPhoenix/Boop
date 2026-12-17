@@ -65,18 +65,40 @@ export interface GenerateParams {
   stopAtNewline: boolean;
 }
 
-export type StopReason = 'newline' | 'length' | 'stopped';
+export type StopReason = 'newline' | 'length' | 'stopped' | 'end';
+
+/** Browser format version 4 (Boop 2): sharded, checksummed weights and a chat template. */
+export interface ManifestV4 {
+  format_version: 4;
+  model: string;
+  encoding: 'f32' | 'int8' | 'int4';
+  config: { vocab: number; width: number; layers: number; heads: number; head_dim: number; ffn: number; context: number; rope_theta: number; norm_eps: number };
+  parameters: number;
+  source_weights_sha256: string;
+  tokenizer: { file: string; bytes: number; sha256: string; source_sha256: string };
+  chat: { stop_ids: number[]; system_prompt: string; context: number };
+  total_bytes: number;
+  shards: { file: string; offset: number; bytes: number; sha256: string }[];
+  tensors: import('./model2').Tensor2Entry[];
+}
+
+export interface ChatTurn { role: 'user' | 'assistant'; text: string }
 
 /** Messages from the app to the engine host. */
 export type HostRequest =
-  | { type: 'load'; modelId: string; manifestUrl: string }
-  | { type: 'generate'; id: string; prompt: string; params: GenerateParams }
+  | { type: 'load'; modelId: string; manifestUrl: string; backend?: 'auto' | 'webgpu' | 'wasm' }
+  /** Test hook: destroy the WebGPU device to exercise the fallback. */
+  | { type: 'simulate-gpu-loss' }
+  | { type: 'cancel-load'; modelId: string }
+  | { type: 'generate'; id: string; prompt: string; params: GenerateParams; turns?: ChatTurn[] }
   | { type: 'stop'; id: string };
 
 /** Messages from the engine host to the app. */
 export type HostEvent =
   | { type: 'progress'; modelId: string; loaded: number; total: number; phase: 'manifest' | 'weights' | 'verifying' | 'building' }
-  | { type: 'ready'; modelId: string; parameters: number; fromCache: boolean; loadMs: number }
+  | { type: 'ready'; modelId: string; parameters: number; fromCache: boolean; loadMs: number; stored?: boolean; backend?: string; note?: string }
+  /** The GPU engine failed; the model is being rebuilt on the WebAssembly engine. */
+  | { type: 'reloading'; modelId: string; message: string }
   | { type: 'error'; id?: string; modelId?: string; message: string; recoverable: boolean }
   | { type: 'token'; id: string; text: string }
   | { type: 'done'; id: string; reason: StopReason; chars: number; ms: number; prefillMs: number };
