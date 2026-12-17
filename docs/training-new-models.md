@@ -17,7 +17,7 @@ Create one folder per area, named after the model id:
 ```
 models/boop-2/            config.json, model-card.md, README.md, tokenizer.json, weights, browser/
 datasets/boop-2/          dataset scripts and SHA256SUMS.txt
-training/boop-2/          train.py (or a config for a shared trainer), README.md with the recipe, logs/
+configs/models/boop-2.json  the training recipe for the shared trainer (training/common, gpu, tpu)
 evaluations/boop-2/       evaluate.py and the published results
 docs/releases/boop-2-v1.0.0.md
 ```
@@ -32,8 +32,10 @@ new configuration option. Do not change the behaviour of code that loads an exis
    checksums in `datasets/boop-2/SHA256SUMS.txt` and add the version to `tests/test_datasets.py`.
 2. **Benchmark.** Measure throughput on the training hardware first
    (`benchmarks/cpu_training.py` is a template) and plan the number of steps from it.
-3. **Train** into `runs/` with regular checkpoints, so that an interrupted run can resume.
-   Keep the final resumable checkpoint: it is a release asset.
+3. **Train** with the shared training system ([Training Boop](training.md)): a model config in
+   `configs/models/`, then Notebook A (GPU) or B (TPU). Checkpoints resume across sessions and back-ends.
+   Keep the final resumable checkpoint: it is a release asset. (Boop 1.x models used their own
+   `training/boop-1*/train.py` scripts, kept as they were.)
 4. **Evaluate** on held-out data and behaviour probes, including prompts that do not appear in the
    training data. Report failures as well as successes ([Evaluating models](evaluating-models.md)).
 5. **Publish the files.**

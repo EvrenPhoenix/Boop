@@ -9,6 +9,7 @@ import { chatPrompt, cleanUserText, type Exchange } from './prompt';
 import { newId, store, type Conversation, type Message, type Settings } from './storage';
 import { icons } from './ui/icons';
 import { mascotSvg } from './ui/mascot';
+import { renderMarkdown } from './ui/markdown';
 
 interface ModelEntry {
   id: string;
@@ -20,6 +21,9 @@ interface ModelEntry {
   default: boolean;
   manifest: string;
   weightsBytes: number;
+  /** Browser format version; 4 = Boop 2 (chat turns, sharded download). */
+  format?: number;
+  candidate?: boolean;
   samplingDefaults: { temperature: number; top_k: number; max_new_chars: number; memory_turns: number };
   limitations: string[];
   links: { modelCard: string; release: string };
@@ -42,6 +46,7 @@ const el = {
   loaderLabel: $('loader-label'),
   loaderPct: $('loader-pct'),
   loaderBar: $('loader-bar'),
+  loaderCancel: $<HTMLButtonElement>('loader-cancel'),
   modelError: $('model-error'),
   modelErrorText: $('model-error-text'),
   conversation: $('conversation'),
@@ -66,7 +71,7 @@ const state = {
   models: [] as ModelEntry[],
   modelId: '',
   modelState: 'loading' as 'loading' | 'ready' | 'error',
-  loadInfo: null as null | { fromCache: boolean; loadMs: number },
+  loadInfo: null as null | { fromCache: boolean; loadMs: number; backend?: string },
   conversations: [] as Conversation[],
   currentId: null as string | null,
   generating: null as null | { convId: string; msgId: string },
@@ -187,9 +192,68 @@ function renderChatList(): void {
     del.addEventListener('click', async () => {
       if (await confirmAction('Delete this chat?', `"${c.title}" will be removed from this browser.`)) deleteConversation(c.id);
     });
-    li.append(open, del);
+    const ren = document.createElement('button');
+    ren.type = 'button';
+    ren.className = 'icon-btn chat-item__delete';
+    ren.setAttribute('aria-label', `Rename chat: ${c.title}`);
+    ren.innerHTML = icons.pencil;
+    ren.addEventListener('click', () => renameConversation(c.id, li));
+    const exp = document.createElement('button');
+    exp.type = 'button';
+    exp.className = 'icon-btn chat-item__delete';
+    exp.setAttribute('aria-label', `Export chat: ${c.title}`);
+    exp.innerHTML = icons.download;
+    exp.addEventListener('click', () => exportConversation(c));
+    li.append(open, ren, exp, del);
     el.chatList.append(li);
   }
+}
+
+function renameConversation(id: string, li: HTMLLIElement): void {
+  const c = state.conversations.find((x) => x.id === id);
+  if (!c) return;
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'chat-item__rename';
+  input.value = c.title;
+  input.maxLength = 80;
+  input.setAttribute('aria-label', 'New chat name');
+  li.replaceChildren(input);
+  input.focus();
+  input.select();
+  let done = false;
+  const finish = (keep: boolean) => {
+    if (done) return;
+    done = true;
+    const t = input.value.trim();
+    if (keep && t) {
+      c.title = t;
+      save();
+      announce(`Chat renamed to ${t}`);
+    }
+    renderChatList();
+  };
+  input.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter') finish(true);
+    if (ev.key === 'Escape') finish(false);
+  });
+  input.addEventListener('blur', () => finish(true));
+}
+
+/** Save a chat as a Markdown file on this device (no network involved). */
+function exportConversation(c: Conversation): void {
+  const lines = [`# ${c.title}`, '', `Exported from Boop on ${new Date().toLocaleString('en-GB')}.`, ''];
+  for (const m of c.messages) {
+    const who = m.role === 'user' ? 'You' : (state.models.find((x) => x.id === m.meta?.modelId)?.name ?? 'Boop');
+    lines.push(`**${who}:** ${m.text}`, '');
+  }
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${c.title.replace(/[^\w -]+/g, '').trim().slice(0, 40) || 'boop-chat'}.md`;
+  a.click();
+  window.setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Chat exported');
 }
 
 /* ---------- messages ---------- */
@@ -216,9 +280,9 @@ function messageEl(conv: Conversation, m: Message): HTMLLIElement {
   name.textContent = model?.name ?? 'Boop';
   const bubble = document.createElement('div');
   bubble.className = 'msg__bubble';
-  const text = document.createElement('span');
+  const text = document.createElement('div');
   text.className = 'msg__text';
-  text.textContent = m.text;
+  renderMarkdown(m.text, text);
   bubble.append(text);
   body.append(name, bubble);
   li.append(avatar, body);
@@ -233,8 +297,11 @@ function updateBoopMessage(li: HTMLLIElement, conv: Conversation, m: Message): v
   const body = li.querySelector('.msg__body')!;
   body.querySelector('.msg__note')?.remove();
   body.querySelector('.msg__actions')?.remove();
-  const textEl = li.querySelector('.msg__text')!;
-  if (textEl.textContent !== m.text) textEl.textContent = m.text;
+  const textEl = li.querySelector<HTMLElement>('.msg__text')!;
+  if (textEl.dataset.src !== m.text) {
+    renderMarkdown(m.text, textEl);
+    textEl.dataset.src = m.text;
+  }
   li.querySelector('.msg__bubble')!.classList.toggle('is-empty', !m.text && !streaming);
 
   let note = '';
@@ -355,13 +422,17 @@ function startGeneration(conv: Conversation, userIndex: number): void {
   conv.messages.push(boopMsg);
   conv.updatedAt = Date.now();
   state.generating = { convId: conv.id, msgId: boopMsg.id };
-  const prompt = chatPrompt(historyBefore(conv, userIndex, s.memoryTurns), userMsg.text);
+  const history = historyBefore(conv, userIndex, s.memoryTurns);
+  const prompt = chatPrompt(history, userMsg.text);
+  const turns = currentModel()?.format === 4
+    ? [...history.flatMap((h) => [{ role: 'user' as const, text: h.user }, { role: 'assistant' as const, text: h.boop }]), { role: 'user' as const, text: userMsg.text }]
+    : undefined;
   el.messages.append(messageEl(conv, boopMsg));
   el.messages.setAttribute('aria-busy', 'true');
   scrollToBottom(true);
   updateComposer();
   engine.send({
-    type: 'generate', id: boopMsg.id, prompt,
+    type: 'generate', id: boopMsg.id, prompt, turns,
     params: { temperature: s.temperature, topK: s.topK, maxNewChars: s.maxNewChars, seed, stopAtNewline: true },
   });
 }
@@ -418,8 +489,11 @@ function flushTokens(): void {
     if (!found) continue;
     found.msg.text += text;
     const li = el.messages.querySelector<HTMLLIElement>(`[data-id="${id}"]`);
-    const t = li?.querySelector('.msg__text');
-    if (t) t.textContent = found.msg.text;
+    const t = li?.querySelector<HTMLElement>('.msg__text');
+    if (t) {
+      renderMarkdown(found.msg.text, t);
+      t.dataset.src = found.msg.text;
+    }
   }
   pendingText.clear();
   if (follow) scrollToBottom(true);
@@ -449,23 +523,48 @@ function finishMessage(msgId: string, update: Partial<Message>): void {
   if (msg.text) announce(`Boop says: ${msg.text}`);
 }
 
+const BACKEND_NAMES: Record<string, string> = { webgpu: 'the graphics processor (WebGPU)', 'wasm-simd': 'the processor (WebAssembly SIMD)', js: 'the processor (JavaScript)' };
+const BACKEND_SHORT: Record<string, string> = { webgpu: 'WebGPU', 'wasm-simd': 'WebAssembly SIMD', js: 'JavaScript' };
+/** ?backend=wasm or ?backend=webgpu overrides the automatic choice (for comparisons and testing). */
+const BACKEND_CHOICE = ((b) => (b === 'wasm' || b === 'webgpu' ? b : 'auto'))(new URLSearchParams(location.search).get('backend')) as 'auto' | 'wasm' | 'webgpu';
+
 function onEngineEvent(e: HostEvent): void {
   switch (e.type) {
     case 'progress': {
       if (e.modelId !== state.modelId) return;
       const labels = { manifest: 'Waking Boop up…', weights: 'Downloading Boop…', verifying: 'Checking the model file…', building: 'Almost ready…' };
-      el.loaderLabel.textContent = labels[e.phase];
       const pct = e.phase === 'weights' ? Math.round((e.loaded / e.total) * 100) : e.phase === 'manifest' ? 0 : 100;
+      el.loaderLabel.textContent = labels[e.phase];
+      if (e.phase === 'weights' && e.total > 5e6) {
+        const now = performance.now();
+        dl.samples.push([now, e.loaded]);
+        while (dl.samples.length > 2 && now - dl.samples[0][0] > 4000) dl.samples.shift();
+        const [t0, b0] = dl.samples[0];
+        const rate = now - t0 > 500 ? ((e.loaded - b0) / (now - t0)) * 1000 : 0;
+        const left = rate > 0 ? Math.ceil((e.total - e.loaded) / rate) : null;
+        el.loaderLabel.textContent = `Downloading ${mbs(e.loaded)} of ${mbs(e.total)}` +
+          (rate > 0 ? ` · ${mbs(rate)}/s` : '') + (left !== null ? ` · about ${left < 90 ? `${left} s` : `${Math.round(left / 60)} min`} left` : '');
+      }
       el.loaderPct.textContent = e.phase === 'weights' ? `${pct}%` : '';
       el.loaderBar.style.width = `${pct}%`;
       break;
     }
     case 'ready':
       if (e.modelId !== state.modelId) return;
+      if (e.stored) store.markDownloaded(e.modelId, true);
+      el.loaderCancel.hidden = true;
       state.modelState = 'ready';
-      state.loadInfo = { fromCache: e.fromCache, loadMs: e.loadMs };
+      state.loadInfo = { fromCache: e.fromCache, loadMs: e.loadMs, backend: e.backend };
+      el.app.dataset.backend = e.backend ?? '';
       updateModelState();
       announce(`${currentModel()?.name ?? 'Boop'} is ready.`);
+      break;
+    case 'reloading':
+      if (e.modelId !== state.modelId) return;
+      state.modelState = 'loading';
+      el.loaderLabel.textContent = 'Switching Boop to the processor…';
+      el.loaderPct.textContent = '';
+      updateModelState();
       break;
     case 'error':
       if (e.modelId && e.modelId !== state.modelId) return;
@@ -505,8 +604,25 @@ function updateModelState(): void {
   renderConversation();
 }
 
-function loadModel(id: string): void {
+const dl = { samples: [] as [number, number][], previous: '' };
+const mbs = (b: number) => `${(b / 1e6).toFixed(b < 1e7 ? 1 : 0)} MB`;
+
+async function loadModel(id: string): Promise<void> {
   const m = state.models.find((x) => x.id === id) ?? state.models[0];
+  const big = m.weightsBytes > 20e6 && !store.isDownloaded(m.id);
+  if (big) {
+    const ok = await confirmAction(`Download ${m.name}?`,
+      `${m.name} needs a one-off download of ${mbs(m.weightsBytes)} from this site. It is then kept in this browser so it works offline. ` +
+      'On mobile data this may use part of your allowance. Smaller Boops are in the model menu if you prefer.', 'Download');
+    if (!ok) {
+      el.modelSelect.value = state.modelId || (state.models.find((x) => x.default) ?? state.models[0]).id;
+      if (!state.modelId) void loadModel(el.modelSelect.value);
+      return;
+    }
+  }
+  dl.previous = state.modelId && state.modelId !== m.id ? state.modelId : dl.previous;
+  dl.samples = [];
+  el.loaderCancel.hidden = !(m.weightsBytes > 20e6);
   state.modelId = m.id;
   state.modelState = 'loading';
   state.loadInfo = null;
@@ -517,7 +633,26 @@ function loadModel(id: string): void {
   el.loaderLabel.textContent = 'Waking Boop up…';
   el.loaderPct.textContent = '';
   updateModelState();
-  engine.send({ type: 'load', modelId: m.id, manifestUrl: new URL(BASE + m.manifest, location.href).href });
+  engine.send({ type: 'load', modelId: m.id, manifestUrl: new URL(BASE + m.manifest, location.href).href, backend: BACKEND_CHOICE });
+}
+
+function cancelLoad(): void {
+  if (state.modelState !== 'loading') return;
+  engine.send({ type: 'cancel-load', modelId: state.modelId });
+  const back = dl.previous || (state.models.find((x) => x.default) ?? state.models[0]).id;
+  toast('Download cancelled');
+  if (back !== state.modelId) void loadModel(back);
+}
+
+async function removeDownloaded(m: ModelEntry): Promise<void> {
+  try {
+    const cache = await caches.open('boop-models-v1');
+    for (const req of await cache.keys()) if (req.url.includes(`/models/${m.id}/`)) await cache.delete(req);
+    store.markDownloaded(m.id, false);
+    toast(`${m.name}'s files were removed from this browser`);
+  } catch {
+    toast("Couldn't remove the files");
+  }
 }
 
 function updateComposer(): void {
@@ -560,7 +695,8 @@ function renderInfo(): void {
   const li = (s: string) => `<li>${s}</li>`;
   const mb = (m.weightsBytes / 1e6).toFixed(1);
   const load = state.loadInfo
-    ? `Loaded ${state.loadInfo.fromCache ? 'from this browser\'s cache' : 'from the web'} in ${(state.loadInfo.loadMs / 1000).toFixed(1)} s.`
+    ? `Loaded ${state.loadInfo.fromCache ? 'from this browser\'s cache' : 'from the web'} in ${(state.loadInfo.loadMs / 1000).toFixed(1)} s` +
+      (state.loadInfo.backend ? `, running on ${BACKEND_NAMES[state.loadInfo.backend] ?? state.loadInfo.backend}.` : '.')
     : 'Not loaded yet.';
   el.infoBody.innerHTML = `
     <div class="info-hero">${mascotSvg({ size: 64, label: '' })}
@@ -568,11 +704,11 @@ function renderInfo(): void {
     </div>
     <dl class="facts">
       <div><dt>Parameters</dt><dd>${nf.format(m.parameters)}</dd></div>
-      <div><dt>Download</dt><dd>${mb} MB, once</dd></div>
+      <div><dt>Download</dt><dd>${mb} MB, once${store.isDownloaded(m.id) ? ' (saved for offline use)' : ''}</dd></div>
       <div><dt>Generation</dt><dd>Boop ${m.generation}</dd></div>
-      <div><dt>Engine</dt><dd>${engine.mode === 'worker' ? 'Web Worker' : 'Main thread'}</dd></div>
+      <div><dt>Engine</dt><dd>${engine.mode === 'worker' ? 'Web Worker' : 'Main thread'}${state.loadInfo?.backend ? `, ${BACKEND_SHORT[state.loadInfo.backend] ?? state.loadInfo.backend}` : ''}</dd></div>
     </dl>
-    <p class="private"><span>${icons.lock}</span>${m.name} runs entirely on your device, in Boop's own JavaScript engine. Your messages are never sent anywhere, and your chats are stored only in this browser. ${load}</p>
+    <p class="private"><span>${icons.lock}</span>${m.name} runs entirely on your device, in Boop's own engine. Your messages are never sent anywhere, and your chats are stored only in this browser. ${load}</p>
     <h4>Limitations</h4>
     <ul class="limits">${m.limitations.map(li).join('')}</ul>
     <p class="info-links">
@@ -580,7 +716,9 @@ function renderInfo(): void {
       <a href="${m.links.release}" target="_blank" rel="noopener">${icons.box}Download the model</a>
       <a href="https://github.com/EvrenPhoenix/Boop" target="_blank" rel="noopener">${icons.github}Source code</a>
     </p>
-    <p class="credit">Boop is created and maintained by <strong>Evren Phoenix</strong>.</p>`;
+    <p class="credit">Boop is created and maintained by <strong>Evren Phoenix</strong>.</p>
+    <p><button type="button" class="text-btn" id="remove-files">${icons.trash}<span>Remove ${m.name}'s downloaded files</span></button></p>`;
+  el.infoBody.querySelector('#remove-files')?.addEventListener('click', () => void removeDownloaded(m));
 }
 
 /* ---------- input ---------- */
@@ -643,10 +781,11 @@ async function init(): Promise<void> {
     void (m as SVGElement | null)?.getBoundingClientRect();
     m?.classList.add('is-booped');
   });
-  $('retry-load').addEventListener('click', () => loadModel(state.modelId));
+  $('retry-load').addEventListener('click', () => void loadModel(state.modelId));
+  el.loaderCancel.addEventListener('click', cancelLoad);
   el.modelSelect.addEventListener('change', () => {
     if (state.generating) stopGeneration();
-    loadModel(el.modelSelect.value);
+    void loadModel(el.modelSelect.value);
     state.settings = { ...modelDefaults(), ...store.loadSettings() };
   });
 
@@ -697,7 +836,8 @@ async function init(): Promise<void> {
   for (const m of state.models) {
     const o = document.createElement('option');
     o.value = m.id;
-    o.textContent = `${m.name} · ${m.parameters >= 1e6 ? (m.parameters / 1e6).toFixed(1) + 'M' : nf.format(m.parameters)}`;
+    o.textContent = `${m.name} · ${m.parameters >= 1e6 ? (m.parameters / 1e6).toFixed(1) + 'M' : nf.format(m.parameters)}` +
+      (m.weightsBytes > 20e6 ? ` · ${mbs(m.weightsBytes)}` : '') + (m.candidate ? ' · candidate' : '');
     el.modelSelect.append(o);
   }
   el.modelSelect.disabled = state.models.length < 2;
@@ -708,7 +848,10 @@ async function init(): Promise<void> {
 
   engine = await createEngineClient();
   engine.onEvent(onEngineEvent);
-  loadModel(initial.id);
+  void loadModel(initial.id);
+  if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    navigator.serviceWorker.register(`${BASE}sw.js`, { scope: BASE }).catch(() => { /* offline support is optional */ });
+  }
 }
 
 void init();

@@ -1,0 +1,211 @@
+"""Host-side checks for Boop 2's data, tokeniser, loader, optimiser and checkpoint code.
+
+These use small fixtures, not Boop 2's weights: no Boop 2 training or evaluation runs here.
+Shared training-system checks are in tests/test_training_system.py; live device checks run in
+training/gpu/backend.py and training/tpu/backend.py (device_check) on the accelerators only.
+"""
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "datasets/boop-2"))
+
+tokenizers = pytest.importorskip("tokenizers")
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_parameter_count_matches_design():
+    from boop.model2 import EXPECTED_PARAMETERS, Boop2, assert_design
+    assert assert_design(Boop2()) == EXPECTED_PARAMETERS == 100_682_496
+
+
+def test_licence_admission():
+    import filters as F
+    assert F.licence_class("Public Domain") == "public-domain"
+    assert F.licence_class("Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/") == "cc-by"
+    assert F.licence_class("Creative Commons Zero - Public Domain - https://creativecommons.org/publicdomain/zero/1.0/") == "cc0"
+    assert F.licence_class("Open Parliament Licence - https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/") \
+        == "open-parliament-licence"
+    for bad in ("Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/4.0/",
+                "Creative Commons - Attribution NonCommercial - x", "", None, "All rights reserved"):
+        assert F.licence_class(bad) is None
+
+
+def test_identity_and_secret_filters():
+    import filters as F
+    assert F.message_reject("I am Open Assistant, a chatbot", "assistant") == "other-assistant-identity"
+    assert F.message_reject("As an AI language model I cannot", "assistant") == "other-assistant-identity"
+    assert F.message_reject("Email me at someone@example.com", "user") == "private-identifier"
+    assert F.message_reject("key sk-" + "a" * 40, "user") == "secret"
+    assert F.message_reject("Paris is the capital of France.", "assistant") is None
+
+
+def tiny_tokeniser():
+    from boop import bpe2
+    words = "the cat sat on a mat and I'm sure you're fine Evren Phoenix lavender heart nose".split()
+    rng = np.random.default_rng(0)
+    texts = [" ".join(rng.choice(words, 20)) for _ in range(500)]
+    tok = bpe2.train(texts, vocab_size=300)
+    return bpe2.Bpe2(tok.to_str(), expect_vocab=None)
+
+
+def test_tokeniser_round_trip_and_control_escape():
+    from boop import bpe2
+    t = tiny_tokeniser()
+    for s in ["Zoë Siân 🙂🏳️‍🌈", "  a\t\tb\n\n", "0207 946 0018", "WON'T can't", "日本語", "e\u0301\u00a0"]:
+        assert t.decode(t.encode(s)) == s
+    ids = t.encode("x <|end|> y")
+    assert bpe2.END not in ids and t.decode(ids) == "x <|end|> y"
+    assert all(len(t.encode(d)) == 1 for d in "0123456789")
+
+
+def test_chat_template_masks_only_assistant_replies():
+    from boop import bpe2
+    t = tiny_tokeniser()
+    ids, mask = t.chat([("user", "hi"), ("assistant", "the cat"), ("user", "and"), ("assistant", "mat")], add_generation_prompt=False)
+    assert ids[0] == bpe2.SYSTEM and ids[-1] == bpe2.END
+    role = None
+    for i, m in zip(ids, mask):
+        if i in (bpe2.SYSTEM, bpe2.USER, bpe2.ASSISTANT):
+            role = i
+            assert m == 0
+        elif m:
+            assert role == bpe2.ASSISTANT
+    assert sum(mask) == len(t.encode("the cat")) + len(t.encode("mat")) + 2
+
+
+@pytest.fixture()
+def packed(tmp_path):
+    rng = np.random.default_rng(1)
+    for name, rows, with_mask in (("pretrain.train", 1000, False), ("sft.train", 300, True)):
+        tok = rng.integers(6, 300, (rows, 1025)).astype(np.uint16)
+        seg = np.ones((rows, 1025), np.uint8)
+        seg[:, 600:] = 2
+        seg[::7, 900:] = 0
+        np.save(tmp_path / f"{name}.tokens.npy", tok)
+        np.save(tmp_path / f"{name}.seg.npy", seg)
+        if with_mask:
+            np.save(tmp_path / f"{name}.mask.npy", (rng.random((rows, 1025)) < 0.4).astype(np.uint8))
+    return tmp_path
+
+
+def test_order_partition_and_global_normalisation(packed):
+    from training.common import data as data2
+    plan = json.loads((ROOT / "configs/models/boop-2.json").read_text())["training"]
+    arrays = {n: data2.Arrays(packed, n) for n in ("pretrain.train", "sft.train")}
+    order = data2.PhaseOrder(plan["phases"][1], arrays, 5, 128)
+    assert order.updates == (300 * 3) // 96
+    world, total, rows = 8, 0.0, []
+    for r in range(world):
+        mbs, meta = data2.update_batches(arrays, order, 2, r, world, 2)
+        rows += meta["rows"]
+        for b in mbs:
+            total += float(b["w"].sum())
+            assert b["ids"].shape == (8, 1024) and b["pos"].dtype == np.int32
+    assert len(rows) == len(set(rows)) == 128
+    # weights over all ranks sum to world size, so averaging gives sum(ce) / global_valid
+    assert abs(total - world) < 1e-3
+    # same order regardless of world size: rows of update 2 are identical for 4 ranks
+    rows4 = []
+    for r in range(4):
+        rows4 += data2.update_batches(arrays, order, 2, r, 4, 4)[1]["rows"]
+    assert rows4 == rows
+
+
+def test_cross_segment_and_padding_targets_are_masked():
+    from training.common import data as data2
+    seg = np.array([[1, 1, 1, 2, 2, 0, 0]])
+    msk = np.ones_like(seg)
+    v = data2.valid_targets(seg, msk)
+    assert v.tolist() == [[True, True, False, True, False, False]]
+
+
+def test_adamw_matches_torch():
+    from training.common import optim as xt
+    torch.manual_seed(0)
+    lin = torch.nn.Linear(4, 3, bias=False)
+    ref = torch.nn.Linear(4, 3, bias=False)
+    ref.load_state_dict(lin.state_dict())
+    ours = xt.AdamW(lin, (0.9, 0.95), 1e-8, 0.1)
+    theirs = torch.optim.AdamW(ref.parameters(), lr=1e-2, betas=(0.9, 0.95), eps=1e-8, weight_decay=0.1)
+    for _ in range(5):
+        g = torch.randn(3, 4)
+        lin.weight.grad = g.clone()
+        ref.weight.grad = g.clone()
+        ours.step(torch.tensor(ours.hyper(1e-2)))
+        theirs.step()
+    assert torch.allclose(lin.weight, ref.weight, atol=1e-6)
+
+
+def test_lr_schedule():
+    from training.common import optim as xt
+    ph = {"peak_lr": 3e-4, "warmup_updates": 400, "final_lr_fraction": 0.1}
+    assert xt.lr_at(ph, 0, 10000) == pytest.approx(3e-4 / 400)
+    assert xt.lr_at(ph, 399, 10000) == pytest.approx(3e-4)
+    assert xt.lr_at(ph, 9999, 10000) == pytest.approx(3e-5, rel=1e-3)
+
+
+def test_checkpoint_integrity_and_fallback(tmp_path):
+    from training.common import checkpoint as ckpt
+    fp = {"recipe_sha256": "a", "tokenizer_sha256": "b", "data_sha256": "c", "model": "boop-2"}
+
+    def st(u):
+        return {"model": {"w": torch.full((3,), float(u))}, "optimizer": {"m": 1}, "progress": {"phase_index": 0, "update": u}}
+    for u in (1, 2, 3):
+        ckpt.save(st(u), tmp_path, 0, u, fp, keep=2)
+    assert sorted(p.name for p in tmp_path.glob("*.pt")) == ["ckpt-p0-u000002.pt", "ckpt-p0-u000003.pt"]
+    p = tmp_path / "ckpt-p0-u000003.pt"
+    b = bytearray(p.read_bytes())
+    b[200] ^= 0xFF
+    p.write_bytes(bytes(b))
+    s, m = ckpt.load_best_available([tmp_path], fp, log=lambda *a: None)
+    assert m["progress"]["update"] == 2 and float(s["model"]["w"][0]) == 2.0
+    s, m = ckpt.load_best_available([tmp_path], dict(fp, tokenizer_sha256="other"), log=lambda *a: None)
+    assert s is None
+
+
+def test_eval_generation_loop_and_scoring():
+    """eval2.generate with a stand-in adapter: greedy stops at the stop id, limits hold, and seeded
+    sampling is reproducible. (The real models only run on the TPU.)"""
+    ev = load(ROOT / "evaluations/boop-2/eval2.py", "eval2")
+
+    class Fake:
+        stop = {5}
+        name = "fake"
+
+        def last_logits(self, ids, lens):
+            out = np.zeros((ids.shape[0], 16), np.float32)
+            for r in range(ids.shape[0]):
+                last = ids[r, lens[r] - 1]
+                out[r, (last + 1) % 16] = 5.0  # count upwards; 5 is the stop id
+                out[r, 9] = 4.5
+            return out
+
+        def decode(self, ids):
+            return " ".join(map(str, ids))
+
+        def piece_chars(self, i):
+            return len(str(i)) + 1
+
+    jobs = [{"prompt": [1, 2], "seed": None}, {"prompt": [6], "seed": None}, {"prompt": [7], "seed": 3}, {"prompt": [7], "seed": 3}]
+    out = ev.generate(Fake(), jobs)
+    assert out[0] == "3 4"  # stops before 5
+    assert len(out[1].split()) == ev.MAX_NEW or len(out[1]) <= ev.MAX_CHARS  # never stops: bounded by the limits
+    assert out[2] == out[3]  # same seed, same reply
+    import score
+    probe = {"all": ["cat"], "any": [], "none": ["dog"], "re": [], "nre": []}
+    assert score.passes("My cat is fine", probe)[0] and not score.passes("cats and dogs", probe)[0]

@@ -154,7 +154,10 @@ Boop/
 │   ├── boop-1.7/        SwiGLU decoder, byte-level BPE tokeniser and 8-bit browser v3 export
 │   └── boop-1.1/        the same for Boop-1.1
 ├── src/boop/            Python package: architecture, tokeniser, inference, export, chat
-├── training/            one folder per model with training scripts, logs and recipes
+├── configs/             model recipes (models/) and hardware settings (gpu/, tpu/) for the shared trainer
+├── training/            common/, gpu/, tpu/: the shared trainer (Boop 2 onwards); kaggle/: session tooling;
+│                        boop-1*/: each 1.x model's own training scripts, logs and recipes
+├── notebooks/           the GPU (T4 x2) and TPU (v5e-8) trainer notebooks, inert unless told to train
 ├── datasets/            boop-1/ (v1, v2), boop-1.1/ (v3), boop-1.5/ (v4), boop-1.6/ (v5) and boop-1.7/ (v6, books)
 ├── evaluations/         one folder per model with evaluation scripts and published results
 ├── benchmarks/          CPU training and browser inference benchmarks

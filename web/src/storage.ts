@@ -87,6 +87,12 @@ export const store = {
   saveTheme: (t: 'light' | 'dark') => write(KEYS.theme, t),
   loadModel: (): string | null => read<string | null>(KEYS.model, null),
   saveModel: (id: string) => write(KEYS.model, id),
+  /** Whether a large model's files were verified and stored in Cache Storage (so no download prompt). */
+  isDownloaded: (id: string): boolean => read<string[]>('boop.downloaded', []).includes(id),
+  markDownloaded: (id: string, yes: boolean) => {
+    const list = read<string[]>('boop.downloaded', []).filter((x) => x !== id);
+    write('boop.downloaded', yes ? [...list, id] : list);
+  },
 };
 
 export function newId(): string {

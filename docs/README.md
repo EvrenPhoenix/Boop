@@ -2,6 +2,7 @@
 
 | Guide | For |
 |---|---|
+| [Training Boop: the shared training system](training.md) | GPU and TPU trainers, notebooks, resuming, moving weights, recovery |
 | [Adding a new model generation](training-new-models.md) | Building Boop-2 and later: layout, data, training, registry |
 | [Evaluating models](evaluating-models.md) | Validation loss, behaviour probes and honest reporting |
 | [Exporting weights for the browser](exporting-weights.md) | The `boop-browser-weights` format and the export tool |

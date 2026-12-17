@@ -23,6 +23,12 @@ datasets/*/*/val.txt
 datasets/*/*/retention_val.txt
 datasets/*/*/train_tags.txt
 
+# Training sessions run on Kaggle; local trial outputs and notebook state stay out of git
+.ipynb_checkpoints/
+/checkpoints/
+/data/
+RUN.lock
+
 # Web app
 web/node_modules/
 web/dist/

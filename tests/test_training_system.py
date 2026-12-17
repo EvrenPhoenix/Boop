@@ -1,0 +1,224 @@
+"""Host checks for the shared Boop training system (no accelerator, no training of Boop).
+
+Configs, GPU <-> TPU checkpoint portability, portable weights, pre-flight refusals and the two trainer
+notebooks' safety defaults. Uses a tiny stand-in model; the TPU engine is built without torch_xla,
+which its constructor does not need.
+"""
+
+import io
+import json
+import sys
+from contextlib import redirect_stdout
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
+
+from training.common import checkpoint as ckpt  # noqa: E402
+from training.common import config as C  # noqa: E402
+from training.common import safety, weights as W  # noqa: E402
+
+
+class FakeX:
+    device = torch.device("cpu")
+    rank, world = 0, 1
+
+    def print0(self, *a):
+        pass
+
+    def memory(self):
+        return {"used_bytes": 1, "total_bytes": 2 ** 34}
+
+
+def tiny_plan(hw="t4x2"):
+    plan = C.load("boop-2", hw)
+    plan = json.loads(json.dumps(plan))
+    plan["model"].update(vocab=300, width=32, layers=1, heads=2, head_dim=16, ffn=64)
+    m = plan["model"]
+    m["parameters"] = 300 * 32 + (4 * 32 * 32 + 3 * 32 * 64 + 2 * 32) + 32
+    return plan
+
+
+# ------------------------------------------------------------------------------------- configs
+def test_real_configs_load_and_share_the_recipe():
+    g, t = C.load("boop-2", "t4x2"), C.load("boop-2", "v5e-8")
+    assert g["recipe_sha256"] == t["recipe_sha256"]  # hardware never enters the fingerprint
+    assert g["model"]["parameters"] == 100_682_496 and g["global_positions_per_update"] == 131_072
+    assert g["hardware"]["devices"] == 2 and t["hardware"]["devices"] == 8
+    assert g["session"]["cap_hours"] == 12.0 and t["session"]["cap_hours"] == 9.0
+
+
+@pytest.mark.parametrize("mutate, msg", [
+    (lambda p: p["model"].update(parameters=1), "architecture has"),
+    (lambda p: p["hardware"].update(devices=3), "must divide"),
+    (lambda p: p["phases"][0].update(peak_lr=5.0), "implausible"),
+    (lambda p: p.update(global_positions_per_update=7), "global_positions_per_update"),
+])
+def test_config_validation_names_the_problem(mutate, msg):
+    p = json.loads(json.dumps(C.load("boop-2", "t4x2")))
+    mutate(p)
+    with pytest.raises(C.ConfigError, match=msg):
+        C.validate(p)
+
+
+# -------------------------------------------------------------------------------- portability
+def make_engines():
+    from training.gpu.backend import GpuEngine
+    from training.tpu.backend import XlaEngine
+    return GpuEngine(FakeX(), tiny_plan("t4x2")), XlaEngine(FakeX(), tiny_plan("v5e-8"))
+
+
+def step(eng):
+    for p in eng.model.parameters():
+        p.grad = torch.randn_like(p) * 1e-2
+    eng.opt.step(torch.tensor(eng.opt.hyper(1e-3)))
+
+
+def test_gpu_checkpoint_resumes_on_tpu_engine_and_back(tmp_path):
+    gpu, tpu = make_engines()
+    for _ in range(3):
+        step(gpu)
+    gpu.scale = 1024.0
+    fp = {"recipe_sha256": "r", "tokenizer_sha256": "t", "data_sha256": "d", "model": "boop-2"}
+    ckpt.save(gpu.state({"phase_index": 0, "update": 3, "counters": {"nonpad_tokens": 5}}, fp, {}), tmp_path, 0, 3, fp)
+    st, meta = ckpt.load_best_available([tmp_path], fp, log=lambda *a: None)
+    assert st["backend"] == "GpuEngine" and st["loss_scale"]["scale"] == 1024.0
+    tpu.load(st)
+    assert torch.equal(gpu.checksum(), tpu.checksum()) and tpu.opt.steps == 3
+    assert all(torch.equal(a, b) for a, b in zip(gpu.opt.m, tpu.opt.m))
+    # and back: a TPU checkpoint has no loss scale, so the GPU engine keeps its configured start
+    gpu2, _ = make_engines()
+    gpu2.load(tpu.state({"phase_index": 0, "update": 3, "counters": {}}, fp, {}))
+    assert torch.equal(gpu2.checksum(), tpu.checksum()) and gpu2.scale == tiny_plan()["hardware"]["loss_scale"]["initial"]
+
+
+def test_portable_weights_round_trip_and_protection(tmp_path):
+    gpu, tpu = make_engines()
+    step(gpu)
+    fp = {"recipe_sha256": "r", "tokenizer_sha256": "t", "data_sha256": "d", "model": "boop-2"}
+    st = gpu.state({"phase_index": 1, "update": 9, "counters": {"nonpad_tokens": 7}}, fp, {})
+    st["plan"] = tiny_plan()
+    torch.save(st, tmp_path / "c.pt")
+    side = W.export_checkpoint(tmp_path / "c.pt", tmp_path / "w.pt")
+    assert side["source"]["backend"] == "GpuEngine" and side["counters"]["nonpad_tokens"] == 7
+    sd, meta = W.load(tmp_path / "w.pt", expect_tokenizer="t")
+    tpu.load_weights(sd)
+    assert torch.equal(tpu.checksum(), gpu.checksum()) and tpu.opt.steps == 0  # weights only: fresh optimiser
+    with pytest.raises(FileExistsError):
+        W.export_checkpoint(tmp_path / "c.pt", tmp_path / "w.pt")
+    with pytest.raises(ValueError, match="different tokeniser"):
+        W.load(tmp_path / "w.pt", expect_tokenizer="other")
+    b = bytearray((tmp_path / "w.pt").read_bytes())
+    b[len(b) // 2] ^= 0xFF
+    (tmp_path / "w.pt").write_bytes(bytes(b))
+    with pytest.raises(ValueError, match="SHA-256"):
+        W.load(tmp_path / "w.pt")
+
+
+# ----------------------------------------------------------------------------------- pre-flight
+def test_start_mode_refusals(tmp_path):
+    fp = {"recipe_sha256": "r", "tokenizer_sha256": "t", "data_sha256": "d", "model": "boop-2"}
+    ok, _ = safety.check_start("resume", fp, [tmp_path])
+    assert not ok
+    ok, _ = safety.check_start("fresh", fp, [tmp_path])
+    assert ok
+    st = {"model": {"w": torch.zeros(2)}, "optimizer": {"m": 1}, "progress": {"phase_index": 0, "update": 4, "phase": "pretrain"}}
+    ckpt.save(st, tmp_path, 0, 4, fp)
+    ok, why = safety.check_start("fresh", fp, [tmp_path])
+    assert not ok and "fresh start refused" in why
+    assert safety.check_start("fresh", fp, [tmp_path], allow_fresh_over_checkpoints=True)[0]
+    assert safety.check_start("resume", fp, [tmp_path], n_phases=2)[0]
+    st["progress"].update(update=9, finished=True)
+    ckpt.save(st, tmp_path, 1, 9, fp)
+    ok, why = safety.check_start("resume", fp, [tmp_path], n_phases=2)
+    assert not ok and "already finished" in why
+    ok, _ = safety.check_start("fresh", dict(fp, recipe_sha256="other"), [tmp_path])
+    assert ok  # a different recipe's checkpoints are not this run's
+
+
+def test_data_and_tokeniser_checks(tmp_path):
+    plan = C.load("boop-2", "t4x2")
+    man = {"tokenizer": {"sha256": plan["tokenizer"]["sha256"], "vocab_size": 20480, "specials": safety.SPECIALS},
+           "round_trip_ok": True, "packed": {"sft.dev": {}}}
+    (tmp_path / "manifest.json").write_text(json.dumps(man))
+    np.save(tmp_path / "pretrain.train.tokens.npy", np.zeros((2, 3), np.uint16))
+    sums = "".join(f"{ckpt.sha256_file(p)}  {p.name}\n" for p in sorted(tmp_path.iterdir()))
+    (tmp_path / "SHA256SUMS.txt").write_text(sums)
+    ok, why = safety.check_data(plan, tmp_path)
+    assert not ok and "different data build" in why  # not the configured build
+    p2 = json.loads(json.dumps(plan))
+    p2["data"]["sha256sums_sha256"] = ckpt.sha256_file(tmp_path / "SHA256SUMS.txt")
+    ok, detail = safety.check_data(p2, tmp_path)
+    assert ok and detail["files_hashed"] == 1
+    np.save(tmp_path / "pretrain.train.tokens.npy", np.ones((2, 3), np.uint16))
+    ok, why = safety.check_data(p2, tmp_path)
+    assert not ok and "checksum mismatch" in why
+    assert safety.check_tokeniser(plan, tmp_path)[0]
+    man["tokenizer"]["vocab_size"] = 4096
+    (tmp_path / "manifest.json").write_text(json.dumps(man))
+    assert not safety.check_tokeniser(plan, tmp_path)[0]
+
+
+def test_output_lock(tmp_path):
+    a, b = safety.OutputLock(tmp_path), safety.OutputLock(tmp_path)
+    assert a.acquire()[0]
+    ok, why = b.acquire()
+    assert not ok and "in use" in why
+    a.release()
+    assert b.acquire()[0]
+
+
+# ------------------------------------------------------------------------------------ notebooks
+def test_notebooks_are_inert_and_current(monkeypatch):
+    from training.kaggle import notebooks as N
+    for kind, k in N.KINDS.items():
+        path = ROOT / "notebooks" / f"{k['slug']}.ipynb"
+        stored = json.loads(path.read_text())
+        assert stored == json.loads(json.dumps(N.notebook(kind))), f"{path.name} is stale: run notebooks.py write"
+        assert all(not c.get("outputs") for c in stored["cells"] if c["cell_type"] == "code")
+        s = N.settings_of(stored)
+        assert s["ACTION"] == "none" and s["START"] in ("fresh", "resume")
+        src = "".join("".join(c["source"]) for c in stored["cells"])
+        assert 'BUNDLE = None' in src and "kaggle.json" not in src and "KAGGLE_KEY" not in src
+        # running every code cell as stored starts nothing
+        calls = []
+        monkeypatch.setattr("subprocess.run", lambda *a, **kw: calls.append(a))
+        monkeypatch.chdir(ROOT)
+        g = {}
+        out = io.StringIO()
+        with redirect_stdout(out):
+            for c in stored["cells"]:
+                if c["cell_type"] == "code":
+                    exec(compile("".join(c["source"]), path.name, "exec"), g)
+        assert not calls and "nothing was started" in out.getvalue()
+
+
+def test_notebook_push_guards(tmp_path, monkeypatch):
+    from training.kaggle import notebooks as N
+    monkeypatch.setattr(N, "build_kaggle", lambda kind, out, settings, accelerator, resume_from:
+                        (tmp_path, "sha", dict(N.settings_of(N.notebook(kind, settings)))))
+    with pytest.raises(SystemExit, match="owner-authorised"):
+        N.main(["push", "gpu", "--out", str(tmp_path), "--set", "ACTION=train", "--run"])
+    with pytest.raises(SystemExit, match="ACTION 'none'"):
+        N.main(["push", "gpu", "--out", str(tmp_path), "--set", "ACTION=train"])
+    with pytest.raises(SystemExit, match="must be one of"):
+        N.apply_settings("ACTION = \"none\"\n", {"ACTION": "go"})
+    monkeypatch.setattr(N, "boop_sessions_active", lambda: ["evrenphoenix/boop-gpu-trainer"])
+    with pytest.raises(SystemExit, match="already queued or running"):
+        N.main(["push", "tpu", "--out", str(tmp_path), "--set", "ACTION=train", "--run", "--owner-authorised"])
+
+
+def test_kaggle_copy_embeds_a_verified_bundle(tmp_path):
+    from training.kaggle import notebooks as N
+    folder, sha, s = N.build_kaggle("tpu", tmp_path, {}, accelerator=False, resume_from=[])
+    meta = json.loads((folder / "kernel-metadata.json").read_text())
+    assert meta["is_private"] and not meta["enable_tpu"] and not meta["enable_gpu"] and not meta["enable_internet"]
+    nb = json.loads((folder / "boop-tpu-trainer.ipynb").read_text())
+    g = {}
+    exec(compile("".join(nb["cells"][2]["source"]), "load", "exec"), g)
+    assert g["BUNDLE_SHA256"] == sha and (g["CODE"] / "training/common/loop.py").exists() and s["ACTION"] == "none"

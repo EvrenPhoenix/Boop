@@ -1,0 +1,248 @@
+{
+ "format_version": 4,
+ "model": "boop2-tiny",
+ "encoding": "f32",
+ "config": {
+  "vocab": 4096,
+  "width": 64,
+  "layers": 2,
+  "heads": 4,
+  "head_dim": 16,
+  "ffn": 128,
+  "context": 128,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-05
+ },
+ "parameters": 344384,
+ "source_weights_sha256": "db9eb38f6f79eed51ffdca0cacc8738dae7154af61b0dd0d6b785be4fc737d1c",
+ "tokenizer": {
+  "file": "boop2-tiny.tokenizer.json",
+  "bytes": 57683,
+  "sha256": "cb6aaa5ace3e9a64a8461dce268176aa985f37eb14c81bc45db0e05d77f32f9e",
+  "source_sha256": "d64520aca90a829ed84370b893756c8aa16b3cb5873ae3552030570fa5c50454"
+ },
+ "chat": {
+  "system": "<|system|>",
+  "user": "<|user|>",
+  "assistant": "<|assistant|>",
+  "end": "<|end|>",
+  "stop_ids": [
+   5,
+   1
+  ],
+  "system_prompt": "You are Boop, a small, friendly AI made by Evren Phoenix. You look like a lavender creature with a pink heart-shaped nose. You are warm and playful, you write in British English, and you say so when you are not sure.",
+  "context": 128
+ },
+ "total_bytes": 1377536,
+ "shards": [
+  {
+   "file": "boop2-tiny.f32.000.bin",
+   "offset": 0,
+   "bytes": 1048576,
+   "sha256": "74cc612cad273e575d72c80b6a79ba5915f88f4814be97af4857c37bab6fdc30"
+  },
+  {
+   "file": "boop2-tiny.f32.001.bin",
+   "offset": 1048576,
+   "bytes": 328960,
+   "sha256": "ae38c0f9f87511d4037dbf11c36e6aa5c1b659c6ed4237d05143a97878f5ed33"
+  }
+ ],
+ "tensors": [
+  {
+   "name": "blocks.0.attn_norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 0,
+   "data_bytes": 256
+  },
+  {
+   "name": "blocks.0.ffn_norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 256,
+   "data_bytes": 256
+  },
+  {
+   "name": "blocks.0.w1.weight",
+   "shape": [
+    128,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 512,
+   "data_bytes": 32768
+  },
+  {
+   "name": "blocks.0.w2.weight",
+   "shape": [
+    64,
+    128
+   ],
+   "encoding": "f32",
+   "offset": 33280,
+   "data_bytes": 32768
+  },
+  {
+   "name": "blocks.0.w3.weight",
+   "shape": [
+    128,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 66048,
+   "data_bytes": 32768
+  },
+  {
+   "name": "blocks.0.wk.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 98816,
+   "data_bytes": 16384
+  },
+  {
+   "name": "blocks.0.wo.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 115200,
+   "data_bytes": 16384
+  },
+  {
+   "name": "blocks.0.wq.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 131584,
+   "data_bytes": 16384
+  },
+  {
+   "name": "blocks.0.wv.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 147968,
+   "data_bytes": 16384
+  },
+  {
+   "name": "blocks.1.attn_norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 164352,
+   "data_bytes": 256
+  },
+  {
+   "name": "blocks.1.ffn_norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 164608,
+   "data_bytes": 256
+  },
+  {
+   "name": "blocks.1.w1.weight",
+   "shape": [
+    128,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 164864,
+   "data_bytes": 32768
+  },
+  {
+   "name": "blocks.1.w2.weight",
+   "shape": [
+    64,
+    128
+   ],
+   "encoding": "f32",
+   "offset": 197632,
+   "data_bytes": 32768
+  },
+  {
+   "name": "blocks.1.w3.weight",
+   "shape": [
+    128,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 230400,
+   "data_bytes": 32768
+  },
+  {
+   "name": "blocks.1.wk.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 263168,
+   "data_bytes": 16384
+  },
+  {
+   "name": "blocks.1.wo.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 279552,
+   "data_bytes": 16384
+  },
+  {
+   "name": "blocks.1.wq.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 295936,
+   "data_bytes": 16384
+  },
+  {
+   "name": "blocks.1.wv.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 312320,
+   "data_bytes": 16384
+  },
+  {
+   "name": "embed.weight",
+   "shape": [
+    4096,
+    64
+   ],
+   "encoding": "f32",
+   "offset": 328704,
+   "data_bytes": 1048576
+  },
+  {
+   "name": "norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 1377280,
+   "data_bytes": 256
+  }
+ ]
+}

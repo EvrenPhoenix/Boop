@@ -37,6 +37,21 @@ A SIMD-optimised runtime would do the recompute faster, but it would still do ab
 arithmetic per character. For a model this size, a small purpose-built engine is faster, lighter and
 easier to audit. A future, larger generation may justify revisiting this (for example WebGPU).
 
+### Boop 2 engine (format 4): WebAssembly SIMD and WebGPU
+
+Format 4 (Boop 2) adds sharded, checksummed int8 and int4 weights and two back-ends in the same Web
+Worker. WebAssembly SIMD is the default everywhere. WebGPU is feature-detected: it is used only when the
+browser offers a hardware adapter (software adapters are refused). The engine runs a self-check at load,
+and the first 8 decode steps must reach 12 tokens a second; otherwise Boop falls back to WebAssembly. If
+the GPU device is lost during a conversation, the model is rebuilt on WebAssembly and the user is told.
+`?backend=wasm` or `?backend=webgpu` forces a back-end for testing. Formats 1 to 3 (Boop 1.x) are
+unchanged and never use WebGPU.
+
+Verified: WebGPU logits match PyTorch (relative difference under 1e-4, identical greedy tokens) for int8
+and int4 on Chromium's software adapter (SwiftShader), and the GPU-loss fallback works in a real worker
+(`web/e2e/gpu.spec.ts`). **Not yet measured: WebGPU speed on a real GPU**, and any mobile device.
+Software-adapter speeds are not indicative of real hardware.
+
 ## Numerical parity with PyTorch
 
 `scripts/make_parity_fixtures.py` runs the PyTorch model and the Python reference sampler on five cases

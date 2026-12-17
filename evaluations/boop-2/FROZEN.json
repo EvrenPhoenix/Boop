@@ -1,0 +1,14 @@
+{
+ "frozen_on": "2026-12-17",
+ "sha256": {
+  "evaluations/boop-2/probes.py": "2a1406d39fa45ddb80d1ec1e0bb7527de81583875eed4e9869499d366026fe7d",
+  "evaluations/boop-1.7/handwritten.py": "123bd0ea74ac066b250e83462b981d0e749d57a051eae238629daedba4c8c577",
+  "datasets/boop-1.7/v6/test_probes.jsonl": "0369fdd74e6316c340d769f8f57a321906b92bc061be878acb582d3a588afb13",
+  "datasets/boop-1.7/v6/dev_probes.jsonl": "e7a43b79049f56eef90778666b081046012e16ea679c4a8d1602748bdbddce86"
+ },
+ "counts": {
+  "boop2_dev": 40,
+  "boop2_test": 118
+ },
+ "rule": "TEST probes are scored once, on the frozen candidate and baselines; never used for tuning."
+}

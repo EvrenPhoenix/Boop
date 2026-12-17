@@ -4,6 +4,27 @@ All notable changes to this repository are recorded here. Model releases have th
 (`boop-1-v1.0.0`) and notes in [`docs/releases/`](docs/releases); see [Releasing](docs/releasing.md).
 Dates are in UK format.
 
+## Unreleased: Boop 2 groundwork (no new model yet)
+
+### Added
+- Shared training system for Boop 2 onwards: `configs/` (model recipe, GPU and TPU settings),
+  `training/common` (data order, optimiser, loop, checkpoints, portable weights, pre-flight safety),
+  `training/gpu` (Kaggle GPU T4 x2, float16 with loss scaling, NCCL) and `training/tpu` (Kaggle TPU v5e-8,
+  PyTorch/XLA). Checkpoints resume across sessions and between the two back-ends.
+- Two trainer notebooks (`notebooks/`), inert unless told to train, with launch guards
+  (`training/kaggle/notebooks.py`). Guide: [docs/training.md](docs/training.md).
+- Boop 2 data pipeline with per-document licence admission (`datasets/boop-2`, counts in
+  `build-summary.json`, licences in `DATA_LICENSES.md`) and its 20,480-entry byte-level BPE tokeniser.
+- Boop 2 model, quantisation and browser export code (`src/boop/model2.py`, `quant2.py`, `export2.py`) and
+  frozen evaluation probes and rules (`evaluations/boop-2`).
+- Web app: browser format 4 engine (sharded, checksummed int8 and int4 weights) with a WebGPU back-end and
+  WebAssembly fallback; chat rename and export; safe Markdown in replies; download size confirmation,
+  cancel and resume; offline app shell (service worker).
+
+### Not yet done
+- Boop 2 has not been trained: training is paused by the owner. The default model stays Boop-1.7.
+- Pending hardware validation is listed in [docs/training.md](docs/training.md#pending-hardware-validation).
+
 ## [0.4.0] – 16 December 2026: Boop-1.7
 
 ### Added

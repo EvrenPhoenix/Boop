@@ -1,0 +1,272 @@
+{
+ "format_version": 4,
+ "model": "boop2-tiny",
+ "encoding": "int8",
+ "config": {
+  "vocab": 4096,
+  "width": 64,
+  "layers": 2,
+  "heads": 4,
+  "head_dim": 16,
+  "ffn": 128,
+  "context": 128,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-05
+ },
+ "parameters": 344384,
+ "source_weights_sha256": "db9eb38f6f79eed51ffdca0cacc8738dae7154af61b0dd0d6b785be4fc737d1c",
+ "tokenizer": {
+  "file": "boop2-tiny.tokenizer.json",
+  "bytes": 57683,
+  "sha256": "cb6aaa5ace3e9a64a8461dce268176aa985f37eb14c81bc45db0e05d77f32f9e",
+  "source_sha256": "d64520aca90a829ed84370b893756c8aa16b3cb5873ae3552030570fa5c50454"
+ },
+ "chat": {
+  "system": "<|system|>",
+  "user": "<|user|>",
+  "assistant": "<|assistant|>",
+  "end": "<|end|>",
+  "stop_ids": [
+   5,
+   1
+  ],
+  "system_prompt": "You are Boop, a small, friendly AI made by Evren Phoenix. You look like a lavender creature with a pink heart-shaped nose. You are warm and playful, you write in British English, and you say so when you are not sure.",
+  "context": 128
+ },
+ "total_bytes": 366336,
+ "shards": [
+  {
+   "file": "boop2-tiny.int8.000.bin",
+   "offset": 0,
+   "bytes": 366336,
+   "sha256": "ab221c469f28cdb51abc459b702c6039012ff9b5607b4dc4c87132527df02e62"
+  }
+ ],
+ "tensors": [
+  {
+   "name": "blocks.0.attn_norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 0,
+   "data_bytes": 256
+  },
+  {
+   "name": "blocks.0.ffn_norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 256,
+   "data_bytes": 256
+  },
+  {
+   "name": "blocks.0.w1.weight",
+   "shape": [
+    128,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 512,
+   "data_bytes": 8192,
+   "scale_offset": 8704,
+   "scale_bytes": 512
+  },
+  {
+   "name": "blocks.0.w2.weight",
+   "shape": [
+    64,
+    128
+   ],
+   "encoding": "int8r",
+   "offset": 9216,
+   "data_bytes": 8192,
+   "scale_offset": 17408,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.0.w3.weight",
+   "shape": [
+    128,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 17664,
+   "data_bytes": 8192,
+   "scale_offset": 25856,
+   "scale_bytes": 512
+  },
+  {
+   "name": "blocks.0.wk.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 26368,
+   "data_bytes": 4096,
+   "scale_offset": 30464,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.0.wo.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 30720,
+   "data_bytes": 4096,
+   "scale_offset": 34816,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.0.wq.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 35072,
+   "data_bytes": 4096,
+   "scale_offset": 39168,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.0.wv.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 39424,
+   "data_bytes": 4096,
+   "scale_offset": 43520,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.1.attn_norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 43776,
+   "data_bytes": 256
+  },
+  {
+   "name": "blocks.1.ffn_norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 44032,
+   "data_bytes": 256
+  },
+  {
+   "name": "blocks.1.w1.weight",
+   "shape": [
+    128,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 44288,
+   "data_bytes": 8192,
+   "scale_offset": 52480,
+   "scale_bytes": 512
+  },
+  {
+   "name": "blocks.1.w2.weight",
+   "shape": [
+    64,
+    128
+   ],
+   "encoding": "int8r",
+   "offset": 52992,
+   "data_bytes": 8192,
+   "scale_offset": 61184,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.1.w3.weight",
+   "shape": [
+    128,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 61440,
+   "data_bytes": 8192,
+   "scale_offset": 69632,
+   "scale_bytes": 512
+  },
+  {
+   "name": "blocks.1.wk.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 70144,
+   "data_bytes": 4096,
+   "scale_offset": 74240,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.1.wo.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 74496,
+   "data_bytes": 4096,
+   "scale_offset": 78592,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.1.wq.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 78848,
+   "data_bytes": 4096,
+   "scale_offset": 82944,
+   "scale_bytes": 256
+  },
+  {
+   "name": "blocks.1.wv.weight",
+   "shape": [
+    64,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 83200,
+   "data_bytes": 4096,
+   "scale_offset": 87296,
+   "scale_bytes": 256
+  },
+  {
+   "name": "embed.weight",
+   "shape": [
+    4096,
+    64
+   ],
+   "encoding": "int8r",
+   "offset": 87552,
+   "data_bytes": 262144,
+   "scale_offset": 349696,
+   "scale_bytes": 16384
+  },
+  {
+   "name": "norm.weight",
+   "shape": [
+    64
+   ],
+   "encoding": "f32",
+   "offset": 366080,
+   "data_bytes": 256
+  }
+ ]
+}
