@@ -13,6 +13,12 @@ The pilot trains both shapes side by side on this project's CPU for the same 70 
 
 Otherwise Boop-1.8 keeps Boop-1.7's size.
 
+### Amendment, 17 December 2026: the pilot moves to Kaggle GPUs
+
+Written before the GPU pilot started. The CPU pilot above was stopped after 377 steps (8 layers) and 266 steps (12 layers), about 3 million and 2 million tokens, when training moved to Kaggle at the owner's request. It never ran a validation or probe evaluation; only its training-batch losses were printed. Its runs are discarded.
+
+The pilot is repeated on Kaggle's GPU T4 x2 (two NVIDIA T4s, DistributedDataParallel, float16 with loss scaling). Equal compute now means equal time on the same machine: each shape gets the same number of minutes of training, and its token budget is that time multiplied by its own speed in the Kaggle smoke test, so each completes the same warm-up/stable/decay schedule in that time. Both shapes use the same data windows in the same order (window i is the same for both), the same learning rate, schedule, 1,024-token sequences and batch. The decision rule is unchanged: the two conditions above, measured on the final weights of each run, with dev data only.
+
 ## Checkpoint
 
 The same rule as Boop-1.7 ([select_checkpoint.py](../../training/boop-1.8/select_checkpoint.py)):
