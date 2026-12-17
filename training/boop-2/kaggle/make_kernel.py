@@ -7,7 +7,8 @@ stage's entry point. Kernel versions are immutable, so a version number pins the
 
     python training/boop-2/kaggle/make_kernel.py --stage data-acquire --out ~/boop2-private/kernels
 
-Stages are defined in STAGES below. Every kernel is private, CPU-only unless the stage says TPU,
+Stages are defined in STAGES below. Every kernel is private, CPU-only unless the stage says TPU or GPU
+(GPU means Kaggle's GPU T4 x2, machine shape NvidiaTeslaT4),
 and pinned to the latest compatible Kaggle image (no stale image pin).
 """
 
@@ -43,6 +44,11 @@ STAGES["tpu-check"] = dict(slug="boop2-tpu-check", tpu=True, internet=False, fil
 STAGES["tpu-train"] = dict(slug="boop2-train-s1", tpu=True, internet=False, files=TRAIN_FILES, kernel_sources=[DATA_IN],
                            cmd=["python", "-I", "training/boop-2/xla_train.py", "--stage", "train",
                                 "--data", "@INPUT(data/manifest.json)", "--out", "/kaggle/working"])
+
+STAGES["gpu-train"] = dict(slug="boop2-gpu-train-s1", tpu=False, gpu=True, internet=False,
+                           files=TRAIN_FILES + ["training/boop-2/gpu_train.py"], kernel_sources=[DATA_IN],
+                           cmd=["python", "-I", "-m", "torch.distributed.run", "--standalone", "--nproc_per_node", "2",
+                                "training/boop-2/gpu_train.py", "--data", "@INPUT(data/manifest.json)", "--out", "/kaggle/working"])
 
 import glob as _glob
 EVAL_FILES = sorted(set(TRAIN_FILES + [str(Path(f).relative_to(ROOT)) for f in _glob.glob(str(ROOT / "src/boop/*.py"))] + [
@@ -125,8 +131,9 @@ def main():
     body = body.replace("blob = base64", "BUNDLE = " + repr(base64.b64encode(blob).decode()) + "\nblob = base64", 1)
     (out / "run.py").write_text(body)
     meta = {"id": f"{OWNER}/{st['slug']}", "title": st["slug"], "code_file": "run.py", "language": "python",
-            "kernel_type": "script", "is_private": True, "enable_gpu": False, "enable_tpu": st["tpu"],
-            "enable_internet": st["internet"], "machine_shape": "TpuV5E8" if st["tpu"] else "",
+            "kernel_type": "script", "is_private": True, "enable_gpu": st.get("gpu", False), "enable_tpu": st["tpu"],
+            "enable_internet": st["internet"],
+            "machine_shape": "TpuV5E8" if st["tpu"] else ("NvidiaTeslaT4" if st.get("gpu") else ""),
             "docker_image_pinning_type": "latest",
             "dataset_sources": st.get("dataset_sources", []), "competition_sources": [],
             "kernel_sources": st.get("kernel_sources", []), "model_sources": []}
