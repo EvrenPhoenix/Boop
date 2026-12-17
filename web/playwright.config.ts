@@ -16,8 +16,14 @@ export default defineConfig({
     launchOptions: { executablePath },
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], launchOptions: { executablePath } } },
-    { name: 'mobile', use: { ...devices['Pixel 7'], launchOptions: { executablePath } } },
+    { name: 'desktop', testIgnore: /gpu\.spec/, use: { ...devices['Desktop Chrome'], launchOptions: { executablePath } } },
+    { name: 'mobile', testIgnore: /gpu\.spec/, use: { ...devices['Pixel 7'], launchOptions: { executablePath } } },
+    // WebGPU engine checks on Chromium's software adapter (correctness only; it is not a speed test)
+    {
+      name: 'webgpu',
+      testMatch: /gpu\.spec/,
+      use: { ...devices['Desktop Chrome'], launchOptions: { executablePath, args: ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] } },
+    },
   ],
   webServer: deployed
     ? undefined

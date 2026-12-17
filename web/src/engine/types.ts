@@ -86,7 +86,9 @@ export interface ChatTurn { role: 'user' | 'assistant'; text: string }
 
 /** Messages from the app to the engine host. */
 export type HostRequest =
-  | { type: 'load'; modelId: string; manifestUrl: string }
+  | { type: 'load'; modelId: string; manifestUrl: string; backend?: 'auto' | 'webgpu' | 'wasm' }
+  /** Test hook: destroy the WebGPU device to exercise the fallback. */
+  | { type: 'simulate-gpu-loss' }
   | { type: 'cancel-load'; modelId: string }
   | { type: 'generate'; id: string; prompt: string; params: GenerateParams; turns?: ChatTurn[] }
   | { type: 'stop'; id: string };
@@ -94,7 +96,9 @@ export type HostRequest =
 /** Messages from the engine host to the app. */
 export type HostEvent =
   | { type: 'progress'; modelId: string; loaded: number; total: number; phase: 'manifest' | 'weights' | 'verifying' | 'building' }
-  | { type: 'ready'; modelId: string; parameters: number; fromCache: boolean; loadMs: number; stored?: boolean; backend?: string }
+  | { type: 'ready'; modelId: string; parameters: number; fromCache: boolean; loadMs: number; stored?: boolean; backend?: string; note?: string }
+  /** The GPU engine failed; the model is being rebuilt on the WebAssembly engine. */
+  | { type: 'reloading'; modelId: string; message: string }
   | { type: 'error'; id?: string; modelId?: string; message: string; recoverable: boolean }
   | { type: 'token'; id: string; text: string }
   | { type: 'done'; id: string; reason: StopReason; chars: number; ms: number; prefillMs: number };

@@ -129,6 +129,7 @@ test('greedy generation in the browser matches the PyTorch reference', async ({ 
   const problems = watch(page);
   await ready(page);
   // temperature 0 is deterministic: the browser must produce exactly the reference text
+  // (data-src holds the model's raw text; the visible text is that text rendered as Markdown)
   await page.evaluate(() => localStorage.setItem('boop.settings.v1', JSON.stringify({ temperature: 0, topK: 15, maxNewChars: 200, memoryTurns: 0 })));
   await page.reload();
   await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
@@ -137,16 +138,19 @@ test('greedy generation in the browser matches the PyTorch reference', async ({ 
   const reply = await lastReply(page);
   // the PyTorch reference for this prompt ("creator" case, greedy), trimmed as the app does
   const expected = (id: string) => fixtureFor(id).cases.find((c: { name: string }) => c.name === 'creator').greedy.trim();
-  await expect(reply.locator('.msg__text')).toHaveText(expected(defaultModel.id));
+  await expect(reply.locator('.msg__text')).toHaveAttribute('data-src', expected(defaultModel.id));
 
   // every other model in the selector also reproduces its own reference, and the choice is remembered
   for (const m of registry.models.filter((x: { id: string }) => x.id !== defaultModel.id)) {
     await page.locator('#model-select').selectOption(m.id);
+    // larger downloads ask first (unless already stored in this browser)
+    const ok = page.locator('#confirm-ok');
+    if (await ok.isVisible({ timeout: 2000 }).catch(() => false)) await ok.click();
     await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
     await page.locator('#input').fill('who made you?');
     await page.locator('#send-btn').click();
     const r = await lastReply(page);
-    await expect(r.locator('.msg__text')).toHaveText(expected(m.id));
+    await expect(r.locator('.msg__text')).toHaveAttribute('data-src', expected(m.id));
     await page.reload();
     await expect(page.locator('#model-select')).toHaveValue(m.id);
     await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
@@ -154,7 +158,7 @@ test('greedy generation in the browser matches the PyTorch reference', async ({ 
     const menu = page.locator('#menu-btn');
     if (await menu.isVisible()) await menu.click();
     await page.locator('.chat-item__open').first().click();
-    await expect(page.locator('.msg--boop').last().locator('.msg__text')).toHaveText(expected(m.id));
+    await expect(page.locator('.msg--boop').last().locator('.msg__text')).toHaveAttribute('data-src', expected(m.id));
     await page.locator('#info-btn').click();
     await expect(page.locator('#info-dialog')).toContainText(m.parameters.toLocaleString('en-GB'));
     await page.locator('#info-close').click();

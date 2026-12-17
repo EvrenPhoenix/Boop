@@ -12,6 +12,7 @@
  */
 
 import { Bpe2Tokenizer, type Bpe2File } from './bpe2';
+import { type Engine2, GpuBoop2Model, requestGpu } from './gpu2';
 import { arenaBytes, Boop2Model, readTensor, SimdArena, type QMatrix } from './model2';
 import { Mulberry32, sample } from './sampler';
 import type { ChatTurn, GenerateParams, HostEvent, ManifestV4, StopReason } from './types';
@@ -34,7 +35,7 @@ async function openCache(): Promise<Cache | null> {
 
 export interface Loaded2 {
   modelId: string;
-  model: Boop2Model;
+  model: Engine2;
   tok: Bpe2Tokenizer;
   manifest: ManifestV4;
   parameterCount: number;
@@ -97,8 +98,14 @@ async function fetchVerified(url: string, bytes: number, sha: string, signal: Ab
   }
 }
 
+/** Below this decoding speed at load, 'auto' prefers the WebAssembly engine. */
+const GPU_MIN_TOK_S = 12;
+
+/** 'auto' uses WebGPU on a hardware adapter when every matrix is quantised, else WebAssembly. */
+export type BackendChoice = 'auto' | 'webgpu' | 'wasm';
+
 export async function loadV4(modelId: string, manifestUrl: string, manifest: ManifestV4, signal: AbortSignal,
-  post: (e: HostEvent) => void): Promise<Loaded2 & { fromCache: boolean; stored: boolean }> {
+  post: (e: HostEvent) => void, prefer: BackendChoice = 'auto'): Promise<Loaded2 & { fromCache: boolean; stored: boolean; gpuNote?: string }> {
   if (manifest.model !== modelId) throw new Error('The model description does not match the selected model.');
   const base = new URL(manifestUrl, self.location.href);
   const total = manifest.total_bytes + manifest.tokenizer.bytes;
@@ -121,13 +128,35 @@ export async function loadV4(modelId: string, manifestUrl: string, manifest: Man
     allStored &&= r.stored;
   }
   post({ type: 'progress', modelId, loaded: total, total, phase: 'building' });
-  const tensors = new Map<string, QMatrix | Float32Array>();
   const c = manifest.config;
+  const base4 = { modelId, tok, manifest, parameterCount: manifest.parameters, fromCache: allCached, stored: allStored };
+  let gpuNote: string | undefined;
+  const quantised = manifest.tensors.every((e) => e.shape.length === 1 || e.encoding !== 'f32');
+  if (prefer !== 'wasm' && quantised) {
+    const dev = await requestGpu(prefer === 'webgpu');
+    if (dev) {
+      try {
+        const model = await GpuBoop2Model.create(dev, c, manifest.tensors, stream);
+        if (prefer === 'webgpu') return { ...base4, model, backend: 'webgpu' };
+        // a weak or emulated GPU can be slower than the processor: time a few decoding steps
+        await model.extend([1, 2, 3, 4]);
+        const t0 = performance.now();
+        for (let i = 0; i < 8; i++) await model.step(5 + i);
+        const tokPerS = 8000 / (performance.now() - t0);
+        model.reset();
+        if (tokPerS >= GPU_MIN_TOK_S) return { ...base4, model, backend: 'webgpu' };
+        model.dispose();
+        gpuNote = `WebGPU measured ${tokPerS.toFixed(1)} tokens/s; using WebAssembly`;
+      } catch (e) {
+        gpuNote = `WebGPU unavailable (${(e as Error).message}); using WebAssembly`;
+      }
+    }
+  }
+  const tensors = new Map<string, QMatrix | Float32Array>();
   const arena = SimdArena.supported() ? SimdArena.create(arenaBytes(manifest.tensors), Math.max(c.vocab, c.ffn, c.width)) : null;
   for (const e of manifest.tensors) tensors.set(e.name, readTensor(e, stream, arena));
   const model = new Boop2Model(manifest.config, tensors);
-  return { modelId, model, tok, manifest, parameterCount: manifest.parameters, fromCache: allCached, stored: allStored,
-    backend: arena ? 'wasm-simd' : 'js' };
+  return { ...base4, model, backend: arena ? 'wasm-simd' : 'js', gpuNote };
 }
 
 /** Encode turns, dropping whole earliest exchanges until prompt + reply budget fits the context. */
@@ -149,16 +178,16 @@ export async function* generateV4(L: Loaded2, turns: ChatTurn[], params: Generat
   const m = L.model;
   const keep = m.reuse(ids);
   let last = performance.now();
-  const CHUNK = 16;
+  const CHUNK = L.backend === 'webgpu' ? 32 : 16;
   for (let i = keep; i < ids.length; i += CHUNK) {
-    m.prefill(ids.slice(i, Math.min(ids.length, i + CHUNK)));
+    await m.prefill(ids.slice(i, Math.min(ids.length, i + CHUNK)));
     await yieldNow();
     if (shouldStop()) {
       m.reset(); // a half-read prompt must not be reused
       return { reason: 'stopped', chars: 0, prefillMs: performance.now() - t0, tokens: 0 };
     }
   }
-  let logits: Float32Array | null = m.finalLogits();
+  let logits: Float32Array | null = await m.finalLogits();
   last = performance.now();
   const prefillMs = performance.now() - t0;
   const rng = new Mulberry32(params.seed);
@@ -169,12 +198,12 @@ export async function* generateV4(L: Loaded2, turns: ChatTurn[], params: Generat
   while (true) {
     if (shouldStop()) { reason = 'stopped'; break; }
     const next = params.temperature <= 0 ? argmax(logits!) : sample(logits!, params.temperature, params.topK, rng);
-    if (stops.has(next)) { reason = 'end'; m.step(next, false); break; }
+    if (stops.has(next)) { reason = 'end'; await m.step(next, false); break; }
     tokens++;
     const text = dec.decode(L.tok.bytes([next]), { stream: true });
     if (text) { chars += [...text].length; yield text; }
     if (chars >= params.maxNewChars || m.cached.length >= ctx - 1) { reason = 'length'; break; }
-    logits = m.step(next);
+    logits = await m.step(next);
     if (performance.now() - last > 30) { await yieldNow(); last = performance.now(); }
   }
   const tail = dec.decode();
