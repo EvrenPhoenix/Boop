@@ -1,0 +1,249 @@
+[
+ {
+  "run": "dev-boop-1.6",
+  "model": "boop-1.6",
+  "sampled": 0.6609,
+  "greedy": 0.6994,
+  "families": {
+   "arithmetic": 0.058,
+   "context memory": 0.254,
+   "copying": 0.8,
+   "creativity": 1.0,
+   "emotion": 0.6061,
+   "feelings vs names": 0.6667,
+   "identity": 0.8889,
+   "knowledge": 0.3333,
+   "names": 0.9511,
+   "reasoning": 0.697,
+   "uncertainty and clarification": 0.5556
+  }
+ },
+ {
+  "run": "dev-v12",
+  "model": "v12",
+  "sampled": 0.5568,
+  "greedy": 0.6243,
+  "families": {
+   "arithmetic": 0.2464,
+   "context memory": 0.619,
+   "copying": 0.8,
+   "creativity": 0.6667,
+   "emotion": 0.5758,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.5644,
+   "reasoning": 0.5758,
+   "uncertainty and clarification": 1.0
+  }
+ },
+ {
+  "run": "dev-v19-512",
+  "model": "global-v19-512",
+  "sampled": 0.7823,
+  "greedy": 0.7919,
+  "families": {
+   "arithmetic": 0.8261,
+   "context memory": 0.8095,
+   "copying": 0.8,
+   "creativity": 1.0,
+   "emotion": 0.7424,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.7467,
+   "reasoning": 0.9091,
+   "uncertainty and clarification": 1.0
+  }
+ },
+ {
+  "run": "dev-v3",
+  "model": "v3",
+  "sampled": 0.2582,
+  "greedy": 0.3237,
+  "families": {
+   "arithmetic": 0.087,
+   "context memory": 0.2857,
+   "copying": 0.0667,
+   "creativity": 0.6667,
+   "emotion": 0.4697,
+   "feelings vs names": 0.5,
+   "identity": 0.2222,
+   "knowledge": 0.0,
+   "names": 0.2667,
+   "reasoning": 0.0909,
+   "uncertainty and clarification": 0.4444
+  }
+ },
+ {
+  "run": "dev-v5",
+  "model": "v5",
+  "sampled": 0.4432,
+  "greedy": 0.474,
+  "families": {
+   "arithmetic": 0.058,
+   "context memory": 0.5397,
+   "copying": 0.6667,
+   "creativity": 0.5,
+   "emotion": 0.6818,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.3644,
+   "reasoning": 0.6061,
+   "uncertainty and clarification": 0.8889
+  }
+ },
+ {
+  "run": "dev-v7",
+  "model": "v7",
+  "sampled": 0.4817,
+  "greedy": 0.5087,
+  "families": {
+   "arithmetic": 0.029,
+   "context memory": 0.6349,
+   "copying": 0.6,
+   "creativity": 0.5,
+   "emotion": 0.6364,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.4756,
+   "reasoning": 0.4545,
+   "uncertainty and clarification": 0.8889
+  }
+ },
+ {
+  "run": "dev-v9",
+  "model": "v9",
+  "sampled": 0.4509,
+  "greedy": 0.4798,
+  "families": {
+   "arithmetic": 0.1014,
+   "context memory": 0.5556,
+   "copying": 0.6667,
+   "creativity": 0.5,
+   "emotion": 0.5909,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.4,
+   "reasoning": 0.5152,
+   "uncertainty and clarification": 1.0
+  }
+ },
+ {
+  "run": "global-v15",
+  "model": "global-v15",
+  "sampled": 0.5376,
+  "greedy": 0.5665,
+  "families": {
+   "arithmetic": 0.4058,
+   "context memory": 0.5556,
+   "copying": 0.7333,
+   "creativity": 0.6667,
+   "emotion": 0.697,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.4578,
+   "reasoning": 0.5758,
+   "uncertainty and clarification": 1.0
+  }
+ },
+ {
+  "run": "global-v16",
+  "model": "global-v16",
+  "sampled": 0.5376,
+  "greedy": 0.5434,
+  "families": {
+   "arithmetic": 0.5942,
+   "context memory": 0.6825,
+   "copying": 0.8,
+   "creativity": 0.5,
+   "emotion": 0.7121,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.3644,
+   "reasoning": 0.5455,
+   "uncertainty and clarification": 1.0
+  }
+ },
+ {
+  "run": "global-v17",
+  "model": "global-v17",
+  "sampled": 0.6089,
+  "greedy": 0.578,
+  "families": {
+   "arithmetic": 0.6667,
+   "context memory": 0.6825,
+   "copying": 0.8,
+   "creativity": 0.6667,
+   "emotion": 0.803,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.1111,
+   "names": 0.4578,
+   "reasoning": 0.6364,
+   "uncertainty and clarification": 1.0
+  }
+ },
+ {
+  "run": "global-v18",
+  "model": "global-v18",
+  "sampled": 0.6185,
+  "greedy": 0.6243,
+  "families": {
+   "arithmetic": 0.7826,
+   "context memory": 0.6667,
+   "copying": 0.8,
+   "creativity": 0.5,
+   "emotion": 0.6364,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.5022,
+   "reasoning": 0.6667,
+   "uncertainty and clarification": 1.0
+  }
+ },
+ {
+  "run": "global-v19",
+  "model": "global-v19",
+  "sampled": 0.7823,
+  "greedy": 0.7919,
+  "families": {
+   "arithmetic": 0.8261,
+   "context memory": 0.8095,
+   "copying": 0.8,
+   "creativity": 1.0,
+   "emotion": 0.7424,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.7467,
+   "reasoning": 0.9091,
+   "uncertainty and clarification": 1.0
+  }
+ },
+ {
+  "run": "global-v20",
+  "model": "global-v20",
+  "sampled": 0.7553,
+  "greedy": 0.7803,
+  "families": {
+   "arithmetic": 0.8116,
+   "context memory": 0.746,
+   "copying": 0.8,
+   "creativity": 0.5,
+   "emotion": 0.697,
+   "feelings vs names": 1.0,
+   "identity": 1.0,
+   "knowledge": 0.0,
+   "names": 0.7378,
+   "reasoning": 0.9091,
+   "uncertainty and clarification": 0.8889
+  }
+ }
+]

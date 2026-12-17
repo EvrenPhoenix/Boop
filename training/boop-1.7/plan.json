@@ -1,0 +1,50 @@
+{
+ "seed": 17,
+ "lr": 0.0015,
+ "final_lr_ratio": 0.1,
+ "warmup_tokens": 2000000,
+ "decay_fraction": 0.2,
+ "weight_decay": 0.1,
+ "phases": [
+  {
+   "name": "A-language",
+   "tokens": 30000000,
+   "mix": {
+    "books": 1.0
+   }
+  },
+  {
+   "name": "B-conversation",
+   "tokens": 150000000,
+   "mix": {
+    "dialogue": 0.85,
+    "books": 0.15
+   }
+  },
+  {
+   "name": "C-consolidation",
+   "tokens": 70000000,
+   "mix": {
+    "dialogue": 0.7,
+    "focus": 0.2,
+    "books": 0.1
+   },
+   "note": "focus added at 114M tokens after the development probes showed names and arithmetic stalling (see training README)"
+  },
+  {
+   "name": "D-names",
+   "tokens": 30000000,
+   "lr": [
+    0.0003,
+    0.00015
+   ],
+   "mix": {
+    "dialogue": 0.35,
+    "names": 0.45,
+    "focus": 0.1,
+    "books": 0.1
+   },
+   "note": "added after phase C: the development probes showed new names cut short or replaced by memorised ones; names are mostly made up afresh and used once, so they can only be repeated by copying (see training README)"
+  }
+ ]
+}

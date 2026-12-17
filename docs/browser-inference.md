@@ -83,3 +83,25 @@ From this release the engine reads the prompt in chunks of 32 tokens (`PREFILL_C
 The arithmetic for each position is the same as before, in the same order, so the result is bit-identical to reading one token at a time. `web/tests/engine.test.ts` checks this for every model's fixture with chunks of 2, 7, 32 and 150 tokens, comparing the logits and the cache exactly. The worker still yields between chunks, so *Stop* still takes effect quickly.
 
 In headless Chromium on a four-core cloud CPU, a full 512-token window took 4.2 s instead of 7.5 s ([Boop-1.6 evaluation](../evaluations/boop-1.6/README.md#inference-performance)). Cached generation is unchanged at about 70 tokens a second.
+
+## Boop-1.7: format 3, byte-level tokens and 8-bit weights
+
+Boop-1.7 needs version 3 of the manifest and engine ([model17.ts](../web/src/engine/model17.ts), [bpe.ts](../web/src/engine/bpe.ts)); versions 1 and 2 are unchanged.
+
+- **Architecture `rotary-swiglu-pointer`.**
+  - RMSNorm, SwiGLU feed-forward layers and no biases.
+  - Rotary attention with five 64-dimensional heads.
+  - The same pointer (copy) head as Boop-1.5, with its own key cache.
+- **Byte-level BPE tokens.**
+  - The tokeniser applies the same normalisation, pre-tokenisation and merges as the Python one.
+  - Decoding streams UTF-8, so a character split across tokens appears only when it is complete.
+  - Length limits count Unicode code points, as Python does.
+- **8-bit weights.**
+  - A manifest may store a matrix as int8 with one float32 scale per row (`dtype`, `scaleOffset`).
+  - The engine turns these into 32-bit values once, when the model loads, so inference arithmetic is unchanged.
+  - Small float32 tensors in an 8-bit file are copied too, so the downloaded buffer can be freed.
+  - The parity fixtures check the 8-bit download against PyTorch with the same rounding.
+- **Prompt reading.** The batched kernel works on four tokens and four rows at a time in the same summation order, so results stay bit-identical.
+- **Cache reuse.** Between turns, the engine keeps the longest cached prefix of the new prompt (never the whole window) and reads only the rest.
+
+In headless Chromium on a four-core cloud CPU, Boop-1.7 reads a full 512-token window in about 5 s and generates at 79–97 tokens a second. Its download is 11.1 MB (43.8 MB in 32-bit floats). See the [Boop-1.7 evaluation](../evaluations/boop-1.7/README.md#browser-performance).

@@ -5,7 +5,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { BPETokenizer } from '../src/engine/bpe';
 import { BoopModel, erf } from '../src/engine/model';
+import { SwiGLUModel } from '../src/engine/model17';
 import { Mulberry32, sample } from '../src/engine/sampler';
 import { generateText } from '../src/engine/session';
 import { CharTokenizer } from '../src/engine/tokenizer';
@@ -18,12 +20,17 @@ const repo = resolve(here, '..', '..');
 const registry = JSON.parse(readFileSync(resolve(repo, 'models', 'registry.json'), 'utf8'));
 const fixtureFiles = readdirSync(resolve(here, 'fixtures')).filter((f) => f.endsWith('-parity.json')).sort();
 
+// The browser weights the site actually loads: the registry's manifest (float32, or int8 where adopted).
 function load(modelId: string) {
-  const dir = resolve(repo, 'models', modelId, 'browser');
-  const manifest: BrowserManifest = JSON.parse(readFileSync(resolve(dir, `${modelId}.manifest.json`), 'utf8'));
+  const path = resolve(repo, registry.models.find((m: { id: string }) => m.id === modelId).browser_manifest);
+  const dir = dirname(path);
+  const manifest: BrowserManifest = JSON.parse(readFileSync(path, 'utf8'));
   const binBytes = readFileSync(resolve(dir, manifest.weights.file));
   const buffer = binBytes.buffer.slice(binBytes.byteOffset, binBytes.byteOffset + binBytes.byteLength);
-  return { manifest, binBytes, model: new BoopModel(manifest, buffer as ArrayBuffer) };
+  const t = manifest.tokenizer;
+  const model = t.type === 'byte-bpe' ? new SwiGLUModel(manifest, buffer as ArrayBuffer) : new BoopModel(manifest, buffer as ArrayBuffer);
+  const tok = t.type === 'byte-bpe' ? new BPETokenizer(t.merges) : new CharTokenizer(t.chars, t.type);
+  return { manifest, binBytes, model, tok };
 }
 
 it('has a parity fixture for Boop-1', () => {
@@ -44,8 +51,7 @@ describe('maths helpers', () => {
 
 for (const file of fixtureFiles) {
   const fixtures = JSON.parse(readFileSync(resolve(here, 'fixtures', file), 'utf8'));
-  const { manifest, binBytes, model } = load(fixtures.model);
-  const tok = new CharTokenizer(manifest.tokenizer.chars, manifest.tokenizer.type);
+  const { manifest, binBytes, model, tok } = load(fixtures.model);
 
   describe(`${fixtures.model}: browser weights`, () => {
     it('match the manifest checksum and the released PyTorch weights', () => {
@@ -86,6 +92,23 @@ for (const file of fixtureFiles) {
       }
     });
   });
+
+  if ('reuse' in model) {
+    describe(`${fixtures.model}: cache reuse between turns`, () => {
+      it('gives bit-for-bit the same logits as a fresh prefill', () => {
+        const m = model as SwiGLUModel;
+        const ids = tok.encode(fixtures.cases[fixtures.cases.length - 1].prompt).slice(0, 120);
+        const fresh = Float32Array.from(m.prefill(ids));
+        m.prefill(ids.slice(0, 70).concat([5, 6, 7])); // a different continuation in the cache
+        const start = m.reuse(ids);
+        expect(start).toBe(70);
+        let out = new Float32Array(0);
+        for (let i = start; i < ids.length; i += 32) out = Float32Array.from(m.extend(ids.slice(i, i + 32)));
+        expect(out).toEqual(fresh);
+        expect(m.reuse(ids)).toBe(ids.length - 1); // never the whole window: the last token is re-run
+      });
+    });
+  }
 
   describe(`${fixtures.model}: parity with PyTorch`, () => {
     for (const c of fixtures.cases) {
