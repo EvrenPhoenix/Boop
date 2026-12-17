@@ -708,11 +708,28 @@ def stage_train(x, args, plan, report):
                 acc_n = 0
                 if x.rank == 0:
                     (out / "train_log.jsonl").open("a").write(json.dumps(row) + "\n")
-            if u % args.eval_every == 0 or u == order.updates:
+            if u % ph.get("eval_every", args.eval_every) == 0 or u == order.updates:
                 ev = evaluate_heldout(x, eng, args, plan)
                 x.print0("eval", json.dumps(ev))
+                bpbs = [v["bits_per_byte"] for k, v in ev.items() if k.startswith("heldout")]
+                metric = ev["sft.dev"]["loss"] if ph["name"] != "pretrain" else sum(bpbs) / max(1, len(bpbs))
+                key = f"best_{ph['name']}"
                 if x.rank == 0:
                     (out / "eval_log.jsonl").open("a").write(json.dumps({"phase": ph["name"], "update": u, **ev}) + "\n")
+                    if metric < counters.get(key, float("inf")):
+                        counters[key] = metric
+                        snap = out / "snapshots"
+                        snap.mkdir(exist_ok=True)
+                        torch.save({k2: v.cpu() for k2, v in eng.model.state_dict().items()}, snap / f".best-{ph['name']}.tmp")
+                        os.replace(snap / f".best-{ph['name']}.tmp", snap / f"best-{ph['name']}.pt")
+                        (snap / f"best-{ph['name']}.json").write_text(json.dumps({"update": u, "metric": metric}))
+                x.barrier("best")
+            if ph.get("snapshots") and u % max(1, order.updates // ph["snapshots"]) == 0 and u < order.updates:
+                if x.rank == 0:
+                    snap = out / "snapshots"
+                    snap.mkdir(exist_ok=True)
+                    torch.save({k2: v.cpu() for k2, v in eng.model.state_dict().items()}, snap / f"{ph['name']}-u{u:05d}.pt")
+                x.barrier("snapshot")
             # watchdog: one coordinated decision every 20 updates
             if u % 20 == 0 or u == order.updates:
                 want = 1.0 if (x.rank == 0 and time.time() > deadline) else 0.0
