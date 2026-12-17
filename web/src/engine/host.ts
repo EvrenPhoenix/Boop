@@ -126,7 +126,7 @@ export function createHost(post: (e: HostEvent) => void) {
       if (version !== loadVersion) return;
       loaded2 = r;
       post({ type: 'ready', modelId, parameters: r.parameterCount, fromCache: r.fromCache, loadMs: performance.now() - t0,
-        stored: r.stored, backend: 'cpu-js' });
+        stored: r.stored, backend: r.backend });
       return;
     }
     const manifest = raw as BrowserManifest;
@@ -243,7 +243,7 @@ export function createHost(post: (e: HostEvent) => void) {
             return;
           }
           if (loaded2?.modelId === msg.modelId) {
-            post({ type: 'ready', modelId: msg.modelId, parameters: loaded2.parameterCount, fromCache: true, loadMs: 0, backend: 'cpu-js' });
+            post({ type: 'ready', modelId: msg.modelId, parameters: loaded2.parameterCount, fromCache: true, loadMs: 0, backend: loaded2.backend });
             return;
           }
           abort?.abort();
