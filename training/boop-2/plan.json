@@ -97,5 +97,32 @@
   "heldout_rows_per_source": 32,
   "sft_dev_rows": 256
  },
- "long_context_phase": "not planned for v1.0.0: the app supplies at most 1,024 tokens"
+ "long_context_phase": "not planned for v1.0.0: the app supplies at most 1,024 tokens",
+ "gpu": {
+  "hardware": "Kaggle GPU T4 x2 (two Tesla T4, 16 GB each), by the owner's instruction of 17 December 2026 replacing TPU v5e-8 because the TPU queue was too slow",
+  "precision": "float16 autocast for forward matmuls (T4 has no bfloat16); float32 master weights, optimiser state, RMSNorm, RoPE, softmax statistics and loss; backward outside autocast",
+  "loss_scale": {
+   "initial": 32768,
+   "growth_every": 500,
+   "max": 16777216,
+   "on_overflow": "skip the update on both ranks, halve the scale"
+  },
+  "all_reduce": "one flattened float32 NCCL all-reduce per update, averaged over the 2 ranks",
+  "rows_per_gpu_per_update": 64,
+  "candidates": [
+   [
+    8,
+    false
+   ],
+   [
+    8,
+    true
+   ]
+  ],
+  "session": {
+   "cap_hours": 12.0,
+   "safety_margin_minutes": 40
+  },
+  "resume": "each later session attaches the previous session's output and resumes from its newest verified checkpoint"
+ }
 }
