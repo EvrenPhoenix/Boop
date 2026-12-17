@@ -524,6 +524,7 @@ function finishMessage(msgId: string, update: Partial<Message>): void {
 }
 
 const BACKEND_NAMES: Record<string, string> = { webgpu: 'the graphics processor (WebGPU)', 'wasm-simd': 'the processor (WebAssembly SIMD)', js: 'the processor (JavaScript)' };
+const BACKEND_SHORT: Record<string, string> = { webgpu: 'WebGPU', 'wasm-simd': 'WebAssembly SIMD', js: 'JavaScript' };
 /** ?backend=wasm or ?backend=webgpu overrides the automatic choice (for comparisons and testing). */
 const BACKEND_CHOICE = ((b) => (b === 'wasm' || b === 'webgpu' ? b : 'auto'))(new URLSearchParams(location.search).get('backend')) as 'auto' | 'wasm' | 'webgpu';
 
@@ -705,9 +706,9 @@ function renderInfo(): void {
       <div><dt>Parameters</dt><dd>${nf.format(m.parameters)}</dd></div>
       <div><dt>Download</dt><dd>${mb} MB, once${store.isDownloaded(m.id) ? ' (saved for offline use)' : ''}</dd></div>
       <div><dt>Generation</dt><dd>Boop ${m.generation}</dd></div>
-      <div><dt>Engine</dt><dd>${engine.mode === 'worker' ? 'Web Worker' : 'Main thread'}</dd></div>
+      <div><dt>Engine</dt><dd>${engine.mode === 'worker' ? 'Web Worker' : 'Main thread'}${state.loadInfo?.backend ? `, ${BACKEND_SHORT[state.loadInfo.backend] ?? state.loadInfo.backend}` : ''}</dd></div>
     </dl>
-    <p class="private"><span>${icons.lock}</span>${m.name} runs entirely on your device, in Boop's own JavaScript engine. Your messages are never sent anywhere, and your chats are stored only in this browser. ${load}</p>
+    <p class="private"><span>${icons.lock}</span>${m.name} runs entirely on your device, in Boop's own engine. Your messages are never sent anywhere, and your chats are stored only in this browser. ${load}</p>
     <h4>Limitations</h4>
     <ul class="limits">${m.limitations.map(li).join('')}</ul>
     <p class="info-links">
