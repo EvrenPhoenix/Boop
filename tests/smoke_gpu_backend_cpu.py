@@ -15,7 +15,6 @@ Nothing here trains Boop 2; it exists so that a Kaggle session is never spent fi
 
 import hashlib
 import json
-import os
 import subprocess
 import sys
 import tempfile
