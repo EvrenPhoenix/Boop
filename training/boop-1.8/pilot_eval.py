@@ -57,8 +57,8 @@ def score(model, data, names, tok_bytes, n=40, T=1024):
                 seg = per[b * 256:(b + 1) * 256]
                 buckets[b] += seg.sum()
                 counts[b] += len(seg)
-        res[name] = {"loss": round(nll_sum / tok_sum, 4), "bpb": round(nll_sum / math.log(2) / byte_sum, 4),
-                     "loss_by_position": [round(buckets[b] / counts[b], 4) if counts[b] else None for b in range(4)]}
+        res[name] = {"loss": round(float(nll_sum) / tok_sum, 4), "bpb": round(float(nll_sum) / math.log(2) / byte_sum, 4),
+                     "loss_by_position": [round(float(buckets[b] / counts[b]), 4) if counts[b] else None for b in range(4)]}
     return res
 
 

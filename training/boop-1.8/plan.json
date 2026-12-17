@@ -1,0 +1,11 @@
+{
+ "seed": 18,
+ "init": {"path": "models/boop-1.7/boop-1.7.pt", "sha256": "43d98f6332474e4a1fd3937d42f512c741cd943704b684d9e9c21d4529bea826"},
+ "model": {"n_layer": 8, "block_size": 1024},
+ "lr": 0.0005,
+ "final_lr_ratio": 0.1,
+ "warmup_tokens": 2000000,
+ "decay_fraction": 0.3,
+ "weight_decay": 0.1,
+ "phases": [{"name": "main", "tokens": 301989888, "mix": {"dialogue": 0.55, "long": 0.2, "names": 0.1, "books": 0.15}}]
+}
