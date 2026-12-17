@@ -1,9 +1,10 @@
-"""Boop 2 evaluation on the Kaggle TPU v5e-8 (rules: RULES.md). Work is split across the eight
-chips; each chip generates for a disjoint share of the conversations; rank 0 merges and writes.
+"""Boop 2 evaluation on Boop's training hardware (rules: RULES.md): Kaggle GPU T4 x2 under torchrun, or
+TPU v5e-8 under torch_xla. Work is split across the devices; each takes a disjoint share of the
+conversations; rank 0 merges and writes.
 
-    python evaluations/boop-2/eval2.py --mode dev   --data D --weights-glob '/kaggle/input/**/snapshots/*.pt' --out /kaggle/working
-    python evaluations/boop-2/eval2.py --mode quant --data D --weights W --out /kaggle/working
-    python evaluations/boop-2/eval2.py --mode test  --data D --weights W --baselines B --out /kaggle/working
+    torchrun --standalone --nproc_per_node 2 evaluations/boop-2/eval2.py --backend gpu --mode dev --data D --out /kaggle/working
+    python evaluations/boop-2/eval2.py --backend tpu --mode quant --data D --weights W --out /kaggle/working
+    ... --mode test --data D --weights W --baselines B --out /kaggle/working
 
 dev    DEV probes (greedy + 3 sampled), dialogue dev loss and held-out dev bits per byte for every
        candidate weights file; picks the candidate by the fixed rule.
@@ -13,7 +14,8 @@ test   the frozen candidate and Boop-1.7 on the Boop 2 TEST probes and the histo
        probes, held-out test bits per byte on identical text, memorisation and private-data checks.
 
 Generation uses fixed shapes (a right-padded [64, 512] buffer per chip; logits read at each row's
-last real position), so XLA compiles one graph per model and never per length.
+last real position), so XLA compiles one graph per model and never per length, and CUDA reuses its
+kernels.
 """
 
 import argparse
@@ -21,7 +23,6 @@ import glob
 import hashlib
 import json
 import math
-import os
 import re
 import sys
 import time
@@ -33,7 +34,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "training/boop-2"))
+sys.path.insert(0, str(ROOT))
 
 TEMPERATURE, TOP_K, MAX_CHARS, SAMPLES = 0.7, 15, 300, 3
 BUF, BATCH, MAX_NEW = 512, 64, 120
@@ -164,7 +165,7 @@ def generate(adapter, jobs):
 
 def run_probes(x, adapter, probes):
     """Every rank takes a disjoint share of (probe, sample) jobs; returns merged rows on rank 0."""
-    from xla_train import collect, write_rank
+    from training.common.loop import collect, write_rank
     import score
     jobs = []
     for p in probes:
@@ -232,8 +233,7 @@ def summarise(rows):
 
 # ---------------------------------------------------------------------------------- likelihoods
 def heldout_bpb(x, adapter_or_eng, args, split, eng=None):
-    from xla_train import Engine, evaluate_heldout  # noqa: F401
-    import data2
+    from training.common import data as data2
     import torch
     man = data2.load_manifest(args.data)
     tb = torch.tensor(man["token_bytes"], dtype=torch.float32, device=x.device)
@@ -276,8 +276,7 @@ def load_state(path):
 
 
 def engine_with(x, state, plan):
-    from xla_train import Engine
-    eng = Engine(x, plan, attn="sdpa")
+    eng = x.make_engine(plan)
     eng.model.load_state_dict({k: v.to(x.device) for k, v in state.items()})
     eng.model.eval()
     return eng
@@ -285,10 +284,8 @@ def engine_with(x, state, plan):
 
 # --------------------------------------------------------------------------------------- modes
 def mode_dev(x, args, report):
-    import torch
     from boop import bpe2
-    import score
-    plan = json.loads((ROOT / "training/boop-2/plan.json").read_text())
+    plan = args.plan
     tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
     dev, _ = probe_sets()
     files = sorted(set(glob.glob(args.weights_glob, recursive=True)))
@@ -318,7 +315,7 @@ def mode_dev(x, args, report):
 
 def mode_quant(x, args, report):
     from boop import bpe2, quant2
-    plan = json.loads((ROOT / "training/boop-2/plan.json").read_text())
+    plan = args.plan
     tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
     dev, _ = probe_sets()
     base = load_state(args.weights)
@@ -362,7 +359,8 @@ def parity_fixture(x, args, st, tok, report):
     One case per chip (ranks 0-2), in a fixed [1, 160] buffer so XLA compiles a single graph."""
     import torch
     from boop import model2
-    from xla_train import collect, set_matmul_precision, write_rank
+    from training.common.loop import collect, write_rank
+    set_matmul_precision = x.matmul_precision
     mine = []
     if x.rank < len(PARITY_TURNS):
         turns = PARITY_TURNS[x.rank]
@@ -405,7 +403,7 @@ def parity_fixture(x, args, st, tok, report):
 def mode_test(x, args, report):
     from boop import bpe2
     import score
-    plan = json.loads((ROOT / "training/boop-2/plan.json").read_text())
+    plan = args.plan
     tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
     _, test = probe_sets()
     hist = historical(args.baselines)
@@ -438,7 +436,7 @@ def mode_test(x, args, report):
 
 def memorisation(x, args, ad, tok):
     """Greedy continuation of 64-token prompts from 160 training documents: exact 64-token copies."""
-    import data2
+    from training.common import data as data2
     arr = data2.Arrays(args.data, "pretrain.train")
     rng = np.random.default_rng(99)
     picks = []
@@ -474,7 +472,7 @@ def memorisation(x, args, ad, tok):
             n += 1
         prefix.append(n)
         copied += n == 64
-    from xla_train import collect, write_rank
+    from training.common.loop import collect, write_rank
     write_rank("mem", x.rank, {"copied": copied, "prefix": prefix})
     allr = collect(x, "mem")
     if x.rank != 0:
@@ -486,8 +484,13 @@ def memorisation(x, args, ad, tok):
 
 def worker(*a):
     args = a[-1]
-    from xla_train import X
-    x = X()
+    from training.common import config
+    args.plan = config.load(args.model, args.hardware or {"gpu": "t4x2", "tpu": "v5e-8"}[args.backend])
+    if args.backend == "tpu":
+        from training.tpu.backend import X
+    else:
+        from training.gpu.backend import G as X
+    x = X(args.plan)
     report = {"mode": args.mode, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     {"dev": mode_dev, "quant": mode_quant, "test": mode_test}[args.mode](x, args, report)
     x.barrier("eval-done")
@@ -505,7 +508,13 @@ def main():
     ap.add_argument("--weights")
     ap.add_argument("--weights-glob", default="/kaggle/input/**/snapshots/*.pt")
     ap.add_argument("--baselines")
+    ap.add_argument("--backend", choices=["gpu", "tpu"], required=True)
+    ap.add_argument("--model", default="boop-2")
+    ap.add_argument("--hardware", help="default: t4x2 for gpu, v5e-8 for tpu")
     args = ap.parse_args()
+    if args.backend == "gpu":  # already one process per GPU under torchrun
+        worker(args)
+        return
     import torch_xla
     if hasattr(torch_xla, "launch"):
         torch_xla.launch(worker, args=(args,))

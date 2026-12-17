@@ -1,0 +1,38 @@
+{
+ "format": 1,
+ "name": "v5e-8",
+ "kaggle_machine_shape": "TpuV5E8",
+ "devices": 8,
+ "hardware": "Kaggle TPU v5e-8: eight v5e chips (16 GB HBM each) on one host",
+ "framework": "PyTorch/XLA (torch_xla), one data-parallel replica per chip, launched with torch_xla.launch",
+ "precision": "bf16 autocast for forward matmuls; fp32 master weights, optimiser state, norms, softmax and loss; backward outside autocast; no loss scaling",
+ "attention": "Pallas flash attention with segment ids (torch_xla.experimental.custom_kernel), checked against plain attention before use",
+ "calibration": {
+  "seq": 1024,
+  "candidates": [
+   [
+    2,
+    8
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    16,
+    1
+   ]
+  ],
+  "updates_per_candidate": 12,
+  "note": "pilot work is discarded: weights, optimiser, schedule, RNG, counters and data position are reset afterwards"
+ },
+ "min_host_ram_bytes": 24000000000,
+ "session": {
+  "cap_hours": 9.0,
+  "safety_margin_minutes": 25
+ }
+}
