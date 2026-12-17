@@ -46,6 +46,9 @@ class CharTokeniser:
     def load(cls, path):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
+        if data["type"] == "byte-bpe":  # Boop-1.7 and later
+            from .bpe import BPETokeniser
+            return BPETokeniser.load(path)
         return (WordTokeniser if data["type"] == "word-char" else cls)(data["chars"])
 
 

@@ -6,6 +6,10 @@ engine (web/src/engine) must reproduce.
     python scripts/make_parity_fixtures.py --model boop-1.1     # writes web/tests/fixtures/boop-1.1-parity.json
     python scripts/make_parity_fixtures.py --check              # regenerate and compare with the committed file
 
+For a model whose registered browser manifest holds int8 weights, the reference
+model is the PyTorch model with the same rounding applied (src/boop/export.py),
+which is exactly what the browser runs.
+
 The fixture holds, for several prompts: the logits after the prompt, a greedy
 continuation, and seeded sampled continuations (using src/boop/reference.py,
 whose sampler and PRNG the browser engine copies exactly). One prompt is longer
@@ -49,9 +53,29 @@ SAMPLED = [{"seed": 1, "temperature": 0.7, "top_k": 15}, {"seed": 42, "temperatu
            {"seed": 2026, "temperature": 1.0, "top_k": 0}]
 
 
+def browser_manifest(model_id):
+    reg = json.loads((ROOT / "models" / "registry.json").read_text())
+    entry = next(m for m in reg["models"] if m["id"] == model_id)
+    return json.loads((ROOT / entry["browser_manifest"]).read_text())
+
+
+def apply_int8(model):
+    """Round every 2-D weight as the int8 export does, so PyTorch runs the browser's weights."""
+    from boop.export import dequantise_rows, quantise_rows
+    sd = model.state_dict()
+    tied = "lm_head.weight" in sd and sd["lm_head.weight"].data_ptr() == sd["tok_emb.weight"].data_ptr()
+    with torch.no_grad():
+        for k, t in sd.items():
+            if t.dim() == 2 and not (tied and k == "lm_head.weight"):
+                t.copy_(dequantise_rows(*quantise_rows(t)))
+
+
 def build(model_id):
     torch.set_num_threads(1)
     model, tok = load_boop(model=model_id)
+    weights = browser_manifest(model_id)["weights"].get("dtype", "float32")
+    if weights.startswith("int8"):
+        apply_int8(model)
     cases = []
     inputs = CASES
     if model_id in ("boop-1.5", "boop-1.6"):  # the case set for the 512-token rotary models
@@ -62,6 +86,17 @@ def build(model_id):
              "stop_at_newline": True},
             {"name": "truncate and shift", "prompt": chat_prompt(LONG_HISTORY * 7, "who are you?"),
              "stop_at_newline": False, "max_new_chars": 12},
+        ]
+    if model_id == "boop-1.7":  # the 1,024-token byte-level model
+        inputs = [
+            CASES[0], CASES[1],
+            {"name": "unicode and accents", "prompt": chat_prompt([], "hi “Boop” — what’s up? \U0001F43E café"),
+             "stop_at_newline": True},
+            {"name": "arithmetic", "prompt": chat_prompt([], "what is 47 + 38?"), "stop_at_newline": True},
+            {"name": "name recall", "prompt": chat_prompt([("my name is Lirva", "Hi Lirva!")], "what's my name?"),
+             "stop_at_newline": True},
+            {"name": "truncate and shift", "prompt": chat_prompt(LONG_HISTORY * 16, "who are you?"),
+             "stop_at_newline": False, "max_new_chars": 40},
         ]
     for c in inputs:
         max_new = c.get("max_new_chars", 200)
@@ -84,7 +119,7 @@ def build(model_id):
         r = Mulberry32(seed)
         rngs[str(seed)] = [r.next() for _ in range(5)]
     cfg = json.loads((ROOT / "models" / model_id / "config.json").read_text())
-    return {"model": model_id, "weights_sha256": cfg["weights"]["sha256"],
+    return {"model": model_id, "weights_sha256": cfg["weights"]["sha256"], "browser_weights": weights,
             "mulberry32": rngs, "cases": cases}
 
 
