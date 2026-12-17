@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { Bpe2Tokenizer } from '../src/engine/bpe2';
 import { boundedPrompt } from '../src/engine/host2';
-import { Boop2Model, readTensor, type QMatrix } from '../src/engine/model2';
+import { arenaBytes, Boop2Model, readTensor, SimdArena, type QMatrix } from '../src/engine/model2';
 import type { ManifestV4 } from '../src/engine/types';
 
 const dir = resolve(dirname(fileURLToPath(import.meta.url)), 'fixtures', 'boop2-tiny');
 const ref = JSON.parse(readFileSync(resolve(dir, 'reference.json'), 'utf8'));
 
-function load(fmt: string) {
+function load(fmt: string, simd = false) {
   const man = JSON.parse(readFileSync(resolve(dir, `boop2-tiny.${fmt}.manifest.json`), 'utf8')) as ManifestV4;
   const stream = new Uint8Array(man.total_bytes);
   for (const s of man.shards) {
@@ -22,15 +22,16 @@ function load(fmt: string) {
     stream.set(b, s.offset);
   }
   const t = new Map<string, QMatrix | Float32Array>();
-  for (const e of man.tensors) t.set(e.name, readTensor(e, stream));
+  const arena = simd ? SimdArena.create(arenaBytes(man.tensors), Math.max(man.config.vocab, man.config.ffn, man.config.width)) : null;
+  for (const e of man.tensors) t.set(e.name, readTensor(e, stream, arena));
   const tokFile = readFileSync(resolve(dir, man.tokenizer.file));
   expect(createHash('sha256').update(tokFile).digest('hex')).toBe(man.tokenizer.sha256);
   return { man, model: new Boop2Model(man.config, t), tok: new Bpe2Tokenizer(JSON.parse(tokFile.toString('utf8'))) };
 }
 
-describe.each(['f32', 'int8', 'int4'])('Boop 2 engine, %s weights', (fmt) => {
-  const { model, tok } = load(fmt);
-  const want = ref.formats[fmt];
+describe.each([['f32', false], ['int8', false], ['int4', false], ['int8', true], ['int4', true]])('Boop 2 engine, %s weights, SIMD %s', (fmt, simd) => {
+  const { model, tok } = load(fmt as string, simd as boolean);
+  const want = ref.formats[fmt as string];
   it('builds the same prompt ids', () => {
     const turns = ref.turns.map(([role, text]: [string, string]) => ({ role, text }));
     expect(tok.chat(turns)).toEqual(ref.prompt_ids);
@@ -59,6 +60,10 @@ describe.each(['f32', 'int8', 'int4'])('Boop 2 engine, %s weights', (fmt) => {
     const b = model.extend(ref.prompt_ids.slice(keep));
     expect(Array.from(b)).toEqual(Array.from(a));
   });
+});
+
+it('the SIMD kernel validates in this runtime', () => {
+  expect(SimdArena.supported()).toBe(true);
 });
 
 describe('context bounding', () => {

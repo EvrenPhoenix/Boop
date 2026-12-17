@@ -23,16 +23,69 @@ export interface Tensor2Entry {
   scale_offset?: number; scale_bytes?: number; group?: number;
 }
 
+import { SIMD_KERNEL_BASE64 } from './simd-kernel';
+
+type Kernel = (w: number, x: number, out: number, sc: number, r0: number, r1: number, cols: number, group: number) => void;
+
+/** One WebAssembly memory holding every quantised matrix, plus scratch for one input and one output
+ *  vector. Sized once at load (no growth, so typed-array views never detach). */
+export class SimdArena {
+  readonly mem: WebAssembly.Memory;
+  readonly kernel: Kernel;
+  private top = 0;
+  readonly xOff: number;
+  readonly outOff: number;
+
+  private constructor(mem: WebAssembly.Memory, kernel: Kernel, scratch: number) {
+    this.mem = mem;
+    this.kernel = kernel;
+    this.xOff = this.alloc(scratch * 4);
+    this.outOff = this.alloc(scratch * 4);
+  }
+
+  static supported(): boolean {
+    try {
+      return typeof WebAssembly === 'object' && WebAssembly.validate(Uint8Array.from(atob(SIMD_KERNEL_BASE64), (c) => c.charCodeAt(0)));
+    } catch {
+      return false;
+    }
+  }
+
+  static create(bytes: number, scratch: number): SimdArena {
+    const pages = Math.ceil((bytes + scratch * 8 + 4096) / 65536);
+    const mem = new WebAssembly.Memory({ initial: pages, maximum: pages });
+    const mod = new WebAssembly.Module(Uint8Array.from(atob(SIMD_KERNEL_BASE64), (c) => c.charCodeAt(0)));
+    const inst = new WebAssembly.Instance(mod, { env: { mem } });
+    return new SimdArena(mem, inst.exports.qmatvec as Kernel, scratch);
+  }
+
+  alloc(bytes: number): number {
+    const off = this.top;
+    this.top += (bytes + 15) & ~15;
+    if (this.top > this.mem.buffer.byteLength) throw new Error('model arena too small');
+    return off;
+  }
+}
+
 /** A matrix [rows][cols] with its own dequantising dot product. */
 export class QMatrix {
   constructor(
     readonly rows: number, readonly cols: number, readonly enc: Enc,
     readonly f: Float32Array | null, readonly q: Int8Array | null, readonly scale: Float32Array | null, readonly group: number,
+    readonly arena: SimdArena | null = null,
   ) {}
 
   /** out[r] = W[r] . x  for r in [r0, r1). */
   matvec(x: Float32Array, xo: number, out: Float32Array, oo: number, r0 = 0, r1 = this.rows): void {
     const n = this.cols;
+    const A = this.arena;
+    if (A && this.q && this.scale) {
+      const buf = A.mem.buffer;
+      new Float32Array(buf, A.xOff, n).set(x.subarray(xo, xo + n));
+      A.kernel(this.q.byteOffset, A.xOff, A.outOff, this.scale.byteOffset, r0, r1, n, this.enc === 'int8r' ? n : this.group);
+      out.set(new Float32Array(buf, A.outOff + r0 * 4, r1 - r0), oo + r0);
+      return;
+    }
     if (this.enc === 'f32') {
       const w = this.f!;
       for (let r = r0; r < r1; r++) {
@@ -75,6 +128,17 @@ export class QMatrix {
     }
   }
 
+  /** out[t*rows + r] = W[r] . x[t*cols ..] for n tokens; same arithmetic as matvec, row reused from cache. */
+  matmat(x: Float32Array, n: number, out: Float32Array): void {
+    if (this.arena) {
+      for (let t = 0; t < n; t++) this.matvec(x, t * this.cols, out, t * this.rows);
+      return;
+    }
+    for (let r = 0; r < this.rows; r++) {
+      for (let t = 0; t < n; t++) this.matvec(x, t * this.cols, out, t * this.rows, r, r + 1);
+    }
+  }
+
   /** Row r dequantised into out (embedding lookup). */
   row(r: number, out: Float32Array): void {
     const n = this.cols, b = r * n;
@@ -92,7 +156,44 @@ function f16(h: number): number {
 }
 
 /** Build a tensor from the concatenated shard stream. */
-export function readTensor(e: Tensor2Entry, buf: Uint8Array): QMatrix | Float32Array {
+/** Bytes a SimdArena needs for these tensors (quantised matrices and their float32 scales). */
+export function arenaBytes(tensors: Tensor2Entry[]): number {
+  let n = 0;
+  for (const e of tensors) {
+    if (e.encoding === 'f32') continue;
+    const [rows, cols] = e.shape;
+    n += ((rows * cols + 15) & ~15) + ((4 * (e.encoding === 'int8r' ? rows : (rows * cols) / e.group!) + 15) & ~15);
+  }
+  return n;
+}
+
+export function readTensor(e: Tensor2Entry, buf: Uint8Array, arena: SimdArena | null = null): QMatrix | Float32Array {
+  if (arena && e.encoding !== 'f32') {
+    const [rows, cols] = e.shape;
+    const q = new Int8Array(arena.mem.buffer, arena.alloc(rows * cols), rows * cols);
+    let sc: Float32Array;
+    if (e.encoding === 'int8r') {
+      q.set(new Int8Array(buf.buffer, buf.byteOffset + e.offset, e.data_bytes));
+      sc = new Float32Array(arena.mem.buffer, arena.alloc(rows * 4), rows);
+      sc.set(new Float32Array(buf.buffer.slice(buf.byteOffset + e.scale_offset!, buf.byteOffset + e.scale_offset! + e.scale_bytes!)));
+    } else {
+      const packed = buf.subarray(e.offset, e.offset + e.data_bytes);
+      for (let i = 0; i < packed.length; i++) {
+        const b = packed[i];
+        const lo = b & 0xf, hi = b >> 4;
+        q[2 * i] = lo > 7 ? lo - 16 : lo;
+        q[2 * i + 1] = hi > 7 ? hi - 16 : hi;
+      }
+      const h = new Uint16Array(buf.buffer.slice(buf.byteOffset + e.scale_offset!, buf.byteOffset + e.scale_offset! + e.scale_bytes!));
+      sc = new Float32Array(arena.mem.buffer, arena.alloc(h.length * 4), h.length);
+      for (let i = 0; i < h.length; i++) sc[i] = f16(h[i]);
+    }
+    return new QMatrix(rows, cols, e.encoding, null, q, sc, e.group ?? 0, arena);
+  }
+  return readTensorPlain(e, buf);
+}
+
+function readTensorPlain(e: Tensor2Entry, buf: Uint8Array): QMatrix | Float32Array {
   const view = (off: number, bytes: number) => buf.buffer.slice(buf.byteOffset + off, buf.byteOffset + off + bytes);
   if (e.encoding === 'f32') {
     const f = new Float32Array(view(e.offset, e.data_bytes));
@@ -254,11 +355,85 @@ export class Boop2Model {
     return this.logits;
   }
 
-  /** Read several tokens; logits for the last one. */
-  extend(ids: number[]): Float32Array {
-    let out: Float32Array | null = null;
-    ids.forEach((id, i) => { out = this.step(id, i === ids.length - 1); });
-    if (!out) throw new Error('extend needs at least one token');
-    return out;
+  /** Read several tokens; logits for the last one. Works in chunks so each weight row is read once
+   *  per chunk; every number is computed exactly as step() would, so results are identical. */
+  extend(ids: number[], chunk = 16): Float32Array {
+    if (!ids.length) throw new Error('extend needs at least one token');
+    for (let i = 0; i < ids.length; i += chunk) this.block(ids.slice(i, i + chunk));
+    return this.finalLogits();
+  }
+
+  /** Read tokens without computing logits (used between chunks of a long prompt). */
+  prefill(ids: number[]): void {
+    if (ids.length) this.block(ids);
+  }
+
+  finalLogits(): Float32Array {
+    this.rms(this.xs.subarray(this.lastRow * this.c.width, (this.lastRow + 1) * this.c.width), this.norm, this.h);
+    this.embed.matvec(this.h, 0, this.logits, 0);
+    return this.logits;
+  }
+
+  private xs = new Float32Array(0); private hs = new Float32Array(0); private qs = new Float32Array(0);
+  private ks = new Float32Array(0); private vs = new Float32Array(0); private as = new Float32Array(0);
+  private ys = new Float32Array(0); private f1 = new Float32Array(0); private f3 = new Float32Array(0);
+  private lastRow = 0;
+
+  private block(ids: number[]): void {
+    const c = this.c, W = c.width, D = c.head_dim, n = ids.length, p0 = this.cached.length;
+    if (p0 + n > c.context) throw new Error('context full');
+    if (this.xs.length < n * W) {
+      this.xs = new Float32Array(n * W); this.hs = new Float32Array(n * W); this.qs = new Float32Array(n * W);
+      this.ks = new Float32Array(n * W); this.vs = new Float32Array(n * W); this.as = new Float32Array(n * W);
+      this.ys = new Float32Array(n * W); this.f1 = new Float32Array(n * c.ffn); this.f3 = new Float32Array(n * c.ffn);
+    }
+    const row = (a: Float32Array, t: number, w = W) => a.subarray(t * w, (t + 1) * w);
+    for (let t = 0; t < n; t++) this.embed.row(ids[t], row(this.xs, t));
+    const scale = 1 / Math.sqrt(D);
+    for (const L of this.layers) {
+      for (let t = 0; t < n; t++) this.rms(row(this.xs, t), L.n1, row(this.hs, t));
+      L.wq.matmat(this.hs, n, this.qs);
+      L.wk.matmat(this.hs, n, this.ks);
+      L.wv.matmat(this.hs, n, this.vs);
+      for (let t = 0; t < n; t++) {
+        const pos = p0 + t;
+        this.rope(row(this.qs, t), pos);
+        this.rope(row(this.ks, t), pos);
+        L.k.set(row(this.ks, t), pos * W);
+        L.v.set(row(this.vs, t), pos * W);
+      }
+      for (let t = 0; t < n; t++) {
+        const pos = p0 + t, q = row(this.qs, t), att = row(this.as, t);
+        for (let hh = 0; hh < c.heads; hh++) {
+          const hb = hh * D;
+          let mx = -Infinity;
+          for (let u = 0; u <= pos; u++) {
+            const kb = u * W + hb;
+            let s = 0;
+            for (let i = 0; i < D; i++) s += q[hb + i] * L.k[kb + i];
+            s *= scale;
+            this.sc[u] = s;
+            if (s > mx) mx = s;
+          }
+          let den = 0;
+          for (let u = 0; u <= pos; u++) { const e = Math.exp(this.sc[u] - mx); this.sc[u] = e; den += e; }
+          for (let i = 0; i < D; i++) att[hb + i] = 0;
+          for (let u = 0; u <= pos; u++) {
+            const pr = this.sc[u] / den, vb = u * W + hb;
+            for (let i = 0; i < D; i++) att[hb + i] += pr * L.v[vb + i];
+          }
+        }
+      }
+      L.wo.matmat(this.as, n, this.ys);
+      for (let i = 0; i < n * W; i++) this.xs[i] += this.ys[i];
+      for (let t = 0; t < n; t++) this.rms(row(this.xs, t), L.n2, row(this.hs, t));
+      L.w1.matmat(this.hs, n, this.f1);
+      L.w3.matmat(this.hs, n, this.f3);
+      for (let i = 0; i < n * c.ffn; i++) { const u = this.f1[i]; this.f1[i] = (u / (1 + Math.exp(-u))) * this.f3[i]; }
+      L.w2.matmat(this.f1, n, this.ys);
+      for (let i = 0; i < n * W; i++) this.xs[i] += this.ys[i];
+    }
+    for (const id of ids) this.cached.push(id);
+    this.lastRow = n - 1;
   }
 }

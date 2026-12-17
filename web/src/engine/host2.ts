@@ -12,7 +12,7 @@
  */
 
 import { Bpe2Tokenizer, type Bpe2File } from './bpe2';
-import { Boop2Model, readTensor, type QMatrix } from './model2';
+import { arenaBytes, Boop2Model, readTensor, SimdArena, type QMatrix } from './model2';
 import { Mulberry32, sample } from './sampler';
 import type { ChatTurn, GenerateParams, HostEvent, ManifestV4, StopReason } from './types';
 
@@ -38,6 +38,7 @@ export interface Loaded2 {
   tok: Bpe2Tokenizer;
   manifest: ManifestV4;
   parameterCount: number;
+  backend?: string;
 }
 
 /** Fetch one verified file, from Cache Storage when possible. Returns bytes and whether cached. */
@@ -121,9 +122,12 @@ export async function loadV4(modelId: string, manifestUrl: string, manifest: Man
   }
   post({ type: 'progress', modelId, loaded: total, total, phase: 'building' });
   const tensors = new Map<string, QMatrix | Float32Array>();
-  for (const e of manifest.tensors) tensors.set(e.name, readTensor(e, stream));
+  const c = manifest.config;
+  const arena = SimdArena.supported() ? SimdArena.create(arenaBytes(manifest.tensors), Math.max(c.vocab, c.ffn, c.width)) : null;
+  for (const e of manifest.tensors) tensors.set(e.name, readTensor(e, stream, arena));
   const model = new Boop2Model(manifest.config, tensors);
-  return { modelId, model, tok, manifest, parameterCount: manifest.parameters, fromCache: allCached, stored: allStored };
+  return { modelId, model, tok, manifest, parameterCount: manifest.parameters, fromCache: allCached, stored: allStored,
+    backend: arena ? 'wasm-simd' : 'js' };
 }
 
 /** Encode turns, dropping whole earliest exchanges until prompt + reply budget fits the context. */
@@ -144,16 +148,18 @@ export async function* generateV4(L: Loaded2, turns: ChatTurn[], params: Generat
   const ids = boundedPrompt(L.tok, turns, ctx, budget);
   const m = L.model;
   const keep = m.reuse(ids);
-  let logits: Float32Array | null = null;
   let last = performance.now();
-  for (let i = keep; i < ids.length; i++) {
-    logits = m.step(ids[i], i === ids.length - 1);
-    if (performance.now() - last > 30) {
-      await yieldNow();
-      if (shouldStop()) return { reason: 'stopped', chars: 0, prefillMs: performance.now() - t0, tokens: 0 };
-      last = performance.now();
+  const CHUNK = 16;
+  for (let i = keep; i < ids.length; i += CHUNK) {
+    m.prefill(ids.slice(i, Math.min(ids.length, i + CHUNK)));
+    await yieldNow();
+    if (shouldStop()) {
+      m.reset(); // a half-read prompt must not be reused
+      return { reason: 'stopped', chars: 0, prefillMs: performance.now() - t0, tokens: 0 };
     }
   }
+  let logits: Float32Array | null = m.finalLogits();
+  last = performance.now();
   const prefillMs = performance.now() - t0;
   const rng = new Mulberry32(params.seed);
   const dec = new TextDecoder('utf-8');
