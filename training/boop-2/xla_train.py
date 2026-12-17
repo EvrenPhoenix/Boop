@@ -329,7 +329,8 @@ def stage_check(x, args, plan, report):
         info["hw"] = x.xm.xla_device_hw(x.device)
     except Exception as e:  # noqa: BLE001
         info["hw"] = f"unknown ({type(e).__name__})"
-    for fn in ("device_type", "global_device_count", "local_device_count", "addressable_device_count"):
+    for fn in ("device_type", "global_device_count", "local_device_count", "addressable_device_count",
+               "global_runtime_device_count", "process_index", "process_count"):
         if hasattr(x.xr, fn):
             try:
                 info[fn] = getattr(x.xr, fn)()
@@ -339,6 +340,11 @@ def stage_check(x, args, plan, report):
         info["device_attributes"] = x.xr.runtime_device_attributes(str(x.device))
     except Exception as e:  # noqa: BLE001
         info["device_attributes"] = f"unknown ({type(e).__name__})"
+    if x.rank == 0:
+        try:
+            report["global_device_attributes"] = x.xr.global_runtime_device_attributes()
+        except Exception as e:  # noqa: BLE001
+            report["global_device_attributes"] = f"unknown ({type(e).__name__})"
     info["memory_start"] = x.memory()
     write_rank("info", x.rank, info)
     infos = collect(x, "info")
