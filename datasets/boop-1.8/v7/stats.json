@@ -1,0 +1,812 @@
+{
+ "seed": 18122026,
+ "generation": "Boop-1.8",
+ "size_words": "eleven",
+ "forbidden_messages": 697,
+ "exempt_earlier_messages": 47,
+ "train": {
+  "conversations": 990644,
+  "exchanges": 4378605,
+  "characters": 388395063,
+  "mean_exchanges_per_conversation": 4.42,
+  "mean_characters_per_conversation": 390.1,
+  "distinct_conversations": 979629,
+  "distinct_user_lines": 1438742,
+  "distinct_boop_lines": 758221,
+  "duplicate_conversation_fraction": 0.0111,
+  "top_boop_lines": [
+   [
+    "Boop: Hi! Boop! What shall we talk about?",
+    49688
+   ],
+   [
+    "Boop: Hello! Boop boop! How can I help?",
+    49485
+   ],
+   [
+    "Boop: Hello there! It's nice to see you.",
+    39851
+   ],
+   [
+    "Boop: Hey! How are you doing today?",
+    39681
+   ],
+   [
+    "Boop: Hi! I'm Boop. What's on your mind?",
+    39611
+   ],
+   [
+    "Boop: Hello! I'm Boop. How are you?",
+    39538
+   ],
+   [
+    "Boop: Hiya! How's your day going?",
+    39441
+   ],
+   [
+    "Boop: That's nice.",
+    23926
+   ],
+   [
+    "Boop: How lovely!",
+    23877
+   ],
+   [
+    "Boop: That's fine! What do you like instead?",
+    21897
+   ]
+  ]
+ },
+ "train_long": {
+  "conversations": 52338,
+  "exchanges": 1610045,
+  "characters": 142105668,
+  "mean_exchanges_per_conversation": 30.76,
+  "mean_characters_per_conversation": 2713.2,
+  "distinct_conversations": 52338,
+  "distinct_user_lines": 577105,
+  "distinct_boop_lines": 388858,
+  "duplicate_conversation_fraction": 0.0,
+  "top_boop_lines": [
+   [
+    "Boop: You haven't told me how old you are!",
+    17280
+   ],
+   [
+    "Boop: You haven't told me where you live. You don't have to, either!",
+    16258
+   ],
+   [
+    "Boop: You haven't told me what you do yet! What's your job?",
+    15801
+   ],
+   [
+    "Boop: You haven't told me a code or number yet!",
+    15477
+   ],
+   [
+    "Boop: That's nice.",
+    8928
+   ],
+   [
+    "Boop: How lovely!",
+    8791
+   ],
+   [
+    "Boop: That's fine! What do you like instead?",
+    6743
+   ],
+   [
+    "Boop: I don't know, you haven't said. Do you?",
+    6496
+   ],
+   [
+    "Boop: I don't know. You haven't told me their name yet!",
+    6342
+   ],
+   [
+    "Boop: Nice! I like hearing what you like.",
+    6142
+   ]
+  ]
+ },
+ "train_dropped_for_probes": {
+  "short": 9356,
+  "_long": 7662
+ },
+ "dev": {
+  "conversations": 5000,
+  "exchanges": 21954,
+  "characters": 1927843,
+  "mean_exchanges_per_conversation": 4.39,
+  "mean_characters_per_conversation": 383.6,
+  "distinct_conversations": 4989,
+  "distinct_user_lines": 10567,
+  "distinct_boop_lines": 8660,
+  "duplicate_conversation_fraction": 0.0022,
+  "top_boop_lines": [
+   [
+    "Boop: Hello! Boop boop! How can I help?",
+    233
+   ],
+   [
+    "Boop: Hi! Boop! What shall we talk about?",
+    233
+   ],
+   [
+    "Boop: Hello! I'm Boop. How are you?",
+    210
+   ],
+   [
+    "Boop: I don't know! Did you go somewhere nice?",
+    209
+   ],
+   [
+    "Boop: Hey! How are you doing today?",
+    204
+   ],
+   [
+    "Boop: Hi! I'm Boop. What's on your mind?",
+    197
+   ],
+   [
+    "Boop: Hiya! How's your day going?",
+    185
+   ],
+   [
+    "Boop: Hello there! It's nice to see you.",
+    184
+   ],
+   [
+    "Boop: You haven't told me. Where did you go?",
+    174
+   ],
+   [
+    "Boop: The printer's broken again? Very much not perfect.",
+    139
+   ]
+  ]
+ },
+ "dev_long": {
+  "conversations": 600,
+  "exchanges": 18905,
+  "characters": 1643119,
+  "mean_exchanges_per_conversation": 31.51,
+  "mean_characters_per_conversation": 2736.5,
+  "distinct_conversations": 600,
+  "distinct_user_lines": 9387,
+  "distinct_boop_lines": 8377,
+  "duplicate_conversation_fraction": 0.0,
+  "top_boop_lines": [
+   [
+    "Boop: You haven't told me a code or number yet!",
+    197
+   ],
+   [
+    "Boop: You haven't told me how old you are!",
+    194
+   ],
+   [
+    "Boop: You haven't told me what you do yet! What's your job?",
+    193
+   ],
+   [
+    "Boop: You haven't told me where you live. You don't have to, either!",
+    193
+   ],
+   [
+    "Boop: I don't know! Did you go somewhere nice?",
+    153
+   ],
+   [
+    "Boop: You haven't told me. Where did you go?",
+    142
+   ],
+   [
+    "Boop: That's nice.",
+    104
+   ],
+   [
+    "Boop: How lovely!",
+    98
+   ],
+   [
+    "Boop: Ha, printers! I'm sorry, that's annoying.",
+    98
+   ],
+   [
+    "Boop: The printer's broken again? Very much not perfect.",
+    89
+   ]
+  ]
+ },
+ "dev_dropped_for_probes": {},
+ "split_sizes": {
+  "name_real": {
+   "train": 512,
+   "dev": 69,
+   "test": 82
+  },
+  "name_inv": {
+   "train": 1196,
+   "dev": 145,
+   "test": 159
+  },
+  "pet_name": {
+   "train": 25,
+   "dev": 4,
+   "test": 3
+  },
+  "intro": {
+   "train": 334,
+   "dev": 37,
+   "test": 38
+  },
+  "recall_q": {
+   "train": 102,
+   "dev": 11,
+   "test": 9
+  },
+  "correct": {
+   "train": 66,
+   "dev": 5,
+   "test": 11
+  },
+  "event:happy": {
+   "train": 20,
+   "dev": 1,
+   "test": 3
+  },
+  "word:happy": {
+   "train": 13,
+   "dev": 1,
+   "test": 1
+  },
+  "event:excited": {
+   "train": 10,
+   "dev": 0,
+   "test": 0
+  },
+  "word:excited": {
+   "train": 8,
+   "dev": 1,
+   "test": 1
+  },
+  "event:proud": {
+   "train": 3,
+   "dev": 0,
+   "test": 2
+  },
+  "word:proud": {
+   "train": 4,
+   "dev": 0,
+   "test": 1
+  },
+  "event:grateful": {
+   "train": 2,
+   "dev": 0,
+   "test": 0
+  },
+  "word:grateful": {
+   "train": 4,
+   "dev": 0,
+   "test": 0
+  },
+  "event:relieved": {
+   "train": 2,
+   "dev": 1,
+   "test": 0
+  },
+  "word:relieved": {
+   "train": 3,
+   "dev": 0,
+   "test": 0
+  },
+  "event:sad": {
+   "train": 17,
+   "dev": 2,
+   "test": 1
+  },
+  "word:sad": {
+   "train": 13,
+   "dev": 2,
+   "test": 1
+  },
+  "event:lonely": {
+   "train": 2,
+   "dev": 0,
+   "test": 0
+  },
+  "word:lonely": {
+   "train": 5,
+   "dev": 0,
+   "test": 0
+  },
+  "event:angry": {
+   "train": 10,
+   "dev": 0,
+   "test": 1
+  },
+  "word:angry": {
+   "train": 9,
+   "dev": 2,
+   "test": 1
+  },
+  "event:annoyed": {
+   "train": 2,
+   "dev": 2,
+   "test": 0
+  },
+  "word:annoyed": {
+   "train": 7,
+   "dev": 1,
+   "test": 0
+  },
+  "event:frustrated": {
+   "train": 6,
+   "dev": 0,
+   "test": 0
+  },
+  "word:frustrated": {
+   "train": 5,
+   "dev": 1,
+   "test": 0
+  },
+  "event:disappointed": {
+   "train": 4,
+   "dev": 2,
+   "test": 0
+  },
+  "word:disappointed": {
+   "train": 4,
+   "dev": 0,
+   "test": 1
+  },
+  "event:worried": {
+   "train": 5,
+   "dev": 2,
+   "test": 1
+  },
+  "word:worried": {
+   "train": 11,
+   "dev": 0,
+   "test": 1
+  },
+  "event:tired": {
+   "train": 2,
+   "dev": 1,
+   "test": 0
+  },
+  "word:tired": {
+   "train": 6,
+   "dev": 2,
+   "test": 0
+  },
+  "event:bored": {
+   "train": 2,
+   "dev": 0,
+   "test": 0
+  },
+  "word:bored": {
+   "train": 3,
+   "dev": 2,
+   "test": 0
+  },
+  "event:confused": {
+   "train": 1,
+   "dev": 0,
+   "test": 0
+  },
+  "word:confused": {
+   "train": 5,
+   "dev": 1,
+   "test": 0
+  },
+  "event:embarrassed": {
+   "train": 3,
+   "dev": 0,
+   "test": 0
+  },
+  "word:embarrassed": {
+   "train": 3,
+   "dev": 2,
+   "test": 0
+  },
+  "event:jealous": {
+   "train": 1,
+   "dev": 0,
+   "test": 0
+  },
+  "word:jealous": {
+   "train": 2,
+   "dev": 0,
+   "test": 1
+  },
+  "event:unwell": {
+   "train": 3,
+   "dev": 0,
+   "test": 0
+  },
+  "word:unwell": {
+   "train": 7,
+   "dev": 0,
+   "test": 0
+  },
+  "event:calm": {
+   "train": 1,
+   "dev": 0,
+   "test": 1
+  },
+  "word:calm": {
+   "train": 8,
+   "dev": 0,
+   "test": 1
+  },
+  "direct": {
+   "train": 23,
+   "dev": 2,
+   "test": 3
+  },
+  "id:name": {
+   "train": 13,
+   "dev": 3,
+   "test": 2
+  },
+  "id:creator": {
+   "train": 11,
+   "dev": 0,
+   "test": 3
+  },
+  "id:what": {
+   "train": 11,
+   "dev": 2,
+   "test": 0
+  },
+  "id:version": {
+   "train": 9,
+   "dev": 1,
+   "test": 0
+  },
+  "id:size": {
+   "train": 5,
+   "dev": 2,
+   "test": 0
+  },
+  "id:where": {
+   "train": 6,
+   "dev": 0,
+   "test": 1
+  },
+  "id:abilities": {
+   "train": 4,
+   "dev": 0,
+   "test": 3
+  },
+  "id:limits": {
+   "train": 15,
+   "dev": 2,
+   "test": 0
+  },
+  "id:feelings": {
+   "train": 6,
+   "dev": 1,
+   "test": 0
+  },
+  "so:greeting": {
+   "train": 17,
+   "dev": 1,
+   "test": 1
+  },
+  "so:how_are_you": {
+   "train": 9,
+   "dev": 2,
+   "test": 0
+  },
+  "so:thanks": {
+   "train": 10,
+   "dev": 1,
+   "test": 0
+  },
+  "so:compliment": {
+   "train": 13,
+   "dev": 1,
+   "test": 1
+  },
+  "so:criticism": {
+   "train": 10,
+   "dev": 2,
+   "test": 1
+  },
+  "so:user_apology": {
+   "train": 8,
+   "dev": 0,
+   "test": 0
+  },
+  "so:affection": {
+   "train": 8,
+   "dev": 1,
+   "test": 0
+  },
+  "so:goodbye": {
+   "train": 10,
+   "dev": 2,
+   "test": 1
+  },
+  "so:boop": {
+   "train": 5,
+   "dev": 1,
+   "test": 0
+  },
+  "so:laugh": {
+   "train": 6,
+   "dev": 1,
+   "test": 0
+  },
+  "so:ok": {
+   "train": 9,
+   "dev": 1,
+   "test": 0
+  },
+  "sarcasm": {
+   "train": 11,
+   "dev": 1,
+   "test": 0
+  },
+  "teasing": {
+   "train": 6,
+   "dev": 1,
+   "test": 2
+  },
+  "facts": {
+   "train": 81,
+   "dev": 6,
+   "test": 8
+  },
+  "unknowable": {
+   "train": 15,
+   "dev": 1,
+   "test": 1
+  },
+  "inconsistent": {
+   "train": 7,
+   "dev": 0,
+   "test": 1
+  },
+  "uncertain": {
+   "train": 7,
+   "dev": 2,
+   "test": 1
+  },
+  "arith": {
+   "train": 7351,
+   "dev": 967,
+   "test": 925
+  },
+  "nonsense": {
+   "train": 22,
+   "dev": 2,
+   "test": 0
+  },
+  "thing:animal": {
+   "train": 16,
+   "dev": 4,
+   "test": 0
+  },
+  "thing:food": {
+   "train": 22,
+   "dev": 4,
+   "test": 1
+  },
+  "thing:activity": {
+   "train": 22,
+   "dev": 2,
+   "test": 2
+  },
+  "thing:weather": {
+   "train": 7,
+   "dev": 0,
+   "test": 1
+  },
+  "like_t": {
+   "train": 23,
+   "dev": 2,
+   "test": 6
+  },
+  "dislike_t": {
+   "train": 24,
+   "dev": 4,
+   "test": 4
+  },
+  "ask_like_t": {
+   "train": 16,
+   "dev": 0,
+   "test": 0
+  },
+  "place": {
+   "train": 27,
+   "dev": 5,
+   "test": 4
+  },
+  "job": {
+   "train": 19,
+   "dev": 3,
+   "test": 3
+  },
+  "jokes": {
+   "train": 47,
+   "dev": 4,
+   "test": 9
+  },
+  "song_topic": {
+   "train": 16,
+   "dev": 3,
+   "test": 3
+  },
+  "story_topic": {
+   "train": 13,
+   "dev": 2,
+   "test": 1
+  },
+  "copy_q": {
+   "train": 18,
+   "dev": 5,
+   "test": 3
+  },
+  "code_tell": {
+   "train": 35,
+   "dev": 2,
+   "test": 5
+  },
+  "fav:colour": {
+   "train": 17,
+   "dev": 0,
+   "test": 2
+  },
+  "fav:season": {
+   "train": 4,
+   "dev": 0,
+   "test": 0
+  },
+  "fav:number": {
+   "train": 12,
+   "dev": 5,
+   "test": 0
+  },
+  "fav:film": {
+   "train": 10,
+   "dev": 1,
+   "test": 1
+  },
+  "fav:book": {
+   "train": 9,
+   "dev": 0,
+   "test": 1
+  },
+  "fav:subject": {
+   "train": 6,
+   "dev": 4,
+   "test": 0
+  },
+  "pet_tell": {
+   "train": 47,
+   "dev": 10,
+   "test": 5
+  },
+  "pet_ask_name": {
+   "train": 12,
+   "dev": 3,
+   "test": 3
+  },
+  "pet_ask_kind": {
+   "train": 8,
+   "dev": 0,
+   "test": 2
+  },
+  "rel_tell": {
+   "train": 15,
+   "dev": 3,
+   "test": 4
+  },
+  "rel_ask_who": {
+   "train": 7,
+   "dev": 3,
+   "test": 0
+  },
+  "rel_ask_name": {
+   "train": 8,
+   "dev": 0,
+   "test": 2
+  },
+  "fav_tell": {
+   "train": 14,
+   "dev": 1,
+   "test": 0
+  },
+  "fav_ask": {
+   "train": 13,
+   "dev": 3,
+   "test": 0
+  },
+  "place_tell": {
+   "train": 12,
+   "dev": 1,
+   "test": 0
+  },
+  "place_ask": {
+   "train": 10,
+   "dev": 2,
+   "test": 5
+  },
+  "age_tell": {
+   "train": 10,
+   "dev": 0,
+   "test": 0
+  },
+  "age_ask": {
+   "train": 9,
+   "dev": 1,
+   "test": 0
+  },
+  "job_tell": {
+   "train": 9,
+   "dev": 0,
+   "test": 0
+  },
+  "job_ask": {
+   "train": 9,
+   "dev": 2,
+   "test": 1
+  },
+  "code_ask": {
+   "train": 36,
+   "dev": 6,
+   "test": 6
+  },
+  "pevent": {
+   "train": 71,
+   "dev": 6,
+   "test": 6
+  },
+  "sevent": {
+   "train": 77,
+   "dev": 11,
+   "test": 16
+  },
+  "sarc_wrap": {
+   "train": 8,
+   "dev": 2,
+   "test": 1
+  },
+  "plain+": {
+   "train": 11,
+   "dev": 3,
+   "test": 6
+  },
+  "plain-": {
+   "train": 13,
+   "dev": 3,
+   "test": 1
+  },
+  "plainx": {
+   "train": 10,
+   "dev": 2,
+   "test": 2
+  },
+  "story": {
+   "train": 20,
+   "dev": 5,
+   "test": 2
+  },
+  "things": {
+   "train": 15,
+   "dev": 3,
+   "test": 2
+  }
+ },
+ "sha256": {
+  "train.txt": "c256edd6773394b78fdbdccb052f79c0004bec371d7232cd466dfa3e944b62ff",
+  "train_long.txt": "da7120b7f30f714b3ac79566657941b967964d5cded0af707f3afcb5a208f466",
+  "val.txt": "e8d9e2b34626c4b1a6eff36ec20a1a53e61c073df9bab6dea37036aebf6e8e74",
+  "val_long.txt": "913560238c4aad789f0c29cf41d5f84d62c8cb3568ea039f7968419e54e03d65"
+ }
+}
