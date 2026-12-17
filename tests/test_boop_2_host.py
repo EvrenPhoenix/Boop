@@ -1,7 +1,8 @@
 """Host-side checks for Boop 2's data, tokeniser, loader, optimiser and checkpoint code.
 
 These use small fixtures, not Boop 2's weights: no Boop 2 training or evaluation runs here.
-Live TPU checks are in training/boop-2/xla_train.py (--stage check).
+Shared training-system checks are in tests/test_training_system.py; live device checks run in
+training/gpu/backend.py and training/tpu/backend.py (device_check) on the accelerators only.
 """
 
 import importlib.util
@@ -14,7 +15,7 @@ import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "training/boop-2"))
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "datasets/boop-2"))
 
 tokenizers = pytest.importorskip("tokenizers")
@@ -103,8 +104,8 @@ def packed(tmp_path):
 
 
 def test_order_partition_and_global_normalisation(packed):
-    import data2
-    plan = json.loads((ROOT / "training/boop-2/plan.json").read_text())
+    from training.common import data as data2
+    plan = json.loads((ROOT / "configs/models/boop-2.json").read_text())["training"]
     arrays = {n: data2.Arrays(packed, n) for n in ("pretrain.train", "sft.train")}
     order = data2.PhaseOrder(plan["phases"][1], arrays, 5, 128)
     assert order.updates == (300 * 3) // 96
@@ -126,7 +127,7 @@ def test_order_partition_and_global_normalisation(packed):
 
 
 def test_cross_segment_and_padding_targets_are_masked():
-    import data2
+    from training.common import data as data2
     seg = np.array([[1, 1, 1, 2, 2, 0, 0]])
     msk = np.ones_like(seg)
     v = data2.valid_targets(seg, msk)
@@ -134,7 +135,7 @@ def test_cross_segment_and_padding_targets_are_masked():
 
 
 def test_adamw_matches_torch():
-    xt = load(ROOT / "training/boop-2/xla_train.py", "xla_train")
+    from training.common import optim as xt
     torch.manual_seed(0)
     lin = torch.nn.Linear(4, 3, bias=False)
     ref = torch.nn.Linear(4, 3, bias=False)
@@ -151,7 +152,7 @@ def test_adamw_matches_torch():
 
 
 def test_lr_schedule():
-    xt = load(ROOT / "training/boop-2/xla_train.py", "xla_train")
+    from training.common import optim as xt
     ph = {"peak_lr": 3e-4, "warmup_updates": 400, "final_lr_fraction": 0.1}
     assert xt.lr_at(ph, 0, 10000) == pytest.approx(3e-4 / 400)
     assert xt.lr_at(ph, 399, 10000) == pytest.approx(3e-4)
@@ -159,8 +160,8 @@ def test_lr_schedule():
 
 
 def test_checkpoint_integrity_and_fallback(tmp_path):
-    import ckpt
-    fp = {"plan_sha256": "a", "tokenizer_sha256": "b", "data_sha256": "c", "model": "boop-2"}
+    from training.common import checkpoint as ckpt
+    fp = {"recipe_sha256": "a", "tokenizer_sha256": "b", "data_sha256": "c", "model": "boop-2"}
 
     def st(u):
         return {"model": {"w": torch.full((3,), float(u))}, "optimizer": {"m": 1}, "progress": {"phase_index": 0, "update": u}}

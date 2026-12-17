@@ -1,4 +1,9 @@
-"""Checkpoint files for Boop 2: atomic, checksummed, verified on write, rotated, and recovered.
+"""Resumable training checkpoints for Boop: atomic, checksummed, verified on write, rotated, recovered.
+
+A checkpoint holds everything needed to continue training exactly: weights, AdamW moments and step
+count, phase and update cursor, token counters, RNG and any back-end extras (the GPU loss scale).
+Tensors are stored on the CPU under parameter names, so a checkpoint from one back-end resumes on
+another (GPU <-> TPU) when the recipe fingerprint matches. For weights alone, see weights.py.
 
 A checkpoint is one torch file `ckpt-p<phase>-u<update>.pt` plus `<same>.json` holding its SHA-256,
 size, progress and the fingerprints it is compatible with. Writing goes to a temporary name, is read
@@ -13,6 +18,9 @@ import time
 from pathlib import Path
 
 import torch
+
+
+FINGERPRINT_KEYS = ("recipe_sha256", "tokenizer_sha256", "data_sha256", "model")
 
 
 def sha256_file(p):
@@ -77,7 +85,7 @@ def candidates(dirs):
 
 
 def compatible(meta, fingerprints):
-    want = {k: fingerprints[k] for k in ("plan_sha256", "tokenizer_sha256", "data_sha256", "model")}
+    want = {k: fingerprints[k] for k in FINGERPRINT_KEYS}
     have = {k: meta["fingerprints"].get(k) for k in want}
     return want == have
 

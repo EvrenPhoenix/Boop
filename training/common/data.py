@@ -1,4 +1,4 @@
-"""Deterministic data order and batches for Boop 2 training.
+"""Deterministic data order and batches for Boop training (shared by every back-end).
 
 The order of rows is a pure function of (plan, data seed, phase, update number), so the exact next
 sample is known from the update counter alone: prefetching, the number of loader workers and the
