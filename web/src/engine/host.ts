@@ -12,7 +12,8 @@ import { BoopModel } from './model';
 import { SwiGLUModel } from './model17';
 import { GenerationSession, type SessionModel, type SessionTokenizer } from './session';
 import { CharTokenizer } from './tokenizer';
-import type { BrowserManifest, HostEvent, HostRequest } from './types';
+import { generateV4, loadV4, type Loaded2 } from './host2';
+import type { BrowserManifest, HostEvent, HostRequest, ManifestV4 } from './types';
 
 const CACHE_NAME = 'boop-models-v1';
 
@@ -54,6 +55,8 @@ async function openCache(): Promise<Cache | null> {
 export function createHost(post: (e: HostEvent) => void) {
   let loadVersion = 0;
   let loaded: Loaded | null = null;
+  let loaded2: Loaded2 | null = null;
+  let abort: AbortController | null = null;
   let loading: Promise<void> | null = null;
   const stopRequested = new Set<string>();
   let busy = false;
@@ -116,7 +119,17 @@ export function createHost(post: (e: HostEvent) => void) {
     post({ type: 'progress', modelId, loaded: 0, total: 1, phase: 'manifest' });
     const res = await fetch(manifestUrl, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`Could not load the model description (HTTP ${res.status}).`);
-    const manifest = (await res.json()) as BrowserManifest;
+    const raw = await res.json();
+    if (raw.format_version === 4) {
+      abort = new AbortController();
+      const r = await loadV4(modelId, manifestUrl, raw as ManifestV4, abort.signal, post);
+      if (version !== loadVersion) return;
+      loaded2 = r;
+      post({ type: 'ready', modelId, parameters: r.parameterCount, fromCache: r.fromCache, loadMs: performance.now() - t0,
+        stored: r.stored, backend: 'cpu-js' });
+      return;
+    }
+    const manifest = raw as BrowserManifest;
     const valid = (manifest.formatVersion === 1 && manifest.tokenizer.type === 'char' && !manifest.config.architecture)
       || (manifest.formatVersion === 2 && manifest.tokenizer.type === 'word-char' && manifest.config.architecture === 'rotary-pointer')
       || (manifest.formatVersion === 3 && manifest.tokenizer.type === 'byte-bpe' && manifest.config.architecture === 'rotary-swiglu-pointer');
@@ -132,6 +145,38 @@ export function createHost(post: (e: HostEvent) => void) {
     const tok = t.type === 'byte-bpe' ? new BPETokenizer(t.merges) : new CharTokenizer(t.chars, t.type);
     loaded = { modelId, model, tok };
     post({ type: 'ready', modelId, parameters: model.parameterCount, fromCache, loadMs: performance.now() - t0 });
+  }
+
+  async function generate2(id: string, req: Extract<HostRequest, { type: 'generate' }>) {
+    if (busy) {
+      post({ type: 'error', id, message: 'Boop is still answering. Stop it first or wait a moment.', recoverable: true });
+      return;
+    }
+    busy = true;
+    const t0 = performance.now();
+    try {
+      const it = generateV4(loaded2!, req.turns ?? [{ role: 'user', text: req.prompt }], req.params, () => stopRequested.has(id), yieldNow);
+      let pending = '';
+      let slice = performance.now();
+      let r = await it.next();
+      while (!r.done) {
+        pending += r.value;
+        if (performance.now() - slice > 12) {
+          post({ type: 'token', id, text: pending });
+          pending = '';
+          slice = performance.now();
+        }
+        r = await it.next();
+      }
+      if (pending) post({ type: 'token', id, text: pending });
+      post({ type: 'done', id, reason: r.value.reason, chars: r.value.chars, ms: performance.now() - t0, prefillMs: r.value.prefillMs });
+    } catch (err) {
+      loaded2?.model.reset(); // never reuse a cache left half-written
+      post({ type: 'error', id, message: `Generation failed: ${(err as Error).message}`, recoverable: true });
+    } finally {
+      busy = false;
+      stopRequested.delete(id);
+    }
   }
 
   async function generate(id: string, prompt: string, params: Extract<HostRequest, { type: 'generate' }>['params']) {
@@ -197,7 +242,13 @@ export function createHost(post: (e: HostEvent) => void) {
             post({ type: 'ready', modelId: msg.modelId, parameters: loaded.model.parameterCount, fromCache: true, loadMs: 0 });
             return;
           }
+          if (loaded2?.modelId === msg.modelId) {
+            post({ type: 'ready', modelId: msg.modelId, parameters: loaded2.parameterCount, fromCache: true, loadMs: 0, backend: 'cpu-js' });
+            return;
+          }
+          abort?.abort();
           loaded = null;
+          loaded2 = null; // only one model in memory at a time
           const version = ++loadVersion;
           loading = load(msg.modelId, msg.manifestUrl, version)
             .catch((err: Error) => {
@@ -208,7 +259,13 @@ export function createHost(post: (e: HostEvent) => void) {
             });
           break;
         case 'generate':
-          void (loading ?? Promise.resolve()).then(() => generate(msg.id, msg.prompt, msg.params));
+          void (loading ?? Promise.resolve()).then(() => (loaded2 ? generate2(msg.id, msg) : generate(msg.id, msg.prompt, msg.params)));
+          break;
+        case 'cancel-load':
+          abort?.abort();
+          loadVersion++;
+          loading = null;
+          post({ type: 'error', modelId: msg.modelId, message: 'Download cancelled.', recoverable: true });
           break;
         case 'stop':
           stopRequested.add(msg.id);
