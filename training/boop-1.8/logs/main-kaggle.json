@@ -1,0 +1,28 @@
+{
+ "started": "2026-12-17T08:26:46Z",
+ "code_sha256": "e1ec8a0304026072b5908730ae598bd77d8c92743d2016586c69e5725c4bd9dc",
+ "returncode": 0,
+ "resumed_from": [],
+ "minutes": 26.5,
+ "snapshots": [
+  "snapshot-00020054016.pt",
+  "snapshot-00040042496.pt",
+  "snapshot-00060030976.pt",
+  "snapshot-00080019456.pt",
+  "snapshot-00100007936.pt",
+  "snapshot-00120061952.pt",
+  "snapshot-00140050432.pt",
+  "snapshot-00160038912.pt",
+  "snapshot-00180027392.pt",
+  "snapshot-00200015872.pt",
+  "snapshot-00220004352.pt",
+  "snapshot-00240058368.pt",
+  "snapshot-00260046848.pt",
+  "snapshot-00280035328.pt",
+  "snapshot-00300023808.pt"
+ ],
+ "checkpoints": [
+  "ckpt-00004440.pt",
+  "ckpt-00004608.pt"
+ ]
+}
