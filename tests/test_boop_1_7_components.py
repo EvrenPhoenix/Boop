@@ -3,6 +3,7 @@
 The released weights are tested in test_boop_1_7.py once they exist; these tests need only the code
 and the committed tokeniser.
 """
+
 import json
 import sys
 from pathlib import Path
@@ -19,8 +20,16 @@ from boop.tokeniser import CharTokeniser
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKENISER = ROOT / "models/boop-1.7/tokenizer.json"
-SHAPE = dict(vocab_size=3072, block_size=1024, n_layer=8, n_head=5, n_embd=320, ff_hidden=864,
-             pointer_width=64, pointer_strength=16.0)
+SHAPE = dict(
+    vocab_size=3072,
+    block_size=1024,
+    n_layer=8,
+    n_head=5,
+    n_embd=320,
+    ff_hidden=864,
+    pointer_width=64,
+    pointer_strength=16.0,
+)
 
 
 @pytest.fixture(scope="module")
@@ -30,19 +39,28 @@ def tok():
 
 def test_tokeniser_file_is_the_documented_one():
     import hashlib
-    assert hashlib.sha256(TOKENISER.read_bytes()).hexdigest() == \
-        "d58c78a4171faff74a5388474f67f7e5fc8beea2418cb379e09d2224ada2ae8e"
+
+    assert (
+        hashlib.sha256(TOKENISER.read_bytes()).hexdigest()
+        == "d58c78a4171faff74a5388474f67f7e5fc8beea2418cb379e09d2224ada2ae8e"
+    )
 
 
 def test_tokeniser_round_trips_any_text(tok):
-    for text in ["User: hi!\nBoop: Hello!", "Zoë, Siobhán and Đorđe 🐾", "47 + 38 = 85", "a\tb  c\n\nd",
-                 "日本語のテキスト", ""]:
+    for text in [
+        "User: hi!\nBoop: Hello!",
+        "Zoë, Siobhán and Đorđe 🐾",
+        "47 + 38 = 85",
+        "a\tb  c\n\nd",
+        "日本語のテキスト",
+        "",
+    ]:
         assert tok.decode(tok.encode(text)) == normalise(text)
     assert tok.vocab_size == 3072
 
 
 def test_typographic_punctuation_is_normalised(tok):
-    assert tok.encode("it’s “fine” — really…") == tok.encode("it's \"fine\" - really...")
+    assert tok.encode("it’s “fine” — really…") == tok.encode('it\'s "fine" - really...')
 
 
 def test_digits_and_newlines_are_single_tokens(tok):
@@ -133,15 +151,21 @@ def test_export_format_version_3(tiny, tmp_path, int8):
         ref = state[t["name"]].float()
         assert t["offset"] % (1 if t.get("dtype") == "int8" else 4) == 0
         if t.get("dtype") == "int8":
-            q = torch.frombuffer(bytearray(data[t["offset"]: t["offset"] + t["length"]]), dtype=torch.int8)
+            q = torch.frombuffer(
+                bytearray(data[t["offset"] : t["offset"] + t["length"]]), dtype=torch.int8
+            )
             rows = t["shape"][0]
             assert t["scaleOffset"] % 4 == 0
-            s = torch.frombuffer(bytearray(data[t["scaleOffset"]: t["scaleOffset"] + 4 * rows]), dtype=torch.float32)
+            s = torch.frombuffer(
+                bytearray(data[t["scaleOffset"] : t["scaleOffset"] + 4 * rows]), dtype=torch.float32
+            )
             got = q.view(rows, -1).float() * s[:, None]
             assert torch.allclose(got, dequantise_rows(*quantise_rows(ref)))
             assert (got - ref).abs().max() <= ref.abs().amax() / 127 * 0.51
         else:
-            got = torch.frombuffer(bytearray(data[t["offset"]: t["offset"] + 4 * t["length"]]), dtype=torch.float32)
+            got = torch.frombuffer(
+                bytearray(data[t["offset"] : t["offset"] + 4 * t["length"]]), dtype=torch.float32
+            )
             assert torch.equal(got.view(t["shape"]), ref)
     # Deterministic: exporting again gives identical bytes.
     _, again = export(path, TOKENISER, tmp_path / "again", "tiny", {"id": "tiny"}, int8=int8)
@@ -150,6 +174,7 @@ def test_export_format_version_3(tiny, tmp_path, int8):
 
 def test_int8_export_refused_for_older_formats(tmp_path):
     from boop.model import Boop, BoopConfig
+
     cfg = dict(vocab_size=10, block_size=8, n_layer=1, n_head=1, n_embd=8, dropout=0.0, bias=True)
     torch.save({"model": Boop(BoopConfig(**cfg)).state_dict(), "config": cfg}, tmp_path / "old.pt")
     tokp = tmp_path / "tok.json"
@@ -161,8 +186,16 @@ def test_int8_export_refused_for_older_formats(tmp_path):
 def test_reference_generation_counts_characters_like_the_browser(tiny):
     path, _ = tiny
     m, tok = load_boop(weights=path, tokeniser=TOKENISER)
-    out = generate(m, tok, "User: hi\nBoop:", max_new_chars=40, temperature=0.9, top_k=0, seed=3,
-                   stop_at_newline=False)
+    out = generate(
+        m,
+        tok,
+        "User: hi\nBoop:",
+        max_new_chars=40,
+        temperature=0.9,
+        top_k=0,
+        seed=3,
+        stop_at_newline=False,
+    )
     assert len(out) <= 40
     assert len(last_logits(m, tok.encode("User: hi\nBoop:"))) == 3072
 
@@ -170,8 +203,10 @@ def test_reference_generation_counts_characters_like_the_browser(tiny):
 def test_dataset_split_is_deterministic():
     sys.path.insert(0, str(ROOT / "datasets/boop-1.7/v6"))
     from content.split import split_of
-    assert [split_of("name", n) for n in ["Lirva", "Ember", "Clover"]] == \
-           [split_of("name", n) for n in ["Lirva", "Ember", "Clover"]]
+
+    assert [split_of("name", n) for n in ["Lirva", "Ember", "Clover"]] == [
+        split_of("name", n) for n in ["Lirva", "Ember", "Clover"]
+    ]
     shares = [split_of("probe", str(i)) for i in range(5000)]
     assert 0.07 < shares.count("test") / 5000 < 0.13 and 0.07 < shares.count("dev") / 5000 < 0.13
 

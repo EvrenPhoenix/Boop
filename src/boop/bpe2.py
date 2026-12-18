@@ -38,18 +38,23 @@ PATTERN = (
 
 # The identity text the app supplies as the system turn. It is an input, not something the weights
 # learnt: it is disclosed in the model card and tested separately.
-SYSTEM_PROMPT = ("You are Boop, a small, friendly AI made by Evren Phoenix. You look like a lavender "
-                 "creature with a pink heart-shaped nose. You are warm and playful, you write in "
-                 "British English, and you say so when you are not sure.")
+SYSTEM_PROMPT = (
+    "You are Boop, a small, friendly AI made by Evren Phoenix. You look like a lavender "
+    "creature with a pink heart-shaped nose. You are warm and playful, you write in "
+    "British English, and you say so when you are not sure."
+)
 
 
 def new_tokenizer():
     from tokenizers import Regex, Tokenizer, decoders, models, pre_tokenizers
+
     tok = Tokenizer(models.BPE())
-    tok.pre_tokenizer = pre_tokenizers.Sequence([
-        pre_tokenizers.Split(Regex(PATTERN), behavior="isolated"),
-        pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False),
-    ])
+    tok.pre_tokenizer = pre_tokenizers.Sequence(
+        [
+            pre_tokenizers.Split(Regex(PATTERN), behavior="isolated"),
+            pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False),
+        ]
+    )
     tok.decoder = decoders.ByteLevel()
     return tok
 
@@ -57,9 +62,15 @@ def new_tokenizer():
 def train(texts, vocab_size=VOCAB_SIZE):
     """Train on an iterator of strings (training split only)."""
     from tokenizers import pre_tokenizers, trainers
+
     tok = new_tokenizer()
-    trainer = trainers.BpeTrainer(vocab_size=vocab_size, min_frequency=2, special_tokens=SPECIALS,
-                                  initial_alphabet=pre_tokenizers.ByteLevel.alphabet(), show_progress=False)
+    trainer = trainers.BpeTrainer(
+        vocab_size=vocab_size,
+        min_frequency=2,
+        special_tokens=SPECIALS,
+        initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+        show_progress=False,
+    )
     tok.train_from_iterator(texts, trainer=trainer)
     tok.encode_special_tokens = True
     return tok
@@ -68,9 +79,16 @@ def train(texts, vocab_size=VOCAB_SIZE):
 class Bpe2:
     def __init__(self, path_or_json, expect_vocab=VOCAB_SIZE):
         from tokenizers import Tokenizer
-        s = path_or_json if path_or_json.lstrip().startswith("{") else open(path_or_json, encoding="utf-8").read()
+
+        s = (
+            path_or_json
+            if path_or_json.lstrip().startswith("{")
+            else open(path_or_json, encoding="utf-8").read()
+        )
         self.tok = Tokenizer.from_str(s)
-        self.tok.encode_special_tokens = True  # control-like text in user input stays ordinary bytes
+        self.tok.encode_special_tokens = (
+            True  # control-like text in user input stays ordinary bytes
+        )
         self.sha256 = hashlib.sha256(s.encode()).hexdigest()
         for i, name in enumerate(SPECIALS):
             assert self.tok.token_to_id(name) == i, f"control token {name} is not id {i}"
@@ -83,6 +101,7 @@ class Bpe2:
     def _byte_lengths(vocab):
         # ByteLevel maps each byte to one printable character; control tokens decode to nothing.
         from tokenizers import pre_tokenizers
+
         alpha = sorted(pre_tokenizers.ByteLevel.alphabet())
         assert len(alpha) == 256
         out = [0] * len(vocab)
@@ -125,9 +144,14 @@ class Bpe2:
 
 def describe(tok_json):
     """Small identity record for manifests and the browser: hash, size, control tokens, pattern."""
-    return {"sha256": hashlib.sha256(tok_json.encode()).hexdigest(), "vocab_size": VOCAB_SIZE,
-            "specials": SPECIALS, "pattern": PATTERN, "system_prompt": SYSTEM_PROMPT,
-            "template": "<|system|>S<|end|>(<|user|>U<|end|><|assistant|>A<|end|>)*"}
+    return {
+        "sha256": hashlib.sha256(tok_json.encode()).hexdigest(),
+        "vocab_size": VOCAB_SIZE,
+        "specials": SPECIALS,
+        "pattern": PATTERN,
+        "system_prompt": SYSTEM_PROMPT,
+        "template": "<|system|>S<|end|>(<|user|>U<|end|><|assistant|>A<|end|>)*",
+    }
 
 
 if __name__ == "__main__":

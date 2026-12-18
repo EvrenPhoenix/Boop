@@ -27,7 +27,16 @@ def load_checkpoint(boop1_config):
 
 def test_checkpoint_holds_the_full_training_state(boop1_config):
     _, ck = load_checkpoint(boop1_config)
-    assert {"model", "optimiser", "iter", "config", "args", "best_val", "torch_rng", "batch_rng"} <= ck.keys()
+    assert {
+        "model",
+        "optimiser",
+        "iter",
+        "config",
+        "args",
+        "best_val",
+        "torch_rng",
+        "batch_rng",
+    } <= ck.keys()
     assert ck["iter"] == 7499
     assert ck["args"]["max_iters"] == 7500
 
@@ -57,23 +66,56 @@ def test_training_resumes_from_the_checkpoint(tmp_path, root, boop1_config):
     data = tmp_path / "data"
     data.mkdir()
     shutil.copy(root / "datasets/boop-1/v2/build_dataset.py", data)
-    subprocess.run([sys.executable, "-I", str(data / "build_dataset.py")], check=True, capture_output=True)
+    subprocess.run(
+        [sys.executable, "-I", str(data / "build_dataset.py")], check=True, capture_output=True
+    )
     out = tmp_path / "run"
     result = subprocess.run(
-        [sys.executable, str(root / "training/boop-1/train.py"), "--resume", str(path), "--max-iters", "7502",
-         "--data-dir", str(data), "--out-dir", str(out), "--batch-size", "4", "--eval-batches", "1", "--threads", "1"],
-        capture_output=True, text=True, cwd=root)
+        [
+            sys.executable,
+            str(root / "training/boop-1/train.py"),
+            "--resume",
+            str(path),
+            "--max-iters",
+            "7502",
+            "--data-dir",
+            str(data),
+            "--out-dir",
+            str(out),
+            "--batch-size",
+            "4",
+            "--eval-batches",
+            "1",
+            "--threads",
+            "1",
+        ],
+        capture_output=True,
+        text=True,
+        cwd=root,
+    )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "resumed from step 7499" in result.stdout
     ck = torch.load(out / "ckpt_latest.pt", map_location="cpu", weights_only=False)
     assert ck["iter"] == 7501
     assert (out / "final.pt").is_file()
-    assert sha256(path) == next(a for a in boop1_config["assets"] if a["file"] == CHECKPOINT)["sha256"]
+    assert (
+        sha256(path) == next(a for a in boop1_config["assets"] if a["file"] == CHECKPOINT)["sha256"]
+    )
 
 
 def test_training_refuses_to_write_into_models(tmp_path, root):
-    result = subprocess.run([sys.executable, str(root / "training/boop-1/train.py"),
-                             "--out-dir", str(root / "models/boop-1/should-not-exist"), "--max-iters", "1"],
-                            capture_output=True, text=True, cwd=root)
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(root / "training/boop-1/train.py"),
+            "--out-dir",
+            str(root / "models/boop-1/should-not-exist"),
+            "--max-iters",
+            "1",
+        ],
+        capture_output=True,
+        text=True,
+        cwd=root,
+    )
     assert result.returncode != 0
     assert not (root / "models/boop-1/should-not-exist").exists()

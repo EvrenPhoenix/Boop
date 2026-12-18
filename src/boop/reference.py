@@ -73,8 +73,17 @@ def last_logits(model, window_ids):
 
 
 @torch.no_grad()
-def generate(model, tok, prompt, max_new_chars=300, temperature=0.7, top_k=15, seed=1,
-             stop_at_newline=True, keep=None):
+def generate(
+    model,
+    tok,
+    prompt,
+    max_new_chars=300,
+    temperature=0.7,
+    top_k=15,
+    seed=1,
+    stop_at_newline=True,
+    keep=None,
+):
     """Generate exactly as the browser engine does. Returns the new text."""
     block = model.cfg.block_size
     keep = keep or (block * 3) // 4

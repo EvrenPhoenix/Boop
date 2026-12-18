@@ -16,7 +16,7 @@ import torch.nn.functional as F
 @dataclass
 class BoopConfig:
     vocab_size: int = 96
-    block_size: int = 256   # context length in characters
+    block_size: int = 256  # context length in characters
     n_layer: int = 5
     n_head: int = 4
     n_embd: int = 128
@@ -45,7 +45,8 @@ class CausalSelfAttention(nn.Module):
         k = k.view(B, T, self.n_head, hs).transpose(1, 2)
         v = v.view(B, T, self.n_head, hs).transpose(1, 2)
         y = F.scaled_dot_product_attention(
-            q, k, v, is_causal=True, dropout_p=self.dropout if self.training else 0.0)
+            q, k, v, is_causal=True, dropout_p=self.dropout if self.training else 0.0
+        )
         y = y.transpose(1, 2).contiguous().view(B, T, C)
         return self.resid_drop(self.proj(y))
 
@@ -123,7 +124,7 @@ class Boop(nn.Module):
         """Sample characters one at a time. Stops early when a stop id is produced."""
         stop_ids = set(stop_ids or [])
         for _ in range(max_new_tokens):
-            idx_cond = idx[:, -self.cfg.block_size:]
+            idx_cond = idx[:, -self.cfg.block_size :]
             logits, _ = self(idx_cond)
             logits = logits[:, -1, :]
             if temperature <= 0:

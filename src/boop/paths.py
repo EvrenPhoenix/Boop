@@ -22,7 +22,8 @@ def repo_root() -> Path:
                 return p
     raise FileNotFoundError(
         "Could not find the Boop repository (models/registry.json). "
-        "Run from inside a checkout or set BOOP_HOME to its path.")
+        "Run from inside a checkout or set BOOP_HOME to its path."
+    )
 
 
 def registry() -> dict:
@@ -61,5 +62,6 @@ def guard_not_in_models(path) -> Path:
     if p == models or models in p.parents:
         raise SystemExit(
             f"Refusing to write to {p}: models/ holds released model files that must not change. "
-            "Write to runs/ (the default) or another folder instead.")
+            "Write to runs/ (the default) or another folder instead."
+        )
     return p

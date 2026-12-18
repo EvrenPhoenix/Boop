@@ -21,6 +21,10 @@ Dates are in UK format.
   WebAssembly fallback; chat rename and export; safe Markdown in replies; download size confirmation,
   cancel and resume; offline app shell (service worker).
 
+### Changed
+- Python code in `src/`, `tests/` and `scripts/` is formatted with Ruff (100-character lines), and CI
+  checks it. Datasets, models, training and evaluation records are left out.
+
 ### Not yet done
 - Boop 2 has not been trained: training is paused by the owner. The default model stays Boop-1.7.
 - Pending hardware validation is listed in [docs/training.md](docs/training.md#pending-hardware-validation).
