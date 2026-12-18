@@ -388,6 +388,12 @@ def main():
     ap.add_argument("--base", required=True, help="the first build's data folder (tokeniser, pre-training and held-out arrays)")
     ap.add_argument("--oasst-raw", required=True, help="the first build's verified raw download folder")
     ap.add_argument("--identity", help="owner-written identity material (JSON Lines)")
+    ap.add_argument("--task-cap", type=int,
+                    help="round two c5: total task-dialogue conversations (split across Taskmaster and MultiWOZ in "
+                         "proportion to their usual caps); writes mix_c5 instead of mix_all and mix_chat")
+    ap.add_argument("--nontask-dev", action="store_true",
+                    help="sft.dev and sft.test from non-task sources only (checkpoint selection); task dialogue "
+                         "goes to sft.dev_task and sft.test_task for monitoring")
     ap.add_argument("--identity-repeat", type=int, default=3,
                     help="copies of each owner-written conversation in the training mixes (default 3)")
     ap.add_argument("--out", required=True)
@@ -443,7 +449,12 @@ def main():
     by = defaultdict(lambda: defaultdict(list))
     for c in kept:
         by[c["split"]][c["source"]].append(c)
-    train = {s: v[:CAPS[s]] for s, v in by["train"].items()}
+    caps = dict(CAPS)
+    if a.task_cap is not None:
+        tot = sum(CAPS[t] for t in TASK)
+        for t in TASK:
+            caps[t] = round(a.task_cap * CAPS[t] / tot)
+    train = {s: v[:caps[s]] for s, v in by["train"].items()}
     for s, v in by["train"].items():
         st[f"{s}:train-available"] = len(v)
         st[f"{s}:train-used"] = len(train[s])
@@ -458,8 +469,9 @@ def main():
             ex.append(e)
         return ex
 
-    mixes = {"mix_all": [c for s, v in train.items() for c in v],
-             "mix_chat": [c for s, v in train.items() if s not in TASK for c in v]}
+    mixes = ({"mix_c5": [c for s, v in train.items() for c in v]} if a.task_cap is not None else
+             {"mix_all": [c for s, v in train.items() for c in v],
+              "mix_chat": [c for s, v in train.items() if s not in TASK for c in v]})
     packed, composition = {}, {}
     for name, cs in mixes.items():
         cs = cs + [c for c in cs if c.get("emotion")]  # emotional OpenAssistant conversations twice
@@ -468,12 +480,15 @@ def main():
         composition[name] = dict(Counter(c["source"] for c in cs))
         packed[f"{name}.train"] = pack(out, f"{name}.train", examples(cs), seq)
         say("packed", name, packed[f"{name}.train"])
+    groups = ({"": lambda s: s not in TASK, "_task": lambda s: s in TASK} if a.nontask_dev else {"": lambda s: True})
     for sp in ("dev", "test"):
-        cs = []
-        for s, v in sorted(by[sp].items()):
-            cs += v[:150]
-        composition[f"sft.{sp}"] = dict(Counter(c["source"] for c in cs))
-        packed[f"sft.{sp}"] = pack(out, f"sft.{sp}", examples(cs), seq)
+        for suffix, want in groups.items():
+            cs = []
+            for s, v in sorted(by[sp].items()):
+                if want(s):
+                    cs += v[:150]
+            composition[f"sft.{sp}{suffix}"] = dict(Counter(c["source"] for c in cs))
+            packed[f"sft.{sp}{suffix}"] = pack(out, f"sft.{sp}{suffix}", examples(cs), seq)
     # Forgetting control and language-modelling checks from the first build.
     n_pre = base_man["packed"]["pretrain.train"]["rows"]
     rows = sorted(np.random.default_rng(SEED).choice(n_pre, size=24000, replace=False).tolist())
@@ -496,7 +511,7 @@ def main():
     lic["OpenAssistant/oasst2"] = {"licence": "Apache-2.0", "attribution": "OpenAssistant Conversations 2, LAION (Apache 2.0)",
                                    "evidence": "first Boop 2 data build (datasets/boop-2/sources.json)"}
     summary = {"seed": SEED, "seq": seq, "sources": lic, "filter_stats": dict(sorted(st.items())), "composition": composition,
-               "packed": packed, "caps": CAPS, "base_manifest_sha256": sha256_file(base / "manifest.json"),
+               "packed": packed, "caps": caps, "task_cap": a.task_cap, "nontask_dev": a.nontask_dev, "base_manifest_sha256": sha256_file(base / "manifest.json"),
                "sources_sha256": sha256_file(HERE / "sources.json"),
                "probe_ngrams_sha256": sha256_file(ROOT / "evaluations/boop-2/probe_ngrams.json"),
                "identity_sha256": sha256_file(a.identity) if a.identity else None, "seconds": round(time.time() - T0)}

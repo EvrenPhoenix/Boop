@@ -76,14 +76,27 @@ def check_tokeniser(plan, data_dir):
     return (not problems), (problems or {"sha256": t["sha256"], "vocab": t["vocab_size"]})
 
 
+def host_available_bytes():
+    """Memory the kernel can hand out now: MemAvailable, which counts reclaimable page cache (memory-mapped
+    training arrays from an earlier run fill the cache and would otherwise look 'used'), else free pages."""
+    try:
+        for line in open("/proc/meminfo"):
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) * 1024
+    except OSError:
+        pass
+    try:
+        return os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+    except (ValueError, OSError, AttributeError):
+        return None
+
+
 def check_memory(plan, x):
     h = plan["hardware"]
     out = {}
-    try:
-        avail = os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+    avail = host_available_bytes()
+    if avail is not None:
         out["host_available_bytes"] = avail
-    except (ValueError, OSError, AttributeError):
-        avail = None
     need_host = h.get("min_host_ram_bytes")
     if avail is not None and need_host and avail < need_host:
         return False, f"only {avail / 1e9:.1f} GB host RAM free, {need_host / 1e9:.1f} GB wanted"
