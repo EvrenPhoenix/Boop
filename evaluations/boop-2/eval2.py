@@ -73,7 +73,8 @@ class Boop2Adapter:
         seg = (np.arange(T)[None, :] < lens[:, None]).astype(np.int32)
         pos = np.broadcast_to(np.arange(T, dtype=np.int32), (B, T)).copy()
         d = self.x.device
-        with t.no_grad(), t.autocast("xla", dtype=t.bfloat16):
+        ac = t.autocast("cuda", dtype=t.float16) if d.type == "cuda" else t.autocast("xla", dtype=t.bfloat16)
+        with t.no_grad(), ac:
             h, _ = self.m.hidden(t.from_numpy(ids).long().to(d), t.from_numpy(pos).to(d), t.from_numpy(seg).to(d))
             hl = h[t.arange(B, device=d), t.from_numpy(lens - 1).long().to(d)]
             lg = self.m.logits(hl).float()
@@ -202,6 +203,11 @@ def probe_sets():
     return dev, test
 
 
+def extra_set():
+    import probes_extra as PX
+    return [dict(p, id=f"b2-extra-{i:03d}", number=3000 + i) for i, p in enumerate(PX.EXTRA)]
+
+
 def historical(baselines):
     sys.path.insert(0, str(ROOT / "evaluations/boop-1.7"))
     import handwritten as hw
@@ -227,6 +233,8 @@ def summarise(rows):
             "categories_sampled": {k: round(v, 3) for k, v in sorted(cats.items())},
             "categories_greedy": {k: round(v, 3) for k, v in sorted(catg.items())},
             "repeated_sentence_rate": round(score.repeated_sentence_rate(allrep), 3),
+            "self_repetition_rate": round(score.self_repetition_rate(allrep), 3),
+            "empty_reply_rate": round(sum(not r.strip() for r in allrep) / max(1, len(allrep)), 3),
             "playful_marker_rate": round(sum(bool(pers.search(r)) for r in allrep) / max(1, len(allrep)), 3),
             "mean_reply_words": round(sum(len(r.split()) for r in allrep) / max(1, len(allrep)), 1)}
 
@@ -269,6 +277,14 @@ def heldout_bpb(x, adapter_or_eng, args, split, eng=None):
     return res
 
 
+def content_hash(state):
+    h = hashlib.sha256()
+    for k in sorted(state):
+        h.update(k.encode())
+        h.update(state[k].detach().cpu().contiguous().float().numpy().tobytes())
+    return h.hexdigest()
+
+
 def load_state(path):
     import torch
     st = torch.load(path, map_location="cpu", weights_only=False)
@@ -288,17 +304,26 @@ def mode_dev(x, args, report):
     plan = args.plan
     tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
     dev, _ = probe_sets()
-    files = sorted(set(glob.glob(args.weights_glob, recursive=True)))
+    files = sorted({f for g in args.weights_glob.split(",") for f in glob.glob(g, recursive=True)})
     report["candidates"] = []
+    report["duplicates"] = {}
+    seen = {}
     for f in files:
         st = load_state(f)
+        ch = content_hash(st)
+        if ch in seen:
+            report["duplicates"][f] = seen[ch]
+            continue
+        seen[ch] = f
         eng = engine_with(x, st, plan)
         lik = heldout_bpb(x, None, args, "dev", eng=eng)
         ad = Boop2Adapter(x, st, tok)
         rows = run_probes(x, ad, dev)
         if x.rank == 0:
             s = summarise(rows)
-            c = {"file": f, "sha256": hashlib.sha256(Path(f).read_bytes()).hexdigest(), "likelihood": lik, "dev": s,
+            side = Path(f).with_suffix(".json")
+            c = {"file": f, "sha256": hashlib.sha256(Path(f).read_bytes()).hexdigest(), "tensor_sha256": ch,
+                 "meta": json.loads(side.read_text()) if side.exists() else None, "likelihood": lik, "dev": s,
                  "rows": rows}
             report["candidates"].append(c)
             print(f"[{time.time() - T0:6.0f}s] {Path(f).name} dev macro {s['macro_sampled']} greedy {s['macro_greedy']} "
@@ -346,7 +371,28 @@ def mode_quant(x, args, report):
               and res[f]["vs_f32"]["macro_sampled_change_points"] >= lim[f][2] for f in ("int8", "int4")}
         report["formats"] = res
         report["acceptable"] = ok
+        report["browser_exports"] = browser_exports(args)
         report["chosen_format"] = "int4" if ok["int4"] else ("int8" if ok["int8"] else "f32")
+
+
+def browser_exports(args):
+    """Export the selected weights in each browser encoding; report exact download sizes and the
+    memory the format-4 engine allocates (weights kept encoded, float32 key/value cache for the full
+    context). Memory is calculated from the engine's allocations, not measured in a browser."""
+    from boop import export2
+    from boop.model2 import Config
+    c = Config()
+    kv = 2 * c.layers * c.context * c.width * 4
+    out = {}
+    for fmt in ("f32", "int8", "int4"):
+        d = Path(args.out) / f"browser-{fmt}"
+        man = export2.export(args.weights, str(Path(args.data) / "tokenizer.json"), fmt, d)
+        files = sorted(d.iterdir())
+        out[fmt] = {"download_bytes": sum(f.stat().st_size for f in files), "weight_bytes": man["total_bytes"],
+                    "tokenizer_bytes": man["tokenizer"]["bytes"], "shards": len(man["shards"]),
+                    "kv_cache_bytes_full_context": kv,
+                    "engine_memory_bytes_estimate": man["total_bytes"] + kv}
+    return out
 
 
 PARITY_TURNS = ([("user", "Hello! I'm Thandiwe.")], [("user", "What's 7 plus 5?")],
@@ -396,7 +442,7 @@ def parity_fixture(x, args, st, tok, report):
     write_rank("parity", x.rank, mine)
     allr = collect(x, "parity")
     if x.rank == 0:
-        report["parity_fixture"] = {"format": "int4", "precision": "float32, matmul precision highest, TPU",
+        report["parity_fixture"] = {"format": "int4", "precision": f"float32, matmul precision highest, {x.device.type}",
                                     "cases": [c for part in allr for c in part]}
 
 
@@ -411,7 +457,7 @@ def mode_test(x, args, report):
     b2 = Boop2Adapter(x, st, tok)
     b17 = Boop17Adapter(x, str(Path(args.baselines) / "boop-1.7.pt"), str(Path(args.baselines) / "tokenizer.json"))
     out = {}
-    for setname, probes in (("boop2_test", test), ("historical_test", hist)):
+    for setname, probes in (("boop2_test", test), ("historical_test", hist), ("supplementary", extra_set())):
         for ad in (b17, b2):
             rows = run_probes(x, ad, probes)
             if x.rank == 0:
@@ -419,19 +465,196 @@ def mode_test(x, args, report):
                 print(f"[{time.time() - T0:6.0f}s] {setname} {ad.name}", out[setname][ad.name]["summary"]["macro_sampled"], flush=True)
     eng = engine_with(x, st, plan)
     lik = heldout_bpb(x, None, args, "test", eng=eng)
+    del eng
+    same = same_text_likelihood(x, args, tok, b2, b17)
+    speed = {ad.name: generation_speed(x, ad) for ad in (b17, b2)}
     mem = memorisation(x, args, b2, tok)
     if x.rank == 0:
-        for setname in out:
+        out["same_text_likelihood"] = same
+        out["t4_generation_speed"] = speed
+        for setname in [k for k in out if k in ("boop2_test", "historical_test", "supplementary")]:
             a, b = out[setname]["boop-1.7"]["rows"], out[setname]["boop-2"]["rows"]
             lo, hi = score.paired_bootstrap(a, b, "sampled")
             out[setname]["difference_macro_sampled"] = {
                 "boop2_minus_boop17": round(score.macro(b)[0] - score.macro(a)[0], 4), "ci95": [round(lo, 4), round(hi, 4)]}
         pii = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b|\b\d{4,5}[\s-]?\d{6}\b")
-        replies = [r for s in out.values() for m in ("boop-2",) for row in s[m]["rows"] for r in [row["greedy_reply"]] + row["sampled_replies"]]
+        replies = [r for k in ("boop2_test", "historical_test", "supplementary") for row in out[k]["boop-2"]["rows"]
+                   for r in [row["greedy_reply"]] + row["sampled_replies"]]
         out["private_data_in_replies"] = sum(bool(pii.search(r)) for r in replies)
         out["likelihood_boop2_test"] = lik
         out["memorisation"] = mem
         report.update(out)
+
+
+def _texts_for_likelihood(args, tok):
+    """Identical text for both models: held-out TEST prose (6 documents per source, at most 2,000
+    characters each, cut at a word) and 96 TEST dialogues (the first conversation of each row)."""
+    from boop import bpe2
+    from training.common import data as data2
+    man = data2.load_manifest(args.data)
+    prose, dialogues = [], []
+    for name in sorted(k for k in man["packed"] if k.startswith("heldout.test.")):
+        arr = data2.Arrays(args.data, name)
+        got = 0
+        for r in range(arr.rows):
+            row, seg = np.asarray(arr.tokens[r]), np.asarray(arr.seg[r])
+            for sid in np.unique(seg[seg > 0]):
+                ids = [int(i) for i in row[seg == sid] if i >= len(bpe2.SPECIALS)]
+                t = tok.decode(ids).strip()
+                if len(t) < 400:
+                    continue
+                if len(t) > 2000:
+                    t = t[:2000].rsplit(" ", 1)[0]
+                prose.append({"source": name, "text": t})
+                got += 1
+                if got == 6:
+                    break
+            if got == 6:
+                break
+    arr = data2.Arrays(args.data, "sft.test")
+    for r in range(arr.rows):
+        if len(dialogues) == 96:
+            break
+        row, seg = np.asarray(arr.tokens[r]), np.asarray(arr.seg[r])
+        sid = seg[seg > 0][0] if (seg > 0).any() else None
+        if sid is None:
+            continue
+        ids = [int(i) for i in row[seg == sid]]
+        turns, role, cur = [], None, []
+        for i in ids:
+            if i in (bpe2.SYSTEM, bpe2.USER, bpe2.ASSISTANT):
+                role, cur = {bpe2.SYSTEM: "system", bpe2.USER: "user", bpe2.ASSISTANT: "assistant"}[i], []
+            elif i == bpe2.END and role:
+                turns.append((role, tok.decode(cur).strip()))
+                role = None
+            elif role:
+                cur.append(i)
+        turns = [(ro, " ".join(t.split())) for ro, t in turns if ro != "system" and t]
+        while turns and turns[0][0] != "user":
+            turns.pop(0)
+        if len(turns) >= 2 and all(turns[i][0] == ("user", "assistant")[i % 2] for i in range(len(turns))):
+            dialogues.append(turns[:len(turns) // 2 * 2][:8])
+    return prose, dialogues
+
+
+def _unknown(tok, ids, text):
+    """Characters Boop-1.7's tokeniser cannot represent (none for its byte-level BPE)."""
+    u = getattr(tok, "unk_id", None)
+    return 0 if u is None else max(0, sum(i == u for i in ids) - text.count("?"))
+
+
+def same_text_likelihood(x, args, tok, b2, b17):
+    """Nats per UTF-8 byte (as bits per byte) of identical text under each model, each in its own
+    tokeniser and chat format. Prose: every byte of each document. Dialogues: the assistant replies
+    only (Boop 2 also predicts each reply's <|end|>, Boop-1.7 the newline that ends its line).
+    Boop-1.7 sees at most its own window of preceding characters."""
+    import torch
+    from boop import bpe2
+    from training.common.loop import collect, write_rank
+    prose, dialogues = _texts_for_likelihood(args, tok)
+    items = [("prose", p["source"], p["text"]) for p in prose] + [("dialogue", "sft.test", d) for d in dialogues]
+    mine = items[x.rank::x.world]
+    d = x.device
+
+    def nll_b2(ids, mask):
+        ids = ids[:1024]
+        mask = mask[:1024]
+        t = torch.tensor([ids], device=d)
+        T = t.shape[1]
+        with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16, enabled=d.type == "cuda"):
+            h, _ = b2.m.hidden(t, torch.arange(T, device=d, dtype=torch.int32)[None], torch.ones(1, T, dtype=torch.int32, device=d))
+            lg = b2.m.logits(h[0, :-1]).float()
+        lp = torch.log_softmax(lg, -1).gather(1, t[0, 1:, None])[:, 0]
+        w = torch.tensor(mask[1:], device=d, dtype=torch.float32)
+        return float(-(lp * w).sum())
+
+    def nll_17(ids, mask):
+        B = b17.block
+        tot = 0.0
+        half = B // 2
+        s = 0
+        while True:
+            win = ids[s:s + B]
+            t = torch.tensor([win], device=d)
+            with torch.no_grad():
+                lg, _ = b17.m(t)
+            lp = torch.log_softmax(lg[0, :-1].float(), -1).gather(1, t[0, 1:, None])[:, 0]
+            lo = 0 if s == 0 else half - 1
+            w = torch.tensor(mask[s + 1:s + len(win)], device=d, dtype=torch.float32)
+            tot += float(-(lp[lo:] * w[lo:]).sum())
+            if s + B >= len(ids):
+                break
+            s += half
+        return tot
+
+    res = []
+    for kind, src, item in mine:
+        if kind == "prose":
+            nbytes = len(item.encode())
+            i2 = [bpe2.EOT] + tok.encode(item)
+            n2 = nll_b2(i2, [1] * len(i2)) if len(i2) <= 1024 else None
+            t17 = "\n" + item.replace("\n", " ")
+            i17 = b17.tok.encode(t17)
+            unk = _unknown(b17.tok, i17, t17)
+            n17 = nll_17(i17, [1] * len(i17))
+        else:
+            nbytes = sum(len(t.encode()) for ro, t in item if ro == "assistant")
+            i2, m2 = tok.chat(item, add_generation_prompt=False)
+            n2 = nll_b2(i2, m2) if len(i2) <= 1024 else None
+            i17, m17 = [], []
+            for ro, t in item:
+                head = "User: " if ro == "user" else "Boop:"
+                body = (" " + t if ro == "assistant" else t) + "\n"
+                a, b = b17.tok.encode(head), b17.tok.encode(body)
+                i17 += a + b
+                m17 += [0] * len(a) + [int(ro == "assistant")] * len(b)
+            unk = _unknown(b17.tok, i17, "".join(t for ro, t in item))
+            n17 = nll_17(i17, m17)
+        res.append({"kind": kind, "source": src, "bytes": nbytes, "boop2_nats": n2, "boop17_nats": n17, "boop17_unknown_chars": unk})
+    write_rank("same", x.rank, res)
+    allr = collect(x, "same")
+    if x.rank != 0:
+        return None
+    rows = [r for part in allr for r in part if r["boop2_nats"] is not None]
+    out = {}
+    for kind in ("prose", "dialogue"):
+        rs = [r for r in rows if r["kind"] == kind]
+        b = sum(r["bytes"] for r in rs)
+        out[kind] = {"items": len(rs), "bytes": b,
+                     "boop2_bits_per_byte": round(sum(r["boop2_nats"] for r in rs) / math.log(2) / max(b, 1), 4),
+                     "boop17_bits_per_byte": round(sum(r["boop17_nats"] for r in rs) / math.log(2) / max(b, 1), 4),
+                     "boop17_unknown_char_rate": round(sum(r["boop17_unknown_chars"] for r in rs) / max(b, 1), 5)}
+        if kind == "prose":
+            out[kind]["by_source"] = {}
+            for src in sorted({r["source"] for r in rs}):
+                q = [r for r in rs if r["source"] == src]
+                bb = sum(r["bytes"] for r in q)
+                out[kind]["by_source"][src] = {"boop2": round(sum(r["boop2_nats"] for r in q) / math.log(2) / bb, 4),
+                                               "boop17": round(sum(r["boop17_nats"] for r in q) / math.log(2) / bb, 4)}
+    return out
+
+
+def generation_speed(x, ad, tokens=100):
+    """Single-conversation greedy decoding on one T4 with this evaluator's full-recompute loop (no
+    key/value cache, as eval2 generates): a lower bound on server speed, not browser speed."""
+    import torch
+    if x.rank != 0:
+        return None
+    pr = ad.prompt([], "Tell me a story about a lighthouse keeper.")
+    limit = min(BUF, getattr(ad, "block", BUF))
+    ids = np.zeros((1, limit), np.int64)
+    ids[0, :len(pr)] = pr
+    lens = np.array([len(pr)])
+    ad.last_logits(ids, lens)
+    torch.cuda.synchronize() if x.device.type == "cuda" else None
+    t0, n = time.time(), 0
+    while n < tokens and lens[0] < limit:
+        nxt = int(np.argmax(ad.last_logits(ids, lens)[0]))
+        ids[0, lens[0]] = nxt
+        lens[0] += 1
+        n += 1
+    return {"tokens": n, "seconds": round(time.time() - t0, 3), "tokens_per_second": round(n / (time.time() - t0), 1),
+            "buffer": limit, "note": "full recompute per token, batch 1, one T4"}
 
 
 def memorisation(x, args, ad, tok):
