@@ -104,7 +104,7 @@ def path_of(raw, name, p):
 
 
 # ------------------------------------------------------------------------------------- filters
-def reply_problem(text, max_chars=700):
+def reply_problem(text, max_chars=700, owner=False):
     if not text.strip():
         return "empty"
     if len(text) > max_chars:
@@ -117,7 +117,7 @@ def reply_problem(text, max_chars=700):
         return "long-list"
     if re.search(r"([A-Za-z])\1{5,}", text):
         return "letter-run"
-    return F.message_reject(text, "assistant")
+    return F.message_reject(text, "assistant", owner=owner)
 
 
 def user_problem(text, probe, max_chars=1200):
@@ -146,14 +146,14 @@ def merge_turns(pairs):
     return out
 
 
-def screen(turns, probe, st, src, cut_actions=False, max_turns=24):
+def screen(turns, probe, st, src, cut_actions=False, max_turns=24, owner=False):
     """Keep the longest prefix whose every turn passes; it must end with an assistant reply."""
     keep = []
     for role, text in turns[:max_turns]:
         if role == "user":
             why = user_problem(text, probe)
         else:
-            why = reply_problem(text) or ("claims-action" if cut_actions and ACTION.search(text) else None)
+            why = reply_problem(text, owner=owner) or ("claims-action" if cut_actions and ACTION.search(text) else None)
         if why:
             st[f"{src}:cut:{role}:{why}"] += 1
             break
@@ -306,7 +306,7 @@ def identity(path, probe, st):
         if not line.strip():
             continue
         turns = merge_turns([tuple(t) for t in json.loads(line)["turns"]])
-        turns = screen(turns, probe, st, "identity")
+        turns = screen(turns, probe, st, "identity", owner=True)
         if turns:
             out.append({"source": "identity", "turns": turns, "split": F.split_of(f"identity:{i}", 0, 0), "keep": "end"})
     return out
@@ -388,6 +388,8 @@ def main():
     ap.add_argument("--base", required=True, help="the first build's data folder (tokeniser, pre-training and held-out arrays)")
     ap.add_argument("--oasst-raw", required=True, help="the first build's verified raw download folder")
     ap.add_argument("--identity", help="owner-written identity material (JSON Lines)")
+    ap.add_argument("--identity-repeat", type=int, default=3,
+                    help="copies of each owner-written conversation in the training mixes (default 3)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", default="/tmp/boop-chat-work")
     a = ap.parse_args()
@@ -461,6 +463,7 @@ def main():
     packed, composition = {}, {}
     for name, cs in mixes.items():
         cs = cs + [c for c in cs if c.get("emotion")]  # emotional OpenAssistant conversations twice
+        cs = cs + [c for c in cs if c["source"] == "identity"] * max(0, a.identity_repeat - 1)
         rng.shuffle(cs)
         composition[name] = dict(Counter(c["source"] for c in cs))
         packed[f"{name}.train"] = pack(out, f"{name}.train", examples(cs), seq)

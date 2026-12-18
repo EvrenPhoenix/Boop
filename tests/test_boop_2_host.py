@@ -209,3 +209,94 @@ def test_eval_generation_loop_and_scoring():
     import score
     probe = {"all": ["cat"], "any": [], "none": ["dog"], "re": [], "nre": []}
     assert score.passes("My cat is fine", probe)[0] and not score.passes("cats and dogs", probe)[0]
+
+
+def test_owner_material_checker(tmp_path):
+    """Format, screening and probe-overlap checks for owner-written material (fixture text is
+    placeholder plumbing only, never training data)."""
+    sys.path.insert(0, str(ROOT / "datasets/boop-2-chat"))
+    import owner_material as OM
+    import filters as F
+    assert F.message_reject("I'm an AI that Evren made", "assistant") == "other-assistant-identity"
+    assert F.message_reject("I'm an AI that Evren made", "assistant", owner=True) is None
+    assert F.message_reject("I am ChatGPT", "assistant", owner=True) == "other-assistant-identity"
+    good = "=== identity\nU: test line one\nB: test reply one\n\n=== recall\nU: test line two\nB: test reply two\nU: test line three\nB: test reply three\n"
+    f = tmp_path / "m.txt"
+    f.write_text(good)
+    assert OM.main(["convert", str(f), "--out", str(tmp_path / "m.jsonl")]) == 0
+    rows = [json.loads(x) for x in (tmp_path / "m.jsonl").read_text().splitlines()]
+    assert [r["tag"] for r in rows] == ["identity", "recall"] and rows[1]["turns"][2] == ["user", "test line three"]
+    probe = {"messages": {F.norm_key("test line one").hex()}, "shingles": set()}
+    convs, errs = OM.parse(good)
+    e, w, st = OM.check(convs, probe)
+    assert not errs and any("evaluation item" in m for _, m in e) and st["recall"]["conversations"] == 1
+    bad = "=== nonsense\nB: starts with Boop\nB: twice\n"
+    convs, errs = OM.parse(bad)
+    e, _, _ = OM.check(convs, {"messages": set(), "shingles": set()})
+    assert errs and any("start with U:" in m for _, m in e)
+    convs, _ = OM.parse("U: a\nB: my favorite thing\n")
+    _, w, _ = OM.check(convs, {"messages": set(), "shingles": set()})
+    assert any("American" in m for _, m in w)
+
+
+def test_cpt_builder_end_to_end(tmp_path, monkeypatch):
+    """The round-two continued-pre-training builder on tiny fake inputs: licence admission, the focus
+    rule, the first build's splits, OpenStax hash checks, packing and the manifest."""
+    import gzip
+    import hashlib
+    import subprocess
+    from boop import bpe2
+    raw, base, ox, out = (tmp_path / d for d in ("raw", "base", "ox", "out"))
+    para = ("The river flows to the sea and the rain falls on the hills. Plants need water and light to grow. "
+            "A day has hours and a week has days. The moon goes round the earth. ")
+    texts = [para * 8 + f" Item {i}." for i in range(40)]
+    first = {"sources": {}}
+    srcs = {"libretexts": "common-pile/libretexts_filtered", "pressbooks": "common-pile/pressbooks_filtered",
+            "oercommons": "common-pile/oercommons_filtered", "news": "common-pile/news_filtered",
+            "foodista": "common-pile/foodista_filtered"}
+    for k, (src, ds) in enumerate(srcs.items()):
+        d = raw / ds.replace("/", "__")
+        d.mkdir(parents=True)
+        p = d / "part.jsonl.gz"
+        with gzip.open(p, "wt") as f:
+            for i, t in enumerate(texts):
+                lic = "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/" if i % 5 else "CC BY-NC-SA 4.0"
+                f.write(json.dumps({"text": t + f" {src}", "metadata": {"license": lic, "title": f"T{i}", "url": f"https://x/{src}/{i}"}}) + "\n")
+        first["sources"][ds] = {"revision": "r", "files": [{"path": "part.jsonl.gz", "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}]}
+    (tmp_path / "first.json").write_text(json.dumps(first))
+    mod = ('<document><title>Motion</title><content><para>' + para * 4 + '</para>'
+           '<para>Speed is <m:math><m:mi>d</m:mi><m:mo>/</m:mo><m:mi>t</m:mi></m:math>.</para></content></document>')
+    (ox / "openstax__t").mkdir(parents=True)
+    (ox / "openstax__t" / "modules__m1__index.cnxml").write_text(mod)
+    spec = {"openstax/t": {"revision": "r", "url": "u", "raw_base": "unused", "licence": "CC-BY-4.0", "licence_evidence": "e",
+                           "attribution": "a", "files": [{"path": "modules/m1/index.cnxml", "sha256": hashlib.sha256(mod.encode()).hexdigest()}]}}
+    (tmp_path / "ox.json").write_text(json.dumps(spec))
+    base.mkdir()
+    tok = bpe2.Bpe2(bpe2.train([para] * 50, vocab_size=300).to_str(), expect_vocab=None)
+    (base / "tokenizer.json").write_text(tok.tok.to_str())
+    sha = hashlib.sha256((base / "tokenizer.json").read_bytes()).hexdigest()
+    packed = {}
+    for name, n in (("pretrain.train", 10), ("heldout.dev.alpha", 3), ("sft.dev", 4)):
+        np.save(base / f"{name}.tokens.npy", np.full((n, 1025), 7, np.uint16))
+        np.save(base / f"{name}.seg.npy", np.ones((n, 1025), np.uint8))
+        packed[name] = {"rows": n}
+    (base / "manifest.json").write_text(json.dumps({"seq": 1025, "tokenizer": {"sha256": sha}, "round_trip_ok": True,
+                                                    "token_bytes": [1] * 300, "packed": packed}))
+    probe = tmp_path / "probe.json"
+    env = dict(__import__("os").environ, PYTHONPATH=f"{ROOT}:{ROOT / 'src'}")
+    r = subprocess.run([sys.executable, str(ROOT / "datasets/boop-2-cpt/build_cpt.py"), "--raw", str(raw), "--base", str(base),
+                        "--openstax-raw", str(ox), "--out", str(out), "--work", str(tmp_path / "w"),
+                        "--first-sources", str(tmp_path / "first.json"), "--openstax-spec", str(tmp_path / "ox.json"),
+                        "--replay-rows", "6"], capture_output=True, text=True, env=env, timeout=600)
+    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+    man = json.loads((out / "manifest.json").read_text())
+    summ = json.loads((out / "build-summary.json").read_text())
+    st = summ["filter_stats"]
+    assert st["libretexts:rejected:licence"] == 8  # the BY-NC-SA records
+    assert man["packed"]["cpt.train"]["by_source_tokens"]["openstax"] > 0
+    assert man["packed"]["replay.train"]["rows"] == 6 and man["packed"]["heldout.dev.alpha"]["rows"] == 3
+    t = np.load(out / "cpt.train.tokens.npy")
+    assert t.shape[1] == 1025 and (t[:, 0] == bpe2.EOT).any()
+    assert "d / t" in __import__("build_cpt").cnxml_text(mod) if str(ROOT / "datasets/boop-2-cpt") in sys.path else True
+    sums = (out / "SHA256SUMS.txt").read_text()
+    assert "cpt.train.tokens.npy" in sums and "manifest.json" in sums
