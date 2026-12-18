@@ -200,6 +200,16 @@ def train(x, args, plan, report):
         t_phase = time.time()
         tok_phase0 = pc["nonpad_tokens"]
         u_phase0 = u
+        guard = ph.get("forgetting_guard")
+        gkey = f"guard_reference_{ph['name']}"
+        if guard and gkey not in counters:
+            # reference before the phase's first update, kept in the counters so a resume reuses it
+            ev0 = evaluate_heldout(x, eng, args, plan)
+            counters[gkey] = general_bpb(ev0, guard)
+            x.print0("forgetting guard reference", ph["name"], counters[gkey], json.dumps(ev0))
+            if x.rank == 0:
+                with (out / "eval_log.jsonl").open("a") as f:
+                    f.write(json.dumps({"phase": ph["name"], "update": u, "reference": True, **ev0}) + "\n")
         while u < order.updates:
             tu = time.time()
             mbs, meta = D.update_batches(arrays, order, u, x.rank, x.world, args.accum)
@@ -267,7 +277,8 @@ def train(x, args, plan, report):
                 ev = evaluate_heldout(x, eng, args, plan)
                 x.print0("eval", json.dumps(ev))
                 bpbs = [v["bits_per_byte"] for k, v in ev.items() if k.startswith("heldout")]
-                metric = ev["sft.dev"]["loss"] if ph["name"] != "pretrain" else sum(bpbs) / max(1, len(bpbs))
+                kind = ph.get("metric") or ("heldout_bpb" if ph["name"] == "pretrain" else "sft_dev_loss")
+                metric = sum(bpbs) / max(1, len(bpbs)) if kind == "heldout_bpb" else ev["sft.dev"]["loss"]
                 ev_hist.append(metric)
                 if len(ev_hist) >= 4 and ev_hist[-1] > ev_hist[-2] > ev_hist[-3] > ev_hist[-4]:
                     x.print0(f"warning: {ph['name']} development metric rose three evaluations running ({ev_hist[-4:]})")
@@ -283,6 +294,15 @@ def train(x, args, plan, report):
                         os.replace(snap / f".best-{ph['name']}.tmp", snap / f"best-{ph['name']}.pt")
                         (snap / f"best-{ph['name']}.json").write_text(json.dumps({"update": u, "metric": metric}))
                 x.barrier("best")
+                if guard:
+                    g = general_bpb(ev, guard)
+                    if g > counters[gkey] * (1 + guard["max_rise"]):
+                        x.print0(f"forgetting guard: general held-out bits per byte {g} above {counters[gkey]} "
+                                 f"by more than {guard['max_rise']:.1%}; saving and stopping")
+                        save()
+                        phase_weights(ph["name"] + "-guard")
+                        stop = "forgetting guard"
+                        break
             if ph.get("snapshots") and u % max(1, order.updates // ph["snapshots"]) == 0 and u < order.updates:
                 if x.rank == 0:
                     snap = out / "snapshots"
@@ -343,6 +363,13 @@ def search_dirs(args):
     return [Path(args.out) / "checkpoints"] + [Path(p) for p in (args.resume_search or [])]
 
 
+def general_bpb(ev, guard):
+    """Mean bits per byte over held-out sources other than those the guard excludes (e.g. the new focus set)."""
+    ex = tuple(guard.get("exclude_prefixes", ()))
+    v = [r["bits_per_byte"] for k, r in ev.items() if k.startswith("heldout") and not k.startswith(ex)]
+    return round(sum(v) / max(1, len(v)), 4)
+
+
 def evaluate_heldout(x, eng, args, plan):
     """Bits per byte on each held-out prose source and loss on dialogue dev targets; each rank takes a
     disjoint slice, padded rows carry no weight, every row counted once."""
@@ -350,7 +377,8 @@ def evaluate_heldout(x, eng, args, plan):
     man = D.load_manifest(args.data)
     tb = torch.tensor(man["token_bytes"], dtype=torch.float32, device=x.device)
     res = {}
-    names = sorted(k for k in man["packed"] if k.startswith("heldout.dev.")) + ["sft.dev"]
+    names = (sorted(k for k in man["packed"] if k.startswith("heldout.dev.")) + ["sft.dev"]
+             + sorted(k for k in man["packed"] if k.startswith("sft.dev_")))  # monitored only, e.g. sft.dev_task
     eng.model.eval()
     with torch.no_grad():
         for name in names:

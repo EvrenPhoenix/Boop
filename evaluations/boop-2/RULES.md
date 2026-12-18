@@ -73,3 +73,24 @@ Boop 2 becomes the web app's default only if all of these hold:
 
 Otherwise Boop-1.7 stays the default and Boop 2 is offered as a labelled candidate. A larger parameter
 count alone never justifies promotion.
+
+## Round two (added 18 December 2026, before any round-two data, training or decoding result)
+
+The first evaluation's results have been seen, so round two adds two frozen sets in `probes_v2.py`:
+**DEV2** (60 probes) for development and **FINAL** (144 probes, disjoint word lists) as the unseen
+final test. Everything above still applies; in addition:
+
+- **Development score** = mean of the DEV and DEV2 macro sampled pass rates. It chooses the data
+  mixture, learning rate, duration, checkpoint and decoding settings. TEST, the historical set, the
+  supplementary set and FINAL are never used to choose.
+- **Decoding** settings must be ones the browser sampler can reproduce exactly (temperature, top-k, a
+  repetition penalty on tokens of the current reply, a ban on repeating an n-token sequence of the
+  current reply). Every model in the final comparison, Boop-1.7 included, is also reported with the
+  baseline decoding above.
+- **Final comparison:** each final candidate, the original Boop 2 (end of fine-tuning, update 313)
+  and Boop-1.7 on TEST, the historical set, the supplementary set and FINAL, scored once. FINAL is
+  the primary set for round two; differences use the same paired bootstrap.
+- **Owner's development targets** (reported, never used to tune on FINAL): FINAL macro sampled pass
+  rate above 55%; within-reply repetition (`self_repetition_rate`) below 5%; identity above 90%;
+  emotion above 80%; five-turn recall (`recall5`) above 35%.
+- The promotion rules above are unchanged.

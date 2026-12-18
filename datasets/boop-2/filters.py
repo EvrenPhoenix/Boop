@@ -49,6 +49,13 @@ OTHER_IDENTITY = re.compile(
     r"|i(?:'m| am) an? (?:ai|artificial intelligence|large language model|language model)\b"
     r"|\bmy name is (?!boop)\w+", re.I)
 
+# Owner-written Boop material may say plainly that Boop is an AI; other assistants' names and the stock
+# "as an AI language model" disclaimer stay excluded.
+OTHER_IDENTITY_OWNER = re.compile(
+    r"open[\s-]?assistant|\blaion\b|chat\s?gpt|\bopenai\b|\bgpt-?[2345]\b|\bbard\b|\bclaude\b|\bgemini\b|\bllama\b"
+    r"|(?:language|ai) model (?:developed|created|trained|made|built) by|as an ai language model"
+    r"|\bmy name is (?!boop)\w+", re.I)
+
 MOJIBAKE = re.compile(r"Ã[\x80-\xbf¡-ÿ]|â€|Â[\x80-\xbf ]|\ufffd")
 STOP = re.compile(r"\b(?:the|and|of|to|a|in|is|that|it|was|for|you|with|on|as|he|she|be|at|this|have)\b", re.I)
 
@@ -98,12 +105,12 @@ def prose_reject(text, min_chars=400):
     return None
 
 
-def message_reject(text, role):
+def message_reject(text, role, owner=False):
     if SECRET.search(text):
         return "secret"
     if EMAIL.search(text) or PHONE.search(text) or NATIONAL_ID.search(text):
         return "private-identifier"
-    if role == "assistant" and OTHER_IDENTITY.search(text):
+    if role == "assistant" and (OTHER_IDENTITY_OWNER if owner else OTHER_IDENTITY).search(text):
         return "other-assistant-identity"
     if MOJIBAKE.search(text):
         return "broken-encoding"
