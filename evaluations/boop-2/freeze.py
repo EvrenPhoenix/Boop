@@ -21,7 +21,8 @@ import filters as F  # noqa: E402
 import probes  # noqa: E402
 
 FROZEN_FILES = ["evaluations/boop-2/probes.py", "evaluations/boop-1.7/handwritten.py",
-                "datasets/boop-1.7/v6/test_probes.jsonl", "datasets/boop-1.7/v6/dev_probes.jsonl"]
+                "datasets/boop-1.7/v6/test_probes.jsonl", "datasets/boop-1.7/v6/dev_probes.jsonl",
+                "evaluations/boop-2/probes_extra.py"]  # supplementary set, frozen 18 December 2026
 
 
 def user_messages():

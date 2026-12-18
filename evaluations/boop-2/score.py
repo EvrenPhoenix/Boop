@@ -37,6 +37,8 @@ def passes(reply, probe):
             why.append(f"matches forbidden /{r}/")
     if len(reply.split()) < probe.get("min_words", 0):
         why.append("too short")
+    if probe.get("max_words") and len(reply.split()) > probe["max_words"]:
+        why.append("too long")
     return not why, why
 
 
@@ -82,3 +84,13 @@ def repeated_sentence_rate(replies):
         if len(ids) > 1:
             rep |= ids
     return len(rep) / max(1, len(replies))
+
+
+def self_repetition_rate(replies, n=4):
+    """Share of replies in which some word n-gram occurs twice or more (looping within one reply)."""
+    bad = 0
+    for r in replies:
+        w = re.findall(r"[a-z0-9']+", r.lower())
+        grams = [tuple(w[i:i + n]) for i in range(len(w) - n + 1)]
+        bad += len(grams) != len(set(grams))
+    return bad / max(1, len(replies))
