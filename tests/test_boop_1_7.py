@@ -2,6 +2,7 @@
 
 Earlier generations' files are checked by their own tests, which must keep passing unchanged.
 """
+
 import json
 
 import pytest
@@ -49,8 +50,11 @@ def test_architecture_size_and_context(boop17):
     cfg = model_config(MID)
     assert m.num_params() == cfg["parameters"] == 10_942_209
     a = cfg["architecture"]
-    assert (m.cfg.vocab_size, m.cfg.n_layer, m.cfg.n_head, m.cfg.n_embd, m.cfg.ff_hidden) == \
-        (a["vocab_size"], a["n_layer"], a["n_head"], a["n_embd"], a["feed_forward"]) == (3072, 8, 5, 320, 864)
+    assert (
+        (m.cfg.vocab_size, m.cfg.n_layer, m.cfg.n_head, m.cfg.n_embd, m.cfg.ff_hidden)
+        == (a["vocab_size"], a["n_layer"], a["n_head"], a["n_embd"], a["feed_forward"])
+        == (3072, 8, 5, 320, 864)
+    )
     # The released context is the trained sequence length: positions beyond 512 were never trained.
     assert m.cfg.block_size == a["block_size"] == a["trained_sequence_length"] == 512
     assert len(tok.vocab) == 3072
@@ -75,7 +79,11 @@ def test_int8_download_was_adopted_by_the_fixed_rule(root):
     assert verdict["bpb_int8"] <= verdict["bpb_fp32"] * 1.01
     assert verdict["identical_greedy_replies"] >= 0.9
     manifest = json.loads((model_dir(MID) / model_config(MID)["browser"]["manifest"]).read_text())
-    assert manifest["weights"]["dtype"] == model_config(MID)["browser"]["weights_dtype"] == "int8+float32"
+    assert (
+        manifest["weights"]["dtype"]
+        == model_config(MID)["browser"]["weights_dtype"]
+        == "int8+float32"
+    )
 
 
 def test_browser_export_is_reproducible(tmp_path):
@@ -83,9 +91,20 @@ def test_browser_export_is_reproducible(tmp_path):
     manifest = json.loads((d / cfg["browser"]["manifest"]).read_text())
     assert manifest["formatVersion"] == 3
     assert manifest["source"]["sha256"] == cfg["weights"]["sha256"]
-    man, binary = export(d / cfg["weights"]["file"], d / cfg["tokenizer"], tmp_path, MID, manifest["model"], int8=True)
+    man, binary = export(
+        d / cfg["weights"]["file"],
+        d / cfg["tokenizer"],
+        tmp_path,
+        MID,
+        manifest["model"],
+        int8=True,
+    )
     assert json.loads(man.read_text()) == manifest
-    assert sha256(binary) == manifest["weights"]["sha256"] == sha256(d / "browser" / f"{MID}.weights.bin")
+    assert (
+        sha256(binary)
+        == manifest["weights"]["sha256"]
+        == sha256(d / "browser" / f"{MID}.weights.bin")
+    )
     assert binary.stat().st_size == cfg["browser"]["weights_bytes"]
 
 
@@ -98,13 +117,23 @@ def test_browser_reference(boop17_int8, root):
         ids = tok.encode(c["prompt"])[-512:]
         logits = last_logits(m, ids)
         assert max(abs(a - b) for a, b in zip(logits, c["logits"])) < 1e-4
-        assert generate(m, tok, c["prompt"], c["max_new_chars"], temperature=0,
-                        stop_at_newline=c["stop_at_newline"]) == c["greedy"]
+        assert (
+            generate(
+                m,
+                tok,
+                c["prompt"],
+                c["max_new_chars"],
+                temperature=0,
+                stop_at_newline=c["stop_at_newline"],
+            )
+            == c["greedy"]
+        )
 
 
 def test_knows_its_creator(boop17):
     m, tok = boop17
     from boop.inference import chat_prompt
+
     reply = generate(m, tok, chat_prompt([], "who made you?"), 80, temperature=0)
     assert "Evren" in reply
 
@@ -113,7 +142,10 @@ def test_downloaded_training_state_restores(boop17):
     """The released training state (if downloaded) is complete and continues the run that made these weights."""
     cfg = model_config(MID)
     d = model_dir(MID) / "checkpoints"
-    files = {k: next(a for a in cfg["assets"] if f"-{k}-" in a["file"]) for k in ("checkpoint", "optimiser")}
+    files = {
+        k: next(a for a in cfg["assets"] if f"-{k}-" in a["file"])
+        for k in ("checkpoint", "optimiser")
+    }
     if not all((d / a["file"]).exists() for a in files.values()):
         pytest.skip(f"run: python scripts/download_assets.py {MID} --all")
     for a in files.values():
@@ -124,4 +156,8 @@ def test_downloaded_training_state_restores(boop17):
     assert {"model", "rng", "state", "base", "config", "plan", "data_meta"} <= ck.keys()
     assert {"state", "param_groups"} <= opt["opt"].keys()
     assert ck["tokeniser_sha256"] == sha256(model_dir(MID) / "tokenizer.json")
-    assert any(g["version"] == cfg["training"]["global_version"] for g in ck["state"]["merges"] if "version" in g)
+    assert any(
+        g["version"] == cfg["training"]["global_version"]
+        for g in ck["state"]["merges"]
+        if "version" in g
+    )

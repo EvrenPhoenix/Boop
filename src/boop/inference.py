@@ -35,9 +35,11 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
         arch = "rotary-swiglu-pointer"
     if arch == "rotary-pointer":
         from .rotary import RotaryBoop, RotaryConfig
+
         m = RotaryBoop(RotaryConfig(**ck["config"]))
     elif arch == "rotary-swiglu-pointer":
         from .swiglu import SwiGLUBoop, SwiGLUConfig
+
         m = SwiGLUBoop(SwiGLUConfig(**ck["config"]))
     else:
         m = Boop(BoopConfig(**ck["config"]))
@@ -46,20 +48,38 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
     return m, CharTokeniser.load(tokeniser)
 
 
-def complete(model, tok, prompt, max_new_chars=300, temperature=0.8, top_k=20, stop_at_newline=True, seed=None):
+def complete(
+    model,
+    tok,
+    prompt,
+    max_new_chars=300,
+    temperature=0.8,
+    top_k=20,
+    stop_at_newline=True,
+    seed=None,
+):
     """Continue `prompt` with characters sampled from the model; returns only the new text."""
     if getattr(model.cfg, "architecture", None) in ("rotary-pointer", "rotary-swiglu-pointer"):
         from .reference import generate
         import secrets
-        return generate(model, tok, prompt, max_new_chars, temperature, top_k,
-                        secrets.randbits(32) if seed is None else seed, stop_at_newline).rstrip("\n")
+
+        return generate(
+            model,
+            tok,
+            prompt,
+            max_new_chars,
+            temperature,
+            top_k,
+            secrets.randbits(32) if seed is None else seed,
+            stop_at_newline,
+        ).rstrip("\n")
     if seed is not None:
         torch.manual_seed(seed)
-    ids = tok.encode(prompt)[-model.cfg.block_size:]
+    ids = tok.encode(prompt)[-model.cfg.block_size :]
     x = torch.tensor([ids], dtype=torch.long)
     stop = [tok.stoi["\n"]] if stop_at_newline else None
     out = model.generate(x, max_new_chars, temperature=temperature, top_k=top_k, stop_ids=stop)
-    return tok.decode(out[0, len(ids):].tolist()).rstrip("\n")
+    return tok.decode(out[0, len(ids) :].tolist()).rstrip("\n")
 
 
 def chat_prompt(history, user_message):

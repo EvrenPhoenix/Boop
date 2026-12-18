@@ -2,6 +2,7 @@
 
 Earlier generations' files are checked by their own tests, which must keep passing unchanged.
 """
+
 import json
 import subprocess
 import sys
@@ -37,7 +38,9 @@ def test_same_architecture_and_size_as_boop_1_5(boop16):
     assert m.cfg.to_dict() == m15.cfg.to_dict()
     assert m.num_params() == m15.num_params() == model_config(MID)["parameters"] == 5034369
     assert tok.chars == tok15.chars
-    assert sha256(model_dir(MID) / "tokenizer.json") == sha256(model_dir("boop-1.5") / "tokenizer.json")
+    assert sha256(model_dir(MID) / "tokenizer.json") == sha256(
+        model_dir("boop-1.5") / "tokenizer.json"
+    )
 
 
 def test_continues_from_released_boop_1_5(boop16):
@@ -47,7 +50,9 @@ def test_continues_from_released_boop_1_5(boop16):
     assert base["weights_sha256"] == model_config("boop-1.5")["weights"]["sha256"]
     m, _ = boop16
     m15, _ = load_boop("boop-1.5")
-    assert any(not torch.equal(a, b) for a, b in zip(m.state_dict().values(), m15.state_dict().values()))
+    assert any(
+        not torch.equal(a, b) for a, b in zip(m.state_dict().values(), m15.state_dict().values())
+    )
 
 
 def test_registry(boop16):
@@ -64,9 +69,15 @@ def test_export_is_reproducible(boop16, tmp_path):
     d, cfg = model_dir(MID), model_config(MID)
     manifest = json.loads((d / cfg["browser"]["manifest"]).read_text())
     assert manifest["formatVersion"] == 2
-    man, binary = export(d / cfg["weights"]["file"], d / cfg["tokenizer"], tmp_path, MID, manifest["model"])
+    man, binary = export(
+        d / cfg["weights"]["file"], d / cfg["tokenizer"], tmp_path, MID, manifest["model"]
+    )
     assert json.loads(man.read_text()) == manifest
-    assert sha256(binary) == manifest["weights"]["sha256"] == sha256(d / "browser" / f"{MID}.weights.bin")
+    assert (
+        sha256(binary)
+        == manifest["weights"]["sha256"]
+        == sha256(d / "browser" / f"{MID}.weights.bin")
+    )
     assert binary.stat().st_size == 4 * cfg["parameters"]
 
 
@@ -78,17 +89,37 @@ def test_browser_reference(boop16, root):
         ids = tok.encode(c["prompt"])[-512:]
         logits = last_logits(m, ids)
         assert max(abs(a - b) for a, b in zip(logits, c["logits"])) < 1e-4
-        assert generate(m, tok, c["prompt"], c["max_new_chars"], temperature=0,
-                        stop_at_newline=c["stop_at_newline"]) == c["greedy"]
+        assert (
+            generate(
+                m,
+                tok,
+                c["prompt"],
+                c["max_new_chars"],
+                temperature=0,
+                stop_at_newline=c["stop_at_newline"],
+            )
+            == c["greedy"]
+        )
 
 
 def test_trainer_refuses_models_folder_and_needs_a_start(root):
     script = str(root / "training/boop-1.6/train.py")
-    r = subprocess.run([sys.executable, script, "--init-from", str(root / "models/boop-1.5/boop-1.5.pt"),
-                        "--out", str(root / "models/boop-1.5/should-not-exist")], capture_output=True)
+    r = subprocess.run(
+        [
+            sys.executable,
+            script,
+            "--init-from",
+            str(root / "models/boop-1.5/boop-1.5.pt"),
+            "--out",
+            str(root / "models/boop-1.5/should-not-exist"),
+        ],
+        capture_output=True,
+    )
     assert r.returncode and b"Refusing to write" in r.stderr
     assert not (root / "models/boop-1.5/should-not-exist").exists()
-    r = subprocess.run([sys.executable, script, "--out", str(root / "runs/never")], capture_output=True)
+    r = subprocess.run(
+        [sys.executable, script, "--out", str(root / "runs/never")], capture_output=True
+    )
     assert r.returncode and b"continues Boop-1.5" in r.stderr
 
 

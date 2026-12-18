@@ -27,11 +27,16 @@ FORMAT_VERSION = 4
 
 def browser_tokenizer(tok_json_text):
     from tokenizers import pre_tokenizers
+
     tj = json.loads(tok_json_text)
     vocab = tj["model"]["vocab"]
     alphabet = pre_tokenizers.ByteLevel.alphabet()
     # ByteLevel's byte -> printable character table (GPT-2 style)
-    bs = list(range(ord("!"), ord("~") + 1)) + list(range(ord("¡"), ord("¬") + 1)) + list(range(ord("®"), ord("ÿ") + 1))
+    bs = (
+        list(range(ord("!"), ord("~") + 1))
+        + list(range(ord("¡"), ord("¬") + 1))
+        + list(range(ord("®"), ord("ÿ") + 1))
+    )
     cs = bs[:]
     n = 0
     for b in range(256):
@@ -48,9 +53,16 @@ def browser_tokenizer(tok_json_text):
         merges.append([vocab[a], vocab[b], vocab[a + b]])
     for i, name in enumerate(bpe2.SPECIALS):
         assert vocab[name] == i, name
-    return {"format": "boop-bpe2", "vocab_size": len(vocab),
-            "sha256": hashlib.sha256(tok_json_text.encode()).hexdigest(), "byte_ids": byte_ids, "merges": merges,
-            "specials": bpe2.SPECIALS, "pattern": bpe2.PATTERN, "system_prompt": bpe2.SYSTEM_PROMPT}
+    return {
+        "format": "boop-bpe2",
+        "vocab_size": len(vocab),
+        "sha256": hashlib.sha256(tok_json_text.encode()).hexdigest(),
+        "byte_ids": byte_ids,
+        "merges": merges,
+        "specials": bpe2.SPECIALS,
+        "pattern": bpe2.PATTERN,
+        "system_prompt": bpe2.SYSTEM_PROMPT,
+    }
 
 
 def encode_tensors(state, fmt):
@@ -96,24 +108,48 @@ def export(weights_path, tokenizer_path, fmt, out_dir, model_id="boop-2", shard_
     size = shard_mb * 1024 * 1024
     shards = []
     for i in range(0, len(stream), size):
-        part = bytes(stream[i:i + size])
+        part = bytes(stream[i : i + size])
         fname = f"{model_id}.{fmt}.{len(shards):03d}.bin"
         (out / fname).write_bytes(part)
-        shards.append({"file": fname, "offset": i, "bytes": len(part), "sha256": hashlib.sha256(part).hexdigest()})
+        shards.append(
+            {
+                "file": fname,
+                "offset": i,
+                "bytes": len(part),
+                "sha256": hashlib.sha256(part).hexdigest(),
+            }
+        )
     tok_text = Path(tokenizer_path).read_text()
     btok = browser_tokenizer(tok_text)
     tname = f"{model_id}.tokenizer.json"
     tbytes = json.dumps(btok, separators=(",", ":")).encode()
     (out / tname).write_bytes(tbytes)
-    manifest = {"format_version": FORMAT_VERSION, "model": model_id, "encoding": fmt,
-                "config": config.to_dict(), "parameters": n,
-                "source_weights_sha256": hashlib.sha256(raw).hexdigest(),
-                "tokenizer": {"file": tname, "bytes": len(tbytes), "sha256": hashlib.sha256(tbytes).hexdigest(),
-                              "source_sha256": btok["sha256"]},
-                "chat": {"system": bpe2.SPECIALS[2], "user": bpe2.SPECIALS[3], "assistant": bpe2.SPECIALS[4],
-                         "end": bpe2.SPECIALS[5], "stop_ids": [bpe2.END, bpe2.EOT], "system_prompt": bpe2.SYSTEM_PROMPT,
-                         "context": config.context},
-                "total_bytes": len(stream), "shards": shards, "tensors": tensors}
+    manifest = {
+        "format_version": FORMAT_VERSION,
+        "model": model_id,
+        "encoding": fmt,
+        "config": config.to_dict(),
+        "parameters": n,
+        "source_weights_sha256": hashlib.sha256(raw).hexdigest(),
+        "tokenizer": {
+            "file": tname,
+            "bytes": len(tbytes),
+            "sha256": hashlib.sha256(tbytes).hexdigest(),
+            "source_sha256": btok["sha256"],
+        },
+        "chat": {
+            "system": bpe2.SPECIALS[2],
+            "user": bpe2.SPECIALS[3],
+            "assistant": bpe2.SPECIALS[4],
+            "end": bpe2.SPECIALS[5],
+            "stop_ids": [bpe2.END, bpe2.EOT],
+            "system_prompt": bpe2.SYSTEM_PROMPT,
+            "context": config.context,
+        },
+        "total_bytes": len(stream),
+        "shards": shards,
+        "tensors": tensors,
+    }
     mname = f"{model_id}.{fmt}.manifest.json"
     (out / mname).write_text(json.dumps(manifest, indent=1))
     return manifest

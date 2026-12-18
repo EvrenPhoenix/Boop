@@ -22,7 +22,7 @@ import unicodedata
 from collections import Counter, defaultdict
 
 # Letters: ASCII letters and every non-ASCII code point (so accented letters and emoji join words).
-_L = "A-Za-z\u0080-\U0010FFFF"
+_L = "A-Za-z\u0080-\U0010ffff"
 PATTERN = (
     r"\n"
     r"|'(?:s|t|re|ve|m|ll|d|S|T|RE|VE|M|LL|D)(?![A-Za-z])"
@@ -33,8 +33,18 @@ PATTERN = (
     r"|[^\S\n]+"
 )
 _PIECES = re.compile(PATTERN)
-_REPLACE = {"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-",
-            "…": "...", " ": " ", "\r\n": "\n", "\r": "\n"}
+_REPLACE = {
+    "‘": "'",
+    "’": "'",
+    "“": '"',
+    "”": '"',
+    "–": "-",
+    "—": "-",
+    "…": "...",
+    " ": " ",
+    "\r\n": "\n",
+    "\r": "\n",
+}
 
 
 def normalise(text):
@@ -112,8 +122,17 @@ class BPETokeniser:
 
     def save(self, path):
         with open(path, "w", encoding="utf-8") as f:
-            json.dump({"type": "byte-bpe", "version": 1, "pattern": PATTERN, "normalisation": "NFC+ascii-punct",
-                       "vocab_size": self.vocab_size, "merges": [list(m) for m in self.merges]}, f)
+            json.dump(
+                {
+                    "type": "byte-bpe",
+                    "version": 1,
+                    "pattern": PATTERN,
+                    "normalisation": "NFC+ascii-punct",
+                    "vocab_size": self.vocab_size,
+                    "merges": [list(m) for m in self.merges],
+                },
+                f,
+            )
             f.write("\n")
 
     @classmethod
@@ -121,7 +140,9 @@ class BPETokeniser:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         if data.get("type") != "byte-bpe" or data.get("pattern") != PATTERN:
-            raise ValueError(f"{path} is not a Boop byte-BPE tokeniser with this pre-tokeniser pattern")
+            raise ValueError(
+                f"{path} is not a Boop byte-BPE tokeniser with this pre-tokeniser pattern"
+            )
         return cls(data["merges"])
 
 

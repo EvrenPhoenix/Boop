@@ -8,8 +8,10 @@ from boop.reference import Mulberry32, generate, last_logits, sample
 
 
 def test_chat_prompt_format():
-    assert chat_prompt([("hi", "Boop!")], "who made you?") == \
-        "User: hi\nBoop: Boop!\nUser: who made you?\nBoop:"
+    assert (
+        chat_prompt([("hi", "Boop!")], "who made you?")
+        == "User: hi\nBoop: Boop!\nUser: who made you?\nBoop:"
+    )
 
 
 def test_greedy_reference_matches_pytorch_generate(boop1):
@@ -52,12 +54,30 @@ def test_parity_fixtures_still_hold(boop1, parity_fixtures, index):
     """The browser's expected outputs (web/tests/fixtures) still come from these weights."""
     model, tok = boop1
     case = parity_fixtures["cases"][index]
-    ids = tok.encode(case["prompt"])[-model.cfg.block_size:]
+    ids = tok.encode(case["prompt"])[-model.cfg.block_size :]
     worst = max(abs(a - b) for a, b in zip(last_logits(model, ids), case["logits"]))
     assert worst < 1e-4
-    greedy = generate(model, tok, case["prompt"], case["max_new_chars"], temperature=0, top_k=0,
-                      stop_at_newline=case["stop_at_newline"])
+    greedy = generate(
+        model,
+        tok,
+        case["prompt"],
+        case["max_new_chars"],
+        temperature=0,
+        top_k=0,
+        stop_at_newline=case["stop_at_newline"],
+    )
     assert greedy == case["greedy"]
     s = case["sampled"][0]
-    assert generate(model, tok, case["prompt"], case["max_new_chars"], temperature=s["temperature"],
-                    top_k=s["top_k"], seed=s["seed"], stop_at_newline=case["stop_at_newline"]) == s["text"]
+    assert (
+        generate(
+            model,
+            tok,
+            case["prompt"],
+            case["max_new_chars"],
+            temperature=s["temperature"],
+            top_k=s["top_k"],
+            seed=s["seed"],
+            stop_at_newline=case["stop_at_newline"],
+        )
+        == s["text"]
+    )

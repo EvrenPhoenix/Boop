@@ -33,6 +33,8 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements-dev.txt
           pip install -e .
+      - name: Python formatting
+        run: ruff format --check .
       - name: Download the training checkpoint (for the resume tests)
         run: python scripts/download_assets.py --only boop-1-checkpoint-step7499.pt
       - name: Tests

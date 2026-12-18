@@ -32,8 +32,16 @@ def main():
         prompt, stop = args.raw.replace("\\n", "\n"), False
     for i in range(args.samples):
         seed = None if args.seed is None else args.seed + i
-        out = complete(model, tok, prompt, max_new_chars=args.chars, temperature=args.temperature,
-                       top_k=args.top_k, stop_at_newline=stop, seed=seed)
+        out = complete(
+            model,
+            tok,
+            prompt,
+            max_new_chars=args.chars,
+            temperature=args.temperature,
+            top_k=args.top_k,
+            stop_at_newline=stop,
+            seed=seed,
+        )
         if args.message is not None:
             print(f"Boop: {out.strip()}")
         else:

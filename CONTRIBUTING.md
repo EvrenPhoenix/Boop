@@ -28,6 +28,7 @@ Run what your change touches before opening a pull request; CI runs everything.
 ```bash
 python -m pytest -q                    # Python: model, export, datasets, checkpoint
 python scripts/check_links.py          # Markdown links
+ruff format --check .                  # Python formatting (`ruff format .` fixes it)
 cd web && npm test && npm run build && npm run check-dist && npm run test:e2e
 ```
 
@@ -42,7 +43,7 @@ cd web && npm test && npm run build && npm run check-dist && npm run test:e2e
 - **Be honest about results.** Report evaluation failures as well as successes. Do not round
   numbers in a model's favour.
 - **Keep it accessible.** UI changes must work with a keyboard, a screen reader, both themes and on small screens.
-- **Style.** British English in documentation and user-facing text. Python: PEP 8. TypeScript: strict mode.
+- **Style.** British English in documentation and user-facing text. Python: PEP 8, formatted with Ruff (100-character lines). TypeScript: strict mode.
 - **Commits.** Small and focused, with a message that says what changed and why.
 
 ## Licence
