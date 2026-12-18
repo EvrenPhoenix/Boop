@@ -6,7 +6,7 @@ Kaggle T4 x2 session.
 
 A plan is JSON: {"decode_only": [{"file": ..., "decodings": [...]}],
                  "runs": [{"id": "c1", "model": "boop-2-chat-c1", "init": "<portable weights glob>", "max_hours": 1.0}],
-                 "decodings": [...]}
+                 "decodings": [...], "eval_flags": ["--trim-pad", "--distortion"] (optional)}
 For each run: torchrun training/gpu/train.py (fresh start from the given portable weights), then
 eval2 --mode dev2 on that run's end-of-phase weights and best-by-dialogue-loss snapshot. A run's
 training checkpoints (optimiser state) are deleted once its weights and evaluation are written, to
@@ -49,12 +49,18 @@ def one(pattern):
     return hits[0]
 
 
-def evaluate(a, name, files, decodings):
+EVAL_FLAGS = {"--trim-pad", "--distortion"}
+
+
+def evaluate(a, name, files, decodings, flags=()):
     out = Path(a.out) / "evals"
     out.mkdir(parents=True, exist_ok=True)
+    bad = set(flags) - EVAL_FLAGS
+    if bad:
+        raise SystemExit(f"unknown eval flags {sorted(bad)}")
     return run(TORCHRUN + [str(ROOT / "evaluations/boop-2/eval2.py"), "--backend", "gpu", "--mode", "dev2", "--data", a.data,
                            "--out", str(out), "--report-name", f"dev2_{name}.json", "--weights-glob", ",".join(files),
-                           "--decodings", json.dumps(decodings)])
+                           "--decodings", json.dumps(decodings)] + list(flags))
 
 
 def main():
@@ -72,7 +78,7 @@ def main():
         sfile.write_text(json.dumps(status, indent=1))
 
     for d in plan.get("decode_only", []):
-        rc = evaluate(a, d["name"], [one(d["file"])], d.get("decodings") or plan["decodings"])
+        rc = evaluate(a, d["name"], [one(d["file"])], d.get("decodings") or plan["decodings"], plan.get("eval_flags", ()))
         note({"decode_only": d["name"], "rc": rc})
     for r in plan.get("runs", []):
         rd = Path(a.out) / "runs" / r["id"]
@@ -87,7 +93,7 @@ def main():
         item = {"run": r["id"], "model": r["model"], "init": init, "train_rc": rc}
         files = sorted(glob.glob(str(rd / "weights" / "*-end.pt"))) + sorted(glob.glob(str(rd / "snapshots" / "best-*.pt")))
         if files:
-            item["eval_rc"] = evaluate(a, r["id"], files, r.get("decodings") or plan["decodings"])
+            item["eval_rc"] = evaluate(a, r["id"], files, r.get("decodings") or plan["decodings"], plan.get("eval_flags", ()))
         if (rd / "checkpoints").exists() and files and not r.get("keep_checkpoints"):
             shutil.rmtree(rd / "checkpoints")
             item["checkpoints"] = "deleted after weights and evaluation were written"

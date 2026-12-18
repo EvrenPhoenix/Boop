@@ -38,6 +38,7 @@ sys.path.insert(0, str(ROOT))
 
 TEMPERATURE, TOP_K, MAX_CHARS, SAMPLES = 0.7, 15, 300, 3
 BUF, BATCH, MAX_NEW = 512, 64, 120
+TRIM_PAD = False
 T0 = time.time()
 
 
@@ -132,7 +133,7 @@ def adjust(row, gen, dec):
     row = row.copy()
     r = dec.get("rep_penalty")
     if r and r != 1.0:
-        ids = np.fromiter(set(gen), dtype=np.int64)
+        ids = np.fromiter(set(gen) - dec.get("_exempt", frozenset()), dtype=np.int64)
         v = row[ids]
         row[ids] = np.where(v > 0, v / r, v * r)
     n = dec.get("no_repeat_ngram")
@@ -144,12 +145,67 @@ def adjust(row, gen, dec):
     return row
 
 
+FUNCTION_WORDS = frozenset("""a an the and or but so of to in on at for with from by as is are was were be been am
+i you he she it we they me him her us them my your his its our their this that these those not no do does did have has
+had will would can could should if then than there here what which who how when where why""".split())
+
+
+def exempt_ids(adapter):
+    """Token ids that a 'rep_exempt' decoding leaves unpenalised: pieces that are only whitespace or
+    punctuation, and common English function words (with or without a leading space).  Ordinary
+    language reuses these constantly; penalising them is what makes penalised replies stilted."""
+    tok = getattr(adapter, "tok", None)
+    if tok is None:
+        return frozenset()
+    out = set()
+    for i in range(tok.tok.get_vocab_size()):
+        t = adapter.decode([i])
+        w = t.strip().lower()
+        if t and (not w or not any(ch.isalnum() for ch in w) or w in FUNCTION_WORDS):
+            out.add(i)
+    return frozenset(out)
+
+
+def reply_nll(adapter, prompts, replies, batch=8):
+    """Mean negative log-likelihood (nats per token, reply tokens plus <|end|>) of each reply under
+    the adapter's own unmodified distribution.  Comparing a penalised decoding's replies with the
+    baseline's shows how far the penalty pushes text away from what the model finds natural."""
+    t = adapter.torch
+    d = adapter.x.device
+    seqs = []
+    for p, r in zip(prompts, replies):
+        rid = adapter.tok.encode(r) + [5]
+        p = p[-(BUF - len(rid)):] if len(rid) < BUF else p[-1:]
+        seqs.append((p, rid[:BUF - len(p)]))
+    out = []
+    for s in range(0, len(seqs), batch):
+        ch = seqs[s:s + batch]
+        T = max(len(p) + len(r) for p, r in ch)
+        ids = np.zeros((len(ch), T), np.int64)
+        seg = np.zeros((len(ch), T), np.int32)
+        for k, (p, r) in enumerate(ch):
+            ids[k, :len(p) + len(r)] = p + r
+            seg[k, :len(p) + len(r)] = 1
+        pos = np.broadcast_to(np.arange(T, dtype=np.int32), ids.shape).copy()
+        ac = t.autocast("cuda", dtype=t.float16) if d.type == "cuda" else t.autocast("xla", dtype=t.bfloat16)
+        with t.no_grad(), ac:
+            h, _ = adapter.m.hidden(t.from_numpy(ids).to(d), t.from_numpy(pos).to(d), t.from_numpy(seg).to(d))
+            lp = t.log_softmax(adapter.m.logits(h).float(), -1)
+        for k, (p, r) in enumerate(ch):
+            a = len(p)
+            tgt = t.tensor(r, device=d)
+            out.append(float(-lp[k, a - 1:a - 1 + len(r)].gather(-1, tgt[:, None]).mean()))
+    return out
+
+
 def generate(adapter, jobs, dec=None):
     """jobs: list of dicts {prompt ids, seed or None for greedy}. Returns reply strings.
 
     Same algorithm as src/boop/reference.py's sampler (mulberry32, top-k, temperature), so seeded
     replies are reproducible; greedy picks the arg-max."""
     from boop.reference import Mulberry32, sample
+    if dec and dec.get("rep_exempt") and "_exempt" not in dec:
+        dec = dict(dec, _exempt=exempt_ids(adapter))
     limit = min(BUF, getattr(adapter, "block", BUF))
     out = [None] * len(jobs)
     for s in range(0, len(jobs), BATCH):
@@ -166,7 +222,11 @@ def generate(adapter, jobs, dec=None):
             alive.append(r)
         chars = [0] * len(chunk)
         while alive:
-            lg = adapter.last_logits(ids, lens)
+            # TRIM_PAD (opt-in, --trim-pad) drops right-hand padding columns no row has reached yet.
+            # Causal masking makes this mathematically identical; half-precision kernels may still
+            # round differently, so compare only decodings run under the same setting.
+            w = min(BUF, -(-int(lens.max()) // 64) * 64) if TRIM_PAD else BUF
+            lg = adapter.last_logits(np.ascontiguousarray(ids[:, :w]), lens)
             still = []
             for r in alive:
                 row = adjust(lg[r], gen[r], dec)
@@ -268,7 +328,19 @@ def summarise(rows):
             "self_repetition_rate": round(score.self_repetition_rate(allrep), 3),
             "empty_reply_rate": round(sum(not r.strip() for r in allrep) / max(1, len(allrep)), 3),
             "playful_marker_rate": round(sum(bool(pers.search(r)) for r in allrep) / max(1, len(allrep)), 3),
-            "mean_reply_words": round(sum(len(r.split()) for r in allrep) / max(1, len(allrep)), 1)}
+            "mean_reply_words": round(sum(len(r.split()) for r in allrep) / max(1, len(allrep)), 1),
+            "distinct_2": round(_distinct2(allrep), 3)}
+
+
+def _distinct2(replies):
+    """Mean share of distinct word bigrams within each reply (1.0 = no bigram repeated)."""
+    vals = []
+    for r in replies:
+        w = r.lower().split()
+        bg = list(zip(w, w[1:]))
+        if bg:
+            vals.append(len(set(bg)) / len(bg))
+    return sum(vals) / max(1, len(vals))
 
 
 # ---------------------------------------------------------------------------------- likelihoods
@@ -370,6 +442,26 @@ def mode_dev(x, args, report):
                               "rule": "highest DEV macro sampled pass rate; within 1 point, lowest dialogue dev loss"}
 
 
+def distortion(adapter, rows, probes, summary):
+    """Adds each sampled reply's NLL under the unmodified model to its row, and means to the summary."""
+    pm = {p["id"]: adapter.prompt([tuple(h) for h in p["history"]], p["user"]) for p in probes}
+    P, R, where = [], [], []
+    for i, row in enumerate(rows):
+        for k, rep in enumerate(row["sampled_replies"]):
+            if rep.strip():
+                P.append(pm[row["id"]])
+                R.append(rep)
+                where.append((i, k))
+    nll = reply_nll(adapter, P, R) if P else []
+    for (i, k), v in zip(where, nll):
+        rows[i].setdefault("reply_nll", [None] * len(rows[i]["sampled_replies"]))[k] = round(v, 4)
+    by = {}
+    for (i, _), v in zip(where, nll):
+        by.setdefault(rows[i]["category"], []).append(v)
+    summary["reply_nll_mean"] = round(sum(nll) / max(1, len(nll)), 4)
+    summary["reply_nll_by_category"] = {c: round(sum(v) / len(v), 4) for c, v in sorted(by.items())}
+
+
 def mode_dev2(x, args, report):
     """Round two development: every candidate (deduplicated) under every decoding on DEV and DEV2.
     dev_score = mean of the DEV and DEV2 macro sampled pass rates (RULES.md, round two)."""
@@ -398,6 +490,9 @@ def mode_dev2(x, args, report):
             r2 = run_probes(x, ad, dev2, d)
             if x.rank == 0:
                 s1, s2 = summarise(r1), summarise(r2)
+                if getattr(args, "distortion", False):
+                    for rows, probes, sm in ((r1, dev, s1), (r2, dev2, s2)):
+                        distortion(ad, rows, probes, sm)
                 score_ = round((s1["macro_sampled"] + s2["macro_sampled"]) / 2, 4)
                 side = Path(f).with_suffix(".json")
                 report["candidates"].append({"file": f, "tensor_sha256": ch, "decoding": dec, "dev_score": score_,
@@ -803,6 +898,10 @@ def main():
     ap.add_argument("--mode", choices=["dev", "dev2", "quant", "test"], required=True)
     ap.add_argument("--decodings", help="JSON list of decoding settings for dev2, each with a name")
     ap.add_argument("--report-name", help="output file name (default eval_<mode>.json)")
+    ap.add_argument("--trim-pad", action="store_true",
+                    help="generation computes only up to the longest live row (faster; see generate())")
+    ap.add_argument("--distortion", action="store_true",
+                    help="dev2: also score each sampled reply's NLL under the unmodified model")
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--weights")
