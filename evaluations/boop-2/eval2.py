@@ -122,7 +122,29 @@ class Boop17Adapter:
 
 
 # ------------------------------------------------------------------------------------ generation
-def generate(adapter, jobs):
+def adjust(row, gen, dec):
+    """Decoding rules applied to one row of logits before the sampler (all optional):
+    rep_penalty r divides positive logits (multiplies negative ones) of tokens already in this reply;
+    no_repeat_ngram n forbids any token that would repeat an n-token sequence of this reply.
+    Only the reply so far counts, so copying names and numbers from the conversation is unaffected."""
+    if not dec or not gen:
+        return row
+    row = row.copy()
+    r = dec.get("rep_penalty")
+    if r and r != 1.0:
+        ids = np.fromiter(set(gen), dtype=np.int64)
+        v = row[ids]
+        row[ids] = np.where(v > 0, v / r, v * r)
+    n = dec.get("no_repeat_ngram")
+    if n and len(gen) >= n:
+        pre = tuple(gen[-(n - 1):])
+        for i in range(len(gen) - n + 1):
+            if tuple(gen[i:i + n - 1]) == pre:
+                row[gen[i + n - 1]] = -np.inf
+    return row
+
+
+def generate(adapter, jobs, dec=None):
     """jobs: list of dicts {prompt ids, seed or None for greedy}. Returns reply strings.
 
     Same algorithm as src/boop/reference.py's sampler (mulberry32, top-k, temperature), so seeded
@@ -147,8 +169,10 @@ def generate(adapter, jobs):
             lg = adapter.last_logits(ids, lens)
             still = []
             for r in alive:
-                row = lg[r]
-                nxt = int(np.argmax(row)) if rng[r] is None else sample(row.tolist(), TEMPERATURE, TOP_K, rng[r])
+                row = adjust(lg[r], gen[r], dec)
+                temp = (dec or {}).get("temperature", TEMPERATURE)
+                topk = (dec or {}).get("top_k", TOP_K)
+                nxt = int(np.argmax(row)) if rng[r] is None else sample(row.tolist(), temp, topk, rng[r])
                 if nxt in adapter.stop:
                     continue
                 gen[r].append(nxt)
@@ -164,7 +188,7 @@ def generate(adapter, jobs):
     return out
 
 
-def run_probes(x, adapter, probes):
+def run_probes(x, adapter, probes, dec=None):
     """Every rank takes a disjoint share of (probe, sample) jobs; returns merged rows on rank 0."""
     from training.common.loop import collect, write_rank
     import score
@@ -175,8 +199,9 @@ def run_probes(x, adapter, probes):
         for k in range(SAMPLES):
             jobs.append({"probe": p["id"], "k": k, "prompt": pr, "seed": seed_for(p["number"], k)})
     mine = jobs[x.rank::x.world]
-    replies = generate(adapter, mine)
-    tag = f"gen-{adapter.name}-{len(probes)}-{hashlib.sha1(probes[0]['id'].encode()).hexdigest()[:6]}"
+    replies = generate(adapter, mine, dec)
+    dtag = hashlib.sha1(json.dumps(dec, sort_keys=True).encode()).hexdigest()[:6]
+    tag = f"gen-{adapter.name}-{len(probes)}-{hashlib.sha1(probes[0]['id'].encode()).hexdigest()[:6]}-{dtag}"
     write_rank(tag, x.rank, [{"probe": j["probe"], "k": j["k"], "reply": r} for j, r in zip(mine, replies)])
     allr = collect(x, tag)
     if x.rank != 0:
@@ -201,6 +226,13 @@ def probe_sets():
     dev = [dict(p, id=f"b2-dev-{i:03d}", number=i) for i, p in enumerate(P.DEV)]
     test = [dict(p, id=f"b2-test-{i:03d}", number=1000 + i) for i, p in enumerate(P.TEST)]
     return dev, test
+
+
+def v2_sets():
+    import probes_v2 as P2
+    dev2 = [dict(p, id=f"b2-dev2-{i:03d}", number=4000 + i) for i, p in enumerate(P2.DEV2)]
+    final = [dict(p, id=f"b2-final-{i:03d}", number=6000 + i) for i, p in enumerate(P2.FINAL)]
+    return dev2, final
 
 
 def extra_set():
@@ -336,6 +368,49 @@ def mode_dev(x, args, report):
         best = min(near, key=lambda c: c["likelihood"]["sft.dev"]["loss"])
         report["selected"] = {"file": best["file"], "sha256": best["sha256"],
                               "rule": "highest DEV macro sampled pass rate; within 1 point, lowest dialogue dev loss"}
+
+
+def mode_dev2(x, args, report):
+    """Round two development: every candidate (deduplicated) under every decoding on DEV and DEV2.
+    dev_score = mean of the DEV and DEV2 macro sampled pass rates (RULES.md, round two)."""
+    from boop import bpe2
+    tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
+    dev, _ = probe_sets()
+    dev2, _ = v2_sets()
+    decs = json.loads(args.decodings) if args.decodings else [{"name": "baseline"}]
+    files = [f for g in args.weights_glob.split(",") for f in sorted(glob.glob(g, recursive=True))]
+    report.setdefault("candidates", [])
+    seen = {}
+    for f in files:
+        st = load_state(f)
+        ch = content_hash(st)
+        if ch in seen:
+            report.setdefault("duplicates", {})[f] = seen[ch]
+            continue
+        seen[ch] = f
+        eng = engine_with(x, st, args.plan)
+        lik = heldout_bpb(x, None, args, "dev", eng=eng)
+        del eng
+        ad = Boop2Adapter(x, st, tok)
+        for dec in decs:
+            d = {k: v for k, v in dec.items() if k != "name"}
+            r1 = run_probes(x, ad, dev, d)
+            r2 = run_probes(x, ad, dev2, d)
+            if x.rank == 0:
+                s1, s2 = summarise(r1), summarise(r2)
+                score_ = round((s1["macro_sampled"] + s2["macro_sampled"]) / 2, 4)
+                side = Path(f).with_suffix(".json")
+                report["candidates"].append({"file": f, "tensor_sha256": ch, "decoding": dec, "dev_score": score_,
+                                             "meta": json.loads(side.read_text()) if side.exists() else None,
+                                             "likelihood": lik, "dev": s1, "dev2": s2, "rows_dev": r1, "rows_dev2": r2})
+                print(f"[{time.time() - T0:6.0f}s] {f.split('/')[-3:]} {dec['name']} score {score_} dev {s1['macro_sampled']} "
+                      f"dev2 {s2['macro_sampled']} rep {s2['self_repetition_rate']} cats {s2['categories_sampled']} "
+                      f"sft.dev {lik['sft.dev']['loss']}", flush=True)
+        del ad
+    if x.rank == 0 and report["candidates"]:
+        best = max(report["candidates"], key=lambda c: c["dev_score"])
+        report["selected"] = {"file": best["file"], "decoding": best["decoding"], "dev_score": best["dev_score"],
+                              "rule": "highest mean of DEV and DEV2 macro sampled pass rates (round two)"}
 
 
 def mode_quant(x, args, report):
@@ -715,17 +790,19 @@ def worker(*a):
         from training.gpu.backend import G as X
     x = X(args.plan)
     report = {"mode": args.mode, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    {"dev": mode_dev, "quant": mode_quant, "test": mode_test}[args.mode](x, args, report)
+    {"dev": mode_dev, "dev2": mode_dev2, "quant": mode_quant, "test": mode_test}[args.mode](x, args, report)
     x.barrier("eval-done")
     if x.rank == 0:
         report["seconds"] = round(time.time() - T0)
-        (Path(args.out) / f"eval_{args.mode}.json").write_text(json.dumps(report, indent=1, default=str))
+        (Path(args.out) / (args.report_name or f"eval_{args.mode}.json")).write_text(json.dumps(report, indent=1, default=str))
         print("written", flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["dev", "quant", "test"], required=True)
+    ap.add_argument("--mode", choices=["dev", "dev2", "quant", "test"], required=True)
+    ap.add_argument("--decodings", help="JSON list of decoding settings for dev2, each with a name")
+    ap.add_argument("--report-name", help="output file name (default eval_<mode>.json)")
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--weights")
