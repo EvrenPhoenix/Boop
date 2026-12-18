@@ -49,7 +49,7 @@ T0 = time.time()
 
 # Token caps for the focus set (train split). Sources and their licences are those of the first build.
 CAPS = {"libretexts": 25_000_000, "pressbooks": 25_000_000, "oercommons": 8_000_000, "news": 12_000_000,
-        "foodista": 4_000_000}
+        "foodista": 1_500_000}
 UPSTREAM = {"libretexts": "common-pile/libretexts_filtered", "pressbooks": "common-pile/pressbooks_filtered",
             "oercommons": "common-pile/oercommons_filtered", "news": "common-pile/news_filtered",
             "foodista": "common-pile/foodista_filtered"}
@@ -107,7 +107,7 @@ def topic_density(text):
     return 1000.0 * sum(w in TOPIC for w in words) / max(1, len(words))
 
 
-def focus_reason(text, url, rule):
+def focus_reason(text, url, rule, src=None):
     """None if the document is kept for the focus set, else a short reason."""
     if url and ADVANCED_URL.search(url):
         return "advanced-subject"
@@ -115,14 +115,16 @@ def focus_reason(text, url, rule):
     if n < rule["min_words"]:
         return "short"
     g = reading_grade(text)
-    if g > rule["max_grade"]:
+    if g > rule.get("max_grade_by_source", {}).get(src, rule["max_grade"]):
         return "reading-grade"
     if topic_density(text) < rule["min_topic_per_1000"]:
         return "off-topic"
     return None
 
 
-RULE = {"min_words": 250, "max_grade": 10.5, "min_topic_per_1000": 18.0}
+RULE = {"min_words": 250, "max_grade": 10.5, "min_topic_per_1000": 18.0,
+        # textbook prose runs a grade or two higher than news at the same level of difficulty
+        "max_grade_by_source": {"libretexts": 12.0, "pressbooks": 12.0, "oercommons": 12.0}}
 
 
 def _work(args):
@@ -137,7 +139,7 @@ def _work(args):
     except ValueError:
         meta = {}
     url = str(meta.get("url") or meta.get("book_url") or "")
-    why = focus_reason(res["text"], url, RULE)
+    why = focus_reason(res["text"], url, RULE, src)
     if why:
         return {"reject": "focus:" + why}
     return {"text": res["text"], "key": res["key"], "nk": res["nk"], "attr": res["attr"]}
