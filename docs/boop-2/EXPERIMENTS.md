@@ -1,0 +1,101 @@
+# Boop 2 experiments: complete history
+
+All accelerator work ran on Kaggle (account `evrenphoenix`) on dual T4 GPUs, except a TPU smoke check in the first
+round. No model training or inference ran on Claude's or Camber's machines.
+
+Scores are the **official development score**: the mean of the DEV and DEV2 macro sampled pass rates under the frozen
+rules in [RULES.md](../../evaluations/boop-2/RULES.md). Differences of 0.05 or less are within the paired 95% noise.
+
+## Round one (17–18 December 2026)
+
+| Step | Kaggle kernel | What | Outcome |
+|---|---|---|---|
+| Data | `boop2-data-acquire`, `boop2-data-build` (CPU) | Licensed human-written corpus, BPE tokeniser (20,480), shards | See [datasets/boop-2/DATA_LICENSES.md](../../datasets/boop-2/DATA_LICENSES.md) |
+| Trainer checks | `boop-gpu-trainer` (smoke runs A and B), `boop-tpu-trainer` | Two-GPU correctness; resume; TPU path | Passed; the TPU path is kept but unused |
+| Pre-training | `boop-gpu-trainer` | 11,916 updates, 1.562B tokens, context 1,024 | Held-out 1.035 bits per byte |
+| Fine-tuning (original SFT) | `boop-gpu-trainer` | 313 updates on 21,827 public conversations (39.8M tokens) | DEV 35.2%. Selected `best-sft` (update 313) |
+| Evaluation | `boop2-eval-gpu` | TEST, historical, supplementary sets; int8 and int4 exports | TEST 33.5% against Boop-1.7's 45.0% (−11.5, CI −19.9 to −3.2). Not promoted. int8 and int4 fail the format rules |
+
+Report: [evaluations/boop-2/README.md](../../evaluations/boop-2/README.md).
+
+**Total training tokens to date:**
+
+- original Boop 2: 1.602B, non-padding;
+- k1 adds 67.5M;
+- each c5 run is 17.2M.
+
+The nominated c5k1 lineage has seen 1.562B pre-training tokens, plus 67.5M (k1), plus 17.2M (c5), which is 1.647B.
+
+## Round two (18 December 2026; 10 GPU h authorised, about 6.0 used)
+
+### Before any round-two result
+
+- DEV2 (60 probes) and FINAL (144 probes) were frozen in `probes_v2.py` and `FROZEN.json`.
+- FINAL has never been opened or run.
+
+### Experiments
+
+| Exp. | Kernel | Start | Recipe | Official dev | Notes |
+|---|---|---|---|---|---|
+| Original SFT, baseline decoding | `boop2-chat-exp` | – | – | 0.289 | rp1.3 gives 0.309; loops fall from 32% to 1% |
+| c1 | `boop2-chat-exp` | pretrain-end | All chat sources, lr 1e-4, 4 epochs | 0.293 end, 0.310 best | |
+| c2 | `boop2-chat-exp` | pretrain-end | No task dialogue, lr 1e-4, 6 epochs | 0.259 end, 0.305 best | Overfits after epoch 4 |
+| c3 | `boop2-chat-exp` | sft-end | All sources, lr 5e-5, 3 epochs | 0.285 end, 0.311 best | |
+| c4 | `boop2-chat-exp` | – | lr 2e-4 | Not run | The RAM pre-flight refused it (a false alarm, since fixed). Not repeated |
+| Penalty study | `boop2-penalty-study` | c1 best, c3 best | 8 decodings | c3 rp1.4x 0.315 | Plain penalties hurt recall. The exempt penalty (`rp1.3x`, `rp1.4x`) keeps recall and cuts loops to 1% |
+| Data: CPT | `boop2-cpt-data` v2 (CPU) | – | 42.2M tokens of educational text, plus replay | – | v1 was recipe-heavy and is superseded |
+| Data: c5 | `boop2-chat-data-c5` (CPU) | – | Task dialogue capped at 10.0%. Non-task dev split | – | 17,516 conversations |
+| k1 | `boop2-round2b-r2` | pretrain-end | Continued pre-training: 515 updates, lr 1e-4, 1.5% forgetting guard | – | Focus held-out −7.8%. General held-out +0.2% (peak +0.95%). Guard not fired |
+| **c5k1** | `boop2-round2b-r2` | k1 end | c5, lr 1e-4, 4 epochs (268 updates) | **0.323 with rp1.3x**, 0.313 baseline | Nominated candidate |
+| c5ctrl | `boop2-round2b-r2` | pretrain-end | Identical c5 recipe | 0.321 with rp1.3x, 0.319 baseline | A tie with c5k1: k1 not credited |
+| Phase B, attempt 1 | `boop2-round2b` | – | – | – | Stopped early by a runner time-limit bug (0.61 GPU h). Fixed; logs kept |
+
+Reference point: **Boop-1.7 scores 0.528** (strict 0.401) under the same evaluator.
+
+**Reports:**
+
+- [round two, first batch and research](../../evaluations/boop-2/ROUND2-RESEARCH.md);
+- [phase B](../../evaluations/boop-2/results/round2/phaseB/REPORT.md);
+- [Claude-assisted blind ratings](../../evaluations/boop-2/results/round2/phaseB/blind/CLAUDE-ASSISTED.md).
+
+### Complementary measures introduced in phase B
+
+| Measure | What it is | Where |
+|---|---|---|
+| A | Blind side-by-side sheets. The keys are private | `human_sheet.py` |
+| B | Strict diagnostic: no weak or echoed cues; hallucination rate | `diagnostic.py` |
+| C | Reply likelihood under a fixed reference model (`--reference-weights`), self-NLL, distinct-2, loops | `eval2.py` |
+| D | Checkpoint selection on non-task dev loss | Trainer metric `sft_dev_loss` |
+
+**Finding from measure D:** loss-chosen snapshots score 0.06–0.09 below the end weights. Do not select checkpoints by
+loss alone.
+
+## What worked
+
+- **Two-GPU trainer.** Portable weights, a forgetting guard, a deadline margin and safe resume.
+- **The exempt repetition penalty (rp1.3x).** It is the only decoding change that reduced loops without hurting recall.
+- **Rebalancing task dialogue to 10%.** It removed booking-style replies to everyday remarks. The gain over c1 is
+  significant on DEV only.
+- **Continued pre-training on licensed textbooks.** It improves the language model without forgetting. The
+  conversational gain is not measurable yet.
+
+## What did not work, or is unproven
+
+- **More fine-tuning epochs.** These overfit (c2).
+- **Selecting checkpoints by loss.** It picks behaviourally worse weights.
+- **Licensed public chat data alone.** It cannot teach:
+  - identity;
+  - empathy;
+  - admitting ignorance;
+  - multi-turn recall of the person's details.
+
+  All Boop 2 variants have strict emotion 0.0, identity at most 0.07, and hallucinate on at least 83% of unknowable
+  questions.
+
+## Still open
+
+- Owner-written conversations: the template and checker are ready.
+- A reply-length-aware data mix.
+- A behavioural dev score for checkpoint selection.
+- The v2 system prompt ([PERSONALITY.md](PERSONALITY.md)).
+- An int8 or mixed-precision browser format that passes RULES.md.
