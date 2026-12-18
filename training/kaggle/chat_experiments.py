@@ -1,0 +1,99 @@
+"""Boop 2 round two: run a list of fine-tuning experiments and their development evaluation in one
+Kaggle T4 x2 session.
+
+    python training/kaggle/chat_experiments.py --plan training/kaggle/plans/<name>.json \\
+        --data <boop2-chat-data dir> --out /kaggle/working
+
+A plan is JSON: {"decode_only": [{"file": ..., "decodings": [...]}],
+                 "runs": [{"id": "c1", "model": "boop-2-chat-c1", "init": "<portable weights glob>", "max_hours": 1.0}],
+                 "decodings": [...]}
+For each run: torchrun training/gpu/train.py (fresh start from the given portable weights), then
+eval2 --mode dev2 on that run's end-of-phase weights and best-by-dialogue-loss snapshot. A run's
+training checkpoints (optimiser state) are deleted once its weights and evaluation are written, to
+stay inside Kaggle's output limit; weights, snapshots, logs and reports are kept. A run that fails
+is recorded and the next one starts. Nothing here pushes or publishes anything.
+"""
+
+import argparse
+import glob
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TORCHRUN = [sys.executable, "-m", "torch.distributed.run", "--standalone", "--nproc_per_node", "2"]
+
+
+def log(*a):
+    print(f"[{time.strftime('%H:%M:%S')}]", *a, flush=True)
+
+
+def run(cmd, timeout=None):
+    log("$", " ".join(cmd))
+    t0 = time.time()
+    try:
+        rc = subprocess.run(cmd, timeout=timeout).returncode
+    except subprocess.TimeoutExpired:
+        rc = "timeout"
+    log("exit", rc, f"after {time.time() - t0:.0f} s")
+    return rc
+
+
+def one(pattern):
+    hits = sorted(glob.glob(pattern, recursive=True))
+    if len(hits) != 1:
+        raise SystemExit(f"expected exactly one file for {pattern}, found {hits}")
+    return hits[0]
+
+
+def evaluate(a, name, files, decodings):
+    out = Path(a.out) / "evals"
+    out.mkdir(parents=True, exist_ok=True)
+    return run(TORCHRUN + [str(ROOT / "evaluations/boop-2/eval2.py"), "--backend", "gpu", "--mode", "dev2", "--data", a.data,
+                           "--out", str(out), "--report-name", f"dev2_{name}.json", "--weights-glob", ",".join(files),
+                           "--decodings", json.dumps(decodings)])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--plan", required=True)
+    ap.add_argument("--data", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    plan = json.loads((ROOT / a.plan).read_text() if not Path(a.plan).is_absolute() else Path(a.plan).read_text())
+    status = {"plan": a.plan, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "items": []}
+    sfile = Path(a.out) / "experiments.json"
+
+    def note(item):
+        status["items"].append(item)
+        sfile.write_text(json.dumps(status, indent=1))
+
+    for d in plan.get("decode_only", []):
+        rc = evaluate(a, d["name"], [one(d["file"])], d.get("decodings") or plan["decodings"])
+        note({"decode_only": d["name"], "rc": rc})
+    for r in plan.get("runs", []):
+        rd = Path(a.out) / "runs" / r["id"]
+        init = one(r["init"])
+        cmd = TORCHRUN + [str(ROOT / "training/gpu/train.py"), "--model", r["model"], "--hardware", "t4x2", "--data", a.data,
+                          "--out", str(rd), "--start", "fresh", "--init-weights", init, "--skip-device-check",
+                          "--exec", "compiled", "--verify-data", "quick", "--eval-every", str(r.get("eval_every", 25)),
+                          "--log-every", "10"]
+        if r.get("max_hours"):
+            cmd += ["--max-hours", str(r["max_hours"])]
+        rc = run(cmd, timeout=int(3600 * (r.get("max_hours", 2) + 0.5)))
+        item = {"run": r["id"], "model": r["model"], "init": init, "train_rc": rc}
+        files = sorted(glob.glob(str(rd / "weights" / "*-end.pt"))) + sorted(glob.glob(str(rd / "snapshots" / "best-*.pt")))
+        if files:
+            item["eval_rc"] = evaluate(a, r["id"], files, r.get("decodings") or plan["decodings"])
+        if (rd / "checkpoints").exists() and files and not r.get("keep_checkpoints"):
+            shutil.rmtree(rd / "checkpoints")
+            item["checkpoints"] = "deleted after weights and evaluation were written"
+        note(item)
+    log("all done")
+
+
+if __name__ == "__main__":
+    main()
