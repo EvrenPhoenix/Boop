@@ -207,3 +207,35 @@ def test_penalty_study_plumbing(monkeypatch):
     eval2.distortion(ad, rows, [{"id": "p", "history": [], "user": "the cat sat"}], sm)
     assert rows[0]["reply_nll"][1] is None and sm["reply_nll_by_category"]["chat"] > 0
     assert eval2._distinct2(["a b a b", "x y z"]) == pytest.approx((2 / 3 + 1) / 2)
+
+
+def test_diagnostic_and_blind_sheet(tmp_path):
+    """Complementary measures: strict re-scoring ignores echoed and weak cues; the blind sheet hides
+    which system wrote which reply and its scorer counts wins from the key."""
+    import csv
+    import json
+    import diagnostic as D
+    import human_sheet as H
+    spec = D.probe_specs()
+    pid, p = next((k, v) for k, v in spec.items() if v["category"] == "emotion" and k.startswith("b2-dev2"))
+    assert D.strict_passes("Oh no, that sounds awful.", p)
+    assert not D.strict_passes("I'm sorry, I didn't understand your request.", p)
+    rows = [{"id": pid, "category": "emotion", "sampled_replies": ["Oh no, that sounds awful."] * 3}]
+    assert D.diagnose(rows, spec)["strict_macro_sampled"] == 1.0
+    ids = sorted(k for k in spec if k.startswith("b2-dev2"))
+    mk = lambda txt: [{"id": i, "category": spec[i]["category"], "sampled_replies": [txt] * 3} for i in ids]  # noqa: E731
+    rep = {"candidates": [{"file": "/x/best-chat.pt", "decoding": {"name": "baseline"}, "rows_dev2": mk("new reply")}],
+           "baseline_boop17": {"rows_dev2": mk("old reply")}}
+    (tmp_path / "r.json").write_text(json.dumps(rep))
+    H.main(["make", "--report", str(tmp_path / "r.json"), "--a", "best-chat.pt:baseline", "--b", "boop-1.7",
+            "--sheet", str(tmp_path / "s.md"), "--answers", str(tmp_path / "a.csv"), "--key", str(tmp_path / "k.json")])
+    sheet = (tmp_path / "s.md").read_text()
+    assert "best-chat" not in sheet and "1.7" not in sheet and sheet.count("## Item") == len(ids)
+    key = json.loads((tmp_path / "k.json").read_text())
+    with open(tmp_path / "a.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["item", "choice", "both_bad"])
+        for i, k in key["items"].items():  # always choose the new system's reply
+            w.writerow([i, "1" if k["1"] == "best-chat.pt:baseline" else "2", ""])
+    res = H.main(["score", "--answers", str(tmp_path / "a.csv"), "--key", str(tmp_path / "k.json")])
+    assert res["best-chat.pt:baseline"] == len(ids) and res["sign_test_p"] < 0.001

@@ -4,8 +4,11 @@ Kaggle T4 x2 session.
     python training/kaggle/chat_experiments.py --plan training/kaggle/plans/<name>.json \\
         --data <boop2-chat-data dir> --out /kaggle/working
 
-A plan is JSON: {"decode_only": [{"file": ..., "decodings": [...]}],
-                 "runs": [{"id": "c1", "model": "boop-2-chat-c1", "init": "<portable weights glob>", "max_hours": 1.0}],
+A plan is JSON: {"decode_only": [{"name": ..., "file": ... (optional), "baselines": "<boop-1.7.pt glob>" (optional),
+                                   "decodings": [...]}],
+                 "runs": [{"id": "c1", "model": "boop-2-chat-c1", "init": "<portable weights glob>", "max_hours": 1.0,
+                           "data": "<manifest.json glob>" (optional), "eval": false (optional)}],
+                 "reference": "<weights glob>" (optional: fixed model scoring every reply),
                  "decodings": [...], "eval_flags": ["--trim-pad", "--distortion"] (optional)}
 For each run: torchrun training/gpu/train.py (fresh start from the given portable weights), then
 eval2 --mode dev2 on that run's end-of-phase weights and best-by-dialogue-loss snapshot. A run's
@@ -52,7 +55,7 @@ def one(pattern):
 EVAL_FLAGS = {"--trim-pad", "--distortion"}
 
 
-def evaluate(a, name, files, decodings, flags=()):
+def evaluate(a, name, files, decodings, flags=(), extra=()):
     out = Path(a.out) / "evals"
     out.mkdir(parents=True, exist_ok=True)
     bad = set(flags) - EVAL_FLAGS
@@ -60,7 +63,15 @@ def evaluate(a, name, files, decodings, flags=()):
         raise SystemExit(f"unknown eval flags {sorted(bad)}")
     return run(TORCHRUN + [str(ROOT / "evaluations/boop-2/eval2.py"), "--backend", "gpu", "--mode", "dev2", "--data", a.data,
                            "--out", str(out), "--report-name", f"dev2_{name}.json", "--weights-glob", ",".join(files),
-                           "--decodings", json.dumps(decodings)] + list(flags))
+                           "--decodings", json.dumps(decodings)] + list(flags) + list(extra))
+
+
+def eval_extra(plan):
+    """--reference-weights from the plan's 'reference' glob (a file)."""
+    ex = []
+    if plan.get("reference"):
+        ex += ["--reference-weights", one(plan["reference"])]
+    return ex
 
 
 def main():
@@ -77,23 +88,32 @@ def main():
         status["items"].append(item)
         sfile.write_text(json.dumps(status, indent=1))
 
+    flags, extra = plan.get("eval_flags", ()), eval_extra(plan)
     for d in plan.get("decode_only", []):
-        rc = evaluate(a, d["name"], [one(d["file"])], d.get("decodings") or plan["decodings"], plan.get("eval_flags", ()))
+        files = [one(d["file"])] if d.get("file") else []
+        ex = extra + (["--baselines", str(Path(one(d["baselines"])).parent)] if d.get("baselines") else [])
+        rc = evaluate(a, d["name"], files, d.get("decodings") or plan["decodings"], flags, ex)
         note({"decode_only": d["name"], "rc": rc})
     for r in plan.get("runs", []):
         rd = Path(a.out) / "runs" / r["id"]
-        init = one(r["init"])
-        cmd = TORCHRUN + [str(ROOT / "training/gpu/train.py"), "--model", r["model"], "--hardware", "t4x2", "--data", a.data,
+        hits = sorted(glob.glob(r["init"], recursive=True))
+        if len(hits) != 1:
+            log("skipping", r["id"], "- initial weights", r["init"], "found", hits)
+            note({"run": r["id"], "skipped": f"initial weights not found exactly once: {hits}"})
+            continue
+        init = hits[0]
+        data = str(Path(one(r["data"])).parent) if r.get("data") else a.data
+        cmd = TORCHRUN + [str(ROOT / "training/gpu/train.py"), "--model", r["model"], "--hardware", "t4x2", "--data", data,
                           "--out", str(rd), "--start", "fresh", "--init-weights", init, "--skip-device-check",
                           "--exec", "compiled", "--verify-data", "quick", "--eval-every", str(r.get("eval_every", 25)),
                           "--log-every", "10"]
         if r.get("max_hours"):
             cmd += ["--max-hours", str(r["max_hours"])]
         rc = run(cmd, timeout=int(3600 * (r.get("max_hours", 2) + 0.5)))
-        item = {"run": r["id"], "model": r["model"], "init": init, "train_rc": rc}
+        item = {"run": r["id"], "model": r["model"], "init": init, "data": data, "train_rc": rc}
         files = sorted(glob.glob(str(rd / "weights" / "*-end.pt"))) + sorted(glob.glob(str(rd / "snapshots" / "best-*.pt")))
-        if files:
-            item["eval_rc"] = evaluate(a, r["id"], files, r.get("decodings") or plan["decodings"], plan.get("eval_flags", ()))
+        if files and r.get("eval", True):
+            item["eval_rc"] = evaluate(a, r["id"], files, r.get("decodings") or plan["decodings"], flags, extra)
         if (rd / "checkpoints").exists() and files and not r.get("keep_checkpoints"):
             shutil.rmtree(rd / "checkpoints")
             item["checkpoints"] = "deleted after weights and evaluation were written"
