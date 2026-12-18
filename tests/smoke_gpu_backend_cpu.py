@@ -8,7 +8,8 @@ Two processes on the gloo backend run training/gpu/train.py on a tiny stand-in m
 1. --preflight-only runs every check and trains nothing;
 2. a fresh run finishes both phases with evaluations, checkpoints and portable weights;
 3. a second fresh start beside those checkpoints is refused; resuming a finished run is refused;
-4. a run stopped by --max-updates and then resumed ends with weights identical to the uninterrupted run.
+4. a run stopped by --max-updates and then resumed ends with weights identical to the uninterrupted run;
+5. a phase forgetting guard stops the phase, after a reference evaluation, and keeps guard weights.
 
 Nothing here trains Boop 2; it exists so that a Kaggle session is never spent finding a plumbing bug.
 """
@@ -183,6 +184,21 @@ def main():
     a, b = final_weights(out1), final_weights(out2)
     same = all(np.array_equal(a[k].numpy(), b[k].numpy()) for k in a)
     assert same, "resumed run differs from the uninterrupted run"
+    # 5. forgetting guard (round two): a guard that can never be met stops the phase at its first
+    #    evaluation, after a reference evaluation before the first update, and keeps guard weights
+    m = json.loads(Path(mcfg).read_text())
+    m["training"]["phases"][0].update(eval_every=2, metric="heldout_bpb",
+                                      forgetting_guard={"max_rise": -0.5, "exclude_prefixes": ["heldout.dev.b"]})
+    gcfg = tmp / "guard.json"
+    gcfg.write_text(json.dumps(m))
+    out3 = tmp / "guard"
+    run(["--model", gcfg] + base[2:] + ["--out", out3, "--start", "fresh", "--exec", "eager", "--batch", "8", "--skip-device-check"])
+    r4 = json.loads((out3 / "gpu_report.json").read_text())
+    assert r4["stopped_because"] == "forgetting guard" and not r4["finished"], r4
+    assert (out3 / "weights" / "boop-2-pretrain-guard-end.pt").exists()
+    ev = [json.loads(x) for x in (out3 / "eval_log.jsonl").read_text().splitlines()]
+    assert ev[0].get("reference") and ev[0]["update"] == 0 and ev[1]["update"] == 2, ev
+    assert r4["counters"]["guard_reference_pretrain"] == ev[0]["heldout.dev.a"]["bits_per_byte"], r4["counters"]
     print("smoke ok:", json.dumps({"device_check_s": dc["seconds"], "first_losses": dc["first_losses"],
                                    "resume": r3["resumed_from"]["progress"], "identical_after_resume": same}))
 

@@ -44,6 +44,11 @@ STAGES["chat-data"] = dict(
     kernel_sources=[DATA_IN, f"{OWNER}/boop2-data-acquire"],
     cmd=["python", "-I", "datasets/boop-2-chat/build_chat.py", "--raw", "/tmp/raw-chat", "--download",
          "--base", "@INPUT(data/manifest.json)", "--oasst-raw", "@INPUT(acquire.json)", "--out", "/kaggle/working/data"])
+STAGES["cpt-data"] = dict(  # CPU only: round-two continued-pre-training data (datasets/boop-2-cpt)
+    slug="boop2-cpt-data", accel=None, internet=True, trees=DATA_TREES + ["datasets/boop-2-chat", "datasets/boop-2-cpt"],
+    kernel_sources=[DATA_IN, f"{OWNER}/boop2-data-acquire"],
+    cmd=["python", "-I", "datasets/boop-2-cpt/build_cpt.py", "--raw", "@INPUT(acquire.json)", "--base", "@INPUT(data/manifest.json)",
+         "--openstax-raw", "/tmp/openstax", "--download", "--out", "/kaggle/working/data"])
 STAGES["chat-exp-gpu"] = dict(
     slug="boop2-chat-exp", accel="NvidiaTeslaT4", internet=False,
     trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
