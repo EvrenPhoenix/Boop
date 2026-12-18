@@ -110,7 +110,7 @@ def main():
     ap.add_argument("--stage", required=True, choices=sorted(STAGES))
     ap.add_argument("--out", required=True)
     ap.add_argument("--arg", action="append", default=[], help="key=value passed to the stage")
-    ap.add_argument("--extra", nargs="*", default=[])
+    ap.add_argument("--extra", action="append", default=[], help="one extra command-line argument (repeatable; use --extra=--flag)")
     ap.add_argument("--slug", help="override the kernel slug")
     ap.add_argument("--kernel-source", action="append", default=[], help="extra kernel output to attach")
     a = ap.parse_args()
