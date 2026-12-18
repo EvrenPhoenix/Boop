@@ -24,6 +24,7 @@ Dates are in UK format.
 ### Changed
 - Python code in `src/`, `tests/` and `scripts/` is formatted with Ruff (100-character lines), and CI
   checks it. Datasets, models, training and evaluation records are left out.
+- Dependabot proposes weekly updates for the web app's packages and the workflows' actions.
 
 ### Not yet done
 - Boop 2 has not been trained: training is paused by the owner. The default model stays Boop-1.7.
