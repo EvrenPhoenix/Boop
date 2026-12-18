@@ -208,3 +208,20 @@ Notes:
 6. **Spend remaining GPU time sparingly.** About 4 GPU h remain. Further fine-tuning on the existing licensed data is
    unlikely to close a 0.2 gap. I would hold that time until owner material exists, and then run a single c6 fine-tune
    with a matched control.
+
+## Addendum: Claude-assisted blind ratings (18 December 2026)
+
+The owner delegated the 100 blind decisions to Claude. These are qualitative ratings, not human evaluation. They were
+locked before the keys were read; details are in [blind/CLAUDE-ASSISTED.md](blind/CLAUDE-ASSISTED.md).
+
+| Sheet | Result |
+|---|---|
+| Selected candidate vs Boop-1.7 (DEV2, 60 items) | 3 against 43, with 14 ties; 21 items had no acceptable reply |
+| c5k1 vs c5ctrl (DEV, 40 items) | 2 against 5, with 33 ties (p = 0.45); 36 items had no acceptable reply |
+
+Conclusions:
+
+- The qualitative review confirms the automatic measures.
+- Boop-1.7 is clearly better.
+- The two phase B siblings are equivalent.
+- The nominated candidate is unchanged: c5k1 end weights with rp1.3x, chosen under the pre-registered rule.
