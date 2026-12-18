@@ -50,6 +50,12 @@ STAGES["chat-exp-gpu"] = dict(
     kernel_sources=[f"{OWNER}/boop2-chat-data", f"{OWNER}/boop-gpu-trainer"],
     cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(samples.jsonl)",
          "--out", "/kaggle/working"])
+STAGES["penalty-gpu"] = dict(  # decode-only studies on round-two weights; its own slug keeps boop2-chat-exp's output intact
+    slug="boop2-penalty-study", accel="NvidiaTeslaT4", internet=False,
+    trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
+    kernel_sources=[f"{OWNER}/boop2-chat-data", f"{OWNER}/boop-gpu-trainer", f"{OWNER}/boop2-chat-exp"],
+    cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(samples.jsonl)",
+         "--out", "/kaggle/working"])
 STAGES["eval-all-gpu"] = dict(
     slug="boop2-eval-gpu", accel="NvidiaTeslaT4", internet=False, trees=TRAINING_TREES,
     kernel_sources=[DATA_IN, f"{OWNER}/boop-gpu-trainer"], dataset_sources=[f"{OWNER}/boop2-baselines"],

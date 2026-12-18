@@ -1,0 +1,53 @@
+{
+ "purpose": "Round two, item 4: repetition-penalty study on the two strongest experimental checkpoints (DEV and DEV2 only; FINAL untouched). Decode-only: no training.",
+ "eval_flags": [
+  "--trim-pad",
+  "--distortion"
+ ],
+ "decodings": [
+  {
+   "name": "baseline"
+  },
+  {
+   "name": "rp1.1",
+   "rep_penalty": 1.1
+  },
+  {
+   "name": "rp1.2",
+   "rep_penalty": 1.2
+  },
+  {
+   "name": "rp1.3",
+   "rep_penalty": 1.3
+  },
+  {
+   "name": "rp1.4",
+   "rep_penalty": 1.4
+  },
+  {
+   "name": "rp1.2x",
+   "rep_penalty": 1.2,
+   "rep_exempt": true
+  },
+  {
+   "name": "rp1.3x",
+   "rep_penalty": 1.3,
+   "rep_exempt": true
+  },
+  {
+   "name": "rp1.4x",
+   "rep_penalty": 1.4,
+   "rep_exempt": true
+  }
+ ],
+ "decode_only": [
+  {
+   "name": "c1-best",
+   "file": "/kaggle/input/**/runs/c1/snapshots/best-chat.pt"
+  },
+  {
+   "name": "c3-best",
+   "file": "/kaggle/input/**/runs/c3/snapshots/best-chat.pt"
+  }
+ ]
+}
