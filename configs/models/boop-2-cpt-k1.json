@@ -3,7 +3,7 @@
  "name": "boop-2-cpt-k1",
  "architecture": "boop2",
  "frozen_on": "2026-12-18",
- "notes": "Round-two targeted continued pre-training k1 (PROPOSED; not run until the owner approves). Starts from boop-2-pretrain-end portable weights. About 120M tokens: 80 focus rows (everyday-level educational text, datasets/boop-2-cpt) and 48 replayed first-build rows per 128-row update. Peak learning rate 1e-4 (a third of the original peak), cosine to 1e-5. The phase stops early if mean held-out bits per byte on the first build's general sources rises more than 1.5% above its value before the phase.",
+ "notes": "Round-two targeted continued pre-training k1 (PROPOSED; not run until the owner approves). Starts from boop-2-pretrain-end portable weights. One pass over the 42.2M-token focus set (boop2-cpt-data v2: introductory educational text from first-build sources plus two CC BY 4.0 OpenStax books) with 48 replayed first-build rows in every 128-row update: about 515 updates, 67M tokens. Peak learning rate 1e-4 (a third of the original peak), cosine to 1e-5. Stops early if mean held-out bits per byte on the first build's general sources rises more than 1.5% above its value before the phase.",
  "model": {
   "vocab": 20480,
   "width": 768,
@@ -23,7 +23,7 @@
  },
  "data": {
   "kaggle_kernel": "evrenphoenix/boop2-cpt-data",
-  "sha256sums_sha256": null,
+  "sha256sums_sha256": "df63d4f0ed9cf4d7e8fcf25d89bb4bdddccf34484aa92075244ff019f3d8432c",
   "summary": "datasets/boop-2-cpt/build-summary.json",
   "train_arrays": [
    "cpt.train",
