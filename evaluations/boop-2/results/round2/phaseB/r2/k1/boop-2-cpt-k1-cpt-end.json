@@ -1,0 +1,44 @@
+{
+ "format": "boop-weights/1",
+ "name": "boop-2-cpt-k1",
+ "recipe_sha256": "3d83447b5eefff86fa8e26d520000da3c0afc9e24807718140c5f329532056d5",
+ "tokenizer_sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120",
+ "model": {
+  "vocab": 20480,
+  "width": 768,
+  "layers": 12,
+  "heads": 12,
+  "head_dim": 64,
+  "ffn": 2048,
+  "context": 1024,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-05,
+  "parameters": 100682496,
+  "init_seed": 2026
+ },
+ "source": {
+  "phase": "cpt",
+  "backend": "GpuEngine",
+  "code_sha256": "e1a152f85cb9b18c38b2af26e8fa6fd4904f9bf098c0bf9b927c3b2398edbcb1"
+ },
+ "counters": {
+  "input_positions": 67502080,
+  "nonpad_tokens": 67501804,
+  "supervised_targets": 67477473,
+  "by_phase": {
+   "cpt": {
+    "updates": 515,
+    "nonpad_tokens": 67501804,
+    "supervised_targets": 67477473,
+    "input_positions": 67502080
+   }
+  },
+  "guard_reference_cpt": 1.0347,
+  "best_cpt": 1.0253769230769232
+ },
+ "parameters": 100682496,
+ "written_utc": "2026-12-18T16:30:29Z",
+ "file": "boop-2-cpt-k1-cpt-end.pt",
+ "sha256": "5c99e70d45f651ff79d4048e4366a65ed824061832b91d9659fa5081085256f5",
+ "bytes": 402766539
+}
