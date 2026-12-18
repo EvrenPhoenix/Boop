@@ -6,6 +6,7 @@ Exports a 2-layer model in format version 4 (f32, int8 and int4) to web/tests/fi
 and records PyTorch logits for the dequantised weights, so the TypeScript engine can be checked
 without the real model.
 """
+
 import argparse
 import json
 import sys
@@ -24,7 +25,9 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "web/tests/fixtures/boop2-tiny"))
     a = ap.parse_args()
     tok = bpe2.Bpe2(a.tokenizer, expect_vocab=None)
-    cfg = model2.Config(vocab=tok.vocab_size, width=64, layers=2, heads=4, head_dim=16, ffn=128, context=128)
+    cfg = model2.Config(
+        vocab=tok.vocab_size, width=64, layers=2, heads=4, head_dim=16, ffn=128, context=128
+    )
     torch.manual_seed(7)
     m = model2.Boop2(cfg)
     m.reset_parameters(seed=7)
@@ -40,7 +43,9 @@ def main():
     ids = tok.chat(turns)[0]
     ref = {"prompt_ids": ids, "turns": turns, "formats": {}}
     for fmt in ("f32", "int8", "int4"):
-        export2.export(str(wpath), a.tokenizer, fmt, out, model_id="boop2-tiny", shard_mb=1, config=cfg)
+        export2.export(
+            str(wpath), a.tokenizer, fmt, out, model_id="boop2-tiny", shard_mb=1, config=cfg
+        )
         st = quant2.quantised_state(m.state_dict(), fmt)
         mm = model2.Boop2(cfg)
         mm.load_state_dict(st)
@@ -48,11 +53,15 @@ def main():
         seq = list(ids)
         with torch.no_grad():
             T = len(seq)
-            lg = mm(torch.tensor([seq]), torch.arange(T)[None], torch.ones(1, T, dtype=torch.long))[0, -1]
+            lg = mm(torch.tensor([seq]), torch.arange(T)[None], torch.ones(1, T, dtype=torch.long))[
+                0, -1
+            ]
             greedy = []
             for _ in range(12):
                 T = len(seq)
-                g = mm(torch.tensor([seq]), torch.arange(T)[None], torch.ones(1, T, dtype=torch.long))[0, -1]
+                g = mm(
+                    torch.tensor([seq]), torch.arange(T)[None], torch.ones(1, T, dtype=torch.long)
+                )[0, -1]
                 nxt = int(g.argmax())
                 greedy.append(nxt)
                 seq.append(nxt)

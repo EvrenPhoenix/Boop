@@ -60,7 +60,9 @@ def main():
         name = a["file"]
         if args.only and name not in args.only:
             continue
-        if not args.only and (a.get("in_repository") or (not args.all and not name.endswith(".pt"))):
+        if not args.only and (
+            a.get("in_repository") or (not args.all and not name.endswith(".pt"))
+        ):
             continue  # files already in the repository are only fetched when named with --only
         dest = dest_dir / name
         if dest.exists() and sha256(dest) == a["sha256"]:

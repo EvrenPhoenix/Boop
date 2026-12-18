@@ -1,4 +1,5 @@
 """Released v2 export, causal masking, token boundaries and checkpoint state."""
+
 import json
 import subprocess
 import sys
@@ -68,13 +69,29 @@ def test_browser_reference(boop15, root):
         logits = last_logits(m, ids)
         assert len(logits) == len(c["logits"]) == 1024
         assert max(abs(a - b) for a, b in zip(logits, c["logits"])) < 1e-4
-        assert generate(m, tok, c["prompt"], c["max_new_chars"], temperature=0,
-                        stop_at_newline=c["stop_at_newline"]) == c["greedy"]
+        assert (
+            generate(
+                m,
+                tok,
+                c["prompt"],
+                c["max_new_chars"],
+                temperature=0,
+                stop_at_newline=c["stop_at_newline"],
+            )
+            == c["greedy"]
+        )
 
 
 def test_guard_training(root):
-    result = subprocess.run([sys.executable, str(root / f"training/{MID}/train.py"),
-                             "--out", str(root / "models/boop-1/should-not-exist")], capture_output=True)
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(root / f"training/{MID}/train.py"),
+            "--out",
+            str(root / "models/boop-1/should-not-exist"),
+        ],
+        capture_output=True,
+    )
     assert result.returncode and b"Refusing to write" in result.stderr
 
 

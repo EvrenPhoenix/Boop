@@ -39,7 +39,11 @@ EXPECTED_PARAMETERS = 100_682_496
 
 
 def expected_parameters(c):
-    return c.vocab * c.width + c.layers * (4 * c.width ** 2 + 3 * c.width * c.ffn + 2 * c.width) + c.width
+    return (
+        c.vocab * c.width
+        + c.layers * (4 * c.width**2 + 3 * c.width * c.ffn + 2 * c.width)
+        + c.width
+    )
 
 
 class RMSNorm(nn.Module):
@@ -56,7 +60,10 @@ class RMSNorm(nn.Module):
 
 def rope_tables(positions, head_dim, theta):
     """cos/sin of shape [..., T, head_dim/2] for integer positions [..., T]."""
-    inv = 1.0 / (theta ** (torch.arange(0, head_dim, 2, device=positions.device, dtype=torch.float32) / head_dim))
+    inv = 1.0 / (
+        theta
+        ** (torch.arange(0, head_dim, 2, device=positions.device, dtype=torch.float32) / head_dim)
+    )
     ang = positions.float()[..., None] * inv
     return ang.cos(), ang.sin()
 
@@ -145,7 +152,11 @@ class Boop2(nn.Module):
                 with torch.no_grad():
                     p.fill_(1.0)
                 continue
-            s = std / math.sqrt(2 * self.c.layers) if name.endswith(("wo.weight", "w2.weight")) else std
+            s = (
+                std / math.sqrt(2 * self.c.layers)
+                if name.endswith(("wo.weight", "w2.weight"))
+                else std
+            )
             with torch.no_grad():
                 p.copy_(torch.randn(p.shape, generator=g) * s)
 
@@ -179,6 +190,7 @@ class Boop2(nn.Module):
 def positions_from_segments(seg):
     """Position of each token within its segment (numpy or torch, [B, T])."""
     import numpy as np
+
     seg = np.asarray(seg)
     B, T = seg.shape
     idx = np.broadcast_to(np.arange(T), (B, T))
@@ -192,7 +204,14 @@ def positions_from_segments(seg):
 
 def assert_design(model):
     c = model.c
-    assert (c.layers, c.width, c.heads, c.head_dim, c.ffn, c.vocab) == (12, 768, 12, 64, 2048, 20480), c
+    assert (c.layers, c.width, c.heads, c.head_dim, c.ffn, c.vocab) == (
+        12,
+        768,
+        12,
+        64,
+        2048,
+        20480,
+    ), c
     n = model.count_parameters()
     assert n == expected_parameters(c) == EXPECTED_PARAMETERS, (n, expected_parameters(c))
     assert model.logits.__func__ is Boop2.logits and model.embed.weight is not None

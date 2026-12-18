@@ -31,8 +31,14 @@ class CharTokeniser:
 
     def encode(self, text):
         # Map typographic quotes and dashes to ASCII, anything else unknown -> '?'
-        text = (text.replace("‘", "'").replace("’", "'").replace("“", '"')
-                .replace("”", '"').replace("–", "-").replace("—", "-"))
+        text = (
+            text.replace("‘", "'")
+            .replace("’", "'")
+            .replace("“", '"')
+            .replace("”", '"')
+            .replace("–", "-")
+            .replace("—", "-")
+        )
         return [self.stoi.get(c, self.unk_id) for c in text]
 
     def decode(self, ids):
@@ -48,6 +54,7 @@ class CharTokeniser:
             data = json.load(f)
         if data["type"] == "byte-bpe":  # Boop-1.7 and later
             from .bpe import BPETokeniser
+
             return BPETokeniser.load(path)
         return (WordTokeniser if data["type"] == "word-char" else cls)(data["chars"])
 

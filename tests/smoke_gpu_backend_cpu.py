@@ -34,8 +34,13 @@ def sha(p):
 def make_data(d):
     rng = np.random.default_rng(1)
     packed = {}
-    specs = [("pretrain.train", 1000, False), ("sft.train", 300, True), ("sft.dev", 20, True),
-             ("heldout.dev.a", 10, False), ("heldout.dev.b", 6, False)]
+    specs = [
+        ("pretrain.train", 1000, False),
+        ("sft.train", 300, True),
+        ("sft.dev", 20, True),
+        ("heldout.dev.a", 10, False),
+        ("heldout.dev.b", 6, False),
+    ]
     for name, rows, with_mask in specs:
         tok = rng.integers(6, 300, (rows, 1025)).astype(np.uint16)
         seg = np.ones((rows, 1025), np.uint8)
@@ -46,9 +51,23 @@ def make_data(d):
         if with_mask:
             np.save(d / f"{name}.mask.npy", (rng.random((rows, 1025)) < 0.4).astype(np.uint8))
         packed[name] = {"rows": rows}
-    man = {"tokenizer": {"sha256": "smoke", "vocab_size": 300,
-                         "specials": ["<|pad|>", "<|endoftext|>", "<|system|>", "<|user|>", "<|assistant|>", "<|end|>"]},
-           "round_trip_ok": True, "packed": packed, "token_bytes": [1 + (i % 4) for i in range(300)]}
+    man = {
+        "tokenizer": {
+            "sha256": "smoke",
+            "vocab_size": 300,
+            "specials": [
+                "<|pad|>",
+                "<|endoftext|>",
+                "<|system|>",
+                "<|user|>",
+                "<|assistant|>",
+                "<|end|>",
+            ],
+        },
+        "round_trip_ok": True,
+        "packed": packed,
+        "token_bytes": [1 + (i % 4) for i in range(300)],
+    }
     (d / "manifest.json").write_text(json.dumps(man))
     (d / "SHA256SUMS.txt").write_text("".join(f"{sha(p)}  {p.name}\n" for p in sorted(d.iterdir())))
     return sha(d / "SHA256SUMS.txt")
@@ -72,7 +91,7 @@ def configs(tmp, sums_sha):
     return tmp / "model.json", tmp / "hw.json"
 
 
-WORKER = r'''
+WORKER = r"""
 import os, sys, json
 from pathlib import Path
 ROOT = Path(sys.argv[1]); rank = int(sys.argv[2]); port = sys.argv[3]; argv = json.loads(sys.argv[4])
@@ -98,12 +117,13 @@ try:
 except SystemExit as e:
     print("EXIT", e, flush=True)
     sys.exit(3)
-'''
+"""
 
 
 def stub_cuda(torch):
     class P:
-        total_memory = 16 * 2 ** 30
+        total_memory = 16 * 2**30
+
     c = torch.cuda
     c.get_device_name = lambda *a: "Tesla T4"
     c.get_device_capability = lambda *a: (7, 5)
@@ -111,8 +131,8 @@ def stub_cuda(torch):
     c.device_count = lambda: 2
     for f in ("synchronize", "reset_peak_memory_stats", "empty_cache", "set_device"):
         setattr(c, f, lambda *a, **k: None)
-    c.mem_get_info = lambda *a: (15 * 2 ** 30, 16 * 2 ** 30)
-    c.memory_allocated = c.max_memory_allocated = c.memory_reserved = lambda *a: 2 ** 30
+    c.mem_get_info = lambda *a: (15 * 2**30, 16 * 2**30)
+    c.memory_allocated = c.max_memory_allocated = c.memory_reserved = lambda *a: 2**30
     c.nccl.version = lambda: (0, 0, 0)
     torch.autocast = _cpu_autocast(torch.autocast)
 
@@ -120,6 +140,7 @@ def stub_cuda(torch):
 def _cpu_autocast(real):
     def ac(device_type, *a, **k):  # CUDA autocast is unavailable here; the CPU path runs in float32
         return real("cpu", enabled=False) if device_type == "cuda" else real(device_type, *a, **k)
+
     return ac
 
 
@@ -130,18 +151,35 @@ def run(argv, expect_ok=True):
     PORT[0] += 1
     w = Path(tempfile.mkdtemp()) / "w.py"
     w.write_text(WORKER)
-    ps = [subprocess.Popen([sys.executable, str(w), str(ROOT), str(r), str(PORT[0]), json.dumps([str(a) for a in argv])],
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for r in range(2)]
+    ps = [
+        subprocess.Popen(
+            [
+                sys.executable,
+                str(w),
+                str(ROOT),
+                str(r),
+                str(PORT[0]),
+                json.dumps([str(a) for a in argv]),
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        for r in range(2)
+    ]
     outs = [p.communicate(timeout=900)[0] for p in ps]
     ok = all(p.returncode == 0 for p in ps)
     if ok != expect_ok:
         print(outs[0][-4000:])
-        raise AssertionError(f"expected ok={expect_ok}, got {[p.returncode for p in ps]} for {argv}")
+        raise AssertionError(
+            f"expected ok={expect_ok}, got {[p.returncode for p in ps]} for {argv}"
+        )
     return outs[0]
 
 
 def final_weights(out):
     import torch
+
     p = next((Path(out) / "weights").glob("*-sft-end.pt"))
     return torch.load(p, weights_only=True)["model"]
 
@@ -151,12 +189,26 @@ def main():
     data = tmp / "data"
     data.mkdir()
     mcfg, hcfg = configs(tmp, make_data(data))
-    base = ["--model", mcfg, "--hardware", hcfg, "--data", data, "--log-every", "2", "--resume-search"]
+    base = [
+        "--model",
+        mcfg,
+        "--hardware",
+        hcfg,
+        "--data",
+        data,
+        "--log-every",
+        "2",
+        "--resume-search",
+    ]
     # 1. pre-flight only
     out0 = tmp / "pre"
     run(base + ["--out", out0, "--start", "fresh", "--preflight-only"])
     r0 = json.loads((out0 / "gpu_report.json").read_text())
-    assert r0["ok"] and r0["preflight"]["data"]["detail"]["files_hashed"] > 0 and not (out0 / "checkpoints").exists(), r0
+    assert (
+        r0["ok"]
+        and r0["preflight"]["data"]["detail"]["files_hashed"] > 0
+        and not (out0 / "checkpoints").exists()
+    ), r0
     # 2. complete fresh run with calibration
     out1 = tmp / "full"
     run(base + ["--out", out1, "--start", "fresh", "--exec", "eager", "--batch", "8"])
@@ -166,7 +218,10 @@ def main():
     assert dc["normalisation_rel_diff"] < 1e-4 and dc["corrupt_checkpoint_rejected"], dc
     c = r1["counters"]["by_phase"]
     assert c["pretrain"]["updates"] == 1000 // 128 and c["sft"]["updates"] == 300 * 3 // 96, c
-    assert sorted(p.name for p in (out1 / "weights").glob("*.pt")) == ["boop-2-pretrain-end.pt", "boop-2-sft-end.pt"]
+    assert sorted(p.name for p in (out1 / "weights").glob("*.pt")) == [
+        "boop-2-pretrain-end.pt",
+        "boop-2-sft-end.pt",
+    ]
     # 3. refusals
     o = run(base + ["--out", out1, "--start", "fresh"], expect_ok=False)
     assert "fresh start refused" in o, o[-2000:]
@@ -174,17 +229,54 @@ def main():
     assert "already finished" in o, o[-2000:]
     # 4. interrupted after 3 updates, resumed: identical final weights
     out2 = tmp / "split"
-    run(base + ["--out", out2, "--start", "fresh", "--exec", "eager", "--batch", "8", "--max-updates", "3", "--skip-device-check"])
+    run(
+        base
+        + [
+            "--out",
+            out2,
+            "--start",
+            "fresh",
+            "--exec",
+            "eager",
+            "--batch",
+            "8",
+            "--max-updates",
+            "3",
+            "--skip-device-check",
+        ]
+    )
     r2 = json.loads((out2 / "gpu_report.json").read_text())
     assert r2["stopped_because"] == "update budget" and not r2["finished"], r2
-    run(base + ["--out", out2, "--start", "resume", "--exec", "eager", "--batch", "8", "--skip-device-check"])
+    run(
+        base
+        + [
+            "--out",
+            out2,
+            "--start",
+            "resume",
+            "--exec",
+            "eager",
+            "--batch",
+            "8",
+            "--skip-device-check",
+        ]
+    )
     r3 = json.loads((out2 / "gpu_report.json").read_text())
     assert r3["finished"] and r3["resumed_from"]["progress"]["update"] == 3, r3
     a, b = final_weights(out1), final_weights(out2)
     same = all(np.array_equal(a[k].numpy(), b[k].numpy()) for k in a)
     assert same, "resumed run differs from the uninterrupted run"
-    print("smoke ok:", json.dumps({"device_check_s": dc["seconds"], "first_losses": dc["first_losses"],
-                                   "resume": r3["resumed_from"]["progress"], "identical_after_resume": same}))
+    print(
+        "smoke ok:",
+        json.dumps(
+            {
+                "device_check_s": dc["seconds"],
+                "first_losses": dc["first_losses"],
+                "resume": r3["resumed_from"]["progress"],
+                "identical_after_resume": same,
+            }
+        ),
+    )
 
 
 if __name__ == "__main__":

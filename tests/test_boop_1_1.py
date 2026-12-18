@@ -39,7 +39,10 @@ def test_weights_match_config(mdir, cfg):
     w = mdir / cfg["weights"]["file"]
     assert w.stat().st_size == cfg["weights"]["bytes"]
     assert sha256(w) == cfg["weights"]["sha256"]
-    assert next(a for a in cfg["assets"] if a["file"] == cfg["weights"]["file"])["sha256"] == cfg["weights"]["sha256"]
+    assert (
+        next(a for a in cfg["assets"] if a["file"] == cfg["weights"]["file"])["sha256"]
+        == cfg["weights"]["sha256"]
+    )
 
 
 def test_same_architecture_and_parameters_as_boop_1(boop11, cfg, boop1_config):
@@ -74,8 +77,14 @@ def test_exactly_one_default_model():
 
 def test_export_is_byte_identical_to_the_committed_files(tmp_path, mdir, cfg):
     committed = json.loads((mdir / "browser/boop-1.1.manifest.json").read_text())
-    man, binf = export(mdir / "boop-1.1.pt", mdir / "tokenizer.json", tmp_path, MODEL, committed["model"])
-    assert sha256(binf) == sha256(mdir / "browser/boop-1.1.weights.bin") == committed["weights"]["sha256"]
+    man, binf = export(
+        mdir / "boop-1.1.pt", mdir / "tokenizer.json", tmp_path, MODEL, committed["model"]
+    )
+    assert (
+        sha256(binf)
+        == sha256(mdir / "browser/boop-1.1.weights.bin")
+        == committed["weights"]["sha256"]
+    )
     assert json.loads(man.read_text()) == committed
     assert committed["source"]["sha256"] == cfg["weights"]["sha256"]
 
@@ -84,22 +93,47 @@ def test_export_is_byte_identical_to_the_committed_files(tmp_path, mdir, cfg):
 def test_parity_fixtures_still_hold(boop11, root, index):
     """The browser's expected outputs for Boop-1.1 (web/tests/fixtures) come from these weights."""
     model, tok = boop11
-    case = json.loads((root / "web/tests/fixtures/boop-1.1-parity.json").read_text())["cases"][index]
-    ids = tok.encode(case["prompt"])[-model.cfg.block_size:]
+    case = json.loads((root / "web/tests/fixtures/boop-1.1-parity.json").read_text())["cases"][
+        index
+    ]
+    ids = tok.encode(case["prompt"])[-model.cfg.block_size :]
     assert max(abs(a - b) for a, b in zip(last_logits(model, ids), case["logits"])) < 1e-4
-    assert generate(model, tok, case["prompt"], case["max_new_chars"], temperature=0, top_k=0,
-                    stop_at_newline=case["stop_at_newline"]) == case["greedy"]
+    assert (
+        generate(
+            model,
+            tok,
+            case["prompt"],
+            case["max_new_chars"],
+            temperature=0,
+            top_k=0,
+            stop_at_newline=case["stop_at_newline"],
+        )
+        == case["greedy"]
+    )
 
 
 def test_training_script_refuses_to_write_into_models(root):
-    result = subprocess.run([sys.executable, str(root / "training/boop-1.1/train.py"), "--init-from", "x",
-                             "--out-dir", str(root / "models/boop-1/should-not-exist")], capture_output=True, text=True)
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(root / "training/boop-1.1/train.py"),
+            "--init-from",
+            "x",
+            "--out-dir",
+            str(root / "models/boop-1/should-not-exist"),
+        ],
+        capture_output=True,
+        text=True,
+    )
     assert result.returncode != 0
     assert not (root / "models/boop-1/should-not-exist").exists()
 
 
 def test_training_script_will_not_start_from_random_weights(root, tmp_path):
-    result = subprocess.run([sys.executable, str(root / "training/boop-1.1/train.py"), "--out-dir", str(tmp_path)],
-                            capture_output=True, text=True)
+    result = subprocess.run(
+        [sys.executable, str(root / "training/boop-1.1/train.py"), "--out-dir", str(tmp_path)],
+        capture_output=True,
+        text=True,
+    )
     assert result.returncode != 0
     assert "--init-from" in result.stderr + result.stdout

@@ -30,3 +30,9 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+# Formatting covers the package, its tests and the helper scripts only. Datasets, models, training and evaluation
+# records are released or checksummed and stay exactly as they are.
+line-length = 100
+include = ["src/**/*.py", "tests/**/*.py", "scripts/**/*.py"]

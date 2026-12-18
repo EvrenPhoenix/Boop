@@ -46,12 +46,16 @@ class RMSNorm(nn.Module):
 
     def forward(self, x):
         xf = x.float()
-        return (xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + self.eps)).type_as(x) * self.weight
+        return (xf * torch.rsqrt(xf.pow(2).mean(-1, keepdim=True) + self.eps)).type_as(
+            x
+        ) * self.weight
 
 
 def rope_tables(block_size, width, base):
-    angles = torch.outer(torch.arange(block_size, dtype=torch.float32),
-                         base ** (-torch.arange(0, width, 2, dtype=torch.float32) / width))
+    angles = torch.outer(
+        torch.arange(block_size, dtype=torch.float32),
+        base ** (-torch.arange(0, width, 2, dtype=torch.float32) / width),
+    )
     return angles.cos(), angles.sin()
 
 
@@ -74,8 +78,13 @@ class Attention(nn.Module):
     def forward(self, x):
         B, T, C = x.shape
         q, k, v = self.qkv(x).view(B, T, 3, self.n_head, -1).permute(2, 0, 3, 1, 4)
-        y = F.scaled_dot_product_attention(self.rotate(q), self.rotate(k), v, is_causal=True,
-                                           dropout_p=self.dropout if self.training else 0.0)
+        y = F.scaled_dot_product_attention(
+            self.rotate(q),
+            self.rotate(k),
+            v,
+            is_causal=True,
+            dropout_p=self.dropout if self.training else 0.0,
+        )
         return self.proj(y.transpose(1, 2).reshape(B, T, C))
 
 
@@ -117,7 +126,11 @@ class SwiGLUBoop(nn.Module):
         self.pointer = nn.Linear(cfg.n_embd, 2 * cfg.pointer_width + 1)
         for name, p in self.named_parameters():
             if p.dim() == 2:
-                std = 0.02 / math.sqrt(2 * cfg.n_layer) if name.endswith(("proj.weight", "w2.weight")) else 0.02
+                std = (
+                    0.02 / math.sqrt(2 * cfg.n_layer)
+                    if name.endswith(("proj.weight", "w2.weight"))
+                    else 0.02
+                )
                 nn.init.normal_(p, mean=0.0, std=std)
         nn.init.zeros_(self.pointer.bias)
         nn.init.constant_(self.pointer.bias[-1:], -2.0)
