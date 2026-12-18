@@ -107,14 +107,20 @@ def main():
                           "--out", str(rd), "--start", "fresh", "--init-weights", init, "--skip-device-check",
                           "--exec", "compiled", "--verify-data", "quick", "--eval-every", str(r.get("eval_every", 25)),
                           "--log-every", "10"]
-        if r.get("max_hours"):
-            cmd += ["--max-hours", str(r["max_hours"])]
-        rc = run(cmd, timeout=int(3600 * (r.get("max_hours", 2) + 0.5)))
-        item = {"run": r["id"], "model": r["model"], "init": init, "data": data, "train_rc": rc}
+        # max_hours is training time: the trainer's deadline subtracts the hardware's safety margin
+        # (meant for 12-hour sessions), so that margin is added here.
+        margin_h = json.loads((ROOT / "configs/gpu/t4x2.json").read_text())["session"]["safety_margin_minutes"] / 60
+        hours = r.get("max_hours", 1.0) + margin_h
+        cmd += ["--max-hours", f"{hours:.3f}"]
+        rc = run(cmd, timeout=int(3600 * (hours + 0.25)))
+        rep = rd / "gpu_report.json"
+        rj = json.loads(rep.read_text()) if rep.exists() else {}
+        item = {"run": r["id"], "model": r["model"], "init": init, "data": data, "train_rc": rc,
+                "finished": bool(rj.get("finished")), "stopped_because": rj.get("stopped_because")}
         files = sorted(glob.glob(str(rd / "weights" / "*-end.pt"))) + sorted(glob.glob(str(rd / "snapshots" / "best-*.pt")))
         if files and r.get("eval", True):
             item["eval_rc"] = evaluate(a, r["id"], files, r.get("decodings") or plan["decodings"], flags, extra)
-        if (rd / "checkpoints").exists() and files and not r.get("keep_checkpoints"):
+        if (rd / "checkpoints").exists() and files and item["finished"] and not r.get("keep_checkpoints"):
             shutil.rmtree(rd / "checkpoints")
             item["checkpoints"] = "deleted after weights and evaluation were written"
         note(item)
