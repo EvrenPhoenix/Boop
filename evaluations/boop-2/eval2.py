@@ -442,8 +442,10 @@ def mode_dev(x, args, report):
                               "rule": "highest DEV macro sampled pass rate; within 1 point, lowest dialogue dev loss"}
 
 
-def distortion(adapter, rows, probes, summary):
-    """Adds each sampled reply's NLL under the unmodified model to its row, and means to the summary."""
+def distortion(adapter, rows, probes, summary, key="reply_nll"):
+    """Adds each sampled reply's NLL under the adapter's unmodified model to its rows (as `key`) and means
+    to the summary. With the candidate itself: how far decoding pushes replies from the model's own
+    distribution. With one fixed reference model: a naturalness measure comparable across candidates."""
     pm = {p["id"]: adapter.prompt([tuple(h) for h in p["history"]], p["user"]) for p in probes}
     P, R, where = [], [], []
     for i, row in enumerate(rows):
@@ -454,12 +456,12 @@ def distortion(adapter, rows, probes, summary):
                 where.append((i, k))
     nll = reply_nll(adapter, P, R) if P else []
     for (i, k), v in zip(where, nll):
-        rows[i].setdefault("reply_nll", [None] * len(rows[i]["sampled_replies"]))[k] = round(v, 4)
+        rows[i].setdefault(key, [None] * len(rows[i]["sampled_replies"]))[k] = round(v, 4)
     by = {}
     for (i, _), v in zip(where, nll):
         by.setdefault(rows[i]["category"], []).append(v)
-    summary["reply_nll_mean"] = round(sum(nll) / max(1, len(nll)), 4)
-    summary["reply_nll_by_category"] = {c: round(sum(v) / len(v), 4) for c, v in sorted(by.items())}
+    summary[f"{key}_mean"] = round(sum(nll) / max(1, len(nll)), 4)
+    summary[f"{key}_by_category"] = {c: round(sum(v) / len(v), 4) for c, v in sorted(by.items())}
 
 
 def mode_dev2(x, args, report):
@@ -470,9 +472,13 @@ def mode_dev2(x, args, report):
     dev, _ = probe_sets()
     dev2, _ = v2_sets()
     decs = json.loads(args.decodings) if args.decodings else [{"name": "baseline"}]
-    files = [f for g in args.weights_glob.split(",") for f in sorted(glob.glob(g, recursive=True))]
+    files = [f for g in args.weights_glob.split(",") if g for f in sorted(glob.glob(g, recursive=True))]
     report.setdefault("candidates", [])
     seen = {}
+    ref = None
+    if getattr(args, "reference_weights", None):  # one fixed model scores every candidate's replies (comparable naturalness)
+        ref = Boop2Adapter(x, load_state(args.reference_weights), tok)
+        report["reference_weights"] = args.reference_weights
     for f in files:
         st = load_state(f)
         ch = content_hash(st)
@@ -493,6 +499,9 @@ def mode_dev2(x, args, report):
                 if getattr(args, "distortion", False):
                     for rows, probes, sm in ((r1, dev, s1), (r2, dev2, s2)):
                         distortion(ad, rows, probes, sm)
+                if ref is not None:
+                    for rows, probes, sm in ((r1, dev, s1), (r2, dev2, s2)):
+                        distortion(ref, rows, probes, sm, key="reference_nll")
                 score_ = round((s1["macro_sampled"] + s2["macro_sampled"]) / 2, 4)
                 side = Path(f).with_suffix(".json")
                 report["candidates"].append({"file": f, "tensor_sha256": ch, "decoding": dec, "dev_score": score_,
@@ -502,6 +511,20 @@ def mode_dev2(x, args, report):
                       f"dev2 {s2['macro_sampled']} rep {s2['self_repetition_rate']} cats {s2['categories_sampled']} "
                       f"sft.dev {lik['sft.dev']['loss']}", flush=True)
         del ad
+    if args.baselines:  # Boop-1.7 under the same probes and sampler, in its own format; never a candidate
+        b17 = Boop17Adapter(x, str(Path(args.baselines) / "boop-1.7.pt"), str(Path(args.baselines) / "tokenizer.json"))
+        r1, r2 = run_probes(x, b17, dev), run_probes(x, b17, dev2)
+        if x.rank == 0:
+            s1, s2 = summarise(r1), summarise(r2)
+            if ref is not None:
+                for rows, probes, sm in ((r1, dev, s1), (r2, dev2, s2)):
+                    distortion(ref, rows, probes, sm, key="reference_nll")
+            report["baseline_boop17"] = {"decoding": {"name": "boop-1.7 own format"},
+                                         "dev_score": round((s1["macro_sampled"] + s2["macro_sampled"]) / 2, 4),
+                                         "dev": s1, "dev2": s2, "rows_dev": r1, "rows_dev2": r2}
+            print(f"[{time.time() - T0:6.0f}s] boop-1.7 score {report['baseline_boop17']['dev_score']} dev {s1['macro_sampled']} "
+                  f"dev2 {s2['macro_sampled']} cats {s2['categories_sampled']}", flush=True)
+        del b17
     if x.rank == 0 and report["candidates"]:
         best = max(report["candidates"], key=lambda c: c["dev_score"])
         report["selected"] = {"file": best["file"], "decoding": best["decoding"], "dev_score": best["dev_score"],
@@ -900,6 +923,7 @@ def main():
     ap.add_argument("--report-name", help="output file name (default eval_<mode>.json)")
     ap.add_argument("--trim-pad", action="store_true",
                     help="generation computes only up to the longest live row (faster; see generate())")
+    ap.add_argument("--reference-weights", help="dev2: score every reply's NLL under this fixed Boop 2 model too")
     ap.add_argument("--distortion", action="store_true",
                     help="dev2: also score each sampled reply's NLL under the unmodified model")
     ap.add_argument("--data", required=True)
