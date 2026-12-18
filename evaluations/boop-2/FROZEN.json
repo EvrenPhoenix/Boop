@@ -5,13 +5,17 @@
   "evaluations/boop-1.7/handwritten.py": "123bd0ea74ac066b250e83462b981d0e749d57a051eae238629daedba4c8c577",
   "datasets/boop-1.7/v6/test_probes.jsonl": "0369fdd74e6316c340d769f8f57a321906b92bc061be878acb582d3a588afb13",
   "datasets/boop-1.7/v6/dev_probes.jsonl": "e7a43b79049f56eef90778666b081046012e16ea679c4a8d1602748bdbddce86",
-  "evaluations/boop-2/probes_extra.py": "dabba9d7c18a77472e05b5c65a416560c7ffd5241cb36103547187e0d03e2e0f"
+  "evaluations/boop-2/probes_extra.py": "dabba9d7c18a77472e05b5c65a416560c7ffd5241cb36103547187e0d03e2e0f",
+  "evaluations/boop-2/probes_v2.py": "825c0b9805a44bf96686d6951965bbeac81969a460c5ca4767329a24b0ab86fd"
  },
  "counts": {
   "boop2_dev": 40,
   "boop2_test": 118,
-  "boop2_supplementary": 65
+  "boop2_supplementary": 65,
+  "boop2_dev2": 60,
+  "boop2_final": 144
  },
  "rule": "TEST probes are scored once, on the frozen candidate and baselines; never used for tuning.",
- "supplementary": "probes_extra.py frozen on 2026-12-18, after training and before any Boop 2 reply was generated; reported as observations only (RULES.md)."
+ "supplementary": "probes_extra.py frozen on 2026-12-18, after training and before any Boop 2 reply was generated; reported as observations only (RULES.md).",
+ "v2": "probes_v2.py frozen on 2026-12-18 before any second-round data, training or decoding experiment: DEV2 guides choices; FINAL is scored once at the end and never used to choose."
 }
