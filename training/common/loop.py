@@ -377,7 +377,8 @@ def evaluate_heldout(x, eng, args, plan):
     man = D.load_manifest(args.data)
     tb = torch.tensor(man["token_bytes"], dtype=torch.float32, device=x.device)
     res = {}
-    names = sorted(k for k in man["packed"] if k.startswith("heldout.dev.")) + ["sft.dev"]
+    names = (sorted(k for k in man["packed"] if k.startswith("heldout.dev.")) + ["sft.dev"]
+             + sorted(k for k in man["packed"] if k.startswith("sft.dev_")))  # monitored only, e.g. sft.dev_task
     eng.model.eval()
     with torch.no_grad():
         for name in names:
