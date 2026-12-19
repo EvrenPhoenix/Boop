@@ -15,10 +15,14 @@
 <p align="center">
   <a href="https://github.com/EvrenPhoenix/Boop/actions/workflows/ci.yml"><img src="https://github.com/EvrenPhoenix/Boop/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="https://github.com/EvrenPhoenix/Boop/actions/workflows/pages.yml"><img src="https://github.com/EvrenPhoenix/Boop/actions/workflows/pages.yml/badge.svg" alt="Pages deployment status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-8b5cf6" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Proprietary-8b5cf6" alt="Proprietary licence"></a>
 </p>
 
-Boop is an independent, open-source artificial intelligence project by Evren Phoenix, dedicated to advancing language models, conversational intelligence and creative AI experiences through research, experimentation and continuous innovation.
+> **Proprietary software — All rights reserved**  
+> You may view and study Boop here. Reuse of new code, documentation, datasets and model weights requires written permission unless applicable law, GitHub’s terms or another licence permits it. Earlier MIT grants remain valid. See the [full terms](LICENSE).  
+> For licensing and partnerships, contact [Evren Phoenix](https://github.com/EvrenPhoenix).
+
+Boop is an independent artificial intelligence project by Evren Phoenix, dedicated to advancing language models, conversational intelligence and creative AI experiences through research, experimentation and continuous innovation.
 
 Every Boop model is trained by the project itself, either from scratch (Boop-1, Boop-1.5 and Boop-1.7) or, like Boop-1.1 and Boop-1.6, from an earlier Boop. Each is published with its weights, data, training code and evaluation, and runs entirely on your own device.
 
@@ -187,7 +191,7 @@ and report security issues as described in [SECURITY.md](SECURITY.md).
 
 ## Licence and attribution
 
-Boop is released under the [MIT licence](LICENSE): the code, the datasets and the model weights.
+The [proprietary terms](LICENSE) apply to new work unless separately licensed. Previously released MIT code, datasets and model weights retain their MIT permissions. Check the relevant model card and dataset notices for release-specific terms.
 
 **Created and maintained by Evren Phoenix**, who designed Boop's name, personality, purpose and
 direction. If you use Boop in your work, please cite it ([CITATION.cff](CITATION.cff)).
