@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use Boop, please cite it as below."
 title: "Boop"
-abstract: "Boop is an independent, open-source artificial intelligence project by Evren Phoenix, dedicated to advancing language models, conversational intelligence and creative AI experiences through research, experimentation and continuous innovation."
+abstract: "Boop is an independent artificial intelligence project by Evren Phoenix, dedicated to advancing language models, conversational intelligence and creative AI experiences through research, experimentation and continuous innovation."
 type: software
 authors:
   - name: "Evren Phoenix"
 version: "0.3.0"
 date-released: "2026-12-16"
-license: MIT
+license-url: "https://github.com/EvrenPhoenix/Boop/blob/main/LICENSE"
 repository-code: "https://github.com/EvrenPhoenix/Boop"
 url: "https://evrenphoenix.github.io/Boop/"
 keywords:

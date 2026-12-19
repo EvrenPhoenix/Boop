@@ -6,7 +6,7 @@ model for training, and none of Boop-1's synthetic conversations were used. The 
 record is [sources.json](sources.json) (pinned revisions and file hashes) and the build manifest
 (`manifest.json` in the private build output, summarised in [build-summary.json](build-summary.json)).
 
-**Code, model and data licences are separate.** The code is MIT. The weights are released under the
+**Code, model and data licences are separate.** See the [project terms](../../LICENSE) for code. Earlier MIT grants remain valid. The weights are released under the
 licence in `models/boop-2/model-card.md`. The training text itself is **not redistributed** by this
 project: the scripts here re-create it from the pinned upstream files.
 

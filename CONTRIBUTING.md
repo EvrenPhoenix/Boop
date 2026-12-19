@@ -48,4 +48,4 @@ cd web && npm test && npm run build && npm run check-dist && npm run test:e2e
 
 ## Licence
 
-By contributing, you agree that your contribution is licensed under the project's [MIT licence](LICENSE).
+Please agree licensing terms with the maintainer before submitting new material. See the [project terms](LICENSE).

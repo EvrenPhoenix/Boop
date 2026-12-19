@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.4.0",
   "description": "Boop's web app: chat with Boop models running entirely in your browser.",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "author": "Evren Phoenix",
   "type": "module",
   "scripts": {
