@@ -1,0 +1,801 @@
+{
+ "sets": {
+  "dev/handwritten": {
+   "probes": 71,
+   "answer": 11,
+   "near": 3,
+   "equation": 7
+  },
+  "dev/generated": {
+   "probes": 202,
+   "near": 13
+  },
+  "test/handwritten": {
+   "probes": 171,
+   "answer": 17,
+   "near": 7
+  },
+  "test/generated": {
+   "probes": 203,
+   "near": 41
+  }
+ },
+ "flagged": [
+  {
+   "set": "dev/handwritten",
+   "category": "name-intro",
+   "user": "Hello. You may call me Augustin",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "name-intro",
+   "user": "yo it's Dex",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "name-recall",
+   "user": "What was it I said my name was?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "name-recall",
+   "user": "remind me who I am",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "name-recall",
+   "user": "What name did I give you?",
+   "flags": [
+    "near",
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "name-recall",
+   "user": "Can you remember my name or not?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "name-correction",
+   "user": "Which name do I prefer?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "name-correction",
+   "user": "so what's my name, with the right spelling?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "pet-recall",
+   "user": "Who's Nibbles?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "relationship",
+   "user": "Who is Callum?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "arith-+",
+   "user": "What is 14 plus 28?",
+   "flags": [
+    "equation"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "arith--",
+   "user": "What's 31 minus 12?",
+   "flags": [
+    "equation"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "arith-x",
+   "user": "What's 8 times 3?",
+   "flags": [
+    "equation"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "arith-story",
+   "user": "I baked 24 biscuits and my dog ate 5. How many are left?",
+   "flags": [
+    "equation",
+    "near"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "arith-story",
+   "user": "Tickets are £7 each and there are 4 of us. How much?",
+   "flags": [
+    "equation"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "arith-story",
+   "user": "I've read 45 pages of a 90 page book. How many to go?",
+   "flags": [
+    "equation"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "arith-story",
+   "user": "My cousin is 13 and I'm 5 years younger. How old am I?",
+   "flags": [
+    "equation"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "copy",
+   "user": "Say 'Dónal' please",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "dev/handwritten",
+   "category": "story",
+   "user": "Tell me a story about a sleepy owl",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "name-recall",
+   "user": "What name did I say earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "name-recall",
+   "user": "What name did I say earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "name-recall",
+   "user": "What name did I say earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "name-correction",
+   "user": "What name did I say earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "name-unknown",
+   "user": "What name did I say earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "pet-recall",
+   "user": "What was the name of my guinea pig?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "preference-recall",
+   "user": "What did I tell you about fish and chips?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "preference-recall",
+   "user": "Can you remember if I like ducks?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "preference-recall",
+   "user": "What did I tell you about Brussels sprouts?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "place-recall",
+   "user": "Do you remember where I am from?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "place-recall",
+   "user": "Do you remember where I am from?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "place-recall",
+   "user": "Do you remember where I am from?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "dev/generated",
+   "category": "long-code",
+   "user": "Can you remind me of that number?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-intro",
+   "user": "Hullo, Oluwaseun here, first time using this",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-intro",
+   "user": "ok so I'm Ffion and I'm bored",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-intro",
+   "user": "Name: Ignatius. Age: 11. Hobby: lego",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-intro",
+   "user": "hello boop!! its Peregrine",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-intro",
+   "user": "I'm Bethan, I found you on my brother's laptop",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-intro",
+   "user": "Hiya, it's Hamish again",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-intro",
+   "user": "Greetings. My name is Cosmo",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-recall",
+   "user": "you still know what I'm called?",
+   "flags": [
+    "near",
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-recall",
+   "user": "Can you remember what I told you to call me?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-recall",
+   "user": "Sorry, did I tell you my name?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-correction",
+   "user": "so what do you call me now?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "name-correction",
+   "user": "Go on, use my name",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "pet-recall",
+   "user": "Who's Wellington?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "pet-recall",
+   "user": "What kind of animal is Clementine?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "pet-recall",
+   "user": "What are my goldfish called?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "relationship",
+   "user": "Remind me what my brother's called, I've gone blank",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "job-recall",
+   "user": "Do you remember what I do for a living?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "multi-fact",
+   "user": "Where do I live and what's my name?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "multi-fact",
+   "user": "And my brother?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "emotion-angry",
+   "user": "my boss took credit for my work again",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "arith-story",
+   "user": "We had 52 sweets and the kids ate 17. How many are left?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "story",
+   "user": "Can you make up a story about a hedgehog who's scared of the dark?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/handwritten",
+   "category": "long-rel",
+   "user": "What did I say my aunt's name is?",
+   "flags": [
+    "answer"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-intro",
+   "user": "Alright Boop, you can call me Jean-Luc",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What name did I give you earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What did I ask you to call me?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What was my name again, do you remember?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What did I say my name is?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What did I ask you to call me?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What did I ask you to call me?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What did I ask you to call me?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What name did I give you earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What did I ask you to call me?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-recall",
+   "user": "What did I say my name is?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-correction",
+   "user": "What name did I give you earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-correction",
+   "user": "What was my name again, do you remember?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-correction",
+   "user": "What name did I give you earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-correction",
+   "user": "What did I say my name is?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-correction",
+   "user": "Can you tell me my name?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "name-unknown",
+   "user": "What did I say my name is?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "pet-recall",
+   "user": "Do you remember what my horse is called?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "pet-recall",
+   "user": "Do you remember my guinea pig's name?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "pet-recall",
+   "user": "Do you remember what my cat is called?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "pet-recall",
+   "user": "Do you remember what my budgie is called?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "pet-recall",
+   "user": "Do you remember what my guinea pig is called?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "preference-recall",
+   "user": "Did I say if I like reading?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "preference-recall",
+   "user": "Did I say whether I like football?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "preference-recall",
+   "user": "Do you remember whether I like snow?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "preference-recall",
+   "user": "What did I tell you about snow?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "preference-recall",
+   "user": "Can you remember if I like snow?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "preference-recall",
+   "user": "What did I tell you about broccoli?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "place-recall",
+   "user": "Where did I tell you I was from?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "place-recall",
+   "user": "Where did I tell you I was from?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "code-recall",
+   "user": "Say the code back to me please",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "code-recall",
+   "user": "Say the code back to me please",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "code-recall",
+   "user": "Say the code back to me please",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "long-name",
+   "user": "What name did I give you earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "long-pet",
+   "user": "Do you remember what my lizard is called?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "long-code",
+   "user": "Say the code back to me please",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "long-name",
+   "user": "What name did I give you earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "long-name",
+   "user": "What name did I give you earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "long-name",
+   "user": "What name did I give you earlier?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "long-pet",
+   "user": "Do you remember what my dog is called?",
+   "flags": [
+    "near"
+   ]
+  },
+  {
+   "set": "test/generated",
+   "category": "long-code",
+   "user": "Say the code back to me please",
+   "flags": [
+    "near"
+   ]
+  }
+ ],
+ "train_files": [
+  "train.txt",
+  "train_long.txt",
+  "train.txt"
+ ]
+}
