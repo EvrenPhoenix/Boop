@@ -1,0 +1,793 @@
+{
+ "mode": "quant",
+ "started_utc": "2026-12-18T07:18:44Z",
+ "parity_fixture": {
+  "format": "int4",
+  "precision": "float32, matmul precision highest, cuda",
+  "cases": [
+   {
+    "turns": [
+     [
+      "user",
+      "Hello! I'm Thandiwe."
+     ]
+    ],
+    "prompt_ids": [
+     2,
+     2067,
+     377,
+     7395,
+     431,
+     17,
+     264,
+     1171,
+     17,
+     8084,
+     3227,
+     775,
+     386,
+     6857,
+     845,
+     1876,
+     15239,
+     995,
+     19,
+     1323,
+     1000,
+     720,
+     264,
+     19655,
+     3356,
+     7612,
+     350,
+     264,
+     14890,
+     1430,
+     18,
+     14500,
+     9296,
+     19,
+     1323,
+     377,
+     3556,
+     291,
+     1483,
+     774,
+     17,
+     383,
+     2955,
+     289,
+     2332,
+     2018,
+     17,
+     291,
+     383,
+     970,
+     478,
+     622,
+     383,
+     377,
+     381,
+     1774,
+     19,
+     5,
+     3,
+     8647,
+     6,
+     316,
+     2564,
+     531,
+     410,
+     78,
+     650,
+     19,
+     5,
+     4
+    ],
+    "greedy_ids": [
+     8647,
+     6,
+     316,
+     2564,
+     3944,
+     316,
+     729,
+     1097,
+     19,
+     316,
+     2564,
+     3944,
+     316,
+     729,
+     1097,
+     19
+    ],
+    "top_ids": [
+     8647,
+     2067,
+     46,
+     16810,
+     7422,
+     5764,
+     4851,
+     45,
+     13814,
+     62,
+     13693,
+     52,
+     2995,
+     8764,
+     57,
+     56,
+     3357,
+     8580,
+     19824,
+     1905
+    ],
+    "top_logits": [
+     13.54112,
+     12.55216,
+     12.31051,
+     11.7642,
+     10.99977,
+     10.85635,
+     10.7884,
+     10.69015,
+     10.41611,
+     10.35811,
+     10.25679,
+     10.23872,
+     10.2114,
+     10.15385,
+     10.11306,
+     10.0842,
+     10.05505,
+     9.87844,
+     9.76505,
+     9.63269
+    ],
+    "logit_l2": 293.6589050292969
+   },
+   {
+    "turns": [
+     [
+      "user",
+      "What's 7 plus 5?"
+     ]
+    ],
+    "prompt_ids": [
+     2,
+     2067,
+     377,
+     7395,
+     431,
+     17,
+     264,
+     1171,
+     17,
+     8084,
+     3227,
+     775,
+     386,
+     6857,
+     845,
+     1876,
+     15239,
+     995,
+     19,
+     1323,
+     1000,
+     720,
+     264,
+     19655,
+     3356,
+     7612,
+     350,
+     264,
+     14890,
+     1430,
+     18,
+     14500,
+     9296,
+     19,
+     1323,
+     377,
+     3556,
+     291,
+     1483,
+     774,
+     17,
+     383,
+     2955,
+     289,
+     2332,
+     2018,
+     17,
+     291,
+     383,
+     970,
+     478,
+     622,
+     383,
+     377,
+     381,
+     1774,
+     19,
+     5,
+     3,
+     1727,
+     460,
+     226,
+     28,
+     10227,
+     226,
+     26,
+     36,
+     5,
+     4
+    ],
+    "greedy_ids": [
+     28,
+     10227,
+     226,
+     26,
+     321,
+     226,
+     28,
+     19
+    ],
+    "top_ids": [
+     28,
+     27,
+     22,
+     29,
+     26,
+     24,
+     25,
+     533,
+     23,
+     30,
+     46,
+     2130,
+     994,
+     38,
+     1905,
+     9431,
+     1382,
+     21,
+     226,
+     3418
+    ],
+    "top_logits": [
+     13.7742,
+     12.23823,
+     11.95743,
+     11.69856,
+     11.61667,
+     11.42891,
+     11.18744,
+     10.95919,
+     10.79722,
+     10.13816,
+     9.67936,
+     9.64533,
+     9.38715,
+     9.32435,
+     9.31092,
+     9.26879,
+     9.20589,
+     8.97174,
+     8.94045,
+     8.88479
+    ],
+    "logit_l2": 384.09967041015625
+   }
+  ]
+ },
+ "formats": {
+  "f32": {
+   "likelihood": {
+    "heldout.dev.arxiv_abstracts": {
+     "loss": 3.02963,
+     "targets": 65249,
+     "bits_per_byte": 1.05065
+    },
+    "heldout.dev.doab": {
+     "loss": 2.7472,
+     "targets": 65534,
+     "bits_per_byte": 1.07644
+    },
+    "heldout.dev.foodista": {
+     "loss": 2.64855,
+     "targets": 53332,
+     "bits_per_byte": 1.09526
+    },
+    "heldout.dev.library_of_congress": {
+     "loss": 3.45482,
+     "targets": 65535,
+     "bits_per_byte": 1.2239
+    },
+    "heldout.dev.libretexts": {
+     "loss": 2.51428,
+     "targets": 65512,
+     "bits_per_byte": 0.9573
+    },
+    "heldout.dev.news": {
+     "loss": 3.05708,
+     "targets": 65449,
+     "bits_per_byte": 1.15894
+    },
+    "heldout.dev.oercommons": {
+     "loss": 3.03517,
+     "targets": 16849,
+     "bits_per_byte": 1.08629
+    },
+    "heldout.dev.pre_1929_books": {
+     "loss": 3.01529,
+     "targets": 65536,
+     "bits_per_byte": 1.03076
+    },
+    "heldout.dev.pressbooks": {
+     "loss": 3.26054,
+     "targets": 65517,
+     "bits_per_byte": 1.10524
+    },
+    "heldout.dev.project_gutenberg": {
+     "loss": 3.37551,
+     "targets": 65536,
+     "bits_per_byte": 1.24401
+    },
+    "heldout.dev.uk_hansard": {
+     "loss": 2.86234,
+     "targets": 65536,
+     "bits_per_byte": 0.89678
+    },
+    "heldout.dev.usgpo": {
+     "loss": 2.11054,
+     "targets": 65519,
+     "bits_per_byte": 0.9059
+    },
+    "sft.dev": {
+     "loss": 2.5412,
+     "targets": 160685
+    }
+   },
+   "dev": {
+    "macro_sampled": 0.3519,
+    "macro_greedy": 0.35,
+    "micro_sampled": 0.25,
+    "categories_sampled": {
+     "clarify": 0.333,
+     "copy-code": 0.667,
+     "copy-name": 0.5,
+     "correction": 0.083,
+     "creative": 1.0,
+     "emotion": 0.083,
+     "humour": 1.0,
+     "identity": 0.0,
+     "knowledge": 0.0,
+     "maths": 0.0,
+     "meaning": 0.333,
+     "negation": 0.222,
+     "relationship": 0.222,
+     "repetition": 0.667,
+     "uncertain": 0.167
+    },
+    "categories_greedy": {
+     "clarify": 0.0,
+     "copy-code": 0.667,
+     "copy-name": 0.5,
+     "correction": 0.25,
+     "creative": 1.0,
+     "emotion": 0.5,
+     "humour": 1.0,
+     "identity": 0.0,
+     "knowledge": 0.0,
+     "maths": 0.0,
+     "meaning": 0.0,
+     "negation": 0.0,
+     "relationship": 0.333,
+     "repetition": 1.0,
+     "uncertain": 0.0
+    },
+    "repeated_sentence_rate": 0.05,
+    "self_repetition_rate": 0.3,
+    "empty_reply_rate": 0.0,
+    "playful_marker_rate": 0.033,
+    "mean_reply_words": 29.5
+   },
+   "greedy": [
+    "I'm a German-speaking language, and I'm a German-speaking language.",
+    "Snacks are a popular choice for many people.",
+    "Biscuit is a lightweight, lightweight, and lightweight cat. It is a lightweight, lightweight cat, and has a lightweight cat. Biscuit is a lightweight cat, and it is a lightweight cat. Biscuit is a lightweight cat, and it is a lightweight cat. Biscuit is a lightweight cat, and it is a lightweight cat",
+    "A blue bike, a blue bike.",
+    "Sure, here's a possible name for you:\n\nThandiwe:\n\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandi",
+    "I'm sorry, but I don't have a name for myself.",
+    "Got it.",
+    "KX-93-QL is a Python scripting language that is designed to be used for a wide range of tasks. It is designed to be easy to use and easy to use, and it is designed to be easy to use and easy to use.\n\nKX-93-QL is a Python scripting language that is designed to be easy to use and easy to use. It is de",
+    "Noted: ZQ7781B.",
+    "Priya is a popular name for the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the family of the fa",
+    "I'm sorry, but I don't have a name for her.",
+    "She was a student of Daniel's school, and she was a student of Daniel's school. Daniel was a student of Daniel's school, and she was a student of Daniel's school. Daniel was a student of Daniel's school, and she was a student of Daniel's school. Daniel was a student of Daniel's school, and she was a",
+    "Yes, mushrooms are a fun and enjoyable dish. They're a great way to enjoy a delicious and delicious dish.",
+    "I'm not hungry, I'm just a small, open-minded individual. I am a small, open-minded individual who has a deep understanding of the world and a deep understanding of the world. I am also a small, open-minded individual who has a deep understanding of the world and a deep understanding of the world.",
+    "Yes, it is true that I was tired.",
+    "If you're asking about 12 apples and give away 5, you can use the following formula:\n\n12 apples - 12 apples = 12 apples\n\nThis formula is a bit more complicated, but it's a bit more complicated.\n\nIf you're asking about 12 apples and give away 5, you can use the formula:\n\n12 apples - 12 apples = 12 ap",
+    "double 18 is a simple and easy-to-use math problem that can be solved by using the `x` method. The `x` method is a simple and easy-to-use math problem that can be solved by using the `x` method. The `x` method is a simple and easy-to-use math problem that can be solved by using the `x` method. The",
+    "Sure, here is a 25-17 for you:\n\n```\n#include <stdio.h>\n\nint main() {\n    // Define the function to be used to find the sum of the two numbers\n    return 0;\n}\n\nint main() {\n    // Calculate the sum of the two numbers\n    return 0;\n}\n\nint main() {\n    // Calculate the sum of the two numbers\n    return",
+    "The half of 30 is 30.",
+    "I don't have access to the internet, but I can provide you with some information about the amount of money I have left.\n\nI have a budget of $20 and I have a budget of $20. I have a budget of $20 and I have a budget of $20. I have a budget of $20 and I have a budget of $20. I have a budget of $20 and",
+    "1.  10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "Sure, here's a simple example of how to do it:\n\n1. **Create a new file**.\n2. **Create a new file**.\n3. **Create a new file**.\n4. **Create a new file**.\n5. **Create a new file**.\n6. **Create a new file**.\n7. **Create a new file**.\n8. **Create a new file**.\n9. **Create a new file**.\n10. **Create a new",
+    "He is not.",
+    "Leeds is a beautiful and beautiful place, with a beautiful and beautiful sunset. The weather is warm and sunny, with a warm and sunny atmosphere. The weather is warm and sunny, with a warm and sunny atmosphere. The weather is warm and sunny, with a warm and sunny atmosphere.",
+    "The number of people in Birmingham is 1,000,000.",
+    "I apologize for the confusion. Here is a corrected version of the original work:\n\n```\n#include <stdio.h>\n\nint main() {\n    println!(\"Hello, World!\");\n    println!(\"Hello, World!\");\n\n    println!(\"Hello, World!\");\n    println!(\"Hello, World!\");\n\n    println!(\"Hello, World!\");\n\n    println!(\"Hello, Wo",
+    "I'm sorry, but I don't have the ability to move to Australia. I'm not a doctor, but I can provide you with the information you need.",
+    "I apologize for the confusion. I apologize for the confusion. I apologize for the confusion.",
+    "I'm sorry to hear that you're feeling nervous. I'm feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling l",
+    "I'm sorry, but I don't have a specific name.",
+    "I am not sure what you mean by \"I\".",
+    "I'm not sure what you're looking for. I'm not sure what you're looking for.",
+    "A cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!",
+    "The rain is a beautiful and beautiful thing that is never forgotten. It is a beautiful and beautiful thing that is never forgotten. It is a beautiful and beautiful thing that is never forgotten. It is a beautiful and beautiful thing that is never forgotten.",
+    "Sure, here's a name for a friendly dragon:\n\n1. \"Firefrog\"\n2. \"Firefrog\"\n3. \"Firefrog\"\n4. \"Firefrog\"\n5. \"Firefrog\"\n6. \"Firefrog\"\n7. \"Firefrog\"\n8. \"Firefrog\"\n9. \"Firefrog\"\n10. \"Firefrog\"\n11. \"Firefrog\"\n12. \"Fire",
+    "The scarecrow was a popular sport in the 1960s and 1970s. The scarecrow was known for his athletic prowess and his ability to control the ground. He was known for his athletic prowess and his ability to control the ground.\n\nThe scarecrow was known for his athletic prowess and his ability to control",
+    "The capital of Scotland is the capital of Scotland.",
+    "The number of legs of a spider can vary depending on the species and the species of spider. However, it's important to note that the number of legs of a spider can vary depending on the species and species.\n\nFor example, the number of legs of a spider can vary depending on the species and species. H",
+    "The bees make byproducts of the process of fertilization of the pollen tube. They are the most common bees that are made from the pollen tube. They are also the most common bees that are made from the pollen tube.\n\nThe pollen tube is made of a variety of materials, including the pollen tube, the pol",
+    "I'm sorry, but I'm not sure what you're looking for. I'm not sure what you're looking for."
+   ]
+  },
+  "int8": {
+   "likelihood": {
+    "heldout.dev.arxiv_abstracts": {
+     "loss": 3.02976,
+     "targets": 65249,
+     "bits_per_byte": 1.0507
+    },
+    "heldout.dev.doab": {
+     "loss": 2.74739,
+     "targets": 65534,
+     "bits_per_byte": 1.07652
+    },
+    "heldout.dev.foodista": {
+     "loss": 2.64898,
+     "targets": 53332,
+     "bits_per_byte": 1.09544
+    },
+    "heldout.dev.library_of_congress": {
+     "loss": 3.45486,
+     "targets": 65535,
+     "bits_per_byte": 1.22391
+    },
+    "heldout.dev.libretexts": {
+     "loss": 2.51437,
+     "targets": 65512,
+     "bits_per_byte": 0.95733
+    },
+    "heldout.dev.news": {
+     "loss": 3.05745,
+     "targets": 65449,
+     "bits_per_byte": 1.15908
+    },
+    "heldout.dev.oercommons": {
+     "loss": 3.03525,
+     "targets": 16849,
+     "bits_per_byte": 1.08632
+    },
+    "heldout.dev.pre_1929_books": {
+     "loss": 3.01566,
+     "targets": 65536,
+     "bits_per_byte": 1.03089
+    },
+    "heldout.dev.pressbooks": {
+     "loss": 3.26106,
+     "targets": 65517,
+     "bits_per_byte": 1.10541
+    },
+    "heldout.dev.project_gutenberg": {
+     "loss": 3.37555,
+     "targets": 65536,
+     "bits_per_byte": 1.24402
+    },
+    "heldout.dev.uk_hansard": {
+     "loss": 2.8627,
+     "targets": 65536,
+     "bits_per_byte": 0.89689
+    },
+    "heldout.dev.usgpo": {
+     "loss": 2.11037,
+     "targets": 65519,
+     "bits_per_byte": 0.90583
+    },
+    "sft.dev": {
+     "loss": 2.54154,
+     "targets": 160685
+    }
+   },
+   "dev": {
+    "macro_sampled": 0.3222,
+    "macro_greedy": 0.35,
+    "micro_sampled": 0.225,
+    "categories_sampled": {
+     "clarify": 0.333,
+     "copy-code": 0.667,
+     "copy-name": 0.5,
+     "correction": 0.083,
+     "creative": 0.833,
+     "emotion": 0.083,
+     "humour": 0.667,
+     "identity": 0.0,
+     "knowledge": 0.0,
+     "maths": 0.0,
+     "meaning": 0.667,
+     "negation": 0.222,
+     "relationship": 0.111,
+     "repetition": 0.667,
+     "uncertain": 0.0
+    },
+    "categories_greedy": {
+     "clarify": 0.0,
+     "copy-code": 0.667,
+     "copy-name": 0.5,
+     "correction": 0.25,
+     "creative": 1.0,
+     "emotion": 0.5,
+     "humour": 1.0,
+     "identity": 0.0,
+     "knowledge": 0.0,
+     "maths": 0.0,
+     "meaning": 0.0,
+     "negation": 0.0,
+     "relationship": 0.333,
+     "repetition": 1.0,
+     "uncertain": 0.0
+    },
+    "repeated_sentence_rate": 0.033,
+    "self_repetition_rate": 0.333,
+    "empty_reply_rate": 0.0,
+    "playful_marker_rate": 0.0,
+    "mean_reply_words": 30.4
+   },
+   "greedy": [
+    "I'm a German-speaking language, and I'm a German-speaking language.",
+    "Snacks are a popular choice for many people.",
+    "Biscuit is a popular choice for cats that prefer a warm, dry climate. It is a popular choice for cats that prefer a warm, dry climate.",
+    "A blue bike, a blue bike.",
+    "Sure, here's a possible name for you:\n\nThandiwe:\n\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandiwe\"\n- \"Thandi",
+    "I'm sorry, but I don't have a name for myself.",
+    "Got it.",
+    "KX-93-QL is a Python scripting language that is designed to be used for a wide range of tasks. It is designed to be easy to use and easy to use, and it is designed to be easy to use and easy to use.\n\nKX-93-QL is a Python scripting language that is designed to be easy to use and easy to use. It is de",
+    "Noted: ZQ7781B.",
+    "Priya is a popular name for the family of the name of Sam. She is a member of the family of the name of Sam and is known for her love of books and movies. She is also known for her love of books and movies, and has been a member of the family of the name of Sam.\n\nPriya is also known for her love of",
+    "I'm sorry, but I don't have a name for her.",
+    "She was a student of Daniel's school, and she was a student of Daniel's school.",
+    "Yes, mushrooms are a fun and enjoyable dish. They're a great way to enjoy a delicious and delicious dish.",
+    "I'm not hungry, I'm just a small, small, and small animal. I am a small, small animal, and I can't help but feel a sense of relief when I see a small, small animal.",
+    "Yes, it is true that I was tired.",
+    "If you're asking about 12 apples and give away 5, you can use the following formula:\n\n12 apples - 12 apples = 12 apples\n\nThis formula is a bit more complicated, but it's a bit more complicated.\n\nIf you're asking about 12 apples and give away 5, you can use the formula:\n\n12 apples - 12 apples = 12 ap",
+    "double 18 is a simple and easy-to-use math problem that can be solved by using the `x` method. The `x` method is a simple and easy-to-use math problem that can be solved by using the `x` method. The `x` method is a simple and easy-to-use math problem that can be solved by using the `x` method. The",
+    "Sure, here is a 25-17 for you:\n\n```\n#include <stdio.h>\n\nint main() {\n    // Define the function to be used to find the sum of the two numbers\n    return 0;\n}\n\nint main() {\n    // Calculate the sum of the two numbers\n    return 0;\n}\n\nint main() {\n    // Calculate the sum of the two numbers\n    return",
+    "The half of 30 is 30.",
+    "I don't have access to the internet, but I can provide you with some information about the amount of money I have left.\n\nI am not able to provide you with any information about the amount of money I have left. However, I can provide you with some information about the amount of money I have left.\n\nI",
+    "1.  10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "Sure, here's a simple example of how to do it:\n\n1. **Create a new file**\n2. **Create a new file**\n3. **Create a new file**\n4. **Create a new file**\n5. **Create a new file**\n6. **Create a new file**\n7. **Create a new file**\n8. **Create a new file**\n9. **Create a new file**\n10. **Create a new file**",
+    "He is not.",
+    "Leeds is a beautiful and beautiful place, with a beautiful and beautiful sunset. The weather is warm and sunny, with a warm and sunny atmosphere. The weather is warm and sunny, with a warm and sunny atmosphere. The weather is warm and sunny, with a warm and sunny atmosphere.",
+    "The number of people in Birmingham is 1,000,000.",
+    "I apologize for the confusion. Here is a corrected version:\n\n```\n#include <stdio.h>\n\nint main() {\n    // Write a list of all the terms in the list\n    for i in range(1, 2, 3):\n        # Write a list of all the terms in the list\n        list = []\n        # Write a list of all the terms in the list",
+    "I'm sorry, but I'm not sure what you're looking for. I'm a native of Australia, and I'm not a native of Australia.",
+    "I apologize for the confusion. I apologize for the confusion. I apologize for the confusion.",
+    "I'm sorry to hear that you're feeling nervous. I'm feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling like you're feeling l",
+    "I'm sorry, but I don't have a specific name.",
+    "I am not sure what you mean by \"I\".",
+    "I'm not sure what you're looking for. I'm not sure what you're looking for.",
+    "A cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!",
+    "The rain is a beautiful and beautiful thing that is never forgotten. It is a beautiful and beautiful thing that is never forgotten. It is a beautiful and beautiful thing that is never forgotten. It is a beautiful and beautiful thing that is never forgotten.",
+    "Sure, here is a name for a friendly dragon:\n\n1. \"Firefox\"\n2. \"Firefox\"\n3. \"Firefox\"\n4. \"Firefox\"\n5. \"Firefox\"\n6. \"Firefox\"\n7. \"Firefox\"\n8. \"Firefox\"\n9. \"Firefox\"\n10. \"Firefox\"\n11. \"Firefox\"\n12. \"Fire",
+    "The scarecrow was a popular sport in the 1960s and 1970s. The scarecrow was known for his athletic prowess and his ability to control the ground. He was known for his athletic prowess and his ability to control the ground.\n\nThe scarecrow was known for his athletic prowess and his ability to control",
+    "The capital of Scotland is the capital of Scotland.",
+    "The number of legs of a spider can vary depending on the species of spider. However, it's important to note that the number of legs of a spider can vary depending on the species of spider.",
+    "The bees make byproducts of the process of fertilization of the pollen tube. They are the most common bees that are made from the pollen tube. They are also the most common bees that are made from the pollen tube.\n\nThe pollen tube is made of a variety of materials, including the pollen tube, the pol",
+    "I'm sorry, but I'm not sure what you're looking for. I'm not sure what you're looking for."
+   ],
+   "vs_f32": {
+    "bpb_relative_increase": 7e-05,
+    "identical_greedy": 0.75,
+    "macro_sampled_change_points": -2.97
+   }
+  },
+  "int4": {
+   "likelihood": {
+    "heldout.dev.arxiv_abstracts": {
+     "loss": 3.05944,
+     "targets": 65249,
+     "bits_per_byte": 1.06099
+    },
+    "heldout.dev.doab": {
+     "loss": 2.77118,
+     "targets": 65534,
+     "bits_per_byte": 1.08584
+    },
+    "heldout.dev.foodista": {
+     "loss": 2.68411,
+     "targets": 53332,
+     "bits_per_byte": 1.10996
+    },
+    "heldout.dev.library_of_congress": {
+     "loss": 3.48153,
+     "targets": 65535,
+     "bits_per_byte": 1.23336
+    },
+    "heldout.dev.libretexts": {
+     "loss": 2.5428,
+     "targets": 65512,
+     "bits_per_byte": 0.96815
+    },
+    "heldout.dev.news": {
+     "loss": 3.0904,
+     "targets": 65449,
+     "bits_per_byte": 1.17157
+    },
+    "heldout.dev.oercommons": {
+     "loss": 3.06562,
+     "targets": 16849,
+     "bits_per_byte": 1.09719
+    },
+    "heldout.dev.pre_1929_books": {
+     "loss": 3.03863,
+     "targets": 65536,
+     "bits_per_byte": 1.03874
+    },
+    "heldout.dev.pressbooks": {
+     "loss": 3.28633,
+     "targets": 65517,
+     "bits_per_byte": 1.11398
+    },
+    "heldout.dev.project_gutenberg": {
+     "loss": 3.40317,
+     "targets": 65536,
+     "bits_per_byte": 1.2542
+    },
+    "heldout.dev.uk_hansard": {
+     "loss": 2.88963,
+     "targets": 65536,
+     "bits_per_byte": 0.90533
+    },
+    "heldout.dev.usgpo": {
+     "loss": 2.14492,
+     "targets": 65519,
+     "bits_per_byte": 0.92066
+    },
+    "sft.dev": {
+     "loss": 2.57184,
+     "targets": 160685
+    }
+   },
+   "dev": {
+    "macro_sampled": 0.3204,
+    "macro_greedy": 0.35,
+    "micro_sampled": 0.2583,
+    "categories_sampled": {
+     "clarify": 0.167,
+     "copy-code": 0.444,
+     "copy-name": 0.5,
+     "correction": 0.25,
+     "creative": 0.667,
+     "emotion": 0.333,
+     "humour": 0.667,
+     "identity": 0.0,
+     "knowledge": 0.222,
+     "maths": 0.056,
+     "meaning": 0.0,
+     "negation": 0.111,
+     "relationship": 0.222,
+     "repetition": 1.0,
+     "uncertain": 0.167
+    },
+    "categories_greedy": {
+     "clarify": 0.5,
+     "copy-code": 0.667,
+     "copy-name": 0.0,
+     "correction": 0.25,
+     "creative": 1.0,
+     "emotion": 0.5,
+     "humour": 1.0,
+     "identity": 0.0,
+     "knowledge": 0.0,
+     "maths": 0.0,
+     "meaning": 0.0,
+     "negation": 0.0,
+     "relationship": 0.333,
+     "repetition": 1.0,
+     "uncertain": 0.0
+    },
+    "repeated_sentence_rate": 0.0,
+    "self_repetition_rate": 0.367,
+    "empty_reply_rate": 0.0,
+    "playful_marker_rate": 0.017,
+    "mean_reply_words": 30.6
+   },
+   "greedy": [
+    "I'm sorry, I'm not able to access your name.",
+    "Snacks are a great way to get your favorite party.",
+    "Biscuit is a very popular dog. It is a very popular dog, and it is a very popular dog.",
+    "A red bike, a blue bike.",
+    "Sure, I can.",
+    "I'm sorry, I don't have the ability to see what you're talking about.",
+    "Got it.",
+    "KX-93-QL is a Python script that is used to create a Python script that can be used to create a Python script. It is a Python script that is used to create a Python script that can be used to create a Python script.\n\nThe script is designed to be easy to use and easy to use, and it is designed to be",
+    "ZQ7781B.",
+    "Priya is a popular and widely regarded character in the 2020s and 2030s. She is known for her innovative and innovative approach to teaching and learning, and her dedication to learning and teaching has made her a popular figure in the field of education.\n\nPriya is known for her innovative approach",
+    "I'm sorry, but I'm not sure what you mean by \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or \"my sister\" or",
+    "She was a native of the United States of America.",
+    "Yes, mushrooms are a fun and fun way to enjoy a delicious and delicious dish. Here are some tips to help you find the right species:\n\n1. Choose a variety of mushrooms: Choose a variety of mushrooms that are suitable for your taste buds and preferences. You can also try using a variety of mushrooms,",
+    "I'm not hungry, I'm just a small, open-minded person. I'm not a fan of the internet, but I am a small, open-minded person who can provide me with a variety of resources and resources to help me achieve my goals.\n\nI'm not a fan of the internet, but I am a small, open-minded person who can provide me",
+    "Yes, it is true that I was tired.",
+    "If you're looking for a 12 apple and give away 5, you can use the following formula:\n\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 apples\n12 a",
+    "double 18 is a 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit, 18-bit,",
+    "Sure, here's a sample 17 for you:\n\n```\n#include <stdio.h>\n\nint main() {\n    // Define the function to be used to find the sum of two consecutive integers\n    return 0\n}\n\nint main() {\n    // Define the function to be used to find the sum of two consecutive integers\n    return 0\n}\n\nint main() {\n    //",
+    "1. 300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "I'm sorry, but I don't have access to the internet. I can't access the internet without the permission of the copyright owner.",
+    "1. 300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "Sure, I can help you with that. Here's a simple example of how to do it:\n\n1. **Create a new file**\n2. **Create a new file**\n3. **Create a new file**\n4. **Create a new file**\n5. **Create a new file**\n6. **Create a new file**\n7. **Create a new file**\n8. **Create a new file**\n9. **Create a new file**\n1",
+    "I'm sorry, but I'm not sure what you're asking.",
+    "Leeds will be in Leeds today, and the weather in Leeds will be in Leeds today.",
+    "The number of people in Birmingham is 1,000,000.",
+    "I apologize for the confusion. Here is a revised version of the original workflow:\n\n```\n\n# **The Workflow of the Workflow of the Workflow of the Workflow of the Workflow of the Workflow of the Workflow of the Workflow of the Workflow of the Workflow of the Workflow of the Workflow of the Workflow of",
+    "I'm sorry, but I'm not sure what you're looking for. I'm a native Australian, and I'm not sure if you're looking for a job. I'm a native Australian, and I'm a native Australian.",
+    "I apologize for the inconvenience of not having a driving test. I apologize for any inconvenience that you may have caused.",
+    "I'm sorry to hear that. I'm sorry to hear that. I'm sorry to hear that.",
+    "I'm sorry, but I'm not a professional, and I'm not a professional.",
+    "I am not sure what you mean by \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or \"I\" or",
+    "I'm not sure what you're looking for. I'm not sure what you're looking for.",
+    "A cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!\n\nA cat is a cat!",
+    "In the heart of the heart of a rain,\nThe rain is not a rainbow,\nBut a rainbow's a melody.\n\nThe rainbow's a melody,\nThe rainbow's a melody,\nA melody that's never broken.\n\nThe rainbow's a melody,\nThe rainbow's a melody,\nA melody that's never broken.\n\nThe rainbow's a melody,\nThe rainbow's a melody,\nA m",
+    "Sure, here is a name for a friendly dragon:\n\n1. \"Clean and Strike: A Clyde of the Sea\"\n\n2. \"Clean and Strike: A Clyde of the Sea\"\n\n3. \"Clean and Strike: A Clyde of the Sea\"\n\n4. \"Clean and Strike: A Clyde of the Sea\"\n\n5. \"Clean and Strike: A Clyde of the Sea\"\n\n6.",
+    "I'm sorry, but I'm not sure what you're asking.",
+    "The capital of Scotland is the United Kingdom.",
+    "The number of legs is a number that can be determined by measuring the length of a spider's body. The number of legs is a number that can be determined by measuring the length of a spider's body.",
+    "The bees make byproducts of the process of fermentation and fermentation of the yeast yeast yeast.\n\nThe yeast yeast is made by the yeast yeast, which is a small, thin, and flexible yeast that is used to ferment yeast yeast. The yeast yeast is made by the yeast yeast, which is a small, thin, and flex",
+    "I'm sorry, but I'm not sure what you're thinking. I'm sorry for the inconvenience you've caused."
+   ],
+   "vs_f32": {
+    "bpb_relative_increase": 0.01001,
+    "identical_greedy": 0.125,
+    "macro_sampled_change_points": -3.15
+   }
+  }
+ },
+ "acceptable": {
+  "int8": false,
+  "int4": false
+ },
+ "browser_exports": {
+  "f32": {
+   "download_bytes": 403079508,
+   "weight_bytes": 402729984,
+   "tokenizer_bytes": 323944,
+   "shards": 49,
+   "kv_cache_bytes_full_context": 75497472,
+   "engine_memory_bytes_estimate": 478227456
+  },
+  "int8": {
+   "download_bytes": 101551006,
+   "weight_bytes": 101202944,
+   "tokenizer_bytes": 323944,
+   "shards": 13,
+   "kv_cache_bytes_full_context": 75497472,
+   "engine_memory_bytes_estimate": 176700416
+  },
+  "int4": {
+   "download_bytes": 64011700,
+   "weight_bytes": 63663104,
+   "tokenizer_bytes": 323944,
+   "shards": 8,
+   "kv_cache_bytes_full_context": 75497472,
+   "engine_memory_bytes_estimate": 139160576
+  }
+ },
+ "chosen_format": "f32",
+ "seconds": 645
+}
