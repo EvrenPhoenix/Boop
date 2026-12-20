@@ -1,0 +1,66 @@
+{
+ "purpose": "Boop 2 phase B cycle 3 (20 Dec 2026). Run-to-run noise in cycle 2 was as large as the effects being measured, so each recipe now gets two data-order seeds and the pairs are averaged (weight soups). c8a = c7s (6,000 SQuAD reading conversations, prompt v1) with seed 20261220; c8b and c8c = 9,000 SQuAD conversations with seeds 20261217 and 20261220. Soups: s7 = c7s + c8a; s8 = c8b + c8c; s78 = all four. DEV and DEV2 only, rp1.3x, end weights. FINAL is not used.",
+ "eval_flags": [
+  "--trim-pad",
+  "--distortion"
+ ],
+ "reference": "/kaggle/input/**/weights/boop-2-sft-end.pt",
+ "system_prompt": "v1",
+ "eval_snapshots": false,
+ "decodings": [
+  {
+   "name": "rp1.3x",
+   "rep_penalty": 1.3,
+   "rep_exempt": true
+  }
+ ],
+ "decode_only": [],
+ "runs": [
+  {
+   "id": "c8a",
+   "model": "boop-2-chat-c8a",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c6v1s/**/manifest.json",
+   "max_hours": 0.6
+  },
+  {
+   "id": "c8b",
+   "model": "boop-2-chat-c8b",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c6v1s9/**/manifest.json",
+   "max_hours": 0.7
+  },
+  {
+   "id": "c8c",
+   "model": "boop-2-chat-c8c",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c6v1s9/**/manifest.json",
+   "max_hours": 0.7
+  }
+ ],
+ "soups": [
+  {
+   "id": "s7",
+   "files": [
+    "/kaggle/input/**/boop2-phaseb-c2/**/runs/c7s/weights/boop-2-chat-c7s-chat-end.pt",
+    "/kaggle/working/runs/c8a/weights/boop-2-chat-c8a-chat-end.pt"
+   ]
+  },
+  {
+   "id": "s8",
+   "files": [
+    "/kaggle/working/runs/c8b/weights/boop-2-chat-c8b-chat-end.pt",
+    "/kaggle/working/runs/c8c/weights/boop-2-chat-c8c-chat-end.pt"
+   ]
+  },
+  {
+   "id": "s78",
+   "files": [
+    "/kaggle/input/**/boop2-phaseb-c2/**/runs/c7s/weights/boop-2-chat-c7s-chat-end.pt",
+    "/kaggle/working/runs/c8a/weights/boop-2-chat-c8a-chat-end.pt",
+    "/kaggle/working/runs/c8b/weights/boop-2-chat-c8b-chat-end.pt",
+    "/kaggle/working/runs/c8c/weights/boop-2-chat-c8c-chat-end.pt"
+   ]
+  }
+ ]
+}

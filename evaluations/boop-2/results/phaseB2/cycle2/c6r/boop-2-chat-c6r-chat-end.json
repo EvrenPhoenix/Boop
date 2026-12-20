@@ -1,0 +1,43 @@
+{
+ "format": "boop-weights/1",
+ "name": "boop-2-chat-c6r",
+ "recipe_sha256": "a1fe4327ffd5ae97f4fb18257afef77b6b89c5b577cabd5d8b356eea33668a07",
+ "tokenizer_sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120",
+ "model": {
+  "vocab": 20480,
+  "width": 768,
+  "layers": 12,
+  "heads": 12,
+  "head_dim": 64,
+  "ffn": 2048,
+  "context": 1024,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-05,
+  "parameters": 100682496,
+  "init_seed": 2026
+ },
+ "source": {
+  "phase": "chat",
+  "backend": "GpuEngine",
+  "code_sha256": "e4345613e0315a8197738e208e85cd1bdb89f2bfd6163bb39579a640de1d1b32"
+ },
+ "counters": {
+  "input_positions": 22151168,
+  "nonpad_tokens": 21556902,
+  "supervised_targets": 10421589,
+  "by_phase": {
+   "chat": {
+    "updates": 338,
+    "nonpad_tokens": 21556902,
+    "supervised_targets": 10421589,
+    "input_positions": 22151168
+   }
+  },
+  "best_chat": 2.2257
+ },
+ "parameters": 100682496,
+ "written_utc": "2026-12-20T20:08:09Z",
+ "file": "boop-2-chat-c6r-chat-end.pt",
+ "sha256": "1368f2ba02bffbee190e8ca39fae20abcb425842a99ac53e58b3ec3913e9d1f6",
+ "bytes": 402766887
+}
