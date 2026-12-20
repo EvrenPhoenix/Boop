@@ -71,8 +71,8 @@ STAGES["round2b-gpu"] = dict(  # round two phase B: k1, c5 on k1, matched c5 con
 STAGES["round2c-gpu"] = dict(  # Boop 2 phase B (after Start): fine-tunes from k1-end on the c5v2 and c6 builds
     slug="boop2-phaseb-c1", accel="NvidiaTeslaT4", internet=False,
     trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
-    kernel_sources=[f"{OWNER}/boop2-chat-data-c6", f"{OWNER}/boop2-chat-data-c5v2", f"{OWNER}/boop-gpu-trainer"],
-    dataset_sources=[f"{OWNER}/boop2-checkpoints-backup"],
+    kernel_sources=[f"{OWNER}/boop2-chat-data-c6", f"{OWNER}/boop2-chat-data-c5v2", f"{OWNER}/boop-gpu-trainer",
+                    f"{OWNER}/boop2-round2b-r2"],
     cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(mix_c6.train.tokens.npy)",
          "--out", "/kaggle/working"])
 STAGES["eval-all-gpu"] = dict(

@@ -81,8 +81,18 @@ kaggle datasets download evrenphoenix/boop2-checkpoints-backup -f phaseB_c5k1-ch
 sha256sum /tmp/w/phaseB_c5k1-chat-end.pt     # compare with the table above
 ```
 
-Inside a Kaggle kernel, add the dataset as an input instead, at `/kaggle/input/boop2-checkpoints-backup/`. Weights load
-with `--init-weights` (see [docs/training.md](../training.md)).
+Inside a Kaggle kernel, add the dataset as an input instead. It mounts at
+`/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/`.
+
+Weights load with `--init-weights` (see [docs/training.md](../training.md)). The trainer also reads the weights' `.json`
+sidecar, which must sit next to the weights file with the same name. In this dataset the sidecars are under `meta/meta/`
+with path-style names. To use a backed-up file directly:
+
+1. copy the weights file and its sidecar into a working folder;
+2. rename the sidecar to `<weights name>.json`.
+
+Where the original kernel output still exists, it is simpler to use that, because it has the sidecars in place. Phase B
+cycle 1 does this.
 
 ### Resume the original SFT run
 
