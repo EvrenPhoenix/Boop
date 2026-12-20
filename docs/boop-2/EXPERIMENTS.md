@@ -99,3 +99,37 @@ loss alone.
 - A behavioural dev score for checkpoint selection.
 - The v2 system prompt ([PERSONALITY.md](PERSONALITY.md)).
 - An int8 or mixed-precision browser format that passes RULES.md.
+
+## Phase B (after the owner's `Start`, 20 December 2026; 10 GPU h for this cycle)
+
+### Cycle 1 (kernel `boop2-phaseb-c1`, 0.82 GPU h including a failed first attempt)
+
+All runs start from k1-end and use the c5 recipe (lr 1e-4, 4 epochs). Scores use rp1.3x on the end weights.
+
+| Run | Data | Prompt | Official | DEV | DEV2 | Strict | Recall | Emotion | Identity | Hallucination |
+|---|---|---|---|---|---|---|---|---|---|---|
+| c5k1 (earlier) | c5 | v1 | 0.323 | 0.411 | 0.234 | 0.157 | 0.30 | 0.43 | 0.03 | 0.945 |
+| c6p | c5 rebuilt | v2 | 0.284 | 0.332 | 0.236 | 0.137 | 0.25 | 0.35 | 0.01 | 1.00 |
+| **c6** | c6: task dialogue 5%, replies at most 100 words, plus 3,000 SQuAD 2.0 reading conversations | v2 | **0.341** | 0.413 | 0.269 | 0.162 | **0.34** | 0.19 | 0.03 | 1.00 |
+
+**Comparisons** (paired bootstrap, `compare.py`):
+
+| Comparison | DEV | DEV2 |
+|---|---|---|
+| c6p vs c5k1 (prompt v2 alone) | −0.080 [−0.130, −0.028] | +0.003 |
+| c6 vs c6p (data alone) | +0.081 [+0.007, +0.154] | +0.033 [−0.028, +0.095] |
+| Boop-1.7 vs c6 | +0.141 [+0.015, +0.269] | +0.233 [+0.116, +0.349] |
+
+**What this shows:**
+
+- **The data changes help.** Recall reached 0.34, the best Boop 2 so far.
+- **Prompt v2 does not teach identity.** The model still does not link 'your name' to 'Your name is Boop' in the system
+  turn, even after training on reading passages placed there.
+- **The emotion drop is mostly lost weak cues.** Strict emotion is 0 for every run.
+- **SQuAD's 'not stated' replies did not carry over** to open unknowable questions. Hallucination is still at 100%.
+
+**Context for the comparison with Boop-1.7.** Boop-1.7's dialogue data was 400,000 template conversations that Claude
+wrote under the owner's direction, covering names, recall, feelings and Boop's identity
+([datasets/boop-1.7/README.md](../../datasets/boop-1.7/README.md)). Boop 2's rules forbid that kind of data. The gap on
+the identity, emotion and recall probes is therefore partly a difference in what each model is allowed to learn from,
+not only in model quality.
