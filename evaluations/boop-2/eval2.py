@@ -51,11 +51,13 @@ class Boop2Adapter:
     """Boop 2 with its chat template and system turn."""
 
     name = "boop-2"
+    system = None
 
-    def __init__(self, x, state, tok):
+    def __init__(self, x, state, tok, system=None):
         import torch
         from boop import model2
         self.torch, self.x, self.tok = torch, x, tok
+        self.system = system  # None: the tokeniser's default (v1)
         self.m = model2.Boop2()
         self.m.load_state_dict(state)
         self.m.to(x.device).eval()
@@ -66,7 +68,7 @@ class Boop2Adapter:
         for u, b in history:
             turns += [("user", u), ("assistant", b)]
         turns.append(("user", user))
-        return self.tok.chat(turns)[0]
+        return (self.tok.chat(turns) if self.system is None else self.tok.chat(turns, system=self.system))[0]
 
     def last_logits(self, ids, lens):
         t = self.torch
@@ -421,7 +423,7 @@ def mode_dev(x, args, report):
         seen[ch] = f
         eng = engine_with(x, st, plan)
         lik = heldout_bpb(x, None, args, "dev", eng=eng)
-        ad = Boop2Adapter(x, st, tok)
+        ad = Boop2Adapter(x, st, tok, system=bpe2.SYSTEM_PROMPTS[args.system_prompt])
         rows = run_probes(x, ad, dev)
         if x.rank == 0:
             s = summarise(rows)
@@ -474,6 +476,7 @@ def mode_dev2(x, args, report):
     decs = json.loads(args.decodings) if args.decodings else [{"name": "baseline"}]
     files = [f for g in args.weights_glob.split(",") if g for f in sorted(glob.glob(g, recursive=True))]
     report.setdefault("candidates", [])
+    report["system_prompt"] = args.system_prompt
     seen = {}
     ref = None
     if getattr(args, "reference_weights", None):  # one fixed model scores every candidate's replies (comparable naturalness)
@@ -489,7 +492,7 @@ def mode_dev2(x, args, report):
         eng = engine_with(x, st, args.plan)
         lik = heldout_bpb(x, None, args, "dev", eng=eng)
         del eng
-        ad = Boop2Adapter(x, st, tok)
+        ad = Boop2Adapter(x, st, tok, system=bpe2.SYSTEM_PROMPTS[args.system_prompt])
         for dec in decs:
             d = {k: v for k, v in dec.items() if k != "name"}
             r1 = run_probes(x, ad, dev, d)
@@ -923,6 +926,8 @@ def main():
     ap.add_argument("--report-name", help="output file name (default eval_<mode>.json)")
     ap.add_argument("--trim-pad", action="store_true",
                     help="generation computes only up to the longest live row (faster; see generate())")
+    ap.add_argument("--system-prompt", default="v1",
+                    help="system prompt version (bpe2.SYSTEM_PROMPTS) for the Boop 2 candidates; the reference model keeps v1")
     ap.add_argument("--reference-weights", help="dev2: score every reply's NLL under this fixed Boop 2 model too")
     ap.add_argument("--distortion", action="store_true",
                     help="dev2: also score each sampled reply's NLL under the unmodified model")

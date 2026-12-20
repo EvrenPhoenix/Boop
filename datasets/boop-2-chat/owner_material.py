@@ -100,6 +100,9 @@ def check(convs, probe):
                 errors.append((n, "a user line is too close to an evaluation item; please rephrase it in your own words"))
             elif why:
                 errors.append((n, f"{'user' if role == 'user' else 'Boop'} line rejected by the data build: {why}"))
+            if F.copies_illustration(t):
+                errors.append((n, "this line copies Claude's illustrative conversation (docs/boop-2/PERSONALITY.md); "
+                                  "owner material must be your own words"))
             if role == "assistant":
                 w = len(t.split())
                 if w > 80:

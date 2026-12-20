@@ -330,6 +330,27 @@
      "url": "https://huggingface.co/datasets/allenai/qasc/resolve/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/data/validation-00000-of-00001.parquet"
     }
    ]
+  },
+  "rajpurkar/squad_v2": {
+   "host": "huggingface",
+   "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+   "licence": "CC-BY-SA-4.0",
+   "licence_evidence": "https://rajpurkar.github.io/SQuAD-explorer/: 'distributed under the CC BY-SA 4.0 license'; dataset card (same revision): 'The dataset is distributed under the CC BY-SA 4.0 license.' Checked 20 December 2026.",
+   "attribution": "SQuAD 2.0 by Pranav Rajpurkar, Robin Jia and Percy Liang, Stanford University (CC BY-SA 4.0). Passages from Wikipedia (CC BY-SA). Questions and answers written by crowdworkers in 2016-2018.",
+   "files": [
+    {
+     "path": "squad_v2/train-00000-of-00001.parquet",
+     "size": 16369982,
+     "sha256": "f6da32ffb482ff463ad056477740d1bb284b96a45db3a08bee6a225ca6abf291",
+     "url": "https://huggingface.co/datasets/rajpurkar/squad_v2/resolve/3ffb306f725f7d2ce8394bc1873b24868140c412/squad_v2/train-00000-of-00001.parquet"
+    },
+    {
+     "path": "squad_v2/validation-00000-of-00001.parquet",
+     "size": 1350511,
+     "sha256": "0560174ab095c5ac0a8c8dc8da05f1625453c45a77e4ce9cabc6947ddfdd24cb",
+     "url": "https://huggingface.co/datasets/rajpurkar/squad_v2/resolve/3ffb306f725f7d2ce8394bc1873b24868140c412/squad_v2/validation-00000-of-00001.parquet"
+    }
+   ]
   }
  }
 }

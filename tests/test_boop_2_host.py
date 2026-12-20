@@ -300,3 +300,55 @@ def test_cpt_builder_end_to_end(tmp_path, monkeypatch):
     assert "d / t" in __import__("build_cpt").cnxml_text(mod) if str(ROOT / "datasets/boop-2-cpt") in sys.path else True
     sums = (out / "SHA256SUMS.txt").read_text()
     assert "cpt.train.tokens.npy" in sums and "manifest.json" in sums
+
+
+def test_phase_b_chat_builder_additions(tmp_path):
+    """SQuAD reading conversations, the reply-length cap, versioned system prompts and the guard that keeps
+    Claude's illustrative conversation out of owner material (fixture text is plumbing only)."""
+    pa = pytest.importorskip("pyarrow")
+    import pyarrow.parquet as pq
+    sys.path.insert(0, str(ROOT / "datasets/boop-2-chat"))
+    sys.path.insert(0, str(ROOT / "src"))
+    import build_chat as B
+    import filters as F
+    from boop import bpe2
+    from collections import Counter
+    assert bpe2.SYSTEM_PROMPTS["v1"] == bpe2.SYSTEM_PROMPT and "Evren Phoenix" in bpe2.SYSTEM_PROMPTS["v2"]
+    name = "rajpurkar/squad_v2"
+    raw = tmp_path / "raw"
+    rows = []
+    for k in range(6):
+        ctx = f"Passage number {k} says that the tower in town {k} was built in year {1800 + k} by masons."
+        for j in range(4):
+            ans = {"text": [] if j == 3 else [f"{1800 + k}"], "answer_start": [] if j == 3 else [0]}
+            rows.append({"id": f"q{k}-{j}", "title": "t", "context": ctx, "question": f"Question {j} about tower {k}?",
+                         "answers": ans})
+    for split in ("train", "validation"):
+        p = B.path_of(raw, name, f"squad_v2/{split}-00000-of-00001.parquet")
+        p.parent.mkdir(parents=True, exist_ok=True)
+        pq.write_table(pa.Table.from_pylist(rows), p)
+    sources = {"sources": {name: {"files": [{"path": f"squad_v2/{s}-00000-of-00001.parquet"} for s in ("train", "validation")]}}}
+    st = Counter()
+    probe = {"messages": set(), "shingles": set()}
+    convs = B.squad(raw, sources, probe, st, "SYS")
+    assert len(convs) == 12 and {c["split"] for c in convs} == {"train", "dev"}
+    for c in convs:
+        assert 1 <= len(c["turns"]) // 2 <= 3 and c["turns"][-1][0] == "assistant"
+        replies = [t for r, t in c["turns"] if r == "assistant"]
+        assert all(t == B.SQUAD_NO_ANSWER or t.endswith(".") for t in replies)
+        if "system" in c:
+            assert c["system"].startswith("SYS\n\nPassage") and not c["turns"][0][1].startswith("Passage")
+        else:
+            assert c["turns"][0][1].startswith("Passage") and "\n\nQuestion" in c["turns"][0][1]
+    assert any("system" in c for c in convs) and any("system" not in c for c in convs)
+    long = {"source": "oasst", "turns": [("user", "a"), ("assistant", "short reply"), ("user", "b"),
+                                         ("assistant", " ".join(["w"] * 30))], "split": "train", "keep": "end"}
+    capped = B.cap_reply_words([long], 10, st)
+    assert capped[0]["turns"] == [("user", "a"), ("assistant", "short reply")] and st["oasst:cut:assistant:over-10-words"] == 1
+    assert B.cap_reply_words([dict(long, turns=long["turns"][2:])], 10, st) == []
+    assert F.copies_illustration("Sea otters hold hands while they sleep so they don't drift apart.")
+    assert not F.copies_illustration("My cat likes the rain more than I expected")
+    import owner_material as OM
+    convs, errs = OM.parse("=== identity\nU: tell me something\nB: I can't see the news from here, so I honestly don't know.\n")
+    e, _, _ = OM.check(convs, probe)
+    assert any("illustrative conversation" in m for _, m in e)
