@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "project": "Boop 2",
-  "phase": "A-complete-paused",
-  "status": "BOOP 2 — SAFELY PAUSED; AWAITING EXPLICIT START COMMAND",
+  "phase": "B-active",
+  "status": "PHASE B ACTIVE since the owner's Start on 20 December 2026",
   "activation": {
     "command": "Start",
     "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
@@ -17,7 +17,9 @@
     "round_two_authorised": 10,
     "round_two_used": 6.02,
     "phase_b_used": 0,
-    "kaggle_weekly_quota_note": "check with `kaggle quota` before any job"
+    "kaggle_weekly_quota_note": "check with `kaggle quota` before any job",
+    "phase_b_authorised": 10,
+    "kaggle_quota_at_start": "0.08 of 30 h used (an unrelated job of the owner's), week resets 2026-12-26"
   },
   "best": {
     "candidate": "phaseB_c5k1-chat-end.pt",
@@ -38,11 +40,12 @@
     "round1: data, tokeniser, pre-training, SFT, evaluation (not promoted)",
     "round2: DEV2 and FINAL frozen; c1-c3 fine-tunes; penalty study; research report",
     "round2 phase B: k1 continued pre-training, c5k1, c5ctrl, DEV/DEV2 evaluation, measures A-D, report",
-    "phase A: inventory, weight backup, Claude-assisted blind ratings, personality spec, resumption docs, housekeeping"
+    "phase A: inventory, weight backup, Claude-assisted blind ratings, personality spec, resumption docs, housekeeping",
+    "phase B start: SQuAD 2.0 source (verified), reply-length cap, system prompt v2, illustration guard (commit e38c9c0)"
   ],
   "next_task": {
     "id": "B1",
-    "title": "On 'Start': verify repository, quotas and backups; ask the owner once for owner-written material (OWNER_TEMPLATE.md); then data work on Kaggle CPU (reply-length-aware mix, boilerplate removal, recall-rich selection, system prompt v2)",
+    "title": "Cycle 1: CPU builds boop2-chat-data-c5v2 and boop2-chat-data-c6 (running), then GPU kernel boop2-phaseb-c1 (plan training/kaggle/plans/phaseb-c1.json): c6p and c6 from k1-end with prompt v2",
     "then": [
       "B2: behavioural dev score for checkpoint selection (held out from DEV/DEV2)",
       "B3: short fine-tune diagnostic from k1-end with matched control (~0.3 GPU h)",
@@ -54,6 +57,12 @@
   },
   "branches": {
     "working": "claude/boop-2-chat",
-    "pull_requests": {"19": "draft, round two (stacked on 7)", "7": "draft, Boop 2 evaluation", "5": "draft, Boop-1.8 paused", "16": "dependabot @types/node", "17": "dependabot typescript 7"}
+    "pull_requests": {
+      "19": "draft, round two (stacked on 7)",
+      "7": "draft, Boop 2 evaluation",
+      "5": "draft, Boop-1.8 paused",
+      "16": "dependabot @types/node",
+      "17": "dependabot typescript 7"
+    }
   }
 }

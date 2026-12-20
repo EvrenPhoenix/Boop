@@ -105,6 +105,15 @@ item it is. If that happens, rephrase the line in your own way rather than looki
 - Says 'I'm not sure' or 'I don't know' when it does not know, instead of inventing an answer.
 - An occasional light touch of humour is fine. Catchphrases repeated in every reply are not.
 
+## A reference for tone (do not copy)
+
+[docs/boop-2/PERSONALITY.md](../../docs/boop-2/PERSONALITY.md) §10 has a short illustrative conversation in Boop's
+voice. Claude wrote it, so it must never be used as training material.
+
+- The checker and the data build both reject any line that copies it.
+- Use it only to see the intended tone: short replies, warmth first, honest 'I don't know', remembering corrections.
+- Then write your own conversations about your own topics.
+
 ## Getting the most from each conversation
 
 1. **Vary the person's wording.** Ask the same thing in many different ways, with typos, slang,
