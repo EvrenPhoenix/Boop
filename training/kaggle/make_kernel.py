@@ -40,7 +40,7 @@ for _hw, _shape in (("gpu", "NvidiaTeslaT4"), ("tpu", "TpuV5E8")):
                                "--baselines", "@INPUT(test_probes.jsonl)"])
 
 STAGES["chat-data"] = dict(
-    slug="boop2-chat-data", accel=None, internet=True, trees=DATA_TREES + ["datasets/boop-2-chat"],
+    slug="boop2-chat-data", accel=None, internet=True, trees=DATA_TREES + ["datasets/boop-2-chat", "docs/boop-2/PERSONALITY.md"],
     kernel_sources=[DATA_IN, f"{OWNER}/boop2-data-acquire"],
     cmd=["python", "-I", "datasets/boop-2-chat/build_chat.py", "--raw", "/tmp/raw-chat", "--download",
          "--base", "@INPUT(data/manifest.json)", "--oasst-raw", "@INPUT(acquire.json)", "--out", "/kaggle/working/data"])
@@ -67,6 +67,13 @@ STAGES["round2b-gpu"] = dict(  # round two phase B: k1, c5 on k1, matched c5 con
     kernel_sources=[f"{OWNER}/boop2-chat-data-c5", f"{OWNER}/boop2-cpt-data", f"{OWNER}/boop-gpu-trainer"],
     dataset_sources=[f"{OWNER}/boop2-baselines"],
     cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(mix_c5.train.tokens.npy)",
+         "--out", "/kaggle/working"])
+STAGES["round2c-gpu"] = dict(  # Boop 2 phase B (after Start): fine-tunes from k1-end on the c5v2 and c6 builds
+    slug="boop2-phaseb-c1", accel="NvidiaTeslaT4", internet=False,
+    trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
+    kernel_sources=[f"{OWNER}/boop2-chat-data-c6", f"{OWNER}/boop2-chat-data-c5v2", f"{OWNER}/boop-gpu-trainer"],
+    dataset_sources=[f"{OWNER}/boop2-checkpoints-backup"],
+    cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(mix_c6.train.tokens.npy)",
          "--out", "/kaggle/working"])
 STAGES["eval-all-gpu"] = dict(
     slug="boop2-eval-gpu", accel="NvidiaTeslaT4", internet=False, trees=TRAINING_TREES,

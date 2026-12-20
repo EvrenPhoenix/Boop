@@ -306,17 +306,101 @@ def identity(path, probe, st):
         if not line.strip():
             continue
         turns = merge_turns([tuple(t) for t in json.loads(line)["turns"]])
+        if any(F.copies_illustration(t) for _, t in turns):
+            st["identity:copies-illustration"] += 1
+            continue
         turns = screen(turns, probe, st, "identity", owner=True)
         if turns:
             out.append({"source": "identity", "turns": turns, "split": F.split_of(f"identity:{i}", 0, 0), "keep": "end"})
     return out
 
 
+def squad(raw, sources, probe, st, system):
+    """SQuAD 2.0 as short reading conversations: one Wikipedia passage and up to three of its crowd-written
+    questions, asked one per turn. Half the passages are given in the person's first turn and half in the system
+    turn after the system prompt, so that the model learns to use both. Replies are the human answer span. For a
+    question the annotators marked as unanswerable from the passage, the reply is the fixed label text
+    SQUAD_NO_ANSWER; only about one question in eight is of that kind."""
+    name = "rajpurkar/squad_v2"
+    out = []
+    for f in sources["sources"][name]["files"]:
+        split = "dev" if "validation" in f["path"] else "train"
+        groups = defaultdict(list)
+        for r in parquet_rows(raw, name, f["path"]):
+            groups[r["context"]].append(r)
+        for ctx, rows in groups.items():
+            st["squad:passages"] += 1
+            ctx = F.clean_text(ctx).strip()
+            h = int(hashlib.sha1(ctx.encode()).hexdigest(), 16)
+            if len(ctx) > 1000:
+                st["squad:passage-too-long"] += 1
+                continue
+            if user_problem(ctx, probe):
+                st["squad:passage-rejected"] += 1
+                continue
+            rng = random.Random(h)
+            rows = sorted(rows, key=lambda r: r["id"])
+            rng.shuffle(rows)
+            qa = []
+            for r in rows:
+                ans = [a for a in r["answers"]["text"] if a.strip()]
+                if ans:
+                    a = " ".join(ans[0].split())
+                    if len(a.split()) > 12:
+                        continue
+                    a = a[0].upper() + a[1:]
+                    reply = a if a.endswith((".", "!", "?")) else a + "."
+                elif int(hashlib.sha1(r["id"].encode()).hexdigest(), 16) % 100 < 35:
+                    reply = SQUAD_NO_ANSWER
+                else:
+                    continue
+                qa.append((" ".join(r["question"].split()), reply))
+                if len(qa) == 3:
+                    break
+            if not qa:
+                continue
+            in_system = h % 2 == 0
+            pairs = []
+            for i, (q, a) in enumerate(qa):
+                pairs += [("user", q if (in_system or i) else ctx + "\n\n" + q), ("assistant", a)]
+            turns = screen(merge_turns(pairs), probe, st, "squad")
+            if not turns:
+                continue
+            st["squad:no-answer-replies"] += sum(1 for r, t in turns if r == "assistant" and t == SQUAD_NO_ANSWER)
+            st["squad:replies"] += sum(1 for r, t in turns if r == "assistant")
+            c = {"source": "squad", "turns": turns, "split": split, "keep": "start"}
+            if in_system:
+                c["system"] = system + "\n\n" + ctx
+            out.append(c)
+    return out
+
+
+SQUAD_NO_ANSWER = "The text doesn't say."
+
+
+def cap_reply_words(convs, n, st):
+    """Keep the prefix of each conversation up to (not including) the first assistant reply longer than n words."""
+    out = []
+    for c in convs:
+        keep = []
+        for role, text in c["turns"]:
+            if role == "assistant" and len(text.split()) > n:
+                st[f"{c['source']}:cut:assistant:over-{n}-words"] += 1
+                break
+            keep.append((role, text))
+        while keep and keep[-1][0] != "assistant":
+            keep.pop()
+        if keep:
+            out.append(dict(c, turns=keep))
+    return out
+
+
 # ---------------------------------------------------------------------------------------- pack
-def encode(tok, conv, seq):
+def encode(tok, conv, seq, system=bpe2.SYSTEM_PROMPT):
     turns = conv["turns"]
+    system = conv.get("system", system)
     while True:
-        ids, mask = tok.chat(turns, add_generation_prompt=False)
+        ids, mask = tok.chat(turns, system=system, add_generation_prompt=False)
         if len(ids) <= seq or len(turns) <= 2:
             break
         turns = turns[:-2] if conv["keep"] == "start" else turns[2:]
@@ -396,6 +480,13 @@ def main():
                          "goes to sft.dev_task and sft.test_task for monitoring")
     ap.add_argument("--identity-repeat", type=int, default=3,
                     help="copies of each owner-written conversation in the training mixes (default 3)")
+    ap.add_argument("--system-prompt", default="v1", choices=sorted(bpe2.SYSTEM_PROMPTS),
+                    help="system prompt version used for every conversation (bpe2.SYSTEM_PROMPTS)")
+    ap.add_argument("--squad", type=int, default=0,
+                    help="SQuAD 2.0 reading conversations in the training mix (0: none)")
+    ap.add_argument("--reply-words", type=int,
+                    help="cut OpenAssistant, Aya and QASC conversations before the first reply longer than this many words")
+    ap.add_argument("--mix-name", help="name of the single training mix (default mix_c5 with --task-cap, else mix_all and mix_chat)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", default="/tmp/boop-chat-work")
     a = ap.parse_args()
@@ -418,13 +509,22 @@ def main():
     probe = {"shingles": set(pj["shingles8"]), "messages": set(pj["messages"])}
     st = Counter()
     convs = []
+    system = bpe2.SYSTEM_PROMPTS[a.system_prompt]
     for fn in (taskmaster, multiwoz, aya, gsm8k, svamp, qasc):
         got = fn(raw, sources, probe, st)
+        if a.reply_words and fn in (aya, qasc):
+            got = cap_reply_words(got, a.reply_words, st)
         say(fn.__name__, len(got))
         convs += got
     got = oasst(a.oasst_raw, probe, st, work)
+    if a.reply_words:
+        got = cap_reply_words(got, a.reply_words, st)
     say("oasst", len(got))
     convs += got
+    if a.squad:
+        got = squad(raw, sources, probe, st, system)
+        say("squad", len(got))
+        convs += got
     if a.identity:
         got = identity(a.identity, probe, st)
         say("identity", len(got))
@@ -449,7 +549,7 @@ def main():
     by = defaultdict(lambda: defaultdict(list))
     for c in kept:
         by[c["split"]][c["source"]].append(c)
-    caps = dict(CAPS)
+    caps = dict(CAPS, squad=a.squad)
     if a.task_cap is not None:
         tot = sum(CAPS[t] for t in TASK)
         for t in TASK:
@@ -462,14 +562,15 @@ def main():
     def examples(cs):
         ex = []
         for c in cs:
-            e = encode(tok, c, seq)
+            e = encode(tok, c, seq, system)
             if e is None:
                 st[f"{c['source']}:too-long-after-trim"] += 1
                 continue
             ex.append(e)
         return ex
 
-    mixes = ({"mix_c5": [c for s, v in train.items() for c in v]} if a.task_cap is not None else
+    mix_name = a.mix_name or ("mix_c5" if a.task_cap is not None else None)
+    mixes = ({mix_name: [c for s, v in train.items() for c in v]} if mix_name else
              {"mix_all": [c for s, v in train.items() for c in v],
               "mix_chat": [c for s, v in train.items() if s not in TASK for c in v]})
     packed, composition = {}, {}
@@ -502,7 +603,7 @@ def main():
     (out / "tokenizer.json").write_bytes((base / "tokenizer.json").read_bytes())
     samples = []
     for s, v in sorted(by["train"].items()):
-        samples += [{"source": s, "turns": c["turns"]} for c in v[:40]]
+        samples += [dict({"source": s, "turns": c["turns"]}, **({"system": c["system"]} if "system" in c else {})) for c in v[:40]]
     with open(out / "samples.jsonl", "w", encoding="utf-8") as f:
         for x in samples:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
@@ -511,7 +612,9 @@ def main():
     lic["OpenAssistant/oasst2"] = {"licence": "Apache-2.0", "attribution": "OpenAssistant Conversations 2, LAION (Apache 2.0)",
                                    "evidence": "first Boop 2 data build (datasets/boop-2/sources.json)"}
     summary = {"seed": SEED, "seq": seq, "sources": lic, "filter_stats": dict(sorted(st.items())), "composition": composition,
-               "packed": packed, "caps": caps, "task_cap": a.task_cap, "nontask_dev": a.nontask_dev, "base_manifest_sha256": sha256_file(base / "manifest.json"),
+               "packed": packed, "caps": caps, "task_cap": a.task_cap, "system_prompt": a.system_prompt,
+               "system_prompt_sha256": hashlib.sha256(system.encode()).hexdigest(), "squad": a.squad,
+               "reply_words": a.reply_words, "squad_no_answer_text": SQUAD_NO_ANSWER if a.squad else None, "nontask_dev": a.nontask_dev, "base_manifest_sha256": sha256_file(base / "manifest.json"),
                "sources_sha256": sha256_file(HERE / "sources.json"),
                "probe_ngrams_sha256": sha256_file(ROOT / "evaluations/boop-2/probe_ngrams.json"),
                "identity_sha256": sha256_file(a.identity) if a.identity else None, "seconds": round(time.time() - T0)}

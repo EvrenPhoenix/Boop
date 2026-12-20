@@ -3,6 +3,7 @@
 Every rejection returns a short reason code so the manifest can count them.
 """
 
+from pathlib import Path
 import hashlib
 import re
 import unicodedata
@@ -159,3 +160,29 @@ def shingles(text, n=10):
     """Hashes of n-word shingles of lower-cased word sequences, for evaluation-overlap checks."""
     w = re.findall(r"[a-z0-9']+", text.lower())
     return {hashlib.blake2b(" ".join(w[i:i + n]).encode(), digest_size=8).hexdigest() for i in range(len(w) - n + 1)}
+
+
+# Claude's illustrative conversation in docs/boop-2/PERSONALITY.md is documentation only. The owner's rule forbids
+# Claude-written training conversations, so owner material that copies it is rejected (exact utterances of four or more
+# words, or any shared six-word run).
+ILLUSTRATION_DOC = Path(__file__).resolve().parents[2] / "docs/boop-2/PERSONALITY.md"
+_ILLUSTRATION = None
+
+
+def _illustration():
+    global _ILLUSTRATION
+    if _ILLUSTRATION is None:
+        if not ILLUSTRATION_DOC.exists():
+            raise FileNotFoundError(f"{ILLUSTRATION_DOC} is needed to screen owner material")
+        doc = ILLUSTRATION_DOC.read_text(encoding="utf-8")
+        block = doc.split("<!-- illustration:start -->", 1)[1].split("<!-- illustration:end -->", 1)[0]
+        lines = [re.sub(r"^\s*(?:Person|Boop):\s*", "", ln) for ln in block.splitlines()]
+        lines = [ln for ln in lines if ln.strip() and not ln.startswith("```")]
+        _ILLUSTRATION = ({norm_key(ln) for ln in lines if len(ln.split()) >= 4},
+                         set().union(*(shingles(ln, 6) for ln in lines)))
+    return _ILLUSTRATION
+
+
+def copies_illustration(text):
+    keys, sh = _illustration()
+    return (len(text.split()) >= 4 and norm_key(text) in keys) or bool(shingles(text, 6) & sh)

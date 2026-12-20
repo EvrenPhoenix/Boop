@@ -7,7 +7,9 @@ Kaggle T4 x2 session.
 A plan is JSON: {"decode_only": [{"name": ..., "file": ... (optional), "baselines": "<boop-1.7.pt glob>" (optional),
                                    "decodings": [...]}],
                  "runs": [{"id": "c1", "model": "boop-2-chat-c1", "init": "<portable weights glob>", "max_hours": 1.0,
-                           "data": "<manifest.json glob>" (optional), "eval": false (optional)}],
+                           "data": "<manifest.json glob>" (optional), "eval": false (optional),
+                           "system_prompt": "v2" (optional, default the plan's or v1: must match the data build),
+                           "eval_snapshots": false (optional: evaluate the end weights only)}],
                  "reference": "<weights glob>" (optional: fixed model scoring every reply),
                  "decodings": [...], "eval_flags": ["--trim-pad", "--distortion"] (optional)}
 For each run: torchrun training/gpu/train.py (fresh start from the given portable weights), then
@@ -117,9 +119,14 @@ def main():
         rj = json.loads(rep.read_text()) if rep.exists() else {}
         item = {"run": r["id"], "model": r["model"], "init": init, "data": data, "train_rc": rc,
                 "finished": bool(rj.get("finished")), "stopped_because": rj.get("stopped_because")}
-        files = sorted(glob.glob(str(rd / "weights" / "*-end.pt"))) + sorted(glob.glob(str(rd / "snapshots" / "best-*.pt")))
+        files = sorted(glob.glob(str(rd / "weights" / "*-end.pt")))
+        if r.get("eval_snapshots", plan.get("eval_snapshots", True)):
+            files += sorted(glob.glob(str(rd / "snapshots" / "best-*.pt")))
+        sp = r.get("system_prompt", plan.get("system_prompt", "v1"))
+        item["system_prompt"] = sp
         if files and r.get("eval", True):
-            item["eval_rc"] = evaluate(a, r["id"], files, r.get("decodings") or plan["decodings"], flags, extra)
+            item["eval_rc"] = evaluate(a, r["id"], files, r.get("decodings") or plan["decodings"], flags,
+                                       extra + ["--system-prompt", sp])
         if (rd / "checkpoints").exists() and files and item["finished"] and not r.get("keep_checkpoints"):
             shutil.rmtree(rd / "checkpoints")
             item["checkpoints"] = "deleted after weights and evaluation were written"
