@@ -1,0 +1,245 @@
+[{"stream_name":"stdout","time":2.293572105,"data":"boop stage round2c-gpu, code 42e935210fa4ff7e2b9638b220bd47e0c94d8e216e0d680bcf0464524b288322 git 250fc2d9e62f cmd ['python', '-I', 'training/kaggle/chat_experiments.py', '--plan', 'training/kaggle/plans/phaseb-c1.json', '--data', '/kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c6/data', '--out', '/kaggle/working']\n"}
+,{"stream_name":"stdout","time":3.182200363,"data":"[17:56:34] $ /usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node 2 /tmp/boop-code/training/gpu/train.py --model boop-2-chat-c6p --hardware t4x2 --data /kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c5v2/data --out /kaggle/working/runs/c6p --start fresh --init-weights /kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.pt --skip-device-check --exec compiled --verify-data quick --eval-every 25 --log-every 10 --max-hours 1.167\n"}
+,{"stream_name":"stderr","time":13.120469193,"data":"\n"}
+,{"stream_name":"stderr","time":13.120503193,"data":"*****************************************\n"}
+,{"stream_name":"stderr","time":13.120507853,"data":"Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":13.120512259,"data":"*****************************************\n"}
+,{"stream_name":"stdout","time":17.066793766,"data":"[     1.8s] preflight {\"config\": {\"ok\": true, \"detail\": {\"recipe_sha256\": \"882aa939e3c75feeb28e760719ef026eaa9021ccf4a54efd86381e89a224523f\"}}, \"data\": {\"ok\": true, \"detail\": {\"sha256sums\": \"3de2feadbffc989197c60985f29e3062eb507e31f914b88959b0de0ce0900857\", \"files_hashed\": 0, \"files_present\": 32, \"verify\": \"quick\"}}, \"tokeniser\": {\"ok\": true, \"detail\": {\"sha256\": \"a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120\", \"vocab\": 20480}}, \"memory\": {\"ok\": true, \"detail\": {\"host_available_bytes\": 30858383360, \"device\": {\"used_bytes\": 225312768, \"total_bytes\": 15636037632, \"allocated_bytes\": 0, \"peak_bytes\": 1024, \"reserved_bytes\": 2097152, \"used_percent\": 1.4}}}, \"fingerprints\": {\"recipe_sha256\": \"882aa939e3c75feeb28e760719ef026eaa9021ccf4a54efd86381e89a224523f\", \"tokenizer_sha256\": \"a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120\", \"data_sha256\": \"3de2feadbffc989197c60985f29e3062eb507e31f914b88959b0de0ce0900857\", \"model\": \"boop-2-chat-c6p\", \"code_sha256\": \"42e935210fa4ff7e2b9638b220bd47e0c94d8e216e0d680bcf0464524b288322\"}, \"start\": {\"ok\": true, \"detail\": {\"start\": \"fresh\", \"compatible_checkpoints_ignored\": 0}}}\n"}
+,{"stream_name":"stdout","time":17.068187232,"data":"[     1.8s] chosen {'batch_per_gpu': 8, 'accum': 4, 'compiled': True}\n"}
+,{"stream_name":"stdout","time":29.25293413,"data":"rank 0 FAILED: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.json'rank 1 FAILED: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.json'\n"}
+,{"stream_name":"stdout","time":29.252969862,"data":"\n"}
+,{"stream_name":"stderr","time":29.267434429,"data":"[rank0]: Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":29.267474173,"data":"[rank0]:   File \"/tmp/boop-code/training/gpu/train.py\", line 61, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":29.267481121,"data":"[rank0]:     main()\n"}
+,{"stream_name":"stderr","time":29.267485936,"data":"[rank0]:     ~~~~^^\n"}
+,{"stream_name":"stderr","time":29.267490762,"data":"[rank0]:   File \"/tmp/boop-code/training/gpu/train.py\", line 55, in main\n"}
+,{"stream_name":"stderr","time":29.267495973,"data":"[rank0]:     cli.run_session(x, args, plan, body, \"gpu_report\")\n"}
+,{"stream_name":"stderr","time":29.267510831,"data":"[rank0]:     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.267514859,"data":"[rank0]:   File \"/tmp/boop-code/training/common/cli.py\", line 63, in run_session\n"}
+,{"stream_name":"stderr","time":29.267519253,"data":"[rank0]:     body(x, args, plan, report)\n"}
+,{"stream_name":"stderr","time":29.267523097,"data":"[rank0]:     ~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.267527131,"data":"[rank0]:   File \"/tmp/boop-code/training/gpu/train.py\", line 43, in body\n"}
+,{"stream_name":"stderr","time":29.267531105,"data":"[rank0]:     loop.train(x, args, plan, report)\n"}
+,{"stream_name":"stderr","time":29.267535071,"data":"[rank0]:     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.267538973,"data":"[rank0]:   File \"/tmp/boop-code/training/common/loop.py\", line 157, in train\n"}
+,{"stream_name":"stderr","time":29.267543249,"data":"[rank0]:     sd, wmeta = W.load(args.init_weights, expect_tokenizer=fp[\"tokenizer_sha256\"], expect_recipe=fp[\"recipe_sha256\"])\n"}
+,{"stream_name":"stderr","time":29.267548011,"data":"[rank0]:                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.267552143,"data":"[rank0]:   File \"/tmp/boop-code/training/common/weights.py\", line 56, in load\n"}
+,{"stream_name":"stderr","time":29.267566432,"data":"[rank0]:     side = json.loads(path.with_suffix(\".json\").read_text())\n"}
+,{"stream_name":"stderr","time":29.267569709,"data":"[rank0]:                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":29.267572801,"data":"[rank0]:   File \"/usr/lib/python3.13/pathlib/_local.py\", line 546, in read_text\n"}
+,{"stream_name":"stderr","time":29.267576312,"data":"[rank0]:     return PathBase.read_text(self, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":29.267579848,"data":"[rank0]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.267583568,"data":"[rank0]:   File \"/usr/lib/python3.13/pathlib/_abc.py\", line 632, in read_text\n"}
+,{"stream_name":"stderr","time":29.267587395,"data":"[rank0]:     with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n"}
+,{"stream_name":"stderr","time":29.267591179,"data":"[rank0]:          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.267594854,"data":"[rank0]:   File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n"}
+,{"stream_name":"stderr","time":29.267598657,"data":"[rank0]:     return io.open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":29.267602518,"data":"[rank0]:            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.267607508,"data":"[rank0]: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.json'\n"}
+,{"stream_name":"stderr","time":29.270047765,"data":"[rank1]: Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":29.270069982,"data":"[rank1]:   File \"/tmp/boop-code/training/gpu/train.py\", line 61, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":29.270076191,"data":"[rank1]:     main()\n"}
+,{"stream_name":"stderr","time":29.270079822,"data":"[rank1]:     ~~~~^^\n"}
+,{"stream_name":"stderr","time":29.270083678,"data":"[rank1]:   File \"/tmp/boop-code/training/gpu/train.py\", line 55, in main\n"}
+,{"stream_name":"stderr","time":29.270097027,"data":"[rank1]:     cli.run_session(x, args, plan, body, \"gpu_report\")\n"}
+,{"stream_name":"stderr","time":29.270106826,"data":"[rank1]:     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.270109516,"data":"[rank1]:   File \"/tmp/boop-code/training/common/cli.py\", line 63, in run_session\n"}
+,{"stream_name":"stderr","time":29.270111769,"data":"[rank1]:     body(x, args, plan, report)\n"}
+,{"stream_name":"stderr","time":29.27011393,"data":"[rank1]:     ~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.270116117,"data":"[rank1]:   File \"/tmp/boop-code/training/gpu/train.py\", line 43, in body\n"}
+,{"stream_name":"stderr","time":29.270118491,"data":"[rank1]:     loop.train(x, args, plan, report)\n"}
+,{"stream_name":"stderr","time":29.27012067,"data":"[rank1]:     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.270122853,"data":"[rank1]:   File \"/tmp/boop-code/training/common/loop.py\", line 157, in train\n"}
+,{"stream_name":"stderr","time":29.270125156,"data":"[rank1]:     sd, wmeta = W.load(args.init_weights, expect_tokenizer=fp[\"tokenizer_sha256\"], expect_recipe=fp[\"recipe_sha256\"])\n"}
+,{"stream_name":"stderr","time":29.270127713,"data":"[rank1]:                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.270130122,"data":"[rank1]:   File \"/tmp/boop-code/training/common/weights.py\", line 56, in load\n"}
+,{"stream_name":"stderr","time":29.270132372,"data":"[rank1]:     side = json.loads(path.with_suffix(\".json\").read_text())\n"}
+,{"stream_name":"stderr","time":29.270134654,"data":"[rank1]:                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":29.270136925,"data":"[rank1]:   File \"/usr/lib/python3.13/pathlib/_local.py\", line 546, in read_text\n"}
+,{"stream_name":"stderr","time":29.270139174,"data":"[rank1]:     return PathBase.read_text(self, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":29.270141377,"data":"[rank1]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.270144042,"data":"[rank1]:   File \"/usr/lib/python3.13/pathlib/_abc.py\", line 632, in read_text\n"}
+,{"stream_name":"stderr","time":29.270146375,"data":"[rank1]:     with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n"}
+,{"stream_name":"stderr","time":29.270148622,"data":"[rank1]:          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.270150841,"data":"[rank1]:   File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n"}
+,{"stream_name":"stderr","time":29.270153088,"data":"[rank1]:     return io.open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":29.270155348,"data":"[rank1]:            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":29.270158267,"data":"[rank1]: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.json'\n"}
+,{"stream_name":"stderr","time":33.36872614,"data":"W1220 17:57:05.159000 11 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 26 closing signal SIGTERM\n"}
+,{"stream_name":"stderr","time":33.384424298,"data":"E1220 17:57:05.175000 11 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 1 (pid: 27) of binary: /usr/bin/python3\n"}
+,{"stream_name":"stderr","time":33.411742346,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":33.412740414,"data":"  File \"\u003cfrozen runpy\u003e\", line 203, in _run_module_as_main\n"}
+,{"stream_name":"stderr","time":33.412754185,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":33.41276003,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 994, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":33.412764208,"data":"    main()\n"}
+,{"stream_name":"stderr","time":33.412769541,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":33.412773464,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 362, in wrapper\n"}
+,{"stream_name":"stderr","time":33.412777844,"data":"    return f(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":33.41279246,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 990, in main\n"}
+,{"stream_name":"stderr","time":33.412797142,"data":"    run(args)\n"}
+,{"stream_name":"stderr","time":33.412800941,"data":"    ~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":33.412804485,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n"}
+,{"stream_name":"stderr","time":33.412808549,"data":"    elastic_launch(\n"}
+,{"stream_name":"stderr","time":33.412811722,"data":"    ~~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stderr","time":33.412814911,"data":"        config=config,\n"}
+,{"stream_name":"stderr","time":33.412818259,"data":"        ~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stderr","time":33.412821417,"data":"        entrypoint=cmd,\n"}
+,{"stream_name":"stderr","time":33.412824565,"data":"        ~~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stderr","time":33.412827752,"data":"    )(*cmd_args)\n"}
+,{"stream_name":"stderr","time":33.412830925,"data":"    ~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":33.412834233,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n"}
+,{"stream_name":"stderr","time":33.412843856,"data":"    return launch_agent(self._config, self._entrypoint, list(args))\n"}
+,{"stream_name":"stderr","time":33.412846756,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n"}
+,{"stream_name":"stderr","time":33.412849033,"data":"    raise ChildFailedError(\n"}
+,{"stream_name":"stderr","time":33.412851209,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":33.412853467,"data":"    )\n"}
+,{"stream_name":"stderr","time":33.41286404,"data":"torch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n"}
+,{"stream_name":"stderr","time":33.412866518,"data":"============================================================\n"}
+,{"stream_name":"stderr","time":33.412868813,"data":"/tmp/boop-code/training/gpu/train.py FAILED\n"}
+,{"stream_name":"stderr","time":33.412870998,"data":"------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":33.412873323,"data":"Failures:\n"}
+,{"stream_name":"stderr","time":33.41287543,"data":"[1]:\n"}
+,{"stream_name":"stderr","time":33.412877525,"data":"  time      : 2026-12-20_17:57:05\n"}
+,{"stream_name":"stderr","time":33.412879697,"data":"  host      : 8f32989327e6\n"}
+,{"stream_name":"stderr","time":33.412881913,"data":"  rank      : 0 (local_rank: 0)\n"}
+,{"stream_name":"stderr","time":33.412884077,"data":"  exitcode  : 1 (pid: 26)\n"}
+,{"stream_name":"stderr","time":33.412886195,"data":"  error_file: \u003cN/A\u003e\n"}
+,{"stream_name":"stderr","time":33.412888515,"data":"  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n"}
+,{"stream_name":"stderr","time":33.412896182,"data":"------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":33.412898517,"data":"Root Cause (first observed failure):\n"}
+,{"stream_name":"stderr","time":33.412900668,"data":"[0]:\n"}
+,{"stream_name":"stderr","time":33.41290276,"data":"  time      : 2026-12-20_17:57:05\n"}
+,{"stream_name":"stderr","time":33.412904958,"data":"  host      : 8f32989327e6\n"}
+,{"stream_name":"stderr","time":33.41290707,"data":"  rank      : 1 (local_rank: 1)\n"}
+,{"stream_name":"stderr","time":33.412909192,"data":"  exitcode  : 1 (pid: 27)\n"}
+,{"stream_name":"stderr","time":33.4129113,"data":"  error_file: \u003cN/A\u003e\n"}
+,{"stream_name":"stderr","time":33.41291356,"data":"  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n"}
+,{"stream_name":"stderr","time":33.412915855,"data":"============================================================\n"}
+,{"stream_name":"stdout","time":33.822763121,"data":"[17:57:05] exit 1 after 31 s\n"}
+,{"stream_name":"stdout","time":34.147060763,"data":"[17:57:05] $ /usr/bin/python3 -m torch.distributed.run --standalone --nproc_per_node 2 /tmp/boop-code/training/gpu/train.py --model boop-2-chat-c6 --hardware t4x2 --data /kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c6/data --out /kaggle/working/runs/c6 --start fresh --init-weights /kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.pt --skip-device-check --exec compiled --verify-data quick --eval-every 25 --log-every 10 --max-hours 1.167\n"}
+,{"stream_name":"stderr","time":35.849577526,"data":"\n"}
+,{"stream_name":"stderr","time":35.849604831,"data":"*****************************************\n"}
+,{"stream_name":"stderr","time":35.849610276,"data":"Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":35.849616808,"data":"*****************************************\n"}
+,{"stream_name":"stdout","time":38.814200049,"data":"[     0.9s] preflight {\"config\": {\"ok\": true, \"detail\": {\"recipe_sha256\": \"db589e9a403c32d130270a98c779bf8535c552f16d6e5edfbbaa9a251a72950f\"}}, \"data\": {\"ok\": true, \"detail\": {\"sha256sums\": \"d87eb1812577498929f3230e5b3144fc5ad5f9004c9527dab5c7459b43760e0d\", \"files_hashed\": 0, \"files_present\": 32, \"verify\": \"quick\"}}, \"tokeniser\": {\"ok\": true, \"detail\": {\"sha256\": \"a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120\", \"vocab\": 20480}}, \"memory\": {\"ok\": true, \"detail\": {\"host_available_bytes\": 30831702016, \"device\": {\"used_bytes\": 225312768, \"total_bytes\": 15636037632, \"allocated_bytes\": 0, \"peak_bytes\": 1024, \"reserved_bytes\": 2097152, \"used_percent\": 1.4}}}, \"fingerprints\": {\"recipe_sha256\": \"db589e9a403c32d130270a98c779bf8535c552f16d6e5edfbbaa9a251a72950f\", \"tokenizer_sha256\": \"a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120\", \"data_sha256\": \"d87eb1812577498929f3230e5b3144fc5ad5f9004c9527dab5c7459b43760e0d\", \"model\": \"boop-2-chat-c6\", \"code_sha256\": \"42e935210fa4ff7e2b9638b220bd47e0c94d8e216e0d680bcf0464524b288322\"}, \"start\": {\"ok\": true, \"detail\": {\"start\": \"fresh\", \"compatible_checkpoints_ignored\": 0}}}\n"}
+,{"stream_name":"stdout","time":38.815866809,"data":"[     0.9s] chosen {'batch_per_gpu': 8, 'accum': 4, 'compiled': True}\n"}
+,{"stream_name":"stdout","time":43.868278197,"data":"rank 1 FAILED: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.json'\n"}
+,{"stream_name":"stdout","time":43.901346398,"data":"rank 0 FAILED: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.json'\n"}
+,{"stream_name":"stderr","time":44.232475089,"data":"[rank0]: Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":44.232499823,"data":"[rank0]:   File \"/tmp/boop-code/training/gpu/train.py\", line 61, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":44.232505287,"data":"[rank0]:     main()\n"}
+,{"stream_name":"stderr","time":44.232509509,"data":"[rank0]:     ~~~~^^\n"}
+,{"stream_name":"stderr","time":44.232513479,"data":"[rank0]:   File \"/tmp/boop-code/training/gpu/train.py\", line 55, in main\n"}
+,{"stream_name":"stderr","time":44.232517517,"data":"[rank0]:     cli.run_session(x, args, plan, body, \"gpu_report\")\n"}
+,{"stream_name":"stderr","time":44.232521405,"data":"[rank0]:     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232525331,"data":"[rank0]:   File \"/tmp/boop-code/training/common/cli.py\", line 63, in run_session\n"}
+,{"stream_name":"stderr","time":44.232529584,"data":"[rank0]:     body(x, args, plan, report)\n"}
+,{"stream_name":"stderr","time":44.232550116,"data":"[rank0]:     ~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232554102,"data":"[rank0]:   File \"/tmp/boop-code/training/gpu/train.py\", line 43, in body\n"}
+,{"stream_name":"stderr","time":44.232558261,"data":"[rank0]:     loop.train(x, args, plan, report)\n"}
+,{"stream_name":"stderr","time":44.232562451,"data":"[rank0]:     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232566883,"data":"[rank0]:   File \"/tmp/boop-code/training/common/loop.py\", line 157, in train\n"}
+,{"stream_name":"stderr","time":44.232571238,"data":"[rank0]:     sd, wmeta = W.load(args.init_weights, expect_tokenizer=fp[\"tokenizer_sha256\"], expect_recipe=fp[\"recipe_sha256\"])\n"}
+,{"stream_name":"stderr","time":44.232576107,"data":"[rank0]:                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232580905,"data":"[rank0]:   File \"/tmp/boop-code/training/common/weights.py\", line 56, in load\n"}
+,{"stream_name":"stderr","time":44.23258472,"data":"[rank0]:     side = json.loads(path.with_suffix(\".json\").read_text())\n"}
+,{"stream_name":"stderr","time":44.232588567,"data":"[rank0]:                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":44.232593101,"data":"[rank0]:   File \"/usr/lib/python3.13/pathlib/_local.py\", line 546, in read_text\n"}
+,{"stream_name":"stderr","time":44.232597752,"data":"[rank0]:     return PathBase.read_text(self, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":44.232602287,"data":"[rank0]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232606919,"data":"[rank0]:   File \"/usr/lib/python3.13/pathlib/_abc.py\", line 632, in read_text\n"}
+,{"stream_name":"stderr","time":44.232611714,"data":"[rank0]:     with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n"}
+,{"stream_name":"stderr","time":44.232616582,"data":"[rank0]:          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232620718,"data":"[rank0]:   File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n"}
+,{"stream_name":"stderr","time":44.232624846,"data":"[rank0]:     return io.open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":44.23262885,"data":"[rank0]:            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232643877,"data":"[rank0]: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.json'\n"}
+,{"stream_name":"stderr","time":44.232648409,"data":"[rank1]: Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":44.232652226,"data":"[rank1]:   File \"/tmp/boop-code/training/gpu/train.py\", line 61, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":44.232656857,"data":"[rank1]:     main()\n"}
+,{"stream_name":"stderr","time":44.232660567,"data":"[rank1]:     ~~~~^^\n"}
+,{"stream_name":"stderr","time":44.232664284,"data":"[rank1]:   File \"/tmp/boop-code/training/gpu/train.py\", line 55, in main\n"}
+,{"stream_name":"stderr","time":44.232668404,"data":"[rank1]:     cli.run_session(x, args, plan, body, \"gpu_report\")\n"}
+,{"stream_name":"stderr","time":44.232672464,"data":"[rank1]:     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232676501,"data":"[rank1]:   File \"/tmp/boop-code/training/common/cli.py\", line 63, in run_session\n"}
+,{"stream_name":"stderr","time":44.232681053,"data":"[rank1]:     body(x, args, plan, report)\n"}
+,{"stream_name":"stderr","time":44.232685642,"data":"[rank1]:     ~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232689584,"data":"[rank1]:   File \"/tmp/boop-code/training/gpu/train.py\", line 43, in body\n"}
+,{"stream_name":"stderr","time":44.232693227,"data":"[rank1]:     loop.train(x, args, plan, report)\n"}
+,{"stream_name":"stderr","time":44.232696884,"data":"[rank1]:     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232700915,"data":"[rank1]:   File \"/tmp/boop-code/training/common/loop.py\", line 157, in train\n"}
+,{"stream_name":"stderr","time":44.232704742,"data":"[rank1]:     sd, wmeta = W.load(args.init_weights, expect_tokenizer=fp[\"tokenizer_sha256\"], expect_recipe=fp[\"recipe_sha256\"])\n"}
+,{"stream_name":"stderr","time":44.232709585,"data":"[rank1]:                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232714082,"data":"[rank1]:   File \"/tmp/boop-code/training/common/weights.py\", line 56, in load\n"}
+,{"stream_name":"stderr","time":44.232718549,"data":"[rank1]:     side = json.loads(path.with_suffix(\".json\").read_text())\n"}
+,{"stream_name":"stderr","time":44.232723282,"data":"[rank1]:                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":44.232727255,"data":"[rank1]:   File \"/usr/lib/python3.13/pathlib/_local.py\", line 546, in read_text\n"}
+,{"stream_name":"stderr","time":44.232731149,"data":"[rank1]:     return PathBase.read_text(self, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":44.232735214,"data":"[rank1]:            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.23273918,"data":"[rank1]:   File \"/usr/lib/python3.13/pathlib/_abc.py\", line 632, in read_text\n"}
+,{"stream_name":"stderr","time":44.232742948,"data":"[rank1]:     with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n"}
+,{"stream_name":"stderr","time":44.232747049,"data":"[rank1]:          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232750812,"data":"[rank1]:   File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n"}
+,{"stream_name":"stderr","time":44.232754887,"data":"[rank1]:     return io.open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stderr","time":44.232764785,"data":"[rank1]:            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":44.232771055,"data":"[rank1]: FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/phaseB_k1-cpt-end.json'\n"}
+,{"stream_name":"stderr","time":45.366243591,"data":"W1220 17:57:17.157000 43 torch/distributed/elastic/multiprocessing/api.py:1012] Sending process 52 closing signal SIGTERM\n"}
+,{"stream_name":"stderr","time":45.373924998,"data":"E1220 17:57:17.165000 43 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 51) of binary: /usr/bin/python3\n"}
+,{"stream_name":"stderr","time":45.402897394,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":45.403929111,"data":"  File \"\u003cfrozen runpy\u003e\", line 203, in _run_module_as_main\n"}
+,{"stream_name":"stderr","time":45.403941131,"data":"  File \"\u003cfrozen runpy\u003e\", line 88, in _run_code\n"}
+,{"stream_name":"stderr","time":45.403944928,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 994, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":45.403948901,"data":"    main()\n"}
+,{"stream_name":"stderr","time":45.403951982,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":45.403955091,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 362, in wrapper\n"}
+,{"stream_name":"stderr","time":45.403958489,"data":"    return f(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":45.403961646,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 990, in main\n"}
+,{"stream_name":"stderr","time":45.403964913,"data":"    run(args)\n"}
+,{"stream_name":"stderr","time":45.403969194,"data":"    ~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":45.403987643,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/run.py\", line 981, in run\n"}
+,{"stream_name":"stderr","time":45.403993306,"data":"    elastic_launch(\n"}
+,{"stream_name":"stderr","time":45.403998628,"data":"    ~~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stderr","time":45.404003824,"data":"        config=config,\n"}
+,{"stream_name":"stderr","time":45.404008867,"data":"        ~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stderr","time":45.404014109,"data":"        entrypoint=cmd,\n"}
+,{"stream_name":"stderr","time":45.404019269,"data":"        ~~~~~~~~~~~~~~~\n"}
+,{"stream_name":"stderr","time":45.40402445,"data":"    )(*cmd_args)\n"}
+,{"stream_name":"stderr","time":45.404029273,"data":"    ~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":45.404035055,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 170, in __call__\n"}
+,{"stream_name":"stderr","time":45.404040302,"data":"    return launch_agent(self._config, self._entrypoint, list(args))\n"}
+,{"stream_name":"stderr","time":45.404047318,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/distributed/launcher/api.py\", line 317, in launch_agent\n"}
+,{"stream_name":"stderr","time":45.404053061,"data":"    raise ChildFailedError(\n"}
+,{"stream_name":"stderr","time":45.404057811,"data":"    ...\u003c2 lines\u003e...\n"}
+,{"stream_name":"stderr","time":45.404062683,"data":"    )\n"}
+,{"stream_name":"stderr","time":45.404076632,"data":"torch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n"}
+,{"stream_name":"stderr","time":45.404080919,"data":"============================================================\n"}
+,{"stream_name":"stderr","time":45.404094334,"data":"/tmp/boop-code/training/gpu/train.py FAILED\n"}
+,{"stream_name":"stderr","time":45.404097169,"data":"------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":45.404099706,"data":"Failures:\n"}
+,{"stream_name":"stderr","time":45.404102115,"data":"[1]:\n"}
+,{"stream_name":"stderr","time":45.404104499,"data":"  time      : 2026-12-20_17:57:17\n"}
+,{"stream_name":"stderr","time":45.404107007,"data":"  host      : 8f32989327e6\n"}
+,{"stream_name":"stderr","time":45.404109449,"data":"  rank      : 1 (local_rank: 1)\n"}
+,{"stream_name":"stderr","time":45.404111874,"data":"  exitcode  : 1 (pid: 52)\n"}
+,{"stream_name":"stderr","time":45.404114304,"data":"  error_file: \u003cN/A\u003e\n"}
+,{"stream_name":"stderr","time":45.404116998,"data":"  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n"}
+,{"stream_name":"stderr","time":45.404119602,"data":"------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":45.404122124,"data":"Root Cause (first observed failure):\n"}
+,{"stream_name":"stderr","time":45.404124566,"data":"[0]:\n"}
+,{"stream_name":"stderr","time":45.404127016,"data":"  time      : 2026-12-20_17:57:17\n"}
+,{"stream_name":"stderr","time":45.404129479,"data":"  host      : 8f32989327e6\n"}
+,{"stream_name":"stderr","time":45.404131908,"data":"  rank      : 0 (local_rank: 0)\n"}
+,{"stream_name":"stderr","time":45.404134358,"data":"  exitcode  : 1 (pid: 51)\n"}
+,{"stream_name":"stderr","time":45.404136842,"data":"  error_file: \u003cN/A\u003e\n"}
+,{"stream_name":"stderr","time":45.404139351,"data":"  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n"}
+,{"stream_name":"stderr","time":45.404141961,"data":"============================================================\n"}
+,{"stream_name":"stdout","time":45.849534029,"data":"[17:57:17] exit 1 after 12 s\n"}
+,{"stream_name":"stdout","time":45.85010117,"data":"[17:57:17] all done\n"}
+,{"stream_name":"stderr","time":48.151417422,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":48.151447457,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":48.444649801,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":48.444675234,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":49.317070914,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":50.417662895,"data":"[NbConvertApp] Writing 460428 bytes to __results__.html\n"}
+]
