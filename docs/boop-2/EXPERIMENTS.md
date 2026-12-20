@@ -163,3 +163,39 @@ therefore not evidence. This applies to:
 | c7s vs c7 | +0.076 [+0.026, +0.128] | +0.006 |
 
 Cycle 3 checks this with two seeds per recipe and with weight averaging (soups).
+
+### Cycle 3 (kernel `boop2-phaseb-c3`, 1.53 GPU h)
+
+All runs use prompt v1 and start from k1-end. A soup is the plain average of its members' weights.
+
+| System | What it is | Official | DEV | DEV2 | Strict | Recall | Emotion | Identity | Hallucination |
+|---|---|---|---|---|---|---|---|---|---|
+| c8a | c7s recipe (6,000 SQuAD), second seed | 0.305 | 0.367 | 0.244 | 0.186 | 0.38 | 0.26 | 0.02 | 0.92 |
+| c8b | 9,000 SQuAD, seed 20261217 | 0.320 | 0.380 | 0.261 | 0.160 | 0.40 | 0.16 | 0.02 | 1.00 |
+| c8c | 9,000 SQuAD, seed 20261220 | 0.298 | 0.348 | 0.247 | 0.164 | 0.36 | 0.16 | 0.02 | 0.83 |
+| s7 | soup of c7s and c8a | 0.336 | 0.400 | 0.271 | 0.172 | 0.37 | 0.28 | 0.02 | 0.83 |
+| **s8** | **soup of c8b and c8c** | **0.380** | **0.470** | **0.289** | 0.183 | 0.39 | 0.23 | 0.02 | 0.83 |
+| s78 | soup of all four | 0.326 | 0.393 | 0.260 | 0.189 | 0.38 | 0.18 | 0.03 | 0.92 |
+
+| Comparison | DEV | DEV2 |
+|---|---|---|
+| c8a vs c7s (same recipe, new seed) | −0.065 [−0.115, −0.017] | +0.005 [−0.049, +0.058] |
+| c8c vs c8b (same recipe, new seed) | −0.031 [−0.078, +0.015] | −0.014 [−0.041, +0.012] |
+| s8 vs c8b | +0.091 [+0.043, +0.143] | +0.028 [+0.002, +0.052] |
+| s8 vs c8c | +0.122 [+0.080, +0.163] | +0.042 [+0.010, +0.074] |
+| s8 vs c7s (previous best) | +0.039 [−0.009, +0.085] | +0.050 [−0.006, +0.105] |
+| Boop-1.7 vs s8 | +0.083 [−0.028, +0.196] | +0.214 [+0.074, +0.355] |
+
+**What this shows:**
+
+- **Seed noise is confirmed.** A second seed of the c7s recipe scored 0.03 lower.
+- **Averaging two same-recipe runs helped clearly.** s8 beat both of its members on DEV and DEV2, and it is the best
+  Boop 2 so far (0.380).
+- **Averaging across recipes did not help.** s7 only matched c7s, and the four-way s78 was below s8.
+- **The remaining gap to Boop-1.7 is mostly DEV2.** Boop-1.7's DEV lead is no longer significant, but its DEV2 lead is
+  (+0.21).
+- **Identity is still not learnt.** Replies include 'Yes I am ChatGPT' and invented names. Strict emotion is about 0.02,
+  and invented answers to unknowable questions are still 83%.
+
+Cycle 4 tests whether the soup gain holds: two more seeds of the 9,000-SQuAD recipe, their own two-way soup and a
+four-way soup.
