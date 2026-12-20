@@ -1,6 +1,7 @@
 """Host checks for the Boop 2 evaluator's plumbing. Tiny random stand-in models only: no Boop
 weights are loaded and nothing here evaluates a Boop model (that runs on Kaggle T4 x2)."""
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -239,3 +240,25 @@ def test_diagnostic_and_blind_sheet(tmp_path):
             w.writerow([i, "1" if k["1"] == "best-chat.pt:baseline" else "2", ""])
     res = H.main(["score", "--answers", str(tmp_path / "a.csv"), "--key", str(tmp_path / "k.json")])
     assert res["best-chat.pt:baseline"] == len(ids) and res["sign_test_p"] < 0.001
+
+
+def test_browser_exempt_rule_matches_evaluator(tmp_path):
+    """bpe2.rep_exempt_ids (written into the browser manifest) equals eval2.exempt_ids, and the exporter records the
+    system prompt version and decoding settings."""
+    import eval2
+    from boop import bpe2
+    tok = tiny_tok()
+    ad = eval2.Boop2Adapter.__new__(eval2.Boop2Adapter)
+    ad.tok = tok
+    assert bpe2.FUNCTION_WORDS == eval2.FUNCTION_WORDS
+    assert set(bpe2.rep_exempt_ids(tok)) == set(eval2.exempt_ids(ad))
+    from boop import export2, model2
+    cfg = model2.Config(vocab=300, width=32, layers=1, heads=2, head_dim=16, ffn=64)
+    torch.save(model2.Boop2(cfg).state_dict(), tmp_path / "w.pt")
+    (tmp_path / "tok.json").write_text(tok.tok.to_str())
+    m = export2.export(tmp_path / "w.pt", tmp_path / "tok.json", "f32", tmp_path / "out", model_id="t", config=cfg,
+                       system_prompt="v2", decoding={"temperature": 0.7, "top_k": 15, "rep_penalty": 1.3, "rep_exempt": True})
+    assert m["chat"]["system_prompt"] == bpe2.SYSTEM_PROMPTS["v2"] and m["chat"]["system_prompt_version"] == "v2"
+    assert m["chat"]["decoding"]["rep_exempt_ids"] == bpe2.rep_exempt_ids(tok) and m["chat"]["decoding"]["rep_penalty"] == 1.3
+    btok = json.loads((tmp_path / "out" / "t.tokenizer.json").read_text())
+    assert btok["system_prompt"] == bpe2.SYSTEM_PROMPTS["v2"]
