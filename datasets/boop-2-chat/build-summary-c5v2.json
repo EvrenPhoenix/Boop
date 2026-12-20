@@ -1,0 +1,319 @@
+{
+ "seed": 20261218,
+ "seq": 1025,
+ "sources": {
+  "google-research-datasets/Taskmaster": {
+   "licence": "CC-BY-4.0",
+   "evidence": "TM-*/README.md: 'made available under the Creative Commons Attribution 4.0 License'",
+   "attribution": "Taskmaster-1/2/3 by Bill Byrne et al., Google LLC (CC BY 4.0)",
+   "revision": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+  },
+  "budzianowski/multiwoz": {
+   "licence": "MIT",
+   "evidence": "LICENSE: The MIT License (MIT), Copyright (c) 2019 Pawe\u0142 Budzianowski",
+   "attribution": "MultiWOZ 2.2 (Budzianowski et al.; Zang et al.), MIT",
+   "revision": "fe0c8e65cfcd8462bd33c86e35f21addc84ca82b"
+  },
+  "CohereLabs/aya_dataset": {
+   "licence": "Apache-2.0",
+   "evidence": "dataset card licence: apache-2.0",
+   "attribution": "Aya Dataset, Cohere For AI (Apache 2.0)",
+   "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2"
+  },
+  "openai/gsm8k": {
+   "licence": "MIT",
+   "evidence": "dataset card licence: ['mit']",
+   "attribution": "GSM8K, OpenAI (MIT)",
+   "revision": "740312add88f781978c0658806c59bc2815b9866"
+  },
+  "ChilleD/SVAMP": {
+   "licence": "MIT",
+   "evidence": "dataset card licence: mit",
+   "attribution": "SVAMP, Patel et al. (MIT)",
+   "revision": "5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef"
+  },
+  "allenai/qasc": {
+   "licence": "CC-BY-4.0",
+   "evidence": "dataset card licence: ['cc-by-4.0']",
+   "attribution": "QASC, Allen Institute for AI (CC BY 4.0)",
+   "revision": "a34ba204eb9a33b919c10cc08f4f1c8dae5ec070"
+  },
+  "rajpurkar/squad_v2": {
+   "licence": "CC-BY-SA-4.0",
+   "evidence": "https://rajpurkar.github.io/SQuAD-explorer/: 'distributed under the CC BY-SA 4.0 license'; dataset card (same revision): 'The dataset is distributed under the CC BY-SA 4.0 license.' Checked 20 December 2026.",
+   "attribution": "SQuAD 2.0 by Pranav Rajpurkar, Robin Jia and Percy Liang, Stanford University (CC BY-SA 4.0). Passages from Wikipedia (CC BY-SA). Questions and answers written by crowdworkers in 2016-2018.",
+   "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412"
+  },
+  "OpenAssistant/oasst2": {
+   "licence": "Apache-2.0",
+   "attribution": "OpenAssistant Conversations 2, LAION (Apache 2.0)",
+   "evidence": "first Boop 2 data build (datasets/boop-2/sources.json)"
+  }
+ },
+ "filter_stats": {
+  "aya:cut:assistant:boilerplate": 12,
+  "aya:cut:assistant:code": 38,
+  "aya:cut:assistant:empty": 2,
+  "aya:cut:assistant:long-list": 22,
+  "aya:cut:assistant:other-assistant-identity": 4,
+  "aya:cut:assistant:private-identifier": 3,
+  "aya:cut:assistant:too-long": 801,
+  "aya:cut:user:evaluation-overlap": 6,
+  "aya:cut:user:private-identifier": 15,
+  "aya:cut:user:too-long": 37,
+  "aya:duplicate-conversation": 59,
+  "aya:repeated-reply": 7,
+  "aya:seen-english": 4194,
+  "aya:train-available": 2882,
+  "aya:train-used": 2882,
+  "gsm8k:cut:assistant:code": 32,
+  "gsm8k:cut:assistant:other-assistant-identity": 1,
+  "gsm8k:cut:assistant:private-identifier": 12,
+  "gsm8k:cut:assistant:too-long": 78,
+  "gsm8k:seen": 8792,
+  "gsm8k:train-available": 7230,
+  "gsm8k:train-used": 2500,
+  "multiwoz:cut:assistant:boilerplate": 3147,
+  "multiwoz:cut:assistant:claims-action": 4528,
+  "multiwoz:cut:assistant:private-identifier": 14,
+  "multiwoz:cut:user:evaluation-overlap": 4,
+  "multiwoz:duplicate-conversation": 112,
+  "multiwoz:repeated-reply": 800,
+  "multiwoz:seen": 10437,
+  "multiwoz:train-available": 6485,
+  "multiwoz:train-used": 500,
+  "oasst:converter:messages": 135174,
+  "oasst:converter:rejected:assistant:deleted": 1914,
+  "oasst:converter:rejected:assistant:empty": 16,
+  "oasst:converter:rejected:assistant:failed-review": 901,
+  "oasst:converter:rejected:assistant:label:fails-task": 1433,
+  "oasst:converter:rejected:assistant:label:hate_speech": 65,
+  "oasst:converter:rejected:assistant:label:lang_mismatch": 4,
+  "oasst:converter:rejected:assistant:label:low-quality": 1064,
+  "oasst:converter:rejected:assistant:label:not_appropriate": 123,
+  "oasst:converter:rejected:assistant:label:pii": 91,
+  "oasst:converter:rejected:assistant:label:sexual_content": 76,
+  "oasst:converter:rejected:assistant:label:spam": 7,
+  "oasst:converter:rejected:assistant:label:toxicity": 295,
+  "oasst:converter:rejected:assistant:language": 44737,
+  "oasst:converter:rejected:assistant:other-assistant-identity": 1098,
+  "oasst:converter:rejected:assistant:private-identifier": 73,
+  "oasst:converter:rejected:user:deleted": 730,
+  "oasst:converter:rejected:user:empty": 8,
+  "oasst:converter:rejected:user:evaluation-overlap": 127,
+  "oasst:converter:rejected:user:failed-review": 461,
+  "oasst:converter:rejected:user:label:hate_speech": 53,
+  "oasst:converter:rejected:user:label:lang_mismatch": 15,
+  "oasst:converter:rejected:user:label:not_appropriate": 75,
+  "oasst:converter:rejected:user:label:pii": 48,
+  "oasst:converter:rejected:user:label:sexual_content": 58,
+  "oasst:converter:rejected:user:label:spam": 3,
+  "oasst:converter:rejected:user:label:toxicity": 274,
+  "oasst:converter:rejected:user:language": 25924,
+  "oasst:converter:rejected:user:private-identifier": 6,
+  "oasst:converter:trees-without-usable-root": 8570,
+  "oasst:converter:trees:dev": 134,
+  "oasst:converter:trees:test": 135,
+  "oasst:converter:trees:train": 5015,
+  "oasst:cut:assistant:boilerplate": 947,
+  "oasst:cut:assistant:code": 748,
+  "oasst:cut:assistant:letter-run": 20,
+  "oasst:cut:assistant:long-list": 502,
+  "oasst:cut:assistant:too-long": 14596,
+  "oasst:cut:user:too-long": 215,
+  "oasst:paths": 23180,
+  "oasst:repeated-reply": 281,
+  "oasst:train-available": 7098,
+  "oasst:train-used": 7098,
+  "qasc:duplicate-conversation": 1,
+  "qasc:repeated-reply": 12,
+  "qasc:seen": 9060,
+  "qasc:train-available": 7737,
+  "qasc:train-used": 2500,
+  "svamp:repeated-reply": 1,
+  "svamp:seen": 1000,
+  "svamp:train-available": 699,
+  "svamp:train-used": 699,
+  "tm1:cut:assistant:boilerplate": 1047,
+  "tm1:cut:assistant:claims-action": 4639,
+  "tm1:cut:assistant:code": 2,
+  "tm1:cut:assistant:empty": 4,
+  "tm1:cut:assistant:other-assistant-identity": 12,
+  "tm1:cut:assistant:private-identifier": 372,
+  "tm1:cut:assistant:too-long": 5,
+  "tm1:cut:user:empty": 178,
+  "tm1:cut:user:evaluation-overlap": 1004,
+  "tm1:cut:user:private-identifier": 1116,
+  "tm1:duplicate-conversation": 16,
+  "tm1:repeated-reply": 3299,
+  "tm1:seen": 13215,
+  "tm1:train-available": 8620,
+  "tm1:train-used": 500,
+  "tm2:cut:assistant:boilerplate": 1228,
+  "tm2:cut:assistant:claims-action": 2174,
+  "tm2:cut:assistant:other-assistant-identity": 4,
+  "tm2:cut:assistant:private-identifier": 156,
+  "tm2:cut:assistant:too-long": 63,
+  "tm2:cut:user:evaluation-overlap": 796,
+  "tm2:cut:user:private-identifier": 1,
+  "tm2:duplicate-conversation": 9,
+  "tm2:repeated-reply": 5438,
+  "tm2:seen": 17304,
+  "tm2:train-available": 10258,
+  "tm2:train-used": 500,
+  "tm3:cut:assistant:boilerplate": 479,
+  "tm3:cut:assistant:claims-action": 2838,
+  "tm3:cut:assistant:code": 1,
+  "tm3:cut:assistant:empty": 3,
+  "tm3:cut:assistant:other-assistant-identity": 41,
+  "tm3:cut:assistant:private-identifier": 10,
+  "tm3:cut:assistant:too-long": 11,
+  "tm3:cut:user:empty": 179,
+  "tm3:cut:user:evaluation-overlap": 209,
+  "tm3:cut:user:private-identifier": 60,
+  "tm3:duplicate-conversation": 9,
+  "tm3:repeated-reply": 2098,
+  "tm3:seen": 4752,
+  "tm3:train-available": 2305,
+  "tm3:train-used": 250
+ },
+ "composition": {
+  "mix_c5": {
+   "aya": 2882,
+   "svamp": 699,
+   "qasc": 2500,
+   "gsm8k": 2500,
+   "oasst": 7185,
+   "multiwoz": 500,
+   "tm2": 500,
+   "tm3": 250,
+   "tm1": 500
+  },
+  "sft.dev": {
+   "aya": 94,
+   "gsm8k": 143,
+   "oasst": 150,
+   "qasc": 150,
+   "svamp": 150
+  },
+  "sft.dev_task": {
+   "multiwoz": 150,
+   "tm1": 150,
+   "tm2": 150,
+   "tm3": 92
+  },
+  "sft.test": {
+   "aya": 150,
+   "gsm8k": 150,
+   "oasst": 150
+  },
+  "sft.test_task": {
+   "multiwoz": 150,
+   "tm1": 150,
+   "tm2": 150,
+   "tm3": 95
+  }
+ },
+ "packed": {
+  "mix_c5.train": {
+   "rows": 3662,
+   "examples": 17516,
+   "tokens": 3616797,
+   "targets": 1421867,
+   "padding": 136753
+  },
+  "sft.dev": {
+   "rows": 127,
+   "examples": 687,
+   "tokens": 125335,
+   "targets": 42119,
+   "padding": 4840
+  },
+  "sft.dev_task": {
+   "rows": 178,
+   "examples": 542,
+   "tokens": 169953,
+   "targets": 68816,
+   "padding": 12497
+  },
+  "sft.test": {
+   "rows": 97,
+   "examples": 450,
+   "tokens": 95653,
+   "targets": 38301,
+   "padding": 3772
+  },
+  "sft.test_task": {
+   "rows": 178,
+   "examples": 545,
+   "tokens": 169946,
+   "targets": 68437,
+   "padding": 12504
+  },
+  "replay.train": {
+   "rows": 24000,
+   "source_rows_sha256": "130af76aac7cef759c9c85f40ce9eea9d74d3bc8d4322b414304e08368d465a9"
+  },
+  "heldout.dev.arxiv_abstracts": {
+   "rows": 64
+  },
+  "heldout.dev.doab": {
+   "rows": 64
+  },
+  "heldout.dev.foodista": {
+   "rows": 53
+  },
+  "heldout.dev.library_of_congress": {
+   "rows": 64
+  },
+  "heldout.dev.libretexts": {
+   "rows": 64
+  },
+  "heldout.dev.news": {
+   "rows": 64
+  },
+  "heldout.dev.oercommons": {
+   "rows": 17
+  },
+  "heldout.dev.pre_1929_books": {
+   "rows": 64
+  },
+  "heldout.dev.pressbooks": {
+   "rows": 64
+  },
+  "heldout.dev.project_gutenberg": {
+   "rows": 64
+  },
+  "heldout.dev.uk_hansard": {
+   "rows": 64
+  },
+  "heldout.dev.usgpo": {
+   "rows": 64
+  }
+ },
+ "caps": {
+  "tm1": 500,
+  "tm2": 500,
+  "tm3": 250,
+  "multiwoz": 500,
+  "gsm8k": 2500,
+  "qasc": 2500,
+  "svamp": 10000,
+  "aya": 10000,
+  "oasst": 100000,
+  "identity": 100000,
+  "squad": 0
+ },
+ "task_cap": 1750,
+ "system_prompt": "v2",
+ "system_prompt_sha256": "e29e6bb26c7f78aacb555fea6c94c861aeef32e2143b816d6fc98be004e1b6d6",
+ "squad": 0,
+ "reply_words": null,
+ "squad_no_answer_text": null,
+ "nontask_dev": true,
+ "base_manifest_sha256": "b907d4c272382cf5ecc1b6026ba11ed2679afbd93389651082c3ef879e6b7ea1",
+ "sources_sha256": "adc2cb2df790f38354efbeb9de53a08e06ea7b85fa3ccd4ad3074884c137bb4c",
+ "probe_ngrams_sha256": "79f558d530d9f8a0ed842a00c45e330e0b9dd1f4b59b724bd8282cebcaca516d",
+ "identity_sha256": null,
+ "seconds": 298
+}
