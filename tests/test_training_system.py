@@ -222,3 +222,22 @@ def test_kaggle_copy_embeds_a_verified_bundle(tmp_path):
     g = {}
     exec(compile("".join(nb["cells"][2]["source"]), "load", "exec"), g)
     assert g["BUNDLE_SHA256"] == sha and (g["CODE"] / "training/common/loop.py").exists() and s["ACTION"] == "none"
+
+
+def test_weight_soup_averages_and_records_sources(tmp_path):
+    """training.common.weights.soup: a verified uniform average with provenance; mismatched models are refused."""
+    import torch
+    from training.common import weights as W
+    kw = dict(recipe_sha256="r", tokenizer_sha256="t", model_cfg={"width": 2})
+    a = {"w": torch.tensor([1.0, 2.0]), "b": torch.tensor([0.5])}
+    b = {"w": torch.tensor([3.0, 6.0]), "b": torch.tensor([1.5])}
+    W.save(a, tmp_path / "a.pt", name="a", **kw)
+    W.save(b, tmp_path / "b.pt", name="b", **kw)
+    side = W.soup([tmp_path / "a.pt", tmp_path / "b.pt"], tmp_path / "s.pt", name="s")
+    sd, meta = W.load(tmp_path / "s.pt")
+    assert torch.equal(sd["w"], torch.tensor([2.0, 4.0])) and torch.equal(sd["b"], torch.tensor([1.0]))
+    assert [x["sha256"] for x in side["source"]["soup_of"]] == [
+        json.loads((tmp_path / f"{n}.json").read_text())["sha256"] for n in ("a", "b")]
+    W.save(a, tmp_path / "c.pt", name="c", recipe_sha256="r", tokenizer_sha256="other", model_cfg={"width": 2})
+    with pytest.raises(ValueError):
+        W.soup([tmp_path / "a.pt", tmp_path / "c.pt"], tmp_path / "s2.pt", name="s2")
