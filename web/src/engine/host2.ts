@@ -14,7 +14,7 @@
 import { Bpe2Tokenizer, type Bpe2File } from './bpe2';
 import { type Engine2, GpuBoop2Model, requestGpu } from './gpu2';
 import { arenaBytes, Boop2Model, readTensor, SimdArena, type QMatrix } from './model2';
-import { Mulberry32, sample } from './sampler';
+import { Mulberry32, repetitionPenalty, sample } from './sampler';
 import type { ChatTurn, GenerateParams, HostEvent, ManifestV4, StopReason } from './types';
 
 export const CACHE_NAME = 'boop-models-v1';
@@ -193,12 +193,17 @@ export async function* generateV4(L: Loaded2, turns: ChatTurn[], params: Generat
   const rng = new Mulberry32(params.seed);
   const dec = new TextDecoder('utf-8');
   const stops = new Set(L.manifest.chat.stop_ids);
+  const penalty = L.manifest.chat.decoding?.rep_penalty ?? 1;
+  const exempt = new Set(L.manifest.chat.decoding?.rep_exempt_ids ?? []);
+  const generated: number[] = [];
   let chars = 0, tokens = 0;
   let reason: StopReason = 'length';
   while (true) {
     if (shouldStop()) { reason = 'stopped'; break; }
-    const next = params.temperature <= 0 ? argmax(logits!) : sample(logits!, params.temperature, params.topK, rng);
+    const adj = repetitionPenalty(logits!, generated, penalty, exempt);
+    const next = params.temperature <= 0 ? argmax(adj) : sample(adj, params.temperature, params.topK, rng);
     if (stops.has(next)) { reason = 'end'; await m.step(next, false); break; }
+    generated.push(next);
     tokens++;
     const text = dec.decode(L.tok.bytes([next]), { stream: true });
     if (text) { chars += [...text].length; yield text; }

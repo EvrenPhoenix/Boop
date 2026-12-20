@@ -131,6 +131,25 @@ class Bpe2:
         return ids, mask
 
 
+# The browser's copy of the evaluator's 'rep_exempt' rule (evaluations/boop-2/eval2.py: FUNCTION_WORDS and
+# exempt_ids). A test keeps the two identical; the export writes the resulting ids into the manifest so the browser
+# never has to re-derive them.
+FUNCTION_WORDS = frozenset("""a an the and or but so of to in on at for with from by as is are was were be been am
+i you he she it we they me him her us them my your his its our their this that these those not no do does did have has
+had will would can could should if then than there here what which who how when where why""".split())
+
+
+def rep_exempt_ids(tok):
+    """Ids of pieces that are only whitespace or punctuation, or a common function word, for a Bpe2 tokeniser."""
+    out = []
+    for i in range(tok.tok.get_vocab_size()):
+        t = tok.decode([i])
+        w = t.strip().lower()
+        if t and (not w or not any(ch.isalnum() for ch in w) or w in FUNCTION_WORDS):
+            out.append(i)
+    return out
+
+
 def describe(tok_json):
     """Small identity record for manifests and the browser: hash, size, control tokens, pattern."""
     return {"sha256": hashlib.sha256(tok_json.encode()).hexdigest(), "vocab_size": VOCAB_SIZE,

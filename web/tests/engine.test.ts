@@ -142,3 +142,20 @@ for (const file of fixtureFiles) {
     }
   });
 }
+
+describe('repetition penalty (matches evaluations/boop-2/eval2.py adjust)', () => {
+  it('penalises repeated, non-exempt ids once each, in float32', async () => {
+    const { repetitionPenalty } = await import('../src/engine/sampler');
+    const logits = new Float32Array([2, -2, 3, 0.5, 4]);
+    const out = repetitionPenalty(logits, [0, 1, 1, 3, 4], 1.3, new Set([4]));
+    const r = Math.fround(1.3);
+    expect(out[0]).toBe(Math.fround(2 / r));
+    expect(out[1]).toBe(Math.fround(-2 * r));
+    expect(out[2]).toBe(3);
+    expect(out[3]).toBe(Math.fround(0.5 / r));
+    expect(out[4]).toBe(4);
+    expect(logits[0]).toBe(2);
+    expect(repetitionPenalty(logits, [], 1.3, new Set())).toBe(logits);
+    expect(repetitionPenalty(logits, [0], 1, new Set())).toBe(logits);
+  });
+});
