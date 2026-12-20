@@ -199,3 +199,56 @@ All runs use prompt v1 and start from k1-end. A soup is the plain average of its
 
 Cycle 4 tests whether the soup gain holds: two more seeds of the 9,000-SQuAD recipe, their own two-way soup and a
 four-way soup.
+
+### Cycle 4 (kernel `boop2-phaseb-c4`, 1.00 GPU h)
+
+Two more seeds of the 9,000-SQuAD recipe, to test whether s8's gain holds.
+
+| System | What it is | Official | DEV | DEV2 | Strict | Recall | Emotion | Identity | Hallucination | Loops |
+|---|---|---|---|---|---|---|---|---|---|---|
+| c8d | seed 20261221 | 0.325 | 0.413 | 0.237 | 0.151 | 0.39 | 0.24 | 0.02 | 0.92 | 0.047 |
+| c8e | seed 20261222 | 0.333 | 0.383 | 0.283 | 0.164 | 0.35 | 0.22 | 0.03 | 1.00 | 0.067 |
+| s8de | soup of c8d and c8e | 0.302 | 0.393 | 0.211 | 0.159 | 0.35 | 0.26 | 0.02 | 1.00 | 0.030 |
+| s8x4 | soup of c8b, c8c, c8d and c8e | 0.291 | 0.335 | 0.247 | 0.146 | 0.29 | 0.22 | 0.02 | 0.83 | 0.037 |
+
+| Comparison | DEV | DEV2 |
+|---|---|---|
+| s8de vs c8d | −0.020 [−0.076, +0.035] | −0.026 [−0.070, +0.019] |
+| s8de vs c8e | +0.009 [−0.024, +0.044] | −0.072 [−0.116, −0.027] |
+| s8x4 vs s8 | −0.135 [−0.194, −0.078] | −0.042 [−0.100, +0.018] |
+| c8e vs s8 | −0.087 [−0.137, −0.043] | −0.006 [−0.056, +0.044] |
+
+**The soup gain did not replicate.** s8de fell below its members, and the four-way soup fell below s8. Four seeds of the
+same recipe scored 0.298 to 0.333, a mean of 0.32. s8 (0.380) is still the best measured Boop 2. It was picked from
+about 15 systems scored on the same DEV and DEV2 probes, though, so part of its lead is very likely a favourable draw.
+Expect about 0.32 to 0.35 on fresh probes.
+
+### Phase B conclusion (after 4.32 of 10 GPU hours)
+
+Every change open to Boop 2 under its rules now lands on the same plateau, about 0.30 to 0.34 official dev:
+
+- prompt v1 or v2;
+- reply caps;
+- 3,000, 6,000 or 9,000 SQuAD reading conversations;
+- new seeds;
+- weight soups.
+
+Boop-1.7 is at 0.528. The release targets are not reachable this way:
+
+- **Identity is about 2% (target 90%).** No licensed human-written dataset says that Boop is Boop or that Evren Phoenix
+  made it, and the model does not take this from the system prompt.
+- **Strict emotion is about 2% (target 80%).** Most replies echo the user or change the subject.
+- **Invented answers to unknowable questions are still 83 to 100%.**
+- **Recall (0.35 to 0.44) is the one target met.** The repetition rate (3 to 7%) is close to its target.
+
+More runs of the same kind would spend GPU hours on differences smaller than the noise, so the remaining 5.68 hours are
+kept. The next step needs material only the owner can provide (see STATUS.md, 'What is needed from the owner').
+
+**Sources considered and not used:**
+
+| Source | Why not |
+|---|---|
+| QuAC | The Hugging Face card gives MIT for the loader. The data licence could not be verified at source |
+| Persona-Chat and ConvAI2 | ParlAI's task list and README give no data licence; ParlAI's MIT licence covers the code only |
+| EmpatheticDialogues | CC BY-NC per ParlAI. A non-commercial licence would restrict the published weights, which is the owner's decision |
+| Synthetic-Persona-Chat and similar | AI-generated, which the rules forbid |

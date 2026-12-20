@@ -13,6 +13,7 @@ release, unless a release under [RELEASE-PLAN.md](RELEASE-PLAN.md) has passed th
 |---|---|---|
 | Source code, configs, recipes, evaluation code, probe sets, results, reports | GitHub `EvrenPhoenix/Boop`, branch `claude/boop-2-chat` (draft PR #19, stacked on `claude/boop-2-eval`, draft PR #7) | Every clone |
 | Boop 2 weights and resumable state (17 files, fp32 `boop-weights/1`) | Kaggle kernel outputs (below) | Private Kaggle dataset `evrenphoenix/boop2-checkpoints-backup` (created 18 December 2026) |
+| Phase B best, s8 soup (`s8-soup-end.pt`, sha256 `b59ddd32…688a`, with its sidecar beside it) | Kernel output `evrenphoenix/boop2-phaseb-c3`, `soups/s8/weights/` | Private Kaggle dataset `evrenphoenix/boop2-phaseb-best` (created 20 December 2026) |
 | Boop 2 tokeniser (training copy) | Kaggle `boop2-data-build` output, `data/tokenizer.json`, SHA-256 `a8770b16…1120` | Private dataset `evrenphoenix/boop2-private-records`. The browser-format copy is in git at `web/tests/fixtures/boop-2-tokenizer.json` |
 | Pre-training and fine-tuning data shards | Kaggle `boop2-data-build` output (`data/`, with `SHA256SUMS.txt` and `attribution.csv.gz`) | Rebuild from git: `datasets/boop-2/build.py` |
 | Round-two chat data | Kaggle `boop2-chat-data` (c1–c3) and `boop2-chat-data-c5` outputs | Rebuild: `datasets/boop-2-chat/build_chat.py` |
