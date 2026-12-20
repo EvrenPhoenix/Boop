@@ -133,3 +133,33 @@ wrote under the owner's direction, covering names, recall, feelings and Boop's i
 ([datasets/boop-1.7/README.md](../../datasets/boop-1.7/README.md)). Boop 2's rules forbid that kind of data. The gap on
 the identity, emotion and recall probes is therefore partly a difference in what each model is allowed to learn from,
 not only in model quality.
+
+### Cycle 2 (kernel `boop2-phaseb-c2`, 0.97 GPU h)
+
+| Run | Data | Prompt | Official | DEV | DEV2 | Strict | Facts | Recall | Hallucination |
+|---|---|---|---|---|---|---|---|---|---|
+| c6r | c6 again, different data-order seed | v2 | 0.268 | 0.322 | 0.213 | 0.150 | 0.17 | 0.32 | 1.00 |
+| c7 | c6 data with prompt v1 | v1 | 0.294 | 0.356 | 0.233 | 0.141 | 0.14 | 0.31 | 1.00 |
+| c7s | as c7, with 6,000 SQuAD conversations | v1 | 0.335 | 0.432 | 0.239 | **0.195** | **0.31** | **0.44** | 0.92 |
+
+**Training noise is as large as the effects being measured.** c6r differs from c6 only in data order, yet it is 0.074
+lower:
+
+| Comparison | DEV | DEV2 |
+|---|---|---|
+| c6r vs c6 | −0.091 [−0.170, −0.013] | −0.056 [−0.102, −0.011] |
+
+The bootstrap intervals cover probe sampling only, not training variance. Single-run differences under about 0.08 are
+therefore not evidence. This applies to:
+
+- prompt v1 against v2;
+- c6 against c6p;
+- c5k1 against c5ctrl.
+
+**What does hold.** More SQuAD reading conversations raised the strict score, facts and recall together:
+
+| Comparison | DEV | DEV2 |
+|---|---|---|
+| c7s vs c7 | +0.076 [+0.026, +0.128] | +0.006 |
+
+Cycle 3 checks this with two seeds per recipe and with weight averaging (soups).
