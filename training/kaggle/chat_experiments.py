@@ -10,6 +10,8 @@ A plan is JSON: {"decode_only": [{"name": ..., "file": ... (optional), "baseline
                            "data": "<manifest.json glob>" (optional), "eval": false (optional),
                            "system_prompt": "v2" (optional, default the plan's or v1: must match the data build),
                            "eval_snapshots": false (optional: evaluate the end weights only)}],
+                 "soups": [{"id": ..., "files": ["<weights glob>", ...], "system_prompt": "v1"}] (optional: weight
+                           averages of finished runs, each evaluated like a run),
                  "reference": "<weights glob>" (optional: fixed model scoring every reply),
                  "decodings": [...], "eval_flags": ["--trim-pad", "--distortion"] (optional)}
 For each run: torchrun training/gpu/train.py (fresh start from the given portable weights), then
@@ -130,6 +132,19 @@ def main():
         if (rd / "checkpoints").exists() and files and item["finished"] and not r.get("keep_checkpoints"):
             shutil.rmtree(rd / "checkpoints")
             item["checkpoints"] = "deleted after weights and evaluation were written"
+        note(item)
+    for sp in plan.get("soups", []):
+        # Uniform weight average of finished runs (same recipe and start, different data order), then evaluated.
+        ins = [one(g) for g in sp["files"]]
+        out = Path(a.out) / "soups" / sp["id"] / "weights" / f"{sp['id']}-soup-end.pt"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        rc = run([sys.executable, "-m", "training.common.weights", "soup", str(out), *ins, "--name", sp["id"]])
+        item = {"soup": sp["id"], "inputs": ins, "rc": rc}
+        if rc == 0:
+            prompt = sp.get("system_prompt", plan.get("system_prompt", "v1"))
+            item["system_prompt"] = prompt
+            item["eval_rc"] = evaluate(a, sp["id"], [str(out)], sp.get("decodings") or plan["decodings"], flags,
+                                       extra + ["--system-prompt", prompt])
         note(item)
     log("all done")
 

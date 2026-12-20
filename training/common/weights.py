@@ -2,6 +2,7 @@
 
     python -m training.common.weights export CHECKPOINT.pt OUT.pt   # checkpoint -> portable weights
     python -m training.common.weights verify OUT.pt                 # checksum and structure
+    python -m training.common.weights soup OUT.pt A.pt B.pt --name N  # uniform average of same-model weights
 
 Two kinds of file exist and must not be confused:
 
@@ -67,6 +68,34 @@ def load(path, *, expect_recipe=None, expect_tokenizer=None):
     return obj["model"], meta
 
 
+def soup(paths, out, *, name):
+    """Uniform average of several portable weights files of the same model and tokeniser ('model soup').
+
+    Meant for fine-tunes of one recipe from one starting point that differ only in data order; averaging
+    reduces the large run-to-run variance seen in phase B. The result is an ordinary portable weights file whose
+    source lists the inputs and their SHA-256."""
+    import torch
+    if len(paths) < 2:
+        raise ValueError("a soup needs at least two inputs")
+    acc, metas = None, []
+    for p in paths:
+        sd, meta = load(p)
+        if metas and (meta["tokenizer_sha256"] != metas[0]["tokenizer_sha256"] or meta["model"] != metas[0]["model"]):
+            raise ValueError(f"{Path(p).name}: different model or tokeniser")
+        metas.append(dict(meta, file=str(p), sha256=json.loads(Path(p).with_suffix(".json").read_text())["sha256"]))
+        if acc is None:
+            acc = {k: v.to(torch.float64) for k, v in sd.items()}
+        else:
+            if sd.keys() != acc.keys():
+                raise ValueError(f"{Path(p).name}: different parameters")
+            for k, v in sd.items():
+                acc[k] += v.to(torch.float64)
+    avg = {k: (v / len(paths)).to(torch.float32) for k, v in acc.items()}
+    return save(avg, out, name=name, recipe_sha256=metas[0]["recipe_sha256"], tokenizer_sha256=metas[0]["tokenizer_sha256"],
+                model_cfg=metas[0]["model"], source={"soup_of": [{"file": m["file"], "sha256": m["sha256"],
+                                                                  "recipe_sha256": m["recipe_sha256"]} for m in metas]})
+
+
 def export_checkpoint(ckpt_path, out):
     import torch
     st = torch.load(ckpt_path, map_location="cpu", weights_only=False)
@@ -87,9 +116,15 @@ def main(argv=None):
     e.add_argument("out")
     v = sub.add_parser("verify")
     v.add_argument("weights")
+    s = sub.add_parser("soup")
+    s.add_argument("out")
+    s.add_argument("inputs", nargs="+")
+    s.add_argument("--name", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "export":
         print(json.dumps(export_checkpoint(a.checkpoint, a.out), indent=1)[:2000])
+    elif a.cmd == "soup":
+        print(json.dumps(soup(a.inputs, a.out, name=a.name), indent=1)[:2000])
     else:
         sd, meta = load(a.weights)
         print(json.dumps({"ok": True, "tensors": len(sd), "parameters": meta["parameters"], "name": meta["name"]}))
