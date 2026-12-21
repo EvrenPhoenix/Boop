@@ -199,6 +199,10 @@ def build_kaggle(kind, out, settings, accelerator, resume_from):
     return folder, sha, settings_of(nb)
 
 
+def session_status(ref):
+    return subprocess.run(["kaggle", "kernels", "status", ref], capture_output=True, text=True).stdout
+
+
 def boop_sessions_active():
     """Slugs of the owner's Boop kernels that are QUEUED or RUNNING (Kaggle CLI)."""
     lst = subprocess.run(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"], capture_output=True, text=True)
@@ -207,7 +211,7 @@ def boop_sessions_active():
     refs = [line.split(",")[0] for line in lst.stdout.splitlines()[1:] if line.split(",")[0].startswith(f"{OWNER}/boop")]
     busy = []
     for ref in refs:
-        s = subprocess.run(["kaggle", "kernels", "status", ref], capture_output=True, text=True).stdout
+        s = session_status(ref)
         if "RUNNING" in s or "QUEUED" in s:
             busy.append(ref)
     return busy
@@ -226,6 +230,8 @@ def main(argv=None):
         if name == "push":
             p.add_argument("--run", action="store_true", help="start a session (needs --owner-authorised)")
             p.add_argument("--owner-authorised", action="store_true", help="the owner explicitly authorised this accelerator run")
+            p.add_argument("--supersede-queued", action="store_true",
+                           help="submit although this notebook's own earlier version is still QUEUED (use when that one is broken)")
     a = ap.parse_args(argv)
     if a.cmd == "write":
         write_git_copies()
@@ -242,7 +248,10 @@ def main(argv=None):
         if s["ACTION"] == "none":
             raise SystemExit("refused: --run with ACTION 'none' would spend a session doing nothing")
         busy = boop_sessions_active()
-        if busy:
+        own = f"{OWNER}/{KINDS[a.kind]['slug']}"
+        if a.supersede_queued and busy == [own] and "QUEUED" in session_status(own):
+            print(f"note: {own} has a queued version; submitting a newer one on request")
+        elif busy:
             raise SystemExit(f"refused: Boop sessions already queued or running: {busy}")
         cmd = ["kaggle", "kernels", "push", "-p", str(folder)]
     else:
