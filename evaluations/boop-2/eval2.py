@@ -541,11 +541,14 @@ def mode_quant(x, args, report):
     dev, _ = probe_sets()
     base = load_state(args.weights)
     res = {}
-    for fmt in ("f32", "int8", "int4"):
+    fmts = ["f32"] + [f for f in args.formats.split(",") if f != "f32"]
+    dec = json.loads(args.decodings)[0] if args.decodings else None
+    report["quant_decoding"] = dec
+    for fmt in fmts:
         st = quant2.quantised_state(base, fmt)
         eng = engine_with(x, st, plan)
         lik = heldout_bpb(x, None, args, "dev", eng=eng)
-        rows = run_probes(x, Boop2Adapter(x, st, tok), dev)
+        rows = run_probes(x, Boop2Adapter(x, st, tok), dev, dec)
         if x.rank == 0:
             res[fmt] = {"likelihood": lik, "dev": summarise(rows), "greedy": [r["greedy_reply"] for r in rows]}
             print(f"[{time.time() - T0:6.0f}s] {fmt}", res[fmt]["dev"]["macro_sampled"], flush=True)
@@ -554,7 +557,7 @@ def mode_quant(x, args, report):
         del eng
     if x.rank == 0:
         ref = res["f32"]
-        for fmt in ("int8", "int4"):
+        for fmt in fmts[1:]:
             r = res[fmt]
             names = [k for k in ref["likelihood"] if k.startswith("heldout")]
             bpb_ref = sum(ref["likelihood"][k]["bits_per_byte"] for k in names) / len(names)
@@ -562,16 +565,16 @@ def mode_quant(x, args, report):
             agree = sum(a == b for a, b in zip(ref["greedy"], r["greedy"])) / len(ref["greedy"])
             r["vs_f32"] = {"bpb_relative_increase": round(bpb / bpb_ref - 1, 5), "identical_greedy": round(agree, 3),
                            "macro_sampled_change_points": round(100 * (r["dev"]["macro_sampled"] - ref["dev"]["macro_sampled"]), 2)}
-        lim = {"int8": (0.01, 0.90, -3), "int4": (0.03, 0.75, -5)}
+        lim = {"int8": (0.01, 0.90, -3), "mixed8": (0.01, 0.90, -3), "int4": (0.03, 0.75, -5)}
         ok = {f: res[f]["vs_f32"]["bpb_relative_increase"] <= lim[f][0] and res[f]["vs_f32"]["identical_greedy"] >= lim[f][1]
-              and res[f]["vs_f32"]["macro_sampled_change_points"] >= lim[f][2] for f in ("int8", "int4")}
+              and res[f]["vs_f32"]["macro_sampled_change_points"] >= lim[f][2] for f in fmts[1:]}
         report["formats"] = res
         report["acceptable"] = ok
-        report["browser_exports"] = browser_exports(args)
-        report["chosen_format"] = "int4" if ok["int4"] else ("int8" if ok["int8"] else "f32")
+        report["browser_exports"] = browser_exports(args, fmts)
+        report["chosen_format"] = next((f for f in ("int4", "int8", "mixed8") if ok.get(f)), "f32")
 
 
-def browser_exports(args):
+def browser_exports(args, fmts=("f32", "int8", "int4")):
     """Export the selected weights in each browser encoding; report exact download sizes and the
     memory the format-4 engine allocates (weights kept encoded, float32 key/value cache for the full
     context). Memory is calculated from the engine's allocations, not measured in a browser."""
@@ -580,7 +583,7 @@ def browser_exports(args):
     c = Config()
     kv = 2 * c.layers * c.context * c.width * 4
     out = {}
-    for fmt in ("f32", "int8", "int4"):
+    for fmt in fmts:
         d = Path(args.out) / f"browser-{fmt}"
         man = export2.export(args.weights, str(Path(args.data) / "tokenizer.json"), fmt, d)
         files = sorted(d.iterdir())
@@ -923,6 +926,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["dev", "dev2", "quant", "test"], required=True)
     ap.add_argument("--decodings", help="JSON list of decoding settings for dev2, each with a name")
+    ap.add_argument("--formats", default="int8,int4", help="quant: browser formats to compare with float32")
     ap.add_argument("--report-name", help="output file name (default eval_<mode>.json)")
     ap.add_argument("--trim-pad", action="store_true",
                     help="generation computes only up to the longest live row (faster; see generate())")
