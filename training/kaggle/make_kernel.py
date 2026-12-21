@@ -31,7 +31,7 @@ STAGES = {
 }
 LAUNCH = {"gpu": ["python", "-I", "-m", "torch.distributed.run", "--standalone", "--nproc_per_node", "2"], "tpu": ["python", "-I"]}
 for _hw, _shape in (("gpu", "NvidiaTeslaT4"), ("tpu", "TpuV5E8")):
-    for _mode in ("dev", "quant", "test"):
+    for _mode in ("dev", "quant", "test", "final"):
         STAGES[f"eval-{_mode}-{_hw}"] = dict(
             slug=f"boop2-eval-{_mode}-{_hw}", accel=_shape, internet=False, trees=TRAINING_TREES,
             kernel_sources=[DATA_IN], dataset_sources=[f"{OWNER}/boop2-baselines"],
