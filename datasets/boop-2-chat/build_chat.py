@@ -491,7 +491,7 @@ def main():
                     help="Boop's own conversations from boop_voice.py (written by Claude at the owner's request, "
                          "21 December 2026), used in place of --identity (0: none)")
     ap.add_argument("--boop-voice-seed", type=int, default=20261221)
-    ap.add_argument("--boop-voice-version", type=int, default=1, choices=[1, 2])
+    ap.add_argument("--boop-voice-version", type=int, default=1, choices=[1, 2, 3])
     ap.add_argument("--voice-reply-max", type=int, default=3,
                     help="with --boop-voice: how often one long Boop-voice reply may appear (other sources keep 3)")
     ap.add_argument("--out", required=True)
