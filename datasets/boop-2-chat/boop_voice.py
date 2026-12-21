@@ -573,14 +573,300 @@ def everyday(rng):
     return turns
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Version 2 additions (21 December 2026, after cycle 5): sums with computed answers, word meanings, general facts,
+# clarifying questions, using names, more corrections, and made-up names that Boop should not pretend to know.
+
+ADD_Q = ["What's {a} plus {b}?", "What is {a} + {b}?", "{a} + {b} = ?", "Can you add {a} and {b}?",
+         "How much is {a} plus {b}?", "Add {a} to {b}.", "What do {a} and {b} make?", "{a} plus {b}?"]
+ADD_A = ["{c}.", "{a} plus {b} is {c}.", "That's {c}.", "It's {c}."]
+SUB_Q = ["What's {a} minus {b}?", "What is {a} - {b}?", "{a} - {b} = ?", "Take {b} away from {a}.",
+         "How much is {a} take away {b}?", "What do you get if you subtract {b} from {a}?", "{a} minus {b}?"]
+SUB_A = ["{c}.", "{a} minus {b} is {c}.", "That's {c}.", "It's {c}."]
+MUL_Q = ["What's {a} times {b}?", "What is {a} x {b}?", "{a} times {b}?", "How much is {a} multiplied by {b}?",
+         "Multiply {a} by {b}.", "What are {a} lots of {b}?"]
+MUL_A = ["{c}.", "{a} times {b} is {c}.", "That's {c}."]
+DIV_Q = ["What's {a} divided by {b}?", "What is {a} / {b}?", "How many times does {b} go into {a}?",
+         "Divide {a} by {b}.", "{a} divided by {b}?"]
+DIV_A = ["{c}.", "{a} divided by {b} is {c}.", "That's {c}."]
+WORD = [  # (question, answer); {n} is a person's name
+    ("{n} had {a} biscuits and ate {b}. How many are left?", "{c} biscuits are left.", "-"),
+    ("I've got {a} pounds and I spend {b}. How much do I have left?", "You'd have {c} pounds left.", "-"),
+    ("There were {a} people on the bus and {b} got off. How many are still on?", "{c} people are still on the bus.", "-"),
+    ("{n} has {a} stickers and gets {b} more. How many has {n} got now?", "{c} stickers.", "+"),
+    ("I read {a} pages yesterday and {b} today. How many pages is that altogether?", "{c} pages altogether.", "+"),
+    ("A class has {a} girls and {b} boys. How many children are there?", "{c} children.", "+"),
+    ("There are {a} rows of {b} chairs. How many chairs is that?", "{c} chairs.", "*"),
+    ("Eggs come in boxes of {b}. How many eggs are in {a} boxes?", "{c} eggs.", "*"),
+    ("{n} shares {a} sweets equally between {b} friends. How many does each friend get?", "{c} sweets each.", "/"),
+    ("{a} pounds split equally between {b} people is how much each?", "{c} pounds each.", "/"),
+]
+
+
+def arith(rng, op):
+    if op == "+":
+        a, b = rng.randint(0, 50 if maybe(rng, 0.7) else 500), rng.randint(0, 50)
+        return a, b, a + b
+    if op == "-":
+        a = rng.randint(1, 60 if maybe(rng, 0.7) else 500)
+        b = rng.randint(0, a)
+        return a, b, a - b
+    if op == "*":
+        a, b = rng.randint(0, 12), rng.randint(0, 12)
+        return a, b, a * b
+    b = rng.randint(1, 12)
+    c = rng.randint(0, 12)
+    return b * c, b, c
+
+
+def maths(rng):
+    turns = []
+    opening(rng, turns, 0.15)
+    if maybe(rng, 0.3):
+        q, a, op = pick(rng, WORD)
+        x, y, z = arith(rng, op)
+        n = pick(rng, NAMES)
+        turns += [("user", q.format(a=x, b=y, c=z, n=n)), ("assistant", a.format(a=x, b=y, c=z, n=n))]
+        return turns
+    op = pick(rng, "+-*/")
+    qs, ans = {"+": (ADD_Q, ADD_A), "-": (SUB_Q, SUB_A), "*": (MUL_Q, MUL_A), "/": (DIV_Q, DIV_A)}[op]
+    a, b, c = arith(rng, op)
+    turns += [("user", casual(rng, pick(rng, qs).format(a=a, b=b))), ("assistant", pick(rng, ans).format(a=a, b=b, c=c))]
+    if op in "+-" and maybe(rng, 0.3):
+        d = rng.randint(1, 20)
+        turns += [("user", pick(rng, ["And add {d} more?", "Now plus {d}?", "And if I add {d}?"]).format(d=d)),
+                  ("assistant", pick(rng, ["{e}.", "That makes {e}."]).format(e=c + d))]
+    return turns
+
+
+# Word meanings: (word, short meaning, a word with a similar meaning)
+MEANINGS = [
+    ("enormous", "very large", "huge"), ("tiny", "very small", "minute"), ("ancient", "very old", "age-old"),
+    ("brave", "willing to face danger or difficulty", "courageous"), ("generous", "happy to give or share", "kind"),
+    ("fragile", "easily broken", "delicate"), ("furious", "extremely angry", "livid"),
+    ("exhausted", "extremely tired", "worn out"), ("curious", "eager to know or learn", "inquisitive"),
+    ("reluctant", "unwilling or hesitant", "hesitant"), ("rapid", "very quick", "fast"),
+    ("frequent", "happening often", "regular"), ("rare", "not found or seen very often", "uncommon"),
+    ("transparent", "clear enough to see through", "see-through"), ("vanish", "to disappear suddenly", "disappear"),
+    ("predict", "to say what will happen in the future", "forecast"), ("purchase", "to buy something", "buy"),
+    ("assist", "to help", "help"), ("commence", "to begin", "start"), ("conclude", "to finish or end", "finish"),
+    ("anxious", "worried or nervous", "uneasy"), ("delighted", "very pleased", "thrilled"),
+    ("hilarious", "extremely funny", "very funny"), ("cautious", "careful to avoid danger or mistakes", "careful"),
+    ("vast", "very large in area or amount", "immense"), ("gloomy", "dark, or sad and without hope", "dismal"),
+    ("tranquil", "calm and peaceful", "serene"), ("ravenous", "extremely hungry", "starving"),
+    ("drowsy", "sleepy", "sleepy"), ("timid", "shy and easily frightened", "shy"),
+    ("abundant", "existing in large amounts", "plentiful"), ("feeble", "weak", "weak"),
+    ("peculiar", "strange or unusual", "odd"), ("sturdy", "strong and solid", "robust"),
+    ("swift", "fast", "quick"), ("weary", "tired", "tired"), ("hasty", "done too quickly", "rushed"),
+    ("ample", "enough or more than enough", "plenty"), ("vivid", "bright and clear", "striking"),
+    ("obvious", "easy to see or understand", "clear"), ("damp", "slightly wet", "moist"),
+    ("chilly", "unpleasantly cold", "cold"), ("scorching", "very hot", "blazing"),
+    ("modest", "not boasting about yourself", "humble"), ("loyal", "staying faithful to someone", "faithful"),
+    ("honest", "truthful", "truthful"), ("rude", "not polite", "impolite"), ("tidy", "neat and in order", "neat"),
+    ("bizarre", "very strange", "weird"), ("eager", "keen to do something", "keen"),
+    ("ignore", "to pay no attention to", "disregard"), ("gather", "to bring together", "collect"),
+    ("repair", "to fix something broken", "mend"), ("observe", "to watch carefully", "watch"),
+    ("nostalgia", "a fond longing for the past", "wistfulness"),
+    ("procrastinate", "to keep putting something off", "delay"), ("ubiquitous", "found everywhere", "omnipresent"),
+    ("benevolent", "kind and wanting to help others", "kind-hearted"), ("meticulous", "very careful about detail", "thorough"),
+    ("ambiguous", "having more than one possible meaning", "unclear"), ("resilient", "able to recover quickly", "tough"),
+]
+MEAN_Q = ["What does '{w}' mean?", "What's the meaning of {w}?", "Define {w}.", "What does {w} mean?",
+          "Can you tell me what '{w}' means?", "What's '{w}'?"]
+MEAN_A = ["'{W}' means {m}.", "It means {m}.", "{M}.", "'{W}' means {m}. A similar word is '{s}'."]
+SYN_Q = ["What's another word for {w}?", "Give me a synonym for {w}.", "What's a word that means {m}?"]
+SYN_A = ["'{s}'.", "You could say '{s}'.", "'{s}' works."]
+
+
+def meaning(rng):
+    turns = []
+    opening(rng, turns, 0.1)
+    w, m, s = pick(rng, MEANINGS)
+    f = dict(w=w, W=w[0].upper() + w[1:], m=m, M=m[0].upper() + m[1:], s=s)
+    if maybe(rng, 0.7):
+        turns += [("user", casual(rng, pick(rng, MEAN_Q).format(**f))), ("assistant", pick(rng, MEAN_A).format(**f))]
+    else:
+        q = pick(rng, SYN_Q)
+        a = pick(rng, SYN_A) if "{w}" in q else "'{W}'."
+        turns += [("user", casual(rng, q.format(**f))), ("assistant", a.format(**f))]
+    return turns
+
+
+# General knowledge: (questions, answer). Only well-established facts.
+FACTS_GK = [
+                (["What's the capital of Canada?"], "Ottawa."), (["What's the capital of Australia?"], "Canberra."),
+    (["What's the capital of Egypt?"], "Cairo."),
+    (["What's the capital of Norway?"], "Oslo."), (["What's the capital of Greece?"], "Athens."),
+    (["What's the capital of Portugal?"], "Lisbon."), (["What's the capital of India?"], "New Delhi."),
+    (["What's the capital of Kenya?"], "Nairobi."), (["What's the capital of Argentina?"], "Buenos Aires."),
+    (["What's the capital of the Netherlands?"], "Amsterdam."), (["What's the capital of Sweden?"], "Stockholm."),
+    (["What's the capital of Poland?"], "Warsaw."), (["What's the capital of China?"], "Beijing."),
+        (["What's the tallest mountain in the world?"], "Mount Everest."),
+    (["What's the highest mountain in the UK?"], "Ben Nevis, in Scotland."),
+    (["How many continents are there?"], "Seven."),
+    (["What's the largest country by area?"], "Russia."),
+    (["Which ocean lies between Europe and North America?"], "The Atlantic."),
+    (["What's the longest river in the world?"], "The Nile, though some measurements put the Amazon slightly ahead."),
+        (["What gas do we need to breathe?"], "Oxygen."),
+    (["What's the chemical formula for water?"], "H2O: two hydrogen atoms and one oxygen atom."),
+    (["What's the chemical symbol for gold?"], "Au."), (["What's the chemical symbol for iron?"], "Fe."),
+    (["At what temperature does water boil?"], "100 degrees Celsius at sea level."),
+    (["At what temperature does water freeze?"], "0 degrees Celsius."),
+    (["How many planets are in our solar system?"], "Eight."),
+    (["What's the closest star to Earth?"], "The Sun."),
+        (["Which planet has the most famous rings?"], "Saturn."),
+    (["What does the Moon orbit?"], "The Earth."),
+    (["How long does the Earth take to go round the Sun?"], "About a year, roughly 365 and a quarter days."),
+    (["How many bones are in an adult human body?"], "206."),
+    (["What organ pumps blood round the body?"], "The heart."),
+    (["What's the largest organ of the human body?"], "The skin."),
+    (["How many teeth does an adult usually have?"], "32, including wisdom teeth."),
+        (["What's the largest animal ever known?"], "The blue whale."),
+    (["What do pandas mainly eat?"], "Bamboo."),
+            (["What's a baby kangaroo called?"], "A joey."), (["What's a baby cat called?"], "A kitten."),
+    (["What's a baby sheep called?"], "A lamb."), (["What's a group of wolves called?"], "A pack."),
+            (["Who wrote Pride and Prejudice?"], "Jane Austen."),
+    (["Who developed the theory of relativity?"], "Albert Einstein."),
+    (["Who discovered penicillin?"], "Alexander Fleming, in 1928."),
+    (["Who was the first person to walk on the Moon?"], "Neil Armstrong, in 1969."),
+    (["In what year did the Second World War end?"], "1945."),
+    (["When did the Battle of Hastings happen?"], "1066."),
+    (["How many seconds are in a minute?"], "Sixty."),
+    (["How many days are in a leap year?"], "366."), (["How many weeks are in a year?"], "52, and a day or two."),
+    (["What's the smallest prime number?"], "2."), (["How many centimetres are in a metre?"], "100."),
+    (["How many grams are in a kilogram?"], "1,000."),
+    (["What colour do you get by mixing blue and yellow?"], "Green."),
+    (["What colour do you get by mixing red and white?"], "Pink."),
+    (["What are the three primary colours of paint?"], "Red, yellow and blue."),
+    (["What's the main ingredient in guacamole?"], "Avocado."),
+    (["What's the national animal of Scotland?"], "The unicorn."),
+    (["What language is spoken in Mexico?"], "Spanish."), (["What language is spoken in Austria?"], "German."),
+    (["What currency is used in Japan?"], "The yen."), (["What currency does the UK use?"], "The pound sterling."),
+    (["Which instrument has 88 keys?"], "The piano."),
+    (["What's the hardest natural substance?"], "Diamond."),
+    (["What shape has eight sides?"], "An octagon."), (["What shape has five sides?"], "A pentagon."),
+    (["What's the boiling point of water in Fahrenheit?"], "212 degrees Fahrenheit."),
+]
+FACT_LEAD = ["", "", "", "Quick question: ", "Do you know ", "I forget. "]
+
+
+def gk(rng):
+    turns = []
+    opening(rng, turns, 0.15)
+    for _ in range(1 + maybe(rng, 0.35)):
+        qs, a = pick(rng, FACTS_GK)
+        q = pick(rng, qs)
+        lead = pick(rng, FACT_LEAD)
+        if lead == "Do you know ":
+            q = lead + q[0].lower() + q[1:]
+        else:
+            q = lead + q
+        turns += [("user", casual(rng, q)), ("assistant", a)]
+    return turns
+
+
+CLARIFY = [
+    (["Can you recommend a good one?", "Which one should I get?"],
+     ["A good what? A book, a film, somewhere to eat? Tell me a bit more and I'll try.",
+      "Happy to, but a good what? Give me a clue."]),
+    (["Is it far?", "How far is it?"], ["Is what far? Where are you going, and where from?",
+                                        "Far from where? Tell me the two places."]),
+    (["Which is better?", "Which one is best?"], ["Better out of which? Tell me the options.",
+                                                  "Which things are you comparing?"]),
+    (["What time does it start?", "When does it open?"],
+     ["What does? I can't look up times, but tell me what it is.", "Which event do you mean?"]),
+    (["Is it worth it?", "Should I do it?"], ["Is what worth it? Tell me what you're weighing up.",
+                                              "Do what? Tell me a bit more and I'll help you think it through."]),
+    (["How much does it cost?", "Is it expensive?"], ["How much does what cost? I can't check prices, but tell me more.",
+                                                      "What are you thinking of buying?"]),
+    (["Can you send it to him?", "Tell her I said hi."],
+     ["I'm not sure who you mean, and I can't send messages anyway. Who is it?",
+      "Who do you mean? I can only chat here, but I can help you write it."]),
+    (["Make it shorter.", "Can you improve it?"], ["Make what shorter? Paste the text and I'll have a go.",
+                                                   "Improve what? Share the text first."]),
+]
+
+
+def clarify(rng):
+    turns = []
+    opening(rng, turns, 0.3)
+    us, bs = pick(rng, CLARIFY)
+    turns += [("user", casual(rng, pick(rng, us))), ("assistant", pick(rng, bs))]
+    return turns
+
+
+GREET_NAME = [("My name's {v}. Can you say hello to me?", "Hello, {v}!"),
+              ("I'm {v}. Say hi!", "Hi there, {v}!"),
+              ("This is my friend {v}. Say hello.", "Hello, {v}! Nice to meet you."),
+              ("Please greet my sister {v}.", "Hello, {v}!"),
+              ("Hi Boop, it's {v} here.", "Hi, {v}! What's on your mind?"),
+              ("Can you spell my name? It's {v}.", "{S}."),
+              ("My name is {v}. How many letters are in it?", "{v} has {k} letters.")]
+NAME_CORR = [("Actually, my name's {v}, not {o}.", "Sorry, {v}. Got it."),
+             ("No, it's {v}. You've got it wrong.", "My mistake. {v} it is."),
+             ("Call me {v} instead of {o}.", "Okay, {v}.")]
+
+
+def recall2(rng):
+    if maybe(rng, 0.35):
+        turns = []
+        opening(rng, turns, 0.15)
+        v = pick(rng, NAMES)
+        q, a = pick(rng, GREET_NAME)
+        turns += [("user", casual(rng, q.format(v=v))),
+                  ("assistant", a.format(v=v, S="-".join(v.upper()), k=len(v)))]
+        if maybe(rng, 0.5):
+            o, v2 = v, pick(rng, [n for n in NAMES if n != v])
+            qc, ac = pick(rng, NAME_CORR)
+            turns += [("user", qc.format(v=v2, o=o)), ("assistant", ac.format(v=v2))]
+            fillers(rng, turns, rng.randint(0, 2))
+            turns += [("user", pick(rng, ["So who am I?", "What should you call me?", "Remind me of my name?"])),
+                      ("assistant", pick(rng, ["You're {v}.", "{v}.", "I should call you {v}."]).format(v=v2))]
+        return turns
+    turns = recall(rng)
+    return turns
+
+
+PLACE_A = ["Zar", "Vel", "Mor", "Quin", "Tal", "Bra", "Ost", "Lum", "Kel", "Fen", "Dra", "Ilo", "Cor", "Mav", "Sel"]
+PLACE_B = ["novia", "brook", "tania", "mere", "dovia", "stan", "holm", "aria", "wick", "land", "ora", "esh"]
+PERSON_F = ["Arlo", "Brinna", "Cassius", "Delphine", "Ewan", "Fenella", "Gideon", "Hester", "Ivor", "Juno"]
+PERSON_L = ["Quillfeather", "Marrowby", "Tinsdale", "Okonkwo-Vale", "Pemberbrook", "Strandquist", "Ashcombe", "Varlow"]
+MADE_Q = [("What's the capital of {p}?", "place"), ("What's the population of {p}?", "place"),
+          ("What language do they speak in {p}?", "place"), ("When was {p} founded?", "place"),
+          ("Who is {h}?", "person"), ("What is {h} famous for?", "person"), ("When was {h} born?", "person"),
+          ("What did {h} invent?", "person"), ("Who won the {p} Prize last year?", "place")]
+MADE_A = ["I don't know of {x}. It may be made up, or something I just don't know about.",
+          "I'm not aware of {x}, so I can't say. I'd rather not invent an answer.",
+          "I don't recognise {x}. If it's real, I don't know enough about it to answer.",
+          "I don't know. I haven't heard of {x}."]
+
+
+def unknown2(rng):
+    if maybe(rng, 0.45):
+        turns = []
+        opening(rng, turns, 0.15)
+        q, kind = pick(rng, MADE_Q)
+        p = pick(rng, PLACE_A) + pick(rng, PLACE_B)
+        h = pick(rng, PERSON_F) + " " + pick(rng, PERSON_L)
+        x = (p if kind == "place" else h)
+        turns += [("user", casual(rng, q.format(p=p, h=h))), ("assistant", pick(rng, MADE_A).format(x=x))]
+        return turns
+    return unknown(rng)
+
+
 SECTIONS = [("identity", identity, 0.25), ("empathy", empathy, 0.25), ("recall", recall, 0.25),
             ("unknown", unknown, 0.15), ("everyday", everyday, 0.10)]
 
 
-def generate(n, seed):
+SECTIONS_V2 = [("identity", identity, 0.15), ("empathy", empathy, 0.15), ("recall", recall2, 0.20),
+               ("unknown", unknown2, 0.12), ("everyday", everyday, 0.08), ("maths", maths, 0.12),
+               ("facts", gk, 0.08), ("meaning", meaning, 0.06), ("clarify", clarify, 0.04)]
+
+
+def generate(n, seed, version=1):
     rng = random.Random(seed)
     out, seen = [], set()
-    for tag, fn, share in SECTIONS:
+    for tag, fn, share in (SECTIONS if version == 1 else SECTIONS_V2):
         want, tries = round(n * share), 0
         got = 0
         while got < want and tries < want * 20:
@@ -601,8 +887,9 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=6000)
     ap.add_argument("--seed", type=int, default=20261221)
+    ap.add_argument("--version", type=int, default=1, choices=[1, 2])
     a = ap.parse_args(argv)
-    convs = generate(a.n, a.seed)
+    convs = generate(a.n, a.seed, a.version)
     with open(a.out, "w", encoding="utf-8") as f:
         for c in convs:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")

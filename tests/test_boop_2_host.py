@@ -382,3 +382,39 @@ def test_boop_voice_material_passes_the_build_screens():
             else:
                 assert B.reply_problem(text, owner=True) is None, text
     assert json.dumps(a[0])
+
+
+def test_boop_voice_version_2_sections_and_sums():
+    """Version 2 adds sums (answers computed, so they must be right), meanings, facts, clarifying questions, names and
+    made-up entities; it stays clear of the evaluation probes apart from rare coincidental sums, which the build drops."""
+    import re
+    import sys
+    root = Path(__file__).resolve().parents[1]
+    for p in (root / "datasets/boop-2-chat", root / "datasets/boop-2"):
+        sys.path.insert(0, str(p))
+    import boop_voice
+    import build_chat as B
+    import filters as F
+    import owner_material as O
+    v1 = boop_voice.generate(300, 5)
+    assert boop_voice.generate(300, 5, version=1) == v1
+    convs = boop_voice.generate(4000, 11, version=2)
+    assert {c["tag"] for c in convs} == {"identity", "empathy", "recall", "unknown", "everyday", "maths", "facts",
+                                         "meaning", "clarify"}
+    probe, overlap, users = O.load_probe(), 0, 0
+    for c in convs:
+        for role, text in c["turns"]:
+            assert not F.copies_illustration(text), text
+            if role == "user":
+                users += 1
+                overlap += B.user_problem(text, probe) is not None
+            else:
+                assert B.reply_problem(text, owner=True) is None, text
+        if c["tag"] == "maths":
+            q, a = c["turns"][-2][1], c["turns"][-1][1]
+            m = re.fullmatch(r"What's (\d+) (plus|minus|times|divided by) (\d+)\?", q)
+            if m:
+                x, op, y = int(m.group(1)), m.group(2), int(m.group(3))
+                want = {"plus": x + y, "minus": x - y, "times": x * y, "divided by": x // max(y, 1)}[op]
+                assert re.search(rf"\b{want}\b", a), (q, a)
+    assert overlap <= users // 1000
