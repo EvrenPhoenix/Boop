@@ -262,3 +262,18 @@ def test_browser_exempt_rule_matches_evaluator(tmp_path):
     assert m["chat"]["decoding"]["rep_exempt_ids"] == bpe2.rep_exempt_ids(tok) and m["chat"]["decoding"]["rep_penalty"] == 1.3
     btok = json.loads((tmp_path / "out" / "t.tokenizer.json").read_text())
     assert btok["system_prompt"] == bpe2.SYSTEM_PROMPTS["v2"]
+
+
+def test_mixed8_keeps_sensitive_tensors_in_float32():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    import torch
+    from boop import quant2
+    m = torch.zeros(4, 4)
+    assert quant2.plan_for("embed.weight", m, "mixed8") == "f32"
+    assert quant2.plan_for("blocks.0.wq.weight", m, "mixed8") == "f32"
+    assert quant2.plan_for("blocks.11.w2.weight", m, "mixed8") == "f32"
+    assert quant2.plan_for("blocks.1.wq.weight", m, "mixed8") == "int8r"
+    assert quant2.plan_for("blocks.10.w1.weight", m, "mixed8") == "int8r"
+    assert quant2.plan_for("blocks.5.attn_norm.weight", torch.zeros(4), "mixed8") == "f32"

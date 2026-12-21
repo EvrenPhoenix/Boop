@@ -133,7 +133,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--weights", required=True)
     ap.add_argument("--tokenizer", required=True)
-    ap.add_argument("--format", choices=["f32", "int8", "int4"], default="int4")
+    ap.add_argument("--format", choices=["f32", "int8", "mixed8", "int4"], default="int4")
     ap.add_argument("--out", required=True)
     ap.add_argument("--model-id", default="boop-2")
     ap.add_argument("--shard-mb", type=int, default=8)
