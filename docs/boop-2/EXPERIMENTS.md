@@ -252,3 +252,50 @@ kept. The next step needs material only the owner can provide (see STATUS.md, 'W
 | Persona-Chat and ConvAI2 | ParlAI's task list and README give no data licence; ParlAI's MIT licence covers the code only |
 | EmpatheticDialogues | CC BY-NC per ParlAI. A non-commercial licence would restrict the published weights, which is the owner's decision |
 | Synthetic-Persona-Chat and similar | AI-generated, which the rules forbid |
+
+## Phase B with Boop's own material (owner's amendment, 21 December 2026)
+
+The owner asked Claude to write Boop's conversations (DIRECTIVE.md, amendment). `datasets/boop-2-chat/boop_voice.py`
+generates them deterministically from hand-written phrase banks; sums are computed by the program. Every user turn is
+screened against the frozen probes' hashes, and facts and sums that Claude had seen in DEV or DEV2 are excluded.
+
+All runs below use the 9,000-SQuAD recipe, prompt v1, rp1.3x and end weights. The controls are c8b and c8c, which used
+the same data-order seeds.
+
+| System | Boop-voice material | Official | DEV | DEV2 | Strict | Facts | Sums | Recall | Emotion | Identity | Invented answers | Loops |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| c8b / c8c (controls) | none | 0.320 / 0.298 | 0.380 / 0.348 | 0.261 / 0.247 | 0.160 / 0.164 | 0.14 / 0.17 | 0.06 / 0.08 | 0.40 / 0.36 | 0.16 / 0.16 | 0.02 / 0.02 | 1.00 / 0.83 | 0.04 |
+| c9a / c9b (cycle 5) | v1, 6,000 | 0.414 / 0.413 | 0.426 / 0.372 | 0.401 / 0.455 | 0.273 / 0.296 | 0.11 / 0.08 | 0.03 / 0.03 | 0.34 / 0.39 | 0.53 / 0.57 | 0.72 / 0.86 | 0.78 / 0.72 | 0.00–0.01 |
+| s9 (soup of c9a and c9b) | v1 | 0.377 | 0.339 | 0.414 | 0.300 | 0.17 | 0.10 | 0.38 | 0.49 | 0.70 | 0.78 | 0.02 |
+| **c10a** / c10b (cycle 6) | v2, 12,000 | **0.487** / 0.467 | 0.448 / 0.439 | 0.525 / 0.495 | 0.309 / 0.315 | 0.03 / 0.03 | 0.07 / 0.04 | 0.40 / 0.40 | 0.54 / 0.48 | 0.80 / 0.76 | 0.56 / 0.61 | 0.01 |
+| c11a / c11b (cycle 7) | v3, 16,000 | 0.444 / 0.429 | 0.446 / 0.361 | 0.441 / 0.496 | 0.329 / 0.303 | 0.08 / 0.11 | 0.11 / 0.06 | 0.47 / 0.44 | 0.44 / 0.62 | 0.62 / 0.69 | 0.67 / 0.75 | 0.01–0.03 |
+| Boop-1.7 | – | 0.528 | 0.554 | 0.503 | 0.401 | 0.67 | 0.35 | 0.43 | 0.58 | 0.71 | 0.92 | 0.00 |
+
+| Comparison with Boop-1.7 | DEV | DEV2 |
+|---|---|---|
+| c9b | −0.181 [−0.272, −0.091] | −0.048 [−0.160, +0.062] |
+| c10a | −0.106 [−0.198, −0.017] | +0.022 [−0.077, +0.120] |
+| c10b | −0.115 [−0.194, −0.035] | −0.008 [−0.119, +0.106] |
+| c11a | −0.107 [−0.200, −0.019] | −0.061 [−0.187, +0.064] |
+
+**What this shows:**
+
+- **Boop's own material is what was missing.**
+  - Identity rose from 2% to 62–86%.
+  - Emotion rose from 16% to 44–62% official, and from 2% to 28–37% strict. Boop-1.7 is at 33% strict.
+  - Invented answers to unknowable questions fell from 83–100% to 56–75%. Boop-1.7 invents 92%.
+  - Loops almost disappeared.
+- **DEV2 is now level with Boop-1.7.** DEV is still about 0.11 behind, and the gap is significant.
+- **Facts and sums are the remaining gap.** Boop 2 scores 0.03–0.11 on facts and 0.03–0.11 on sums; Boop-1.7 scores
+  0.67 and 0.35. Replies such as 'Fungi make bees' show that the 100-million-parameter model, pre-trained on 1.6
+  billion tokens, simply does not hold this everyday knowledge.
+- **Version 3 did not help.** Its general-knowledge table, which leaves out every fact seen in a probe, did not carry
+  over to the probe questions. The smaller identity share cost identity points.
+- **Weight soups again failed to help** (s9).
+
+**Gate 1 (RELEASE-PLAN.md) is not met.** No candidate is level with Boop-1.7 on DEV, so FINAL is not run. c10a is the
+strongest Boop 2. It is preserved privately in `evrenphoenix/boop2-phaseb-best` (sha256 `d67ca31a…f823e`) beside s8.
+
+**Disclosure.** One version-2 word-problem template, '… had N biscuits and ate M. How many are left?', shared eight
+words with a frozen probe; this was found only when other numbers matched. The screen removed the exact matches, and
+version 3 drops the template, but c10a was trained on the template with other numbers.
