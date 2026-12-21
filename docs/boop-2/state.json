@@ -2,8 +2,8 @@
   "schema": 1,
   "updated": "2026-12-20",
   "project": "Boop 2",
-  "phase": "B-active-awaiting-owner-material",
-  "status": "PHASE B ACTIVE. Independent improvements exhausted at about 0.32 official dev; identity and empathy need owner-written material (OWNER_TEMPLATE.md). No release: promotion rules do not pass.",
+  "phase": "B-active-gate1-not-met",
+  "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Owner decision requested.",
   "activation": {
     "command": "Start",
     "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
@@ -16,26 +16,30 @@
   "gpu_hours": {
     "round_two_authorised": 10,
     "round_two_used": 6.02,
-    "phase_b_used": 4.32,
+    "phase_b_used": 7.93,
     "kaggle_weekly_quota_note": "check with `kaggle quota` before any job",
     "phase_b_authorised": 10,
     "kaggle_quota_at_start": "0.08 of 30 h used (an unrelated job of the owner's), week resets 2026-12-26",
     "kaggle_quota_after_cycle3": "3.40 of 30 h used, week resets 2026-12-26",
     "kaggle_quota_after_cycle4": "4.40 of 30 h used, week resets 2026-12-26",
-    "phase_b_remaining": 5.68
+    "phase_b_remaining": 2.07,
+    "kaggle_quota_after_cycle7": "8.01 of 30 h used, week resets 2026-12-26"
   },
   "best": {
-    "candidate": "s8 soup (c8b + c8c)",
-    "decoding": "rp1.3x (temperature 0.7, top-k 15, repetition penalty 1.3 with function words and punctuation exempt)",
-    "official_dev": 0.3797,
-    "strict_dev": 0.1826,
+    "candidate": "c10a (cycle 6, boop2-chat-data-c10, voice v2)",
+    "candidate_sha256": "d67ca31abe5dfa91fbf20e00121e80988b067b4c35124b3d2cafcc0356df823e",
+    "location": "private Kaggle dataset evrenphoenix/boop2-phaseb-best; kernel output evrenphoenix/boop2-phaseb-c6 runs/c10a/weights/",
+    "decoding": "rp1.3x",
+    "official_dev": 0.4865,
+    "strict_dev": 0.3086,
     "boop17_official_dev": 0.5282,
-    "previous_best": "phaseB_c5k1-chat-end.pt (0.3225)",
+    "boop17_strict_dev": 0.4005,
+    "vs_boop17": {
+      "dev": "-0.106 [-0.198, -0.017]",
+      "dev2": "+0.022 [-0.077, +0.120]"
+    },
     "base_for_next_finetune": "phaseB_k1-cpt-end.pt",
-    "base_sha256": "5c99e70d45f651ff79d4048e4366a65ed824061832b91d9659fa5081085256f5",
-    "candidate_sha256": "b59ddd32c38d296db876049dd6de2567eeaf18a6f7783652e7c720a6bb50688a",
-    "location": "private Kaggle dataset evrenphoenix/boop2-phaseb-best (s8-soup-end.pt with its sidecar); also kernel output evrenphoenix/boop2-phaseb-c3 soups/s8/weights/",
-    "caveat": "chosen from about 15 systems on the same DEV/DEV2 probes; same-recipe seeds and soups score 0.29-0.33, so expect about 0.32-0.35 on fresh probes"
+    "base_sha256": "5c99e70d45f651ff79d4048e4366a65ed824061832b91d9659fa5081085256f5"
   },
   "backups": {
     "weights": "kaggle dataset evrenphoenix/boop2-checkpoints-backup (private, 17 .pt files)",
@@ -50,18 +54,17 @@
     "phase A: inventory, weight backup, Claude-assisted blind ratings, personality spec, resumption docs, housekeeping",
     "phase B start: SQuAD 2.0 source (verified), reply-length cap, system prompt v2, illustration guard (commit e38c9c0)",
     "phase B cycles 1-3: c6/c7/c8 data variants, seed noise measured, weight soups (s8 0.380 best)",
-    "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up"
+    "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up",
+    "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
   ],
   "next_task": {
-    "id": "B4",
-    "title": "Waiting for owner material: about 200-440 short conversations written by Evren Phoenix (identity, empathy, recall, 'I don't know'), format and checks in datasets/boop-2-chat/OWNER_TEMPLATE.md",
-    "then": [
-      "Build c6v1s9 + owner material (owner_material.py convert; build_chat.py), two seeds plus a matched control, about 1.5 GPU h",
-      "B5: browser format re-measurement (fp16, mixed int8) under rp1.3x, only for a candidate near Boop-1.7",
-      "B6: FINAL once, only for a candidate at least level with Boop-1.7 on DEV/DEV2",
-      "B7: release per RELEASE-PLAN.md if promotion rules pass"
-    ],
-    "without_owner_material": "Do not spend more GPU on same-kind variants. Boop-1.7 stays the default; no Boop 2 weights are published."
+    "id": "B-decision",
+    "title": "Owner decision: (a) publish c10a as a clearly labelled experimental, non-default model (needs the owner's explicit agreement, because it does not improve on Boop-1.7), or (b) more GPU for continued pre-training on licensed knowledge-rich text to fix facts and sums, or (c) stop here",
+    "ready": [
+      "eval2.py --mode final (single FINAL comparison) once gate 1 passes",
+      "quant evaluation with mixed8 under rp1.3x",
+      "boop_voice.py v1-v3"
+    ]
   },
   "branches": {
     "working": "claude/boop-2-chat",
