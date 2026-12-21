@@ -487,6 +487,10 @@ def main():
     ap.add_argument("--reply-words", type=int,
                     help="cut OpenAssistant, Aya and QASC conversations before the first reply longer than this many words")
     ap.add_argument("--mix-name", help="name of the single training mix (default mix_c5 with --task-cap, else mix_all and mix_chat)")
+    ap.add_argument("--boop-voice", type=int, default=0,
+                    help="Boop's own conversations from boop_voice.py (written by Claude at the owner's request, "
+                         "21 December 2026), used in place of --identity (0: none)")
+    ap.add_argument("--boop-voice-seed", type=int, default=20261221)
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", default="/tmp/boop-chat-work")
     a = ap.parse_args()
@@ -525,6 +529,15 @@ def main():
         got = squad(raw, sources, probe, st, system)
         say("squad", len(got))
         convs += got
+    if a.boop_voice:
+        if a.identity:
+            sys.exit("--boop-voice and --identity are alternatives")
+        sys.path.insert(0, str(HERE))
+        import boop_voice
+        a.identity = str(work / "boop-voice.jsonl")
+        with open(a.identity, "w", encoding="utf-8") as f:
+            for c in boop_voice.generate(a.boop_voice, a.boop_voice_seed):
+                f.write(json.dumps(c, ensure_ascii=False) + "\n")
     if a.identity:
         got = identity(a.identity, probe, st)
         say("identity", len(got))
@@ -617,7 +630,10 @@ def main():
                "reply_words": a.reply_words, "squad_no_answer_text": SQUAD_NO_ANSWER if a.squad else None, "nontask_dev": a.nontask_dev, "base_manifest_sha256": sha256_file(base / "manifest.json"),
                "sources_sha256": sha256_file(HERE / "sources.json"),
                "probe_ngrams_sha256": sha256_file(ROOT / "evaluations/boop-2/probe_ngrams.json"),
-               "identity_sha256": sha256_file(a.identity) if a.identity else None, "seconds": round(time.time() - T0)}
+               "identity_sha256": sha256_file(a.identity) if a.identity else None,
+               "boop_voice": {"n": a.boop_voice, "seed": a.boop_voice_seed,
+                              "author": "Claude, at the owner's request (docs/boop-2/DIRECTIVE.md, 21 December 2026)"}
+               if a.boop_voice else None, "seconds": round(time.time() - T0)}
     (out / "build-summary.json").write_text(json.dumps(summary, indent=1))
     man = {"format": 1, "seed": SEED, "seq": seq, "code_sha256": os.environ.get("BOOP_CODE_SHA256"),
            "tokenizer": base_man["tokenizer"], "round_trip_ok": base_man["round_trip_ok"], "token_bytes": base_man["token_bytes"],
