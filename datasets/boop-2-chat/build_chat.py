@@ -491,6 +491,8 @@ def main():
                     help="Boop's own conversations from boop_voice.py (written by Claude at the owner's request, "
                          "21 December 2026), used in place of --identity (0: none)")
     ap.add_argument("--boop-voice-seed", type=int, default=20261221)
+    ap.add_argument("--voice-reply-max", type=int, default=3,
+                    help="with --boop-voice: how often one long Boop-voice reply may appear (other sources keep 3)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", default="/tmp/boop-chat-work")
     a = ap.parse_args()
@@ -554,7 +556,8 @@ def main():
         seen.add(key)
         if c["split"] == "train":
             long = [F.norm_key(t).hex() for r, t in c["turns"] if r == "assistant" and len(t.split()) >= 6]
-            if any(reply_n[k] >= 3 for k in long):
+            cap = a.voice_reply_max if (a.boop_voice and c["source"] == "identity") else 3
+            if any(reply_n[k] >= cap for k in long):
                 st[f"{c['source']}:repeated-reply"] += 1
                 continue
             reply_n.update(long)
@@ -631,7 +634,7 @@ def main():
                "sources_sha256": sha256_file(HERE / "sources.json"),
                "probe_ngrams_sha256": sha256_file(ROOT / "evaluations/boop-2/probe_ngrams.json"),
                "identity_sha256": sha256_file(a.identity) if a.identity else None,
-               "boop_voice": {"n": a.boop_voice, "seed": a.boop_voice_seed,
+               "boop_voice": {"n": a.boop_voice, "seed": a.boop_voice_seed, "reply_max": a.voice_reply_max,
                               "author": "Claude, at the owner's request (docs/boop-2/DIRECTIVE.md, 21 December 2026)"}
                if a.boop_voice else None, "seconds": round(time.time() - T0)}
     (out / "build-summary.json").write_text(json.dumps(summary, indent=1))
