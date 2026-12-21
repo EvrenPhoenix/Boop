@@ -602,3 +602,16 @@ Everything else stays as it was:
   by Claude, as Boop-1.7's was.
 - **GPU use.** The remaining phase B hours come first. 'Whatever needed' is read as permission to use more of the free
   Kaggle quota only if a candidate is close to the release bar, and any such use is recorded. No paid compute.
+
+**Scope note, 21 December 2026 (after cycle 5).** Cycle 5 showed what the amendment was for. Identity rose from 2% to
+72–86% and strict emotion from 2% to 30–37%, and DEV2 is now level with Boop-1.7. The remaining DEV gap is in skills
+that Boop-1.7 also learnt from template conversations: simple sums, word meanings, general knowledge, clarifying
+questions, and using names and corrections.
+
+The owner asked for 'whatever needed to achieve Boop 2 to be good enough', so these skills are added to
+`boop_voice.py` too, with these safeguards:
+
+- **Sums:** answers are computed by the program, not written.
+- **Facts and definitions:** limited to well-established ones that Claude is confident of.
+- **Screening:** everything goes through the same evaluation-overlap screen.
+- **Probes:** no probe item is targeted.
