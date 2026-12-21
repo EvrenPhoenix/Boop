@@ -574,3 +574,31 @@ reliability come first.
   - Evaluate honestly.
   - Boop-1.7 stays the default unless Boop 2 shows demonstrated improvement.
   - Write in British English and an understated tone.
+
+## Amendment, 21 December 2026 (owner's message)
+
+After the phase B report, which explained that identity, empathy and abstention needed material written by the owner,
+Evren Phoenix replied:
+
+> You should make conversations yourself. Because I don't have time. Now do end to end whatever needed to achieve Boop
+> 2 to be good enough.
+
+This lifts one rule, for one purpose only. Claude, working in this session, may now write Boop's own conversation
+material: identity, empathy, recall, 'I don't know' replies and everyday small talk in Boop's voice. This replaces the
+owner-written material that OWNER_TEMPLATE.md asked for.
+
+Everything else stays as it was:
+
+- **Scope.** Claude writes the material itself, as a deterministic template generator committed to the repository
+  (`datasets/boop-2-chat/boop_voice.py`). No other LLM, API or model is called, and there is no distillation from any
+  model's outputs.
+- **Evaluation data.**
+  - Evaluation prompts and answers are never used.
+  - The generated conversations go through the same probe-overlap screen as owner material: hashes of DEV, DEV2 and
+    FINAL messages and 8-word shingles.
+  - FINAL is not opened.
+- **Release requirements.** These are unchanged, and the single FINAL run is still the gate.
+- **Disclosure.** The model card and release notes must say plainly that part of Boop 2's fine-tuning data was written
+  by Claude, as Boop-1.7's was.
+- **GPU use.** The remaining phase B hours come first. 'Whatever needed' is read as permission to use more of the free
+  Kaggle quota only if a candidate is close to the release bar, and any such use is recorded. No paid compute.

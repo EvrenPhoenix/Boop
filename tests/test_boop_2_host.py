@@ -352,3 +352,33 @@ def test_phase_b_chat_builder_additions(tmp_path):
     convs, errs = OM.parse("=== identity\nU: tell me something\nB: I can't see the news from here, so I honestly don't know.\n")
     e, _, _ = OM.check(convs, probe)
     assert any("illustrative conversation" in m for _, m in e)
+
+
+def test_boop_voice_material_passes_the_build_screens():
+    """Boop's own conversations (written by Claude at the owner's request, 21 December 2026) are deterministic, cover
+    every section, and pass the same screens as owner material: no exact or 8-word overlap with the frozen evaluation
+    probes, no rejected reply, no copy of the PERSONALITY.md illustration, no American spelling."""
+    import json
+    import sys
+    root = Path(__file__).resolve().parents[1]
+    for p in (root / "datasets/boop-2-chat", root / "datasets/boop-2"):
+        sys.path.insert(0, str(p))
+    import boop_voice
+    import build_chat as B
+    import filters as F
+    import owner_material as O
+    a, b = boop_voice.generate(1500, 7), boop_voice.generate(1500, 7)
+    assert a == b and len(a) == 1500
+    assert {c["tag"] for c in a} == {"identity", "empathy", "recall", "unknown", "everyday"}
+    probe = O.load_probe()
+    for c in a:
+        turns = c["turns"]
+        assert turns[0][0] == "user" and turns[-1][0] == "assistant"
+        for role, text in turns:
+            assert not F.copies_illustration(text), text
+            assert not O.AMERICAN.search(text), text
+            if role == "user":
+                assert B.user_problem(text, probe) is None, text
+            else:
+                assert B.reply_problem(text, owner=True) is None, text
+    assert json.dumps(a[0])
