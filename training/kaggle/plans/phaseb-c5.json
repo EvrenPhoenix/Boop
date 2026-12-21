@@ -1,0 +1,43 @@
+{
+ "purpose": "Boop 2 phase B cycle 5 (21 Dec 2026). First use of Boop's own conversation material (boop_voice.py, written by Claude at the owner's request, see DIRECTIVE.md amendment of 21 December 2026): the 9,000-SQuAD recipe plus 6,000 Boop-voice conversations (boop2-chat-data-c9). Two data-order seeds (c9a 20261217, c9b 20261220, matching c8b and c8c, which are the controls) and their soup s9. DEV and DEV2 only, rp1.3x, end weights. FINAL is not used.",
+ "eval_flags": [
+  "--trim-pad",
+  "--distortion"
+ ],
+ "reference": "/kaggle/input/**/weights/boop-2-sft-end.pt",
+ "system_prompt": "v1",
+ "eval_snapshots": false,
+ "decodings": [
+  {
+   "name": "rp1.3x",
+   "rep_penalty": 1.3,
+   "rep_exempt": true
+  }
+ ],
+ "decode_only": [],
+ "runs": [
+  {
+   "id": "c9a",
+   "model": "boop-2-chat-c9a",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c9/**/manifest.json",
+   "max_hours": 0.8
+  },
+  {
+   "id": "c9b",
+   "model": "boop-2-chat-c9b",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c9/**/manifest.json",
+   "max_hours": 0.8
+  }
+ ],
+ "soups": [
+  {
+   "id": "s9",
+   "files": [
+    "/kaggle/working/runs/c9a/weights/boop-2-chat-c9a-chat-end.pt",
+    "/kaggle/working/runs/c9b/weights/boop-2-chat-c9b-chat-end.pt"
+   ]
+  }
+ ]
+}
