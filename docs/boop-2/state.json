@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "project": "Boop 2",
   "phase": "B-active-gate1-not-met",
-  "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Owner decision requested.",
+  "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Owner decision requested. Now: k2 continued pre-training on the TPU (boop-tpu-trainer version 4, queued); then cycle 8 (c12a, c12b) on GPU.",
   "activation": {
     "command": "Start",
     "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
     "gpu_hours_granted_on_start": 10,
-    "tpu_allowed": false
+    "tpu_allowed": true,
+    "tpu_note": "owner authorised on 21 December 2026 (DIRECTIVE.md)"
   },
   "default_model": "boop-1.7",
   "final_benchmark_used": false,
@@ -58,8 +59,9 @@
     "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
   ],
   "next_task": {
-    "id": "B-decision",
-    "title": "Owner decision: (a) publish c10a as a clearly labelled experimental, non-default model (needs the owner's explicit agreement, because it does not improve on Boop-1.7), or (b) more GPU for continued pre-training on licensed knowledge-rich text to fix facts and sums, or (c) stop here",
+    "id": "B-k2-tpu",
+    "title": "Wait for boop-tpu-trainer version 4 (k2 on TPU). Resume with START=resume if it stops at the session cap. Then run cycle 8 (plan phaseb-c8.json) and compare c12a/c12b with c10a/c10b and Boop-1.7. The owner asked on 21 December not to be asked questions overnight and not to rush the TPU.",
+    "if_gate1_fails": "report and leave the options to the owner: experimental non-default release (needs explicit agreement), more data, or stop",
     "ready": [
       "eval2.py --mode final (single FINAL comparison) once gate 1 passes",
       "quant evaluation with mixed8 under rp1.3x",
