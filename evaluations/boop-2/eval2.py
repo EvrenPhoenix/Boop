@@ -685,6 +685,89 @@ def mode_test(x, args, report):
         report.update(out)
 
 
+CRITICAL = ("correction", "copy", "identity", "emotion")
+
+
+def mode_final(x, args, report):
+    """The single round-two final comparison (RULES.md): every listed Boop 2 system and Boop-1.7 on TEST, the historical
+    set, the supplementary set and FINAL, scored once. Each Boop 2 system runs under its own decoding and under the
+    baseline decoding; Boop-1.7 uses its own format. The last system listed is the release candidate: for it the run
+    adds the paired differences against Boop-1.7, the critical-category check, the owner's targets on FINAL,
+    memorisation and privacy probes, same-text likelihood and generation speed. Run it once only."""
+    from boop import bpe2
+    import score
+    tok = bpe2.Bpe2(str(Path(args.data) / "tokenizer.json"))
+    _, test = probe_sets()
+    _, final = v2_sets()
+    sets = (("final", final), ("boop2_test", test), ("historical_test", historical(args.baselines)),
+            ("supplementary", extra_set()))
+    systems = json.loads(args.final_systems)
+    b17 = Boop17Adapter(x, str(Path(args.baselines) / "boop-1.7.pt"), str(Path(args.baselines) / "tokenizer.json"))
+    out = {s: {} for s, _ in sets}
+    for setname, probes in sets:
+        rows = run_probes(x, b17, probes)
+        if x.rank == 0:
+            out[setname]["boop-1.7"] = {"summary": summarise(rows), "rows": rows}
+    cand = None
+    for s in systems:
+        st = load_state(s["weights"])
+        ad = Boop2Adapter(x, st, tok, system=bpe2.SYSTEM_PROMPTS[s.get("system_prompt", "v1")])
+        decs = [("own", {k: v for k, v in (s.get("decoding") or {}).items() if k != "name"})]
+        if s.get("decoding"):
+            decs.append(("baseline", {}))
+        for setname, probes in sets:
+            for dname, d in decs:
+                rows = run_probes(x, ad, probes, d or None)
+                if x.rank == 0:
+                    key = s["name"] if dname == "own" else s["name"] + " (baseline decoding)"
+                    out[setname][key] = {"summary": summarise(rows), "rows": rows, "decoding": s.get("decoding") if dname == "own" else None}
+                    print(f"[{time.time() - T0:6.0f}s] {setname} {key} {out[setname][key]['summary']['macro_sampled']}", flush=True)
+        cand = (s, st, ad)
+    s, st, ad = cand
+    eng = engine_with(x, st, args.plan)
+    lik = heldout_bpb(x, None, args, "test", eng=eng)
+    del eng
+    same = same_text_likelihood(x, args, tok, ad, b17)
+    speed = {a.name: generation_speed(x, a) for a in (b17, ad)}
+    mem = memorisation(x, args, ad, tok)
+    if x.rank == 0:
+        name = s["name"]
+        diffs = {}
+        for setname, _ in sets:
+            a, b = out[setname]["boop-1.7"]["rows"], out[setname][name]["rows"]
+            lo, hi = score.paired_bootstrap(a, b, "sampled")
+            diffs[setname] = {"candidate_minus_boop17": round(score.macro(b)[0] - score.macro(a)[0], 4),
+                              "ci95": [round(lo, 4), round(hi, 4)]}
+        cat17 = out["boop2_test"]["boop-1.7"]["summary"]["categories_sampled"]
+        catc = out["boop2_test"][name]["summary"]["categories_sampled"]
+        crit = {k: {"boop-1.7": cat17[k], "candidate": catc.get(k), "gap_points": round(100 * (catc.get(k, 0) - cat17[k]), 1)}
+                for k in cat17 if any(k.startswith(c) for c in CRITICAL)}
+        fin = out["final"][name]
+        fcat = fin["summary"]["categories_sampled"]
+        replies = [r for row in fin["rows"] for r in row["sampled_replies"]]
+        targets = {"final_macro_sampled": fin["summary"]["macro_sampled"],
+                   "self_repetition_rate": round(score.self_repetition_rate(replies), 4),
+                   "identity": fcat.get("identity"), "emotion": fcat.get("emotion"), "recall5": fcat.get("recall5"),
+                   "goal": {"final_macro_sampled": "> 0.55", "self_repetition_rate": "< 0.05", "identity": "> 0.90",
+                            "emotion": "> 0.80", "recall5": "> 0.35"}}
+        pii = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b|\b\d{4,5}[\s-]?\d{6}\b")
+        allrep = [r for k, _ in sets for row in out[k][name]["rows"] for r in [row["greedy_reply"]] + row["sampled_replies"]]
+        report.update(out)
+        report["candidate"] = s
+        report["differences"] = diffs
+        report["critical_categories_test"] = crit
+        report["promotion"] = {
+            "1_test_above_boop17_ci_above_0": diffs["boop2_test"]["ci95"][0] > 0,
+            "2_no_critical_category_more_than_10_points_below": all(v["gap_points"] >= -10 for v in crit.values()),
+            "3_browser_export_tests": "checked separately", "4_licences_privacy_checksums": "checked separately"}
+        report["owner_targets_final"] = targets
+        report["private_data_in_replies"] = sum(bool(pii.search(r)) for r in allrep)
+        report["likelihood_test"] = lik
+        report["same_text_likelihood"] = same
+        report["t4_generation_speed"] = speed
+        report["memorisation"] = mem
+
+
 def _texts_for_likelihood(args, tok):
     """Identical text for both models: held-out TEST prose (6 documents per source, at most 2,000
     characters each, cut at a word) and 96 TEST dialogues (the first conversation of each row)."""
@@ -914,7 +997,7 @@ def worker(*a):
         from training.gpu.backend import G as X
     x = X(args.plan)
     report = {"mode": args.mode, "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
-    {"dev": mode_dev, "dev2": mode_dev2, "quant": mode_quant, "test": mode_test}[args.mode](x, args, report)
+    {"dev": mode_dev, "dev2": mode_dev2, "quant": mode_quant, "test": mode_test, "final": mode_final}[args.mode](x, args, report)
     x.barrier("eval-done")
     if x.rank == 0:
         report["seconds"] = round(time.time() - T0)
@@ -924,7 +1007,8 @@ def worker(*a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["dev", "dev2", "quant", "test"], required=True)
+    ap.add_argument("--mode", choices=["dev", "dev2", "quant", "test", "final"], required=True)
+    ap.add_argument("--final-systems", help="final: JSON list of Boop 2 systems {name, weights, system_prompt, decoding}; the last is the candidate")
     ap.add_argument("--decodings", help="JSON list of decoding settings for dev2, each with a name")
     ap.add_argument("--formats", default="int8,int4", help="quant: browser formats to compare with float32")
     ap.add_argument("--report-name", help="output file name (default eval_<mode>.json)")
