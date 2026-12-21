@@ -52,7 +52,12 @@ class PhaseOrder:
             m = arrays[rep["data"]].rows
             need = self.updates * self.replay_rows
             self.replay_name = rep["data"]
-            self.replay = np.random.default_rng(data_seed + rep.get("seed_offset", 0)).choice(m, size=need, replace=False)
+            rng = np.random.default_rng(data_seed + rep.get("seed_offset", 0))
+            if need <= m:
+                self.replay = rng.choice(m, size=need, replace=False)  # as in earlier runs: no row twice
+            else:
+                # more draws than replay rows: whole reshuffled passes, so every row is used about equally often
+                self.replay = np.concatenate([rng.permutation(m) for _ in range(-(-need // m))])[:need]
         else:
             self.replay = None
 
