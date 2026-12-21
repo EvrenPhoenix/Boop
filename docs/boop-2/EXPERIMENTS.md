@@ -299,3 +299,14 @@ strongest Boop 2. It is preserved privately in `evrenphoenix/boop2-phaseb-best` 
 **Disclosure.** One version-2 word-problem template, '… had N biscuits and ate M. How many are left?', shared eight
 words with a frozen probe; this was found only when other numbers matched. The screen removed the exact matches, and
 version 3 drops the template, but c10a was trained on the template with other numbers.
+
+## Continued pre-training k2 on the TPU (21 December 2026)
+
+About 2.08B tokens (FineWeb-Edu, Wikipedia and computed sums) from k1-end, with 32 replayed first-build rows in each
+update.
+
+The first submission (`boop-tpu-trainer` version 3) sat in the queue all day. A check of its start-up path while it
+waited found that it could never have trained: the run draws 677,344 replay rows from 48,000, and sampling without
+repeats raises an error at that size. Longer draws now use reshuffled passes over the replay rows; runs that fit keep
+their earlier order. A CPU test with a tiny stand-in model now runs the shared training loop end to end. Version 4,
+with the fix, was submitted at about 21:15 UTC.
