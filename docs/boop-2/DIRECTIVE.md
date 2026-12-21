@@ -615,3 +615,18 @@ The owner asked for 'whatever needed to achieve Boop 2 to be good enough', so th
 - **Facts and definitions:** limited to well-established ones that Claude is confident of.
 - **Screening:** everything goes through the same evaluation-overlap screen.
 - **Probes:** no probe item is targeted.
+
+## Amendment, 21 December 2026 (owner's message): TPU authorised
+
+After the report on cycles 5–7, which found that facts and sums need continued pre-training, Evren Phoenix replied:
+
+> Use TPUs instead.
+
+This authorises the free Kaggle TPU (v5e-8, 20 hours a week on the owner's account) for Boop 2 continued pre-training
+and evaluation. Everything else is unchanged:
+
+- free Kaggle resources only;
+- licences verified at source;
+- no paid compute and no other provider;
+- FINAL kept sealed until gate 1 passes;
+- the release rules are unchanged.
