@@ -630,3 +630,32 @@ and evaluation. Everything else is unchanged:
 - no paid compute and no other provider;
 - FINAL kept sealed until gate 1 passes;
 - the release rules are unchanged.
+
+## Amendment, 21 December 2026 (owner's messages): rich data, licence verification set aside
+
+> You can use the web scraper for rich data. Collect all kind of data then.
+>
+> Leave the licensed data matter for now. Use Zyte for all kind of rich data. And everything else alongside it. Use
+> all 8 TPU chips at maximum output when needed.
+
+**What changes.** The rule that each source's licence must be verified at source before use is set aside, on the
+owner's instruction, for this round of continued pre-training data. The owner may use the web-scraping service
+(Zyte) for rich data.
+
+**What stays.** These protect people and the honesty of the evaluation, not licences:
+
+- personal data is redacted;
+- no logins, paywalls or bypassed access controls;
+- sites' robots rules are respected;
+- every document is screened against the frozen probes;
+- no secrets are used or published;
+- the release rules are unchanged.
+
+**How it is applied.** The bulk of the new data comes from large, openly published text collections that can be
+downloaded directly onto Kaggle:
+
+- FineWeb-Edu, educational web pages from Common Crawl, ODC-BY;
+- Wikipedia, CC BY-SA 4.0.
+
+Zyte fetches pages one request at a time and charges for each, so it is kept for specific gaps. The TPU trainer
+uses all eight chips, data-parallel, and calibrates the batch layout for throughput before training.
