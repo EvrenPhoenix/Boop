@@ -15,6 +15,7 @@ Sections (default shares of --n): identity 25%, empathy 25%, recall 25%, unknown
 import argparse
 import json
 import random
+import re
 from collections import Counter
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -619,11 +620,11 @@ def arith(rng, op):
     return b * c, b, c
 
 
-def maths(rng):
+def maths(rng, word=None):
     turns = []
     opening(rng, turns, 0.15)
     if maybe(rng, 0.3):
-        q, a, op = pick(rng, WORD)
+        q, a, op = pick(rng, word or WORD)
         x, y, z = arith(rng, op)
         n = pick(rng, NAMES)
         turns += [("user", q.format(a=x, b=y, c=z, n=n)), ("assistant", a.format(a=x, b=y, c=z, n=n))]
@@ -863,10 +864,189 @@ SECTIONS_V2 = [("identity", identity, 0.15), ("empathy", empathy, 0.15), ("recal
                ("facts", gk, 0.08), ("meaning", meaning, 0.06), ("clarify", clarify, 0.04)]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Version 3 additions (21 December 2026, after cycle 6): many more sums, and a broad general-knowledge table. Facts that
+# Claude has seen asked in the DEV or DEV2 probes are deliberately left out (for example what bees make, how many legs
+# spiders and insects have, what caterpillars become, the colour of leaves, the 'king of the jungle', and the capitals
+# of France, Spain and Scotland), so that the development scores are not taught to.
+
+CAPITALS = [("Canada", "Ottawa"),
+            ("Australia", "Canberra"), ("Egypt", "Cairo"), ("Norway", "Oslo"),
+            ("Greece", "Athens"), ("Portugal", "Lisbon"), ("India", "New Delhi"), ("Kenya", "Nairobi"),
+            ("Argentina", "Buenos Aires"), ("the Netherlands", "Amsterdam"), ("Sweden", "Stockholm"),
+            ("Poland", "Warsaw"), ("China", "Beijing"), ("Russia", "Moscow"), ("Denmark", "Copenhagen"),
+            ("Finland", "Helsinki"), ("Austria", "Vienna"), ("Belgium", "Brussels"), ("Switzerland", "Bern"),
+            ("Hungary", "Budapest"), ("the Czech Republic", "Prague"), ("Iceland", "Reykjavik"), ("Turkey", "Ankara"),
+            ("Mexico", "Mexico City"), ("Peru", "Lima"), ("Chile", "Santiago"), ("Colombia", "Bogotá"),
+            ("South Korea", "Seoul"), ("Thailand", "Bangkok"), ("Vietnam", "Hanoi"), ("Indonesia", "Jakarta"),
+            ("the Philippines", "Manila"), ("Pakistan", "Islamabad"), ("Bangladesh", "Dhaka"), ("Iran", "Tehran"),
+            ("Saudi Arabia", "Riyadh"), ("Nigeria", "Abuja"), ("Ghana", "Accra"), ("Ethiopia", "Addis Ababa"),
+            ("Morocco", "Rabat"), ("New Zealand", "Wellington"), ("Cuba", "Havana"), ("Jamaica", "Kingston"),
+            ("Ukraine", "Kyiv"), ("Romania", "Bucharest"), ("Croatia", "Zagreb"), ("Northern Ireland", "Belfast"), ("Brazil", "Brasília")]
+CAP_Q = ["What's the capital of {c}?", "Which city is the capital of {c}?", "What is {c}'s capital city?",
+         "Capital of {c}?", "Do you know the capital of {c}?", "Name the capital of {c}."]
+CAP_A = ["{x}.", "The capital of {c} is {x}.", "It's {x}.", "{x} is the capital of {c}."]
+
+YOUNG = [("dog", "a puppy"), ("cow", "a calf"), ("horse", "a foal"), ("goat", "a kid"), ("bear", "a cub"),
+         ("lion", "a cub"), ("fox", "a cub"), ("duck", "a duckling"), ("goose", "a gosling"), ("swan", "a cygnet"),
+         ("pig", "a piglet"), ("deer", "a fawn"), ("owl", "an owlet"), ("hen", "a chick"), ("frog", "a tadpole"),
+         ("rabbit", "a kit"), ("seal", "a pup"), ("eagle", "an eaglet")]
+YOUNG_Q = ["What's a baby {a} called?", "What do you call a young {a}?", "A baby {a} is called what?"]
+SOUNDS = [("dog", "bark"), ("cat", "meow or purr"), ("cow", "moo"), ("sheep", "baa"), ("duck", "quack"),
+          ("horse", "neigh"), ("pig", "oink"), ("owl", "hoot"), ("lion", "roar"), ("donkey", "bray"),
+          ("snake", "hiss"), ("mouse", "squeak"), ("wolf", "howl"), ("frog", "croak")]
+SOUND_Q = ["What sound does a {a} make?", "What noise does a {a} make?"]
+PRODUCE = [("hens", "eggs"), ("cows", "milk"), ("sheep", "wool"), ("silkworms", "silk"),
+           ("trees", "oxygen, and wood"), ("oysters", "pearls"), ("maple trees", "the sap for maple syrup")]
+PRODUCE_Q = ["What do {a} give us?", "What do we get from {a}?"]
+GK_TABLE = [
+    ("Which planet is the largest in our solar system?", "Jupiter."),
+    ("Which planet is third from the Sun?", "Earth."), ("Which planet is furthest from the Sun?", "Neptune."),
+    ("What's the hottest planet?", "Venus, because its thick atmosphere traps heat."),
+    ("What is the Sun?", "A star, the one at the centre of our solar system."),
+    ("What causes day and night?", "The Earth spinning on its axis, once roughly every 24 hours."),
+    ("What do we call frozen rain that falls as balls of ice?", "Hail."),
+    ("What's the opposite of north?", "South."), ("What's the opposite of happy?", "Sad."), ("What's the opposite of old?", "Young, or new."),
+    ("What's the opposite of empty?", "Full."), ("What's the opposite of light?", "Dark, or heavy."),
+    ("What's the opposite of fast?", "Slow."), ("What's the opposite of open?", "Closed."),
+    ("What day comes after Friday?", "Saturday."),
+    ("What day comes before Sunday?", "Saturday."), ("What month comes after March?", "April."),
+    ("What month comes after October?", "November."), ("What's the first month of the year?", "January."),
+    ("What's the last month of the year?", "December."), ("How many days are in a fortnight?", "Fourteen."), ("How many years are in a century?", "100."),
+    ("How many years are in a decade?", "Ten."), ("How many sides does a square have?", "Four."),
+    ("How many sides does a hexagon have?", "Six."), ("How many corners does a cube have?", "Eight."),
+    ("What shape is a football?", "A sphere, more or less."), ("How many millimetres are in a centimetre?", "Ten."),
+    ("How many metres are in a kilometre?", "1,000."), ("How many pence are in a pound?", "100."),
+    ("What colour is a banana when it's ripe?", "Yellow."), ("What colour is snow?", "White."),
+    ("What colour is a ripe tomato?", "Red."), ("What colour do you get by mixing red and yellow?", "Orange."),
+    ("What colour do you get by mixing red and blue?", "Purple."),
+    ("What colour is a polar bear's fur?", "It looks white, though the hairs are actually see-through."),
+    ("Where do penguins mostly live?", "In the Southern Hemisphere, especially Antarctica."),
+    ("Can penguins fly?", "No. They're birds, but they swim instead."),
+    ("Is a dolphin a fish?", "No, dolphins are mammals."), ("Is a spider an insect?", "No, spiders are arachnids."),
+    ("Do snakes have legs?", "No."), ("What do cows eat?", "Mainly grass."), ("What do rabbits like to eat?", "Grass, hay and vegetables."),
+    ("What's the tallest animal?", "The giraffe."),
+    ("What's the largest land animal?", "The African elephant."), ("Where do kangaroos come from?", "Australia."),
+    ("What do you call an animal that eats only plants?", "A herbivore."),
+    ("What do you call an animal that eats only meat?", "A carnivore."),
+    ("How many hearts does an octopus have?", "Three."), ("How many arms does an octopus have?", "Eight."),
+    ("What do we breathe with?", "Our lungs."), ("What do we use to see?", "Our eyes."),
+    ("What do we use to hear?", "Our ears."), ("What part of the body helps you smell?", "The nose."),
+    ("Which organ do we think with?", "The brain."), ("How many fingers are on one hand?", "Five, counting the thumb."),
+    ("What are the three states of matter?", "Solid, liquid and gas."), ("What pulls things towards the ground?", "Gravity."), ("What gives plants their green colour?", "Chlorophyll."),
+    ("What do bees collect from flowers?", None),  # deliberately unused: too close to a probe topic
+    ("What is a rainbow made of?", "Sunlight split into colours by raindrops."),
+    ("Who wrote Oliver Twist?", "Charles Dickens."), ("Who wrote Hamlet?", "William Shakespeare."),
+    ("Who wrote Harry Potter?", "J. K. Rowling."), ("Who painted The Starry Night?", "Vincent van Gogh."),
+    ("Who invented the telephone?", "Alexander Graham Bell is usually credited."),
+    ("Who was the first woman to win a Nobel Prize?", "Marie Curie, in 1903."),
+    ("Who was the first person in space?", "Yuri Gagarin, in 1961."),
+    ("Which queen reigned the longest in British history?", "Elizabeth II, for 70 years."),
+    ("What's the national flower of England?", "The rose."), ("What's the national flower of Wales?", "The daffodil."),
+    ("What's the national flower of Scotland?", "The thistle."),
+    ("Which river flows through London?", "The Thames."), ("What's the biggest city in Scotland?", "Glasgow."),
+    ("Which sea lies between Britain and Ireland?", "The Irish Sea."),
+    ("Which country has the largest population?", "India, having recently overtaken China."),
+    ("What's the largest desert?", "Antarctica, if cold deserts count. The largest hot desert is the Sahara."),
+    ("Which continent is Egypt in?", "Africa."), ("Which continent is Brazil in?", "South America."),
+    ("Which continent is Japan in?", "Asia."), ("Which continent is France in?", "Europe."),
+    ("What language is spoken in Japan?", "Japanese."),
+    ("What language is spoken in Italy?", "Italian."), ("What language is spoken in Germany?", "German."),
+    ("What do you call a person who fixes teeth?", "A dentist."), ("What do you call a person who flies planes?", "A pilot."),
+    ("What do you call a person who bakes bread?", "A baker."), ("Who looks after sick animals?", "A vet."),
+    ("What's the freezing point of water in Fahrenheit?", "32 degrees Fahrenheit."),
+    ("What's the main gas in the air we breathe?", "Nitrogen, about 78%. Oxygen is about 21%."),
+]
+GK_TABLE = [(q, a) for q, a in GK_TABLE if a]
+
+
+def gk3(rng):
+    turns = []
+    opening(rng, turns, 0.1)
+    for _ in range(1 + maybe(rng, 0.4)):
+        r = rng.random()
+        if r < 0.3:
+            c, x = pick(rng, CAPITALS)
+            q, a = pick(rng, CAP_Q).format(c=c), pick(rng, CAP_A).format(c=c, x=x)
+        elif r < 0.4:
+            an, y = pick(rng, YOUNG)
+            q, a = pick(rng, YOUNG_Q).format(a=an), pick(rng, ["{Y}.", "It's called {y}."]).format(y=y, Y=y[0].upper() + y[1:])
+        elif r < 0.48:
+            an, s = pick(rng, SOUNDS)
+            q, a = pick(rng, SOUND_Q).format(a=an), pick(rng, ["A {a} goes '{s}'.", "It makes a '{s}' sound."]).format(a=an, s=s)
+        elif r < 0.53:
+            an, x = pick(rng, PRODUCE)
+            q, a = pick(rng, PRODUCE_Q).format(a=an), x[0].upper() + x[1:] + "."
+        elif r < 0.75:
+            qs, a = pick(rng, FACTS_GK)
+            q = pick(rng, qs)
+        else:
+            q, a = pick(rng, GK_TABLE)
+        turns += [("user", casual(rng, q)), ("assistant", a)]
+    return turns
+
+
+# Version 3 drops the biscuits word problem: its wording turned out to share eight words with a frozen probe.
+WORD3 = [w for w in WORD if "biscuits" not in w[0]] + [
+    ("{n} collected {a} conkers and lost {b} of them. How many conkers does {n} have now?", "{c} conkers.", "-")]
+DOUBLE_Q = ["What's double {a}?", "Double {a}?", "What is twice {a}?"]
+HALF_Q = ["What's half of {e}?", "Half of {e}?", "What is {e} halved?"]
+SQ_Q = ["What's {a} squared?"]
+
+
+# Operand pairs seen in development probes, or flagged by the evaluation screen, are never generated in version 3, so
+# that a reworded copy of a probe's sum is not trained either.
+SEEN_SUMS = {("+", 25, 17), ("+", 39, 2), ("+", 13, 22), ("-", 35, 12), ("-", 12, 5), ("-", 20, 8), ("*", 9, 6),
+             ("*", 6, 3), ("*", 3, 9), ("*", 6, 7), ("*", 8, 3), ("*", 2, 5), ("/", 81, 9), ("double", 18, 0),
+             ("half", 30, 0)}
+
+
+def seen(op, a, b):
+    return (op, a, b) in SEEN_SUMS or (op in "+*" and (op, b, a) in SEEN_SUMS)
+
+
+def maths3(rng):
+    for _ in range(50):
+        turns = _maths3(rng)
+        nums = [int(x) for x in re.findall(r"\d+", turns[-2][1])]
+        q = turns[-2][1].lower()
+        op = ("double" if "double" in q or "twice" in q else "half" if "half" in q else
+              "+" if ("plus" in q or "+" in q or "add" in q or "more" in q or "altogether" in q) else
+              "-" if ("minus" in q or " - " in q or "take" in q or "subtract" in q or "left" in q or "lost" in q or "got off" in q) else
+              "*" if ("times" in q or " x " in q or "multipl" in q or "lots of" in q or "rows" in q or "boxes" in q) else "/")
+        a, b = (nums + [0, 0])[:2]
+        if not seen(op, a, b if op not in ("double", "half") else 0):
+            return turns
+    return turns
+
+
+def _maths3(rng):
+    r = rng.random()
+    if r < 0.12:
+        a = rng.randint(1, 50)
+        turns = [("user", casual(rng, pick(rng, DOUBLE_Q).format(a=a))),
+                 ("assistant", pick(rng, ["{c}.", "Double {a} is {c}.", "That's {c}."]).format(a=a, c=2 * a))]
+    elif r < 0.24:
+        a = rng.randint(1, 50)
+        turns = [("user", casual(rng, pick(rng, HALF_Q).format(e=2 * a))),
+                 ("assistant", pick(rng, ["{a}.", "Half of {e} is {a}.", "That's {a}."]).format(a=a, e=2 * a))]
+    elif r < 0.28:
+        a = rng.randint(1, 12)
+        turns = [("user", pick(rng, SQ_Q).format(a=a)), ("assistant", "{c}.".format(c=a * a))]
+    else:
+        turns = maths(rng, WORD3)
+    return turns
+
+
+SECTIONS_V3 = [("identity", identity, 0.11), ("empathy", empathy, 0.12), ("recall", recall2, 0.17),
+               ("unknown", unknown2, 0.09), ("everyday", everyday, 0.05), ("maths", maths3, 0.22),
+               ("facts", gk3, 0.16), ("meaning", meaning, 0.05), ("clarify", clarify, 0.03)]
+
+
 def generate(n, seed, version=1):
     rng = random.Random(seed)
     out, seen = [], set()
-    for tag, fn, share in (SECTIONS if version == 1 else SECTIONS_V2):
+    for tag, fn, share in {1: SECTIONS, 2: SECTIONS_V2, 3: SECTIONS_V3}[version]:
         want, tries = round(n * share), 0
         got = 0
         while got < want and tries < want * 20:
@@ -887,7 +1067,7 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     ap.add_argument("--n", type=int, default=6000)
     ap.add_argument("--seed", type=int, default=20261221)
-    ap.add_argument("--version", type=int, default=1, choices=[1, 2])
+    ap.add_argument("--version", type=int, default=1, choices=[1, 2, 3])
     a = ap.parse_args(argv)
     convs = generate(a.n, a.seed, a.version)
     with open(a.out, "w", encoding="utf-8") as f:
