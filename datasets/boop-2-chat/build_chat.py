@@ -315,6 +315,35 @@ def identity(path, probe, st):
     return out
 
 
+def open_files(paths):
+    """Each path is an open.jsonl file, or a folder searched for them (attached notebook outputs)."""
+    found = []
+    for p in map(Path, paths):
+        found += sorted(p.rglob("open.jsonl")) if p.is_dir() else [p]
+    if not found:
+        sys.exit("--open-chat: no open.jsonl found")
+    return found
+
+
+def open_chat(files, probe, st):
+    """Conversations written by an open-weight model (gen_open.py), screened like every other source and kept
+    once each."""
+    out, seen = [], set()
+    for path in files:
+        for line in open(path, encoding="utf-8"):
+            turns = merge_turns([tuple(t) for t in json.loads(line)["turns"]])
+            if any(F.copies_illustration(t) for _, t in turns):
+                st["open:copies-illustration"] += 1
+                continue
+            turns = screen(turns, probe, st, "open")
+            key = hashlib.sha1(json.dumps(turns).encode()).hexdigest()
+            if turns and key not in seen:
+                seen.add(key)
+                out.append({"source": "open", "turns": turns, "split": F.split_of(f"open:{key}", 0, 0), "keep": "end",
+                            "emotion": bool(EMOTION.search(turns[0][1]))})
+    return out
+
+
 def squad(raw, sources, probe, st, system):
     """SQuAD 2.0 as short reading conversations: one Wikipedia passage and up to three of its crowd-written
     questions, asked one per turn. Half the passages are given in the person's first turn and half in the system
@@ -461,7 +490,7 @@ def copy_rows(base, out, name, new_name, rows):
 
 # ---------------------------------------------------------------------------------------- main
 CAPS = {"tm1": 3000, "tm2": 3000, "tm3": 1500, "multiwoz": 3000, "gsm8k": 2500, "qasc": 2500, "svamp": 10000,
-        "aya": 10000, "oasst": 100000, "identity": 100000}
+        "aya": 10000, "oasst": 100000, "identity": 100000, "open": 100000}
 TASK = {"tm1", "tm2", "tm3", "multiwoz"}
 
 
@@ -494,6 +523,8 @@ def main():
     ap.add_argument("--boop-voice-version", type=int, default=1, choices=[1, 2, 3])
     ap.add_argument("--voice-reply-max", type=int, default=3,
                     help="with --boop-voice: how often one long Boop-voice reply may appear (other sources keep 3)")
+    ap.add_argument("--open-chat", nargs="*", default=[],
+                    help="open.jsonl files or folders: conversations written by an open-weight model (gen_open.py)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", default="/tmp/boop-chat-work")
     a = ap.parse_args()
@@ -544,6 +575,11 @@ def main():
     if a.identity:
         got = identity(a.identity, probe, st)
         say("identity", len(got))
+        convs += got
+    files = open_files(a.open_chat) if a.open_chat else []
+    if files:
+        got = open_chat(files, probe, st)
+        say("open", len(got))
         convs += got
     # Duplicates: identical conversations once; a long reply (6+ words) at most three times in training.
     rng = random.Random(SEED)
@@ -635,6 +671,7 @@ def main():
                "sources_sha256": sha256_file(HERE / "sources.json"),
                "probe_ngrams_sha256": sha256_file(ROOT / "evaluations/boop-2/probe_ngrams.json"),
                "identity_sha256": sha256_file(a.identity) if a.identity else None,
+               "open_chat_sha256": [sha256_file(f) for f in files],
                "boop_voice": {"n": a.boop_voice, "seed": a.boop_voice_seed, "version": a.boop_voice_version,
                               "reply_max": a.voice_reply_max,
                               "author": "Claude, at the owner's request (docs/boop-2/DIRECTIVE.md, 21 December 2026)"}
