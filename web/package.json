@@ -18,7 +18,7 @@
     "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "22.19.1",
     "@webgpu/types": "0.1.74",
     "typescript": "5.9.3",
