@@ -310,3 +310,13 @@ waited found that it could never have trained: the run draws 677,344 replay rows
 repeats raises an error at that size. Longer draws now use reshuffled passes over the replay rows; runs that fit keep
 their earlier order. A CPU test with a tiny stand-in model now runs the shared training loop end to end. Version 4,
 with the fix, was submitted at about 21:15 UTC.
+
+Version 3 ran at 11:25 UTC on 22 December, about 25 hours after submission, and failed before reaching the replay
+rows: `TPU initialization failed ... Expected 8 worker addresses, got 1`. This was the trainer's first start on real
+TPU chips (versions 1 and 2 were quick saves that ran nothing). Kaggle presets `TPU_PROCESS_ADDRESSES=local`, and
+PyTorch/XLA keeps preset values. Version 5 removes that variable and `CLOUD_TPU_TASK_ID` before launching, as
+PyTorch/XLA's own Kaggle example does. Version 4, still queued, is expected to fail the same way.
+
+Before version 5 was submitted, the TPU trainer (device check, training, save, resume and weights export) was run
+here on one XLA CPU device with a tiny stand-in model and random data; all of it passed. XLA's CPU mode cannot
+exchange data between devices, so the eight-chip collectives and flash attention remain untried until the real run.
