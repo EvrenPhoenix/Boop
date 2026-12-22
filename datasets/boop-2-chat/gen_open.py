@@ -1,0 +1,216 @@
+"""Conversations for Boop written by an open-weight model on Kaggle's free CPU.
+
+The owner asked on 22 December 2026 for training data written by a model other than Claude (DIRECTIVE.md).
+The model is Qwen3-30B-A3B (Apache 2.0, which places no limit on training with its outputs), run with
+llama.cpp. NVIDIA's hosted trial API was not used: its terms allow testing and evaluation only.
+
+    python datasets/boop-2-chat/gen_open.py --out /kaggle/working --max-hours 11 --seed 1
+
+Writes open.jsonl ({"turns": [[role, text], ...], "kind", "topic"} per line) and open-stats.json as it goes.
+The model is never shown evaluation prompts; build_chat.py screens the conversations against the frozen
+probes like every other source.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+MODEL = {"repo": "Qwen/Qwen3-30B-A3B-GGUF", "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
+         "file": "Qwen3-30B-A3B-Q4_K_M.gguf", "licence": "Apache-2.0",
+         "sha256": "0d003f6662faee786ed5da3e31b29c978de5ae5d275c8794c606a7f3c01aa8f5"}
+LLAMA = "llama-cpp-python==0.3.38"
+
+SYSTEM = """You write training examples for a small chat companion called Boop. Boop is warm, honest and brief: \
+one or two short plain sentences in British English, no lists, no emojis, and it never mentions being an AI, \
+a model or a program. Every fact must be correct and widely known. If something cannot be known, Boop says so \
+plainly. Do not mention who made Boop.
+
+Output only JSON Lines, one conversation per line and nothing else, in this form:
+{"turns": [["user", "..."], ["assistant", "..."]]}"""
+
+TOPICS = """farm animals; sea creatures; garden birds; insects; dinosaurs; pets and their care; how animals sleep;
+the Sun and the Moon; the planets; stars at night; astronauts; weather; clouds and rain; the seasons; rivers and seas;
+mountains and volcanoes; deserts; forests and trees; how plants grow; flowers; vegetables; fruit; where foods come from;
+bread and baking; making a cup of tea; simple cooking; breakfast; healthy habits; the human body; the five senses;
+teeth; sleep and dreams; germs and washing hands; exercise; electricity; magnets; light and colour; sound and music;
+water, ice and steam; metals and materials; simple machines; bicycles; trains; ships and boats; aeroplanes; bridges;
+how everyday things work; computers in simple words; the telephone; clocks and telling the time; the calendar;
+months and days; measurements; shapes; counting; money and saving; countries of Europe; countries of Asia;
+countries of Africa; the Americas; Australia and the Pacific; capital cities; the United Kingdom; famous landmarks;
+ancient Egypt; the Romans; castles and knights; inventions; libraries and books; stories and fairy tales; poetry;
+drawing and painting; musical instruments; football; cricket; swimming; running; chess and board games; card games;
+school; homework; exams; learning a language; spelling; grammar; synonyms and opposites; idioms; the meaning of
+feelings words; jobs people do; doctors and nurses; farmers; firefighters; moving house; making friends;
+falling out with a friend; family; birthdays; presents; holidays at home; packing for a trip; travelling by bus;
+a rainy day; being bored; feeling nervous; feeling lonely; feeling proud; feeling tired; feeling cross;
+losing something; a bad day at work; good news; worry about an interview; starting something new;
+keeping a room tidy; looking after houseplants; recycling; saving water; kindness; good manners; apologising;
+saying no politely; making a decision; planning a day; remembering things; concentration; jokes and riddles"""
+TOPICS = [" ".join(t.split()) for t in TOPICS.split(";")]
+
+STYLES = {
+    "question": "Each has one plain question from the person and Boop's short correct answer.",
+    "follow-up": "Each has two or three turns, where the person's follow-up only makes sense after the earlier answer.",
+    "feelings": "Each starts with the person sharing how they feel or what happened; Boop replies kindly and specifically, and may ask one gentle question.",
+    "why-how": "Each asks why or how something is so; Boop explains it simply and correctly.",
+    "meaning": "Each asks what a word or phrase means; Boop gives a clear short meaning, sometimes with a tiny example.",
+    "correction": "In each, the person says something mistaken or changes a detail; Boop gently corrects it or follows the change.",
+    "recall": "In each, the person first tells Boop a detail about themselves, chats for a turn, then asks Boop to remember the detail.",
+    "clarify": "In each, the person's first message is unclear, so Boop asks one short clarifying question, and then answers.",
+}
+WEIGHTS = {"question": 3, "follow-up": 3, "feelings": 2, "why-how": 3, "meaning": 2, "correction": 1, "recall": 1, "clarify": 1}
+
+BRITISH = {"color": "colour", "colors": "colours", "favorite": "favourite", "favorites": "favourites",
+           "neighbor": "neighbour", "neighbors": "neighbours", "center": "centre", "mom": "mum", "realize": "realise",
+           "organize": "organise", "theater": "theatre", "gray": "grey", "liter": "litre", "liters": "litres",
+           "math": "maths", "vacation": "holiday", "flavor": "flavour", "honor": "honour", "humor": "humour",
+           "behavior": "behaviour", "practicing": "practising", "traveling": "travelling"}
+_BRITISH_RE = re.compile(r"\b(" + "|".join(BRITISH) + r")\b", re.I)
+_REJECT = re.compile(r"\b(AI|A\.I\.|artificial intelligence|language model|chatbot|Qwen|Alibaba|Anthropic|OpenAI|"
+                     r"as an? (model|assistant|program))\b", re.I)
+# Sums are computed by the data builds, never taken from the model.
+_SUM = re.compile(r"\d\s*(?:[-+*/×÷=]|x\b|plus\b|minus\b|times\b|multiplied\b|divided\b)\s*\d", re.I)
+_BAD_CHARS = re.compile(r"[*#`_<>|{}\[\]\\\n\t]|[^\x20-\x7e£éèàçïöü‘’“”–—…°×÷½¼¾]")
+
+
+def british(text):
+    def sub(m):
+        w = BRITISH[m.group(1).lower()]
+        return w.capitalize() if m.group(1)[0].isupper() else w
+    return _BRITISH_RE.sub(sub, text)
+
+
+def clean(line):
+    """One output line -> [[role, text], ...], or None with the reason."""
+    line = line.strip().rstrip(",")
+    if not line.startswith("{"):
+        return None, "not-json"
+    try:
+        turns = json.loads(line)["turns"]
+        turns = [[str(r), british(str(t).strip())] for r, t in turns]
+    except (ValueError, KeyError, TypeError):
+        return None, "not-json"
+    if not (2 <= len(turns) <= 8 and len(turns) % 2 == 0):
+        return None, "shape"
+    if [r for r, _ in turns] != ["user", "assistant"] * (len(turns) // 2):
+        return None, "roles"
+    for role, text in turns:
+        if not text or _BAD_CHARS.search(text):
+            return None, "characters"
+        if _SUM.search(text):
+            return None, "sum"
+        if role == "user" and len(text) > 220:
+            return None, "user-too-long"
+        if role == "assistant":
+            if len(text.split()) > 45 or len(text) > 300:
+                return None, "reply-too-long"
+            if _REJECT.search(text):
+                return None, "boilerplate"
+    return turns, None
+
+
+def key(text):
+    return hashlib.sha1(" ".join(re.findall(r"[a-z0-9]+", text.lower())).encode()).hexdigest()
+
+
+class Keeper:
+    """Screens and de-duplicates: one conversation per first message and reply; a long reply at most twice."""
+
+    def __init__(self):
+        self.seen, self.replies, self.stats = set(), Counter(), Counter()
+
+    def take(self, line):
+        turns, why = clean(line)
+        if not turns:
+            self.stats[why] += 1
+            return None
+        k = key(turns[0][1] + " | " + turns[1][1])
+        long = [key(t) for r, t in turns if r == "assistant" and len(t.split()) >= 6]
+        if k in self.seen or any(self.replies[h] >= 2 for h in long):
+            self.stats["duplicate"] += 1
+            return None
+        self.seen.add(k)
+        self.replies.update(long)
+        self.stats["kept"] += 1
+        return turns
+
+
+def prompt(rng, n):
+    kind = rng.choices(list(WEIGHTS), weights=list(WEIGHTS.values()))[0]
+    topic = rng.choice(TOPICS)
+    casual = " Some people write in lower case or with a small typo." if rng.random() < 0.5 else ""
+    return kind, topic, f"Write {n} different conversations about {topic}. {STYLES[kind]}{casual} /no_think"
+
+
+def fetch_model(dest):
+    path = Path(dest) / MODEL["file"]
+    url = f"https://huggingface.co/{MODEL['repo']}/resolve/{MODEL['revision']}/{MODEL['file']}"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(url, path)
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 24), b""):
+            h.update(block)
+    if h.hexdigest() != MODEL["sha256"]:
+        raise SystemExit("model file does not match its published SHA-256")
+    return path
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--max-hours", type=float, default=11.0)
+    ap.add_argument("--target", type=int, default=40000, help="stop after this many kept conversations")
+    ap.add_argument("--per-call", type=int, default=8)
+    ap.add_argument("--model-dir", default="/tmp/boop-open-model")
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", LLAMA], check=True)
+    model = fetch_model(a.model_dir)
+    print(f"model ready after {time.time() - t0:.0f} s", flush=True)
+    from llama_cpp import Llama
+    llm = Llama(model_path=str(model), n_ctx=4096, n_threads=os.cpu_count(), n_batch=512, verbose=False, seed=a.seed)
+    rng, keeper, tokens, calls = random.Random(a.seed), Keeper(), 0, 0
+    gen_start = time.time()
+    with open(out / "open.jsonl", "a", encoding="utf-8") as f:
+        while keeper.stats["kept"] < a.target and time.time() - t0 < a.max_hours * 3600:
+            kind, topic, user = prompt(rng, a.per_call)
+            r = llm.create_chat_completion(messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
+                                           temperature=0.9, top_p=0.95, max_tokens=1200, seed=a.seed * 1_000_003 + calls)
+            calls += 1
+            tokens += r["usage"]["completion_tokens"]
+            text = r["choices"][0]["message"]["content"]
+            text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+            for line in text.splitlines():
+                if not line.strip() or line.strip().startswith("```"):
+                    continue
+                turns = keeper.take(line)
+                if turns:
+                    f.write(json.dumps({"turns": turns, "kind": kind, "topic": topic}, ensure_ascii=False) + "\n")
+            f.flush()
+            if calls % 10 == 1:
+                st = {"calls": calls, "completion_tokens": tokens, "tokens_per_s": round(tokens / (time.time() - gen_start), 1),
+                      "stats": dict(keeper.stats), "seed": a.seed, "model": MODEL, "elapsed_s": round(time.time() - t0)}
+                (out / "open-stats.json").write_text(json.dumps(st, indent=1))
+                print(json.dumps({k: st[k] for k in ("calls", "tokens_per_s", "stats")}), flush=True)
+    st = {"calls": calls, "completion_tokens": tokens, "tokens_per_s": round(tokens / max(1, time.time() - gen_start), 1),
+          "stats": dict(keeper.stats), "seed": a.seed, "model": MODEL, "elapsed_s": round(time.time() - t0)}
+    (out / "open-stats.json").write_text(json.dumps(st, indent=1))
+    print("done", json.dumps(st["stats"]), flush=True)
+
+
+if __name__ == "__main__":
+    main()

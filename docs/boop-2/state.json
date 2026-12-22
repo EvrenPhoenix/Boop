@@ -77,5 +77,10 @@
       "16": "dependabot @types/node",
       "17": "dependabot typescript 7"
     }
+  },
+  "open_model_data": {
+    "script": "datasets/boop-2-chat/gen_open.py",
+    "status": "not yet run: all 5 Kaggle CPU slots held by the owner's unrelated notebooks (22 December 2026, about 16:30 UTC)",
+    "next": "when a slot is free: stage open-gen, slug boop2-open-gen-smoke, --max-hours 0.7 --target 200; check yield and quality; then full runs with --seed 1.. ; then stage chat-data (slug boop2-chat-data-c13) with the c10 extras, --mix-name mix_c13, --open-chat /kaggle/input and --kernel-source for each open-gen run"
   }
 }

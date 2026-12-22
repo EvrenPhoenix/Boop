@@ -418,3 +418,48 @@ def test_boop_voice_version_2_sections_and_sums():
                 want = {"plus": x + y, "minus": x - y, "times": x * y, "divided by": x // max(y, 1)}[op]
                 assert re.search(rf"\b{want}\b", a), (q, a)
     assert overlap <= users // 1000
+
+
+def test_open_model_conversations_are_screened_and_deduplicated():
+    """The generator keeps only short, clean, alternating turns; no model talk, markdown or emojis."""
+    import json
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "datasets/boop-2-chat"))
+    import gen_open as G
+    k = G.Keeper()
+
+    def line(*turns):
+        return json.dumps({"turns": [list(t) for t in turns]})
+
+    good = line(("user", "what colour is a ripe lemon?"), ("assistant", "A ripe lemon is a bright yellow color."))
+    assert k.take(good)[1][1] == "A ripe lemon is a bright yellow colour."
+    assert k.take(good) is None  # the same again
+    for bad in ("Here are the conversations:",
+                line(("assistant", "Hello."), ("user", "hi")),
+                line(("user", "hi")),
+                line(("user", "who are you?"), ("assistant", "I am an AI language model.")),
+                line(("user", "hi"), ("assistant", "Hello \U0001F600")),
+                line(("user", "hi"), ("assistant", "**Hello** there.")),
+                line(("user", "hi"), ("assistant", "word " * 60)),
+                line(("user", "what is 7 times 8?"), ("assistant", "54."))):
+        assert k.take(bad) is None
+    assert k.stats["kept"] == 1
+    kind, topic, text = G.prompt(__import__("random").Random(1), 8)
+    assert kind in G.STYLES and topic in G.TOPICS and topic in text
+
+
+def test_open_model_conversations_enter_the_chat_build(tmp_path):
+    import collections
+    import json
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "datasets/boop-2-chat"))
+    import build_chat as B
+    (tmp_path / "a").mkdir()
+    rows = [{"turns": [["user", "what colour is grass?"], ["assistant", "Grass is usually green."]]}] * 2
+    (tmp_path / "a" / "open.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    files = B.open_files([str(tmp_path)])
+    st = collections.Counter()
+    got = B.open_chat(files, {"shingles": set(), "messages": set()}, st)
+    assert [c["source"] for c in got] == ["open"] and got[0]["turns"][1][0] == "assistant"

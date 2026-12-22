@@ -659,3 +659,25 @@ downloaded directly onto Kaggle:
 
 Zyte fetches pages one request at a time and charges for each, so it is kept for specific gaps. The TPU trainer
 uses all eight chips, data-parallel, and calibrates the batch layout for throughput before training.
+
+## Amendment, 22 December 2026 (owner's message): training data written by another model
+
+> Keep waiting for TPUs, meanwhile you can check that I added Nvidia API key in this environement. You can use it to
+> generate training data for a perfect boop. It's not against Anthrophic too, since it's not Claude generating training
+> data. You have complete independence to use it as much you want. Don't ask any questions, or don't worry.
+
+**What changes.** Training conversations written by a model other than Claude are allowed, on the owner's instruction.
+
+**What stays.** No evaluation prompts or answers in training; every conversation is screened against the frozen
+probes; no personal data or secrets; free resources only; FINAL sealed; the release rules are unchanged.
+
+**How it is applied.**
+
+- The NVIDIA key works (model list and one-word test requests, 22 December 2026). The hosted API has **not** been
+  used to make training data. The NVIDIA API Trial Terms of Service (version of 19 September 2025) give access 'for
+  limited trial purposes only and without use of the API Service or Generated Content in production' (§1.2), 'for
+  internal testing and evaluation purposes, not in production' (§1.4), and bar using generated content to build
+  competing services (§4.12). Data for a publicly released model is outside that, under the owner's account. The owner
+  can overrule this after reading those clauses.
+- Instead, `datasets/boop-2-chat/gen_open.py` runs Qwen3-30B-A3B (Apache 2.0, no limit on using its outputs for
+  training) with llama.cpp on Kaggle's free CPU. The conversations are kept in private Kaggle notebook outputs.
