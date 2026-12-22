@@ -339,3 +339,16 @@ def test_shared_loop_runs_continued_pretraining_end_to_end(tmp_path):
     out = tmp_path / "out"
     W.load(out / "weights" / "tiny-cpt-end.pt")
     assert (out / "snapshots" / "best-cpt.pt").exists() and list((out / "checkpoints").glob("*.pt"))
+
+
+def test_tpu_entry_point_drops_the_multi_host_variables(monkeypatch):
+    """Left in place, Kaggle's presets made all eight processes fail with 'Expected 8 worker addresses, got 1'."""
+    import os
+
+    from training.tpu import train as T
+    monkeypatch.setenv("TPU_PROCESS_ADDRESSES", "local")
+    monkeypatch.setenv("CLOUD_TPU_TASK_ID", "0")
+    monkeypatch.setenv("TPU_WORKER_ID", "0")
+    T.single_host_env()
+    assert "TPU_PROCESS_ADDRESSES" not in os.environ and "CLOUD_TPU_TASK_ID" not in os.environ
+    assert os.environ["TPU_WORKER_ID"] == "0"
