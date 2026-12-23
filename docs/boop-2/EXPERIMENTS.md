@@ -320,3 +320,11 @@ PyTorch/XLA's own Kaggle example does. Version 4, still queued, is expected to f
 Before version 5 was submitted, the TPU trainer (device check, training, save, resume and weights export) was run
 here on one XLA CPU device with a tiny stand-in model and random data; all of it passed. XLA's CPU mode cannot
 exchange data between devices, so the eight-chip collectives and flash attention remain untried until the real run.
+
+## Conversations from an open-weight model (23 December 2026)
+
+`datasets/boop-2-chat/gen_open.py`, Qwen3-30B-A3B (Q4_K_M, Apache 2.0) with llama.cpp on a Kaggle CPU. The trial run
+kept 152 conversations in 18 minutes of generation (6.2 tokens a second; 22 minutes to build llama.cpp and fetch the
+model). It showed single exchanges for the multi-turn styles, lower-case replies and guesses about things Boop cannot
+see; all three are fixed in commit 31a42e4. Two 10-hour runs (seeds 1 and 2) started on 23 December. None of this data
+has been used in training yet.

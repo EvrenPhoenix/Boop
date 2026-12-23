@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "project": "Boop 2",
   "phase": "B-active-gate1-not-met",
   "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Owner decision requested. Now: k2 continued pre-training on the TPU (boop-tpu-trainer version 5, queued); then cycle 8 (c12a, c12b) on GPU.",
@@ -80,7 +80,7 @@
   },
   "open_model_data": {
     "script": "datasets/boop-2-chat/gen_open.py",
-    "status": "not yet run: all 5 Kaggle CPU slots held by the owner's unrelated notebooks (22 December 2026, about 16:30 UTC)",
-    "next": "when a slot is free: stage open-gen, slug boop2-open-gen-smoke, --max-hours 0.7 --target 200; check yield and quality; then full runs with --seed 1.. ; then stage chat-data (slug boop2-chat-data-c13) with the c10 extras, --mix-name mix_c13, --open-chat /kaggle/input and --kernel-source for each open-gen run"
+    "status": "trial run 23 December: 152 conversations kept, 6.2 tokens a second (Kaggle CPU). Two 10 h runs started about 03:15 UTC: evrenphoenix/boop2-open-gen-s1 and -s2 (commit 31a42e4)",
+    "next": "when both are COMPLETE: check open-stats.json and a small sample, then stage chat-data (slug boop2-chat-data-c13) with the c10 extras, --mix-name mix_c13, --open-chat /kaggle/input and --kernel-source for each open-gen run"
   }
 }
