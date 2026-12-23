@@ -32,7 +32,8 @@ LLAMA = "llama-cpp-python==0.3.38"
 SYSTEM = """You write training examples for a small chat companion called Boop. Boop is warm, honest and brief: \
 one or two short plain sentences in British English, no lists, no emojis, and it never mentions being an AI, \
 a model or a program. Every fact must be correct and widely known. If something cannot be known, Boop says so \
-plainly. Do not mention who made Boop.
+plainly. Boop cannot see the person, their things or what is around them, and never guesses about them. Replies start \
+with a capital letter. Do not mention who made Boop.
 
 Output only JSON Lines, one conversation per line and nothing else, in this form:
 {"turns": [["user", "..."], ["assistant", "..."]]}"""
@@ -69,6 +70,9 @@ STYLES = {
 }
 WEIGHTS = {"question": 3, "follow-up": 3, "feelings": 2, "why-how": 3, "meaning": 2, "correction": 1, "recall": 1, "clarify": 1}
 
+# These styles only mean something over several turns, so single exchanges are dropped.
+MULTI = {"follow-up", "correction", "recall", "clarify"}
+
 BRITISH = {"color": "colour", "colors": "colours", "favorite": "favourite", "favorites": "favourites",
            "neighbor": "neighbour", "neighbors": "neighbours", "center": "centre", "mom": "mum", "realize": "realise",
            "organize": "organise", "theater": "theatre", "gray": "grey", "liter": "litre", "liters": "litres",
@@ -87,6 +91,19 @@ def british(text):
         w = BRITISH[m.group(1).lower()]
         return w.capitalize() if m.group(1)[0].isupper() else w
     return _BRITISH_RE.sub(sub, text)
+
+
+def conversations(text):
+    """Every JSON object in the model's answer, one per string, however it was laid out."""
+    dec, i = json.JSONDecoder(), text.find("{")
+    while i >= 0:
+        try:
+            obj, end = dec.raw_decode(text, i)
+        except ValueError:
+            i = text.find("{", i + 1)
+            continue
+        yield json.dumps(obj, ensure_ascii=False)
+        i = text.find("{", end)
 
 
 def clean(line):
@@ -115,7 +132,7 @@ def clean(line):
                 return None, "reply-too-long"
             if _REJECT.search(text):
                 return None, "boilerplate"
-    return turns, None
+    return [[r, t[0].upper() + t[1:] if r == "assistant" else t] for r, t in turns], None
 
 
 def key(text):
@@ -128,8 +145,10 @@ class Keeper:
     def __init__(self):
         self.seen, self.replies, self.stats = set(), Counter(), Counter()
 
-    def take(self, line):
+    def take(self, line, min_turns=2):
         turns, why = clean(line)
+        if turns and len(turns) < min_turns:
+            turns, why = None, "too-few-turns"
         if not turns:
             self.stats[why] += 1
             return None
@@ -148,7 +167,9 @@ def prompt(rng, n):
     kind = rng.choices(list(WEIGHTS), weights=list(WEIGHTS.values()))[0]
     topic = rng.choice(TOPICS)
     casual = " Some people write in lower case or with a small typo." if rng.random() < 0.5 else ""
-    return kind, topic, f"Write {n} different conversations about {topic}. {STYLES[kind]}{casual} /no_think"
+    shape = (' Every conversation needs at least two turns from the person and two from Boop, like '
+             '{"turns": [["user", "..."], ["assistant", "..."], ["user", "..."], ["assistant", "..."]]}.') if kind in MULTI else ""
+    return kind, topic, f"Write {n} different conversations about {topic}. {STYLES[kind]}{shape}{casual} /no_think"
 
 
 def fetch_model(dest):
@@ -194,10 +215,8 @@ def main(argv=None):
             tokens += r["usage"]["completion_tokens"]
             text = r["choices"][0]["message"]["content"]
             text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
-            for line in text.splitlines():
-                if not line.strip() or line.strip().startswith("```"):
-                    continue
-                turns = keeper.take(line)
+            for line in conversations(text):
+                turns = keeper.take(line, 4 if kind in MULTI else 2)
                 if turns:
                     f.write(json.dumps({"turns": turns, "kind": kind, "topic": topic}, ensure_ascii=False) + "\n")
             f.flush()
