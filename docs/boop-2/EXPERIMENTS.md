@@ -326,5 +326,16 @@ exchange data between devices, so the eight-chip collectives and flash attention
 `datasets/boop-2-chat/gen_open.py`, Qwen3-30B-A3B (Q4_K_M, Apache 2.0) with llama.cpp on a Kaggle CPU. The trial run
 kept 152 conversations in 18 minutes of generation (6.2 tokens a second; 22 minutes to build llama.cpp and fetch the
 model). It showed single exchanges for the multi-turn styles, lower-case replies and guesses about things Boop cannot
-see; all three are fixed in commit 31a42e4. Two 10-hour runs (seeds 1 and 2) started on 23 December. None of this data
-has been used in training yet.
+see; all three are fixed in commit 31a42e4. Two 10-hour runs (seeds 1 and 2) started on 23 December.
+
+Both finished at about 13:00 UTC: 3,068 conversations kept from seed 1 and 2,979 from seed 2 (6,047), at 6.1 to 6.3
+tokens a second. The main rejection was a reply that was not the requested JSON (694 and 837). The c13 chat data build
+adds them to the c10 recipe. None of this data has been used in training yet.
+
+## k2 on the TPU: version 5 (23 December 2026)
+
+Version 5 got past TPU start-up and stopped after 18 seconds in pre-flight: the k2 data was not at
+`/kaggle/input/notebooks/evrenphoenix/boop2-cpt-k2-data/data`. A CPU session attached to the same three kernel sources
+has it there, with the expected checksum, so the TPU session mounted its inputs differently or late (the version 5 log
+does not say which). The trainer notebooks now look a configured input up by name when the exact path is absent, wait
+up to five minutes for it and list `/kaggle/input` if it is still missing (commit 3430e9a). Not yet proved on a TPU.
