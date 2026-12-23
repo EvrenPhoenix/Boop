@@ -177,6 +177,18 @@ def prompt(rng, n):
     return kind, topic, f"Write {n} different conversations about {topic}. {STYLES[kind]}{shape}{casual} /no_think"
 
 
+def cpus(cgroup="/sys/fs/cgroup/cpu.max"):
+    """The CPUs this process may really use. A container can see all of the host's cores while being allowed two,
+    and llama.cpp with a thread per visible core then all but stops."""
+    n = len(os.sched_getaffinity(0))
+    try:
+        quota, period = Path(cgroup).read_text().split()
+        n = min(n, max(1, int(quota) // int(period)))
+    except (OSError, ValueError):
+        pass  # no cgroup v2 limit ("max" means unlimited)
+    return n
+
+
 def fetch_model(dest, spec=MODEL):
     path = Path(dest) / spec["file"]
     url = f"https://huggingface.co/{spec['repo']}/resolve/{spec['revision']}/{spec['file']}"
@@ -201,6 +213,7 @@ def main(argv=None):
     ap.add_argument("--per-call", type=int, default=8)
     ap.add_argument("--model-dir", default="/tmp/boop-open-model")
     ap.add_argument("--model", choices=sorted(MODELS), default="large")
+    ap.add_argument("--threads", type=int, default=0, help="0: as many as the machine really allows")
     a = ap.parse_args(argv)
     spec = MODELS[a.model]
     t0 = time.time()
@@ -210,7 +223,10 @@ def main(argv=None):
     model = fetch_model(a.model_dir, spec)
     print(f"model ready after {time.time() - t0:.0f} s", flush=True)
     from llama_cpp import Llama
-    llm = Llama(model_path=str(model), n_ctx=4096, n_threads=os.cpu_count(), n_batch=512, verbose=False, seed=a.seed)
+    threads = a.threads or cpus()
+    print(f"{threads} threads of {os.cpu_count()} visible cores", flush=True)
+    llm = Llama(model_path=str(model), n_ctx=4096, n_threads=threads, n_threads_batch=threads, n_batch=512,
+                verbose=False, seed=a.seed)
     rng, keeper, tokens, calls = random.Random(a.seed), Keeper(), 0, 0
     gen_start = time.time()
     with open(out / "open.jsonl", "a", encoding="utf-8") as f:
