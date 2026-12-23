@@ -1,86 +1,86 @@
 {
- "schema": 1,
- "updated": "2026-12-23",
- "project": "Boop 2",
- "phase": "B-active-gate1-not-met",
- "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Owner decision requested. Now: k2 continued pre-training on the TPU (boop-tpu-trainer version 5, queued); then cycle 8 (c12a, c12b) on GPU.",
- "activation": {
-  "command": "Start",
-  "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
-  "gpu_hours_granted_on_start": 10,
-  "tpu_allowed": true,
-  "tpu_note": "owner authorised on 21 December 2026 (DIRECTIVE.md)"
- },
- "default_model": "boop-1.7",
- "final_benchmark_used": false,
- "public_boop2_weights": false,
- "gpu_hours": {
-  "round_two_authorised": 10,
-  "round_two_used": 6.02,
-  "phase_b_used": 7.93,
-  "kaggle_weekly_quota_note": "check with `kaggle quota` before any job",
-  "phase_b_authorised": 10,
-  "kaggle_quota_at_start": "0.08 of 30 h used (an unrelated job of the owner's), week resets 2026-12-26",
-  "kaggle_quota_after_cycle3": "3.40 of 30 h used, week resets 2026-12-26",
-  "kaggle_quota_after_cycle4": "4.40 of 30 h used, week resets 2026-12-26",
-  "phase_b_remaining": 2.07,
-  "kaggle_quota_after_cycle7": "8.01 of 30 h used, week resets 2026-12-26"
- },
- "best": {
-  "candidate": "c10a (cycle 6, boop2-chat-data-c10, voice v2)",
-  "candidate_sha256": "d67ca31abe5dfa91fbf20e00121e80988b067b4c35124b3d2cafcc0356df823e",
-  "location": "private Kaggle dataset evrenphoenix/boop2-phaseb-best; kernel output evrenphoenix/boop2-phaseb-c6 runs/c10a/weights/",
-  "decoding": "rp1.3x",
-  "official_dev": 0.4865,
-  "strict_dev": 0.3086,
-  "boop17_official_dev": 0.5282,
-  "boop17_strict_dev": 0.4005,
-  "vs_boop17": {
-   "dev": "-0.106 [-0.198, -0.017]",
-   "dev2": "+0.022 [-0.077, +0.120]"
+  "schema": 1,
+  "updated": "2026-12-23",
+  "project": "Boop 2",
+  "phase": "B-active-gate1-not-met",
+  "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Owner decision requested. Now: k2 continued pre-training on the TPU (boop-tpu-trainer version 5 failed pre-flight on 23 December; version 6 with the fix is being submitted); then cycle 8 (c12a, c12b) on GPU.",
+  "activation": {
+    "command": "Start",
+    "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
+    "gpu_hours_granted_on_start": 10,
+    "tpu_allowed": true,
+    "tpu_note": "owner authorised on 21 December 2026 (DIRECTIVE.md)"
   },
-  "base_for_next_finetune": "phaseB_k1-cpt-end.pt",
-  "base_sha256": "5c99e70d45f651ff79d4048e4366a65ed824061832b91d9659fa5081085256f5"
- },
- "backups": {
-  "weights": "kaggle dataset evrenphoenix/boop2-checkpoints-backup (private, 17 .pt files)",
-  "private_records": "kaggle dataset evrenphoenix/boop2-private-records (private)",
-  "baselines": "kaggle dataset evrenphoenix/boop2-baselines (private)",
-  "phase_b_best": "kaggle dataset evrenphoenix/boop2-phaseb-best (private, s8-soup-end.pt + .json, sidecar beside the file)"
- },
- "completed": [
-  "round1: data, tokeniser, pre-training, SFT, evaluation (not promoted)",
-  "round2: DEV2 and FINAL frozen; c1-c3 fine-tunes; penalty study; research report",
-  "round2 phase B: k1 continued pre-training, c5k1, c5ctrl, DEV/DEV2 evaluation, measures A-D, report",
-  "phase A: inventory, weight backup, Claude-assisted blind ratings, personality spec, resumption docs, housekeeping",
-  "phase B start: SQuAD 2.0 source (verified), reply-length cap, system prompt v2, illustration guard (commit e38c9c0)",
-  "phase B cycles 1-3: c6/c7/c8 data variants, seed noise measured, weight soups (s8 0.380 best)",
-  "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up",
-  "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
- ],
- "next_task": {
-  "id": "B-k2-tpu",
-  "title": "Wait for boop-tpu-trainer version 5 (k2 on TPU). Resume with START=resume if it stops at the session cap. Then run cycle 8 (plan phaseb-c8.json) and compare c12a/c12b with c10a/c10b and Boop-1.7. The owner asked on 21 December not to be asked questions overnight and not to rush the TPU.",
-  "if_gate1_fails": "report and leave the options to the owner: experimental non-default release (needs explicit agreement), more data, or stop",
-  "ready": [
-   "eval2.py --mode final (single FINAL comparison) once gate 1 passes",
-   "quant evaluation with mixed8 under rp1.3x",
-   "boop_voice.py v1-v3"
-  ]
- },
- "branches": {
-  "working": "claude/boop-2-chat",
-  "pull_requests": {
-   "19": "draft, round two (stacked on 7)",
-   "7": "draft, Boop 2 evaluation",
-   "5": "draft, Boop-1.8 paused",
-   "16": "dependabot @types/node",
-   "17": "dependabot typescript 7"
+  "default_model": "boop-1.7",
+  "final_benchmark_used": false,
+  "public_boop2_weights": false,
+  "gpu_hours": {
+    "round_two_authorised": 10,
+    "round_two_used": 6.02,
+    "phase_b_used": 7.93,
+    "kaggle_weekly_quota_note": "check with `kaggle quota` before any job",
+    "phase_b_authorised": 10,
+    "kaggle_quota_at_start": "0.08 of 30 h used (an unrelated job of the owner's), week resets 2026-12-26",
+    "kaggle_quota_after_cycle3": "3.40 of 30 h used, week resets 2026-12-26",
+    "kaggle_quota_after_cycle4": "4.40 of 30 h used, week resets 2026-12-26",
+    "phase_b_remaining": 2.07,
+    "kaggle_quota_after_cycle7": "8.01 of 30 h used, week resets 2026-12-26"
+  },
+  "best": {
+    "candidate": "c10a (cycle 6, boop2-chat-data-c10, voice v2)",
+    "candidate_sha256": "d67ca31abe5dfa91fbf20e00121e80988b067b4c35124b3d2cafcc0356df823e",
+    "location": "private Kaggle dataset evrenphoenix/boop2-phaseb-best; kernel output evrenphoenix/boop2-phaseb-c6 runs/c10a/weights/",
+    "decoding": "rp1.3x",
+    "official_dev": 0.4865,
+    "strict_dev": 0.3086,
+    "boop17_official_dev": 0.5282,
+    "boop17_strict_dev": 0.4005,
+    "vs_boop17": {
+      "dev": "-0.106 [-0.198, -0.017]",
+      "dev2": "+0.022 [-0.077, +0.120]"
+    },
+    "base_for_next_finetune": "phaseB_k1-cpt-end.pt",
+    "base_sha256": "5c99e70d45f651ff79d4048e4366a65ed824061832b91d9659fa5081085256f5"
+  },
+  "backups": {
+    "weights": "kaggle dataset evrenphoenix/boop2-checkpoints-backup (private, 17 .pt files)",
+    "private_records": "kaggle dataset evrenphoenix/boop2-private-records (private)",
+    "baselines": "kaggle dataset evrenphoenix/boop2-baselines (private)",
+    "phase_b_best": "kaggle dataset evrenphoenix/boop2-phaseb-best (private, s8-soup-end.pt + .json, sidecar beside the file)"
+  },
+  "completed": [
+    "round1: data, tokeniser, pre-training, SFT, evaluation (not promoted)",
+    "round2: DEV2 and FINAL frozen; c1-c3 fine-tunes; penalty study; research report",
+    "round2 phase B: k1 continued pre-training, c5k1, c5ctrl, DEV/DEV2 evaluation, measures A-D, report",
+    "phase A: inventory, weight backup, Claude-assisted blind ratings, personality spec, resumption docs, housekeeping",
+    "phase B start: SQuAD 2.0 source (verified), reply-length cap, system prompt v2, illustration guard (commit e38c9c0)",
+    "phase B cycles 1-3: c6/c7/c8 data variants, seed noise measured, weight soups (s8 0.380 best)",
+    "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up",
+    "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
+  ],
+  "next_task": {
+    "id": "B-k2-tpu",
+    "title": "Wait for boop-tpu-trainer version 5 (k2 on TPU). Resume with START=resume if it stops at the session cap. Then run cycle 8 (plan phaseb-c8.json) and compare c12a/c12b with c10a/c10b and Boop-1.7. The owner asked on 21 December not to be asked questions overnight and not to rush the TPU.",
+    "if_gate1_fails": "report and leave the options to the owner: experimental non-default release (needs explicit agreement), more data, or stop",
+    "ready": [
+      "eval2.py --mode final (single FINAL comparison) once gate 1 passes",
+      "quant evaluation with mixed8 under rp1.3x",
+      "boop_voice.py v1-v3"
+    ]
+  },
+  "branches": {
+    "working": "claude/boop-2-chat",
+    "pull_requests": {
+      "19": "draft, round two (stacked on 7)",
+      "7": "draft, Boop 2 evaluation",
+      "5": "draft, Boop-1.8 paused",
+      "16": "dependabot @types/node",
+      "17": "dependabot typescript 7"
+    }
+  },
+  "open_model_data": {
+    "script": "datasets/boop-2-chat/gen_open.py",
+    "status": "runs s1 and s2 COMPLETE on 23 December: 3,068 + 2,979 = 6,047 conversations; not yet used in training",
+    "next": "evrenphoenix/boop2-chat-data-c13 (c10 recipe plus these, mix_c13) submitted 23 December about 13:15 UTC; when COMPLETE, check its build summary"
   }
- },
- "open_model_data": {
-  "script": "datasets/boop-2-chat/gen_open.py",
-  "status": "runs s1 and s2 COMPLETE on 23 December: 3,068 + 2,979 = 6,047 conversations; not yet used in training",
-  "next": "evrenphoenix/boop2-chat-data-c13 (c10 recipe plus these, mix_c13) submitted 23 December about 13:15 UTC; when COMPLETE, check its build summary"
- }
 }
