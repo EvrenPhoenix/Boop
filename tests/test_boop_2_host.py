@@ -463,3 +463,33 @@ def test_open_model_conversations_enter_the_chat_build(tmp_path):
     st = collections.Counter()
     got = B.open_chat(files, {"shingles": set(), "messages": set()}, st)
     assert [c["source"] for c in got] == ["open"] and got[0]["turns"][1][0] == "assistant"
+
+
+def test_open_model_run_writes_only_what_passes(tmp_path, monkeypatch):
+    """main() end to end with a stand-in model: any JSON layout is read, multi-turn styles need several turns."""
+    import json
+    import sys
+    import types
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "datasets/boop-2-chat"))
+    import gen_open as G
+    one = '{"turns": [["user", "hi there"], ["assistant", "hello to you."]]}'
+    two = ('{"turns": [["user", "name a big cat"], ["assistant", "A lion."],\n'
+           ' ["user", "and a small one?"], ["assistant", "An ocelot."]]}')
+
+    class Llama:
+        def __init__(self, **kw):
+            pass
+
+        def create_chat_completion(self, **kw):
+            text = f"<think>\n</think>\nHere you go:\n```json\n1. {one}\n{two}\n```"
+            return {"usage": {"completion_tokens": 10}, "choices": [{"message": {"content": text}}]}
+
+    monkeypatch.setitem(sys.modules, "llama_cpp", types.SimpleNamespace(Llama=Llama))
+    monkeypatch.setattr(G.subprocess, "run", lambda *a, **k: None)
+    monkeypatch.setattr(G, "fetch_model", lambda d: Path(d) / "model.gguf")
+    monkeypatch.setattr(G, "WEIGHTS", {"question": 1})
+    G.main(["--out", str(tmp_path), "--target", "2", "--max-hours", "0.001"])
+    rows = [json.loads(x) for x in (tmp_path / "open.jsonl").read_text().splitlines()]
+    assert [len(r["turns"]) for r in rows] == [2, 4] and rows[0]["turns"][1][1] == "Hello to you."
+    assert G.Keeper().take(one, 4) is None
