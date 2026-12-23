@@ -681,3 +681,13 @@ probes; no personal data or secrets; free resources only; FINAL sealed; the rele
   can overrule this after reading those clauses.
 - Instead, `datasets/boop-2-chat/gen_open.py` runs Qwen3-30B-A3B (Apache 2.0, no limit on using its outputs for
   training) with llama.cpp on Kaggle's free CPU. The conversations are kept in private Kaggle notebook outputs.
+
+### 23 December 2026 (owner's message): Deepnote for generating conversations
+
+> Okay, keep going no problem. You can use deepnote too since it's sitting idle. use it to generate conversations, then
+> use them later.
+
+**How it is applied.** Deepnote is used only to write conversations with an open-weight model, in the project 'Boop
+conversations'; other projects there are not touched. Only its free CPU machine (2 CPUs, 5 GB) is used, which the
+free plan stops after eight hours, so the model is Qwen3-4B (Apache 2.0) and runs are capped at 7.5 hours. No training
+or evaluation runs there. The output is screened by `build_chat.py` like every other source.
