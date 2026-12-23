@@ -487,9 +487,11 @@ def test_open_model_run_writes_only_what_passes(tmp_path, monkeypatch):
 
     monkeypatch.setitem(sys.modules, "llama_cpp", types.SimpleNamespace(Llama=Llama))
     monkeypatch.setattr(G.subprocess, "run", lambda *a, **k: None)
-    monkeypatch.setattr(G, "fetch_model", lambda d: Path(d) / "model.gguf")
+    monkeypatch.setattr(G, "fetch_model", lambda d, spec: Path(d) / spec["file"])
     monkeypatch.setattr(G, "WEIGHTS", {"question": 1})
     G.main(["--out", str(tmp_path), "--target", "2", "--max-hours", "0.001"])
     rows = [json.loads(x) for x in (tmp_path / "open.jsonl").read_text().splitlines()]
     assert [len(r["turns"]) for r in rows] == [2, 4] and rows[0]["turns"][1][1] == "Hello to you."
     assert G.Keeper().take(one, 4) is None
+    G.main(["--out", str(tmp_path / "small"), "--model", "small", "--target", "1", "--max-hours", "0.001"])
+    assert json.loads((tmp_path / "small" / "open-stats.json").read_text())["model"]["file"] == "Qwen3-4B-Q4_K_M.gguf"

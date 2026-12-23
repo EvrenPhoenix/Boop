@@ -1,8 +1,9 @@
-"""Conversations for Boop written by an open-weight model on Kaggle's free CPU.
+"""Conversations for Boop written by an open-weight model on a free CPU machine.
 
 The owner asked on 22 December 2026 for training data written by a model other than Claude (DIRECTIVE.md).
 The model is Qwen3-30B-A3B (Apache 2.0, which places no limit on training with its outputs), run with
-llama.cpp. NVIDIA's hosted trial API was not used: its terms allow testing and evaluation only.
+llama.cpp on Kaggle. NVIDIA's hosted trial API was not used: its terms allow testing and evaluation only.
+--model small is Qwen3-4B (Apache 2.0) for a machine with 5 GB of memory, such as Deepnote's free one.
 
     python datasets/boop-2-chat/gen_open.py --out /kaggle/working --max-hours 11 --seed 1
 
@@ -27,6 +28,10 @@ from pathlib import Path
 MODEL = {"repo": "Qwen/Qwen3-30B-A3B-GGUF", "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
          "file": "Qwen3-30B-A3B-Q4_K_M.gguf", "licence": "Apache-2.0",
          "sha256": "0d003f6662faee786ed5da3e31b29c978de5ae5d275c8794c606a7f3c01aa8f5"}
+SMALL = {"repo": "Qwen/Qwen3-4B-GGUF", "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+         "file": "Qwen3-4B-Q4_K_M.gguf", "licence": "Apache-2.0",
+         "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"}
+MODELS = {"large": MODEL, "small": SMALL}
 LLAMA = "llama-cpp-python==0.3.38"
 
 SYSTEM = """You write training examples for a small chat companion called Boop. Boop is warm, honest and brief: \
@@ -172,9 +177,9 @@ def prompt(rng, n):
     return kind, topic, f"Write {n} different conversations about {topic}. {STYLES[kind]}{shape}{casual} /no_think"
 
 
-def fetch_model(dest):
-    path = Path(dest) / MODEL["file"]
-    url = f"https://huggingface.co/{MODEL['repo']}/resolve/{MODEL['revision']}/{MODEL['file']}"
+def fetch_model(dest, spec=MODEL):
+    path = Path(dest) / spec["file"]
+    url = f"https://huggingface.co/{spec['repo']}/resolve/{spec['revision']}/{spec['file']}"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(url, path)
@@ -182,7 +187,7 @@ def fetch_model(dest):
     with open(path, "rb") as f:
         for block in iter(lambda: f.read(1 << 24), b""):
             h.update(block)
-    if h.hexdigest() != MODEL["sha256"]:
+    if h.hexdigest() != spec["sha256"]:
         raise SystemExit("model file does not match its published SHA-256")
     return path
 
@@ -195,12 +200,14 @@ def main(argv=None):
     ap.add_argument("--target", type=int, default=40000, help="stop after this many kept conversations")
     ap.add_argument("--per-call", type=int, default=8)
     ap.add_argument("--model-dir", default="/tmp/boop-open-model")
+    ap.add_argument("--model", choices=sorted(MODELS), default="large")
     a = ap.parse_args(argv)
+    spec = MODELS[a.model]
     t0 = time.time()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", LLAMA], check=True)
-    model = fetch_model(a.model_dir)
+    model = fetch_model(a.model_dir, spec)
     print(f"model ready after {time.time() - t0:.0f} s", flush=True)
     from llama_cpp import Llama
     llm = Llama(model_path=str(model), n_ctx=4096, n_threads=os.cpu_count(), n_batch=512, verbose=False, seed=a.seed)
@@ -222,11 +229,11 @@ def main(argv=None):
             f.flush()
             if calls % 10 == 1:
                 st = {"calls": calls, "completion_tokens": tokens, "tokens_per_s": round(tokens / (time.time() - gen_start), 1),
-                      "stats": dict(keeper.stats), "seed": a.seed, "model": MODEL, "elapsed_s": round(time.time() - t0)}
+                      "stats": dict(keeper.stats), "seed": a.seed, "model": spec, "elapsed_s": round(time.time() - t0)}
                 (out / "open-stats.json").write_text(json.dumps(st, indent=1))
                 print(json.dumps({k: st[k] for k in ("calls", "tokens_per_s", "stats")}), flush=True)
     st = {"calls": calls, "completion_tokens": tokens, "tokens_per_s": round(tokens / max(1, time.time() - gen_start), 1),
-          "stats": dict(keeper.stats), "seed": a.seed, "model": MODEL, "elapsed_s": round(time.time() - t0)}
+          "stats": dict(keeper.stats), "seed": a.seed, "model": spec, "elapsed_s": round(time.time() - t0)}
     (out / "open-stats.json").write_text(json.dumps(st, indent=1))
     print("done", json.dumps(st["stats"]), flush=True)
 
