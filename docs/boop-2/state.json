@@ -82,5 +82,16 @@
     "script": "datasets/boop-2-chat/gen_open.py",
     "status": "runs s1 and s2 COMPLETE on 23 December: 3,068 + 2,979 = 6,047 conversations; not yet used in training",
     "next": "evrenphoenix/boop2-chat-data-c13 (c10 recipe plus these, mix_c13) submitted 23 December about 13:15 UTC; when COMPLETE, check its build summary"
+  },
+  "tpu_generation": {
+    "script": "datasets/boop-2-chat/gen_tpu.py",
+    "model": "Qwen/Qwen3-32B (Apache-2.0)",
+    "status": "built and tested on CPU (23 December); not yet run on a TPU. Kaggle allows one TPU session at a time, so it is submitted after k2 (boop-tpu-trainer version 6) finishes",
+    "kernel": "evrenphoenix/boop2-open-gen-tpu"
+  },
+  "deepnote_generation": {
+    "project": "Boop conversations",
+    "model": "Qwen3-4B (gen_open.py --model small)",
+    "status": "trial run started 23 December 17:20 UTC"
   }
 }
