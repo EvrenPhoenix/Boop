@@ -691,3 +691,14 @@ probes; no personal data or secrets; free resources only; FINAL sealed; the rele
 conversations'; other projects there are not touched. Only its free CPU machine (2 CPUs, 5 GB) is used, which the
 free plan stops after eight hours, so the model is Qwen3-4B (Apache 2.0) and runs are capped at 7.5 hours. No training
 or evaluation runs there. The output is screened by `build_chat.py` like every other source.
+
+### 23 December 2026 (owner's message): TPU time for conversation generation and the rest
+
+> When TPUs will be available use it in every way. Don;t worry about hours. If you want then use whole 20H for
+> conversation generation, and all other stuffs.
+
+**How it is applied.** The weekly TPU quota may be used for conversation generation as well as training, one kernel per
+intended job. The k2 continued pre-training, already queued, keeps its place. Generation runs
+`datasets/boop-2-chat/gen_tpu.py`: Qwen3-32B (Apache 2.0) in a private Kaggle TPU kernel, capped at 3 hours, which is
+expected to give more conversations than training can use. The remaining quota goes to training. The other limits are
+unchanged: free resources only, no evaluation prompts in data, FINAL sealed, the same release rules.

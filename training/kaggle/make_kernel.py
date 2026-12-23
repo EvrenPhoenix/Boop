@@ -57,6 +57,10 @@ STAGES["cpt-k2-data"] = dict(  # CPU only: k2 continued-pre-training data (datas
 STAGES["open-gen"] = dict(  # CPU only: conversations from an open-weight model (datasets/boop-2-chat/gen_open.py)
     slug="boop2-open-gen", accel=None, internet=True, trees=["datasets/boop-2-chat/gen_open.py"],
     cmd=["python", "-I", "datasets/boop-2-chat/gen_open.py", "--out", "/kaggle/working"])
+STAGES["open-gen-tpu"] = dict(  # TPU: conversations from Qwen3-32B (datasets/boop-2-chat/gen_tpu.py)
+    slug="boop2-open-gen-tpu", accel="TpuV5E8", internet=True,
+    trees=["datasets/boop-2-chat/gen_open.py", "datasets/boop-2-chat/gen_tpu.py"],
+    cmd=["python", "-I", "datasets/boop-2-chat/gen_tpu.py", "--out", "/kaggle/working"])
 STAGES["chat-exp-gpu"] = dict(
     slug="boop2-chat-exp", accel="NvidiaTeslaT4", internet=False,
     trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
