@@ -198,6 +198,27 @@ def test_notebooks_are_inert_and_current(monkeypatch):
         assert not calls and "nothing was started" in out.getvalue()
 
 
+def test_notebook_finds_inputs_wherever_they_are_mounted(tmp_path):
+    import glob
+    import os
+    import time
+
+    from training.kaggle import notebooks as N
+    run = "".join(N.notebook("tpu")["cells"][3]["source"])
+    ns = {"glob": glob, "os": os, "time": time, "DATA": None}
+    exec(run.split("def data_dir():")[0], ns)
+    root = tmp_path / "input"
+    ns["INPUT_ROOT"] = str(root)
+    (root / "some-data" / "data").mkdir(parents=True)
+    (root / "some-data" / "data" / "manifest.json").write_text("{}")
+    asked = f"{root}/notebooks/someone/some-data/data/manifest.json"  # the CPU layout; mounted without it here
+    assert ns["mounted"](asked, wait=0) == f"{root}/some-data/data/manifest.json"
+    assert ns["mounted"]("/elsewhere/file", wait=0) == "/elsewhere/file"
+    assert ns["mounted"](None) is None
+    with pytest.raises(SystemExit, match="input not found"):
+        ns["mounted"](f"{root}/notebooks/someone/absent/data/manifest.json", wait=0)
+
+
 def test_notebook_push_guards(tmp_path, monkeypatch):
     from training.kaggle import notebooks as N
     monkeypatch.setattr(N, "build_kaggle", lambda kind, out, settings, accelerator, resume_from:
