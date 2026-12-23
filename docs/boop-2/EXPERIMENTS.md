@@ -339,3 +339,11 @@ Version 5 got past TPU start-up and stopped after 18 seconds in pre-flight: the 
 has it there, with the expected checksum, so the TPU session mounted its inputs differently or late (the version 5 log
 does not say which). The trainer notebooks now look a configured input up by name when the exact path is absent, wait
 up to five minutes for it and list `/kaggle/input` if it is still missing (commit 3430e9a). Not yet proved on a TPU.
+
+## Conversations on Deepnote (23 December 2026)
+
+Qwen3-4B (Apache 2.0) with `gen_open.py --model small` on Deepnote's free 2-CPU, 5 GB machine. The first trial kept
+nothing: a background run is cut off after about an hour, and llama.cpp had started a thread for each of the host's
+cores (fixed in commit 30cc310). The second trial kept 277 conversations in 30 minutes at about 8 tokens a second.
+A sample of 24 was not good enough to train on: answers such as 'They make us sick' to why germs make us sick, a clear
+question met with 'What are you asking about?', and muddled recall. No further runs; the trial output is not used.

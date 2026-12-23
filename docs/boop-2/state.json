@@ -92,6 +92,6 @@
   "deepnote_generation": {
     "project": "Boop conversations",
     "model": "Qwen3-4B (gen_open.py --model small)",
-    "status": "trial run started 23 December 17:20 UTC"
+    "status": "stopped after trials on 23 December: 277 conversations from Qwen3-4B, judged too weak to train on (vague or circular answers, needless clarifying questions, muddled recall). Not used."
   }
 }
