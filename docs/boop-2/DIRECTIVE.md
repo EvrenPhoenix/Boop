@@ -702,3 +702,10 @@ intended job. The k2 continued pre-training, already queued, keeps its place. Ge
 `datasets/boop-2-chat/gen_tpu.py`: Qwen3-32B (Apache 2.0) in a private Kaggle TPU kernel, capped at 3 hours, which is
 expected to give more conversations than training can use. The remaining quota goes to training. The other limits are
 unchanged: free resources only, no evaluation prompts in data, FINAL sealed, the same release rules.
+
+### 24 December 2026 (owner's message): all free Kaggle CPU slots for conversations
+
+> Probably all CPUs are free. Use them to generate conversations on a good model meanwhile waiting for TPUs.
+
+**How it is applied.** This lifts the earlier self-imposed limit of two CPU sessions. Five runs of `gen_open.py`
+(Qwen3-30B-A3B) use the five free slots. The owner's own jobs are never stopped or changed.
