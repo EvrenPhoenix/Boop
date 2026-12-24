@@ -3,7 +3,7 @@
   "updated": "2026-12-24",
   "project": "Boop 2",
   "phase": "B-active-gate1-not-met",
-  "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Owner decision requested. Now: k2 continued pre-training on the TPU (boop-tpu-trainer version 5 failed pre-flight on 23 December; version 6 with the fix is being submitted); then cycle 8 (c12a, c12b) on GPU.",
+  "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Now: k2 continued pre-training on the TPU (boop-tpu-trainer version 7, submitted 24 December 18:29 UTC, after version 6 ran out of chip memory in the device check); then cycle 8 (c12a, c13) on GPU.",
   "activation": {
     "command": "Start",
     "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
@@ -86,7 +86,7 @@
   "tpu_generation": {
     "script": "datasets/boop-2-chat/gen_tpu.py",
     "model": "Qwen/Qwen3-32B (Apache-2.0)",
-    "status": "built and tested on CPU (23 December); not yet run on a TPU. Kaggle allows one TPU session at a time, so it is submitted after k2 (boop-tpu-trainer version 6) finishes",
+    "status": "built and tested on CPU (23 December); not yet run on a TPU. Kaggle allows one TPU session at a time, so it is submitted after k2 (boop-tpu-trainer version 7) finishes",
     "kernel": "evrenphoenix/boop2-open-gen-tpu"
   },
   "deepnote_generation": {

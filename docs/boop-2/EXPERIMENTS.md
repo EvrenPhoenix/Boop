@@ -347,3 +347,13 @@ nothing: a background run is cut off after about an hour, and llama.cpp had star
 cores (fixed in commit 30cc310). The second trial kept 277 conversations in 30 minutes at about 8 tokens a second.
 A sample of 24 was not good enough to train on: answers such as 'They make us sick' to why germs make us sick, a clear
 question met with 'What are you asking about?', and muddled recall. No further runs; the trial output is not used.
+
+## k2 on the TPU: versions 6 and 7 (24 December 2026)
+
+- **Version 6** (submitted 23 December 13:32 UTC, ran about 28 hours later). Both inputs were found and pre-flight passed
+  on all eight chips. The device check then ran out of chip memory in check 8: the single-chip FP32 reference gradient
+  over 16 full-length rows needed 14.93 GB, with 14.62 GB free. No training was done.
+- **Fix** (commit 62f7bfa). The check now uses the first 256 tokens of each row and builds the two gradients as separate
+  programs. It also runs on one device, and the whole device check passed in an XLA CPU rehearsal (plain attention, so
+  memory use on a real chip and flash attention are still unproved).
+- **Version 7** submitted 24 December 18:29 UTC, with the same settings.
