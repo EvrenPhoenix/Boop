@@ -78,6 +78,14 @@ WEIGHTS = {"question": 3, "follow-up": 3, "feelings": 2, "why-how": 3, "meaning"
 # These styles only mean something over several turns, so single exchanges are dropped.
 MULTI = {"follow-up", "correction", "recall", "clarify"}
 
+VARIETY = ["The people are children.", "The people are grown-ups after work.", "The people are older and unhurried.",
+           "The people write very short messages.", "The people are chatty and mention small details.",
+           "The people are students.", "The people are at home on a quiet evening.", "The people are out and about.",
+           "Make them cheerful.", "Make them a little worried.", "Make them curious.", "Make them tired.",
+           "Use names of British places and things where it fits.", "Use unusual, specific examples rather than common ones.",
+           "Each conversation must be about a clearly different aspect of the topic.", "Start each with a different word."]
+
+
 BRITISH = {"color": "colour", "colors": "colours", "favorite": "favourite", "favorites": "favourites",
            "neighbor": "neighbour", "neighbors": "neighbours", "center": "centre", "mom": "mum", "realize": "realise",
            "organize": "organise", "theater": "theatre", "gray": "grey", "liter": "litre", "liters": "litres",
@@ -177,6 +185,12 @@ def prompt(rng, n):
     return kind, topic, f"Write {n} different conversations about {topic}. {STYLES[kind]}{shape}{casual} /no_think"
 
 
+def request(rng, n):
+    """A prompt with a hint about who is talking, so that many runs do not keep asking for the same thing."""
+    kind, topic, user = prompt(rng, n)
+    return kind, topic, user.replace(" /no_think", f" {rng.choice(VARIETY)} /no_think")
+
+
 def cpus(cgroup="/sys/fs/cgroup/cpu.max"):
     """The CPUs this process may really use. A container can see all of the host's cores while being allowed two,
     and llama.cpp with a thread per visible core then all but stops."""
@@ -231,7 +245,7 @@ def main(argv=None):
     gen_start = time.time()
     with open(out / "open.jsonl", "a", encoding="utf-8") as f:
         while keeper.stats["kept"] < a.target and time.time() - t0 < a.max_hours * 3600:
-            kind, topic, user = prompt(rng, a.per_call)
+            kind, topic, user = request(rng, a.per_call)
             r = llm.create_chat_completion(messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
                                            temperature=0.9, top_p=0.95, max_tokens=1200, seed=a.seed * 1_000_003 + calls)
             calls += 1

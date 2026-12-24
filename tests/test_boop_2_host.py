@@ -493,6 +493,9 @@ def test_open_model_run_writes_only_what_passes(tmp_path, monkeypatch):
     rows = [json.loads(x) for x in (tmp_path / "open.jsonl").read_text().splitlines()]
     assert [len(r["turns"]) for r in rows] == [2, 4] and rows[0]["turns"][1][1] == "Hello to you."
     assert G.Keeper().take(one, 4) is None
+    import random
+    _, _, user = G.request(random.Random(3), 4)
+    assert user.endswith(" /no_think") and any(v in user for v in G.VARIETY)
     (tmp_path / "cpu.max").write_text("100000 100000\n")
     assert G.cpus(tmp_path / "cpu.max") == 1 and G.cpus(tmp_path / "absent") >= 1
     G.main(["--out", str(tmp_path / "small"), "--model", "small", "--target", "1", "--max-hours", "0.001"])

@@ -32,23 +32,14 @@ EOS = (151645, 151643)  # <|im_end|>, <|endoftext|>
 PAD = 151643
 DTYPE = "bfloat16"  # of matmuls and the cache; the tests use float32 to compare with the reference exactly
 
-VARIETY = ["The people are children.", "The people are grown-ups after work.", "The people are older and unhurried.",
-           "The people write very short messages.", "The people are chatty and mention small details.",
-           "The people are students.", "The people are at home on a quiet evening.", "The people are out and about.",
-           "Make them cheerful.", "Make them a little worried.", "Make them curious.", "Make them tired.",
-           "Use names of British places and things where it fits.", "Use unusual, specific examples rather than common ones.",
-           "Each conversation must be about a clearly different aspect of the topic.", "Start each with a different word."]
-
-
 def chat(system, user):
     return (f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\n{user}<|im_end|>\n"
             "<|im_start|>assistant\n<think>\n\n</think>\n\n")
 
 
 def request(rng, n):
-    kind, topic, user = G.prompt(rng, n)
-    user = user.replace(" /no_think", "")
-    return kind, topic, f"{user} {rng.choice(VARIETY)}"
+    kind, topic, user = G.request(rng, n)
+    return kind, topic, user.replace(" /no_think", "")
 
 
 # ---------------------------------------------------------------- weights
