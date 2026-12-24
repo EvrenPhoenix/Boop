@@ -286,14 +286,20 @@ def device_check(x, args, plan, report):
     for p in eng.model.parameters():
         p.grad.zero_()
 
-    # 8. loss normalisation vs a single-device reference, unequal masks and one empty rank (FP32)
+    # 8. loss normalisation vs a single-device reference, unequal masks and one empty rank (FP32).
+    # The reference runs all the rows on one chip with plain attention, so the rows are cut short: at full length it
+    # needs more than a v5e chip has free (TPU version 6, 24 December 2026).
+    x.sync()  # separate programs, so that no earlier graph is carried into the reference
     set_matmul_precision('highest')
     rng = np.random.default_rng(5)
-    refs = order.rows(1)[:16]
-    tok, seg, msk = D.gather(arrays, refs)
-    keep = rng.random(msk.shape) < np.linspace(0.2, 1.0, 16)[:, None]
+    n_ref = 2 * x.world
+    refs = order.rows(1)[:n_ref]
+    tok, seg, msk = (a[:, :257] for a in D.gather(arrays, refs))
+    keep = rng.random(msk.shape) < np.linspace(0.2, 1.0, n_ref)[:, None]
     msk = (msk * keep).astype(np.uint8)
-    msk[6:8] = 0  # rank 3's two rows contribute nothing
+    empty = 3 if x.world > 3 else None
+    if empty is not None:
+        msk[2 * empty:2 * empty + 2] = 0  # that rank's two rows contribute nothing
     G = int(D.valid_targets(seg, msk).sum())
     mine = D.make_batch(tok[2 * x.rank:2 * x.rank + 2], seg[2 * x.rank:2 * x.rank + 2], msk[2 * x.rank:2 * x.rank + 2], x.world / G)
     eng.micro(eng.to_dev(mine), autocast=False)
@@ -301,9 +307,11 @@ def device_check(x, args, plan, report):
     dist = [p.grad.detach().clone() for p in eng.model.parameters()]
     for p in eng.model.parameters():
         p.grad.zero_()
+    x.sync()
     full = D.make_batch(tok, seg, msk, 1.0 / G)
     eng.micro(eng.to_dev(full), autocast=False)
     ref = [p.grad.detach().clone() for p in eng.model.parameters()]
+    x.sync()
     num = sum(((a - b) ** 2).sum() for a, b in zip(dist, ref))
     den = sum((b ** 2).sum() for b in ref)
     rel = torch.sqrt(num / den).item()
@@ -313,7 +321,7 @@ def device_check(x, args, plan, report):
     rels = x.all_gather(torch.tensor([rel], device=x.device)).cpu().tolist()
     set_matmul_precision('default')
     report["loss_normalisation"] = {"relative_l2_difference_by_rank": rels, "tolerance": 1e-3, "global_valid_targets": G,
-                                    "empty_rank": 3, "reduction": "xm.reduce_gradients averages (scale 1/world)"}
+                                    "empty_rank": empty, "reduction": "xm.reduce_gradients averages (scale 1/world)"}
     if max(rels) > 1e-3:
         raise SystemExit(f"distributed gradient differs from the reference: {rels}")
     del dist, ref
