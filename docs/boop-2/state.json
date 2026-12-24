@@ -60,7 +60,7 @@
   ],
   "next_task": {
     "id": "B-k2-tpu",
-    "title": "Wait for boop-tpu-trainer version 5 (k2 on TPU). Resume with START=resume if it stops at the session cap. Then run cycle 8 (plan phaseb-c8.json) and compare c12a/c12b with c10a/c10b and Boop-1.7. The owner asked on 21 December not to be asked questions overnight and not to rush the TPU.",
+    "title": "Wait for boop-tpu-trainer version 7 (k2 on TPU). Resume with START=resume if it stops at the session cap. Then submit boop2-open-gen-tpu. Then run cycle 8 (plan phaseb-c8.json: c12a, c13) and compare with c10a/c10b and Boop-1.7. The owner asked on 21 December not to be asked questions overnight and not to rush the TPU.",
     "if_gate1_fails": "report and leave the options to the owner: experimental non-default release (needs explicit agreement), more data, or stop",
     "ready": [
       "eval2.py --mode final (single FINAL comparison) once gate 1 passes",
