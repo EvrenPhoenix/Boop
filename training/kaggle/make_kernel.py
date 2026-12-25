@@ -31,7 +31,7 @@ STAGES = {
 }
 LAUNCH = {"gpu": ["python", "-I", "-m", "torch.distributed.run", "--standalone", "--nproc_per_node", "2"], "tpu": ["python", "-I"]}
 for _hw, _shape in (("gpu", "NvidiaTeslaT4"), ("tpu", "TpuV5E8")):
-    for _mode in ("dev", "quant", "test"):
+    for _mode in ("dev", "quant", "test", "final"):
         STAGES[f"eval-{_mode}-{_hw}"] = dict(
             slug=f"boop2-eval-{_mode}-{_hw}", accel=_shape, internet=False, trees=TRAINING_TREES,
             kernel_sources=[DATA_IN], dataset_sources=[f"{OWNER}/boop2-baselines"],
@@ -39,6 +39,60 @@ for _hw, _shape in (("gpu", "NvidiaTeslaT4"), ("tpu", "TpuV5E8")):
                                "--data", "@INPUT(data/manifest.json)", "--out", "/kaggle/working",
                                "--baselines", "@INPUT(test_probes.jsonl)"])
 
+STAGES["chat-data"] = dict(
+    slug="boop2-chat-data", accel=None, internet=True, trees=DATA_TREES + ["datasets/boop-2-chat", "docs/boop-2/PERSONALITY.md"],
+    kernel_sources=[DATA_IN, f"{OWNER}/boop2-data-acquire"],
+    cmd=["python", "-I", "datasets/boop-2-chat/build_chat.py", "--raw", "/tmp/raw-chat", "--download",
+         "--base", "@INPUT(data/manifest.json)", "--oasst-raw", "@INPUT(acquire.json)", "--out", "/kaggle/working/data"])
+STAGES["cpt-data"] = dict(  # CPU only: round-two continued-pre-training data (datasets/boop-2-cpt)
+    slug="boop2-cpt-data", accel=None, internet=True, trees=DATA_TREES + ["datasets/boop-2-chat", "datasets/boop-2-cpt"],
+    kernel_sources=[DATA_IN, f"{OWNER}/boop2-data-acquire"],
+    cmd=["python", "-I", "datasets/boop-2-cpt/build_cpt.py", "--raw", "@INPUT(acquire.json)", "--base", "@INPUT(data/manifest.json)",
+         "--openstax-raw", "/tmp/openstax", "--download", "--out", "/kaggle/working/data"])
+STAGES["cpt-k2-data"] = dict(  # CPU only: k2 continued-pre-training data (datasets/boop-2-cpt/build_k2.py)
+    slug="boop2-cpt-k2-data", accel=None, internet=True, trees=DATA_TREES + ["datasets/boop-2-chat", "datasets/boop-2-cpt", "docs/boop-2/PERSONALITY.md"],
+    kernel_sources=[DATA_IN],
+    cmd=["python", "-I", "datasets/boop-2-cpt/build_k2.py", "--base", "@INPUT(data/manifest.json)", "--raw", "/tmp/k2-raw",
+         "--download", "--out", "/kaggle/working/data"])
+STAGES["open-gen"] = dict(  # CPU only: conversations from an open-weight model (datasets/boop-2-chat/gen_open.py)
+    slug="boop2-open-gen", accel=None, internet=True, trees=["datasets/boop-2-chat/gen_open.py"],
+    cmd=["python", "-I", "datasets/boop-2-chat/gen_open.py", "--out", "/kaggle/working"])
+STAGES["open-gen-tpu"] = dict(  # TPU: conversations from Qwen3-32B (datasets/boop-2-chat/gen_tpu.py)
+    slug="boop2-open-gen-tpu", accel="TpuV5E8", internet=True,
+    trees=["datasets/boop-2-chat/gen_open.py", "datasets/boop-2-chat/gen_tpu.py"],
+    cmd=["python", "-I", "datasets/boop-2-chat/gen_tpu.py", "--out", "/kaggle/working"])
+STAGES["chat-exp-gpu"] = dict(
+    slug="boop2-chat-exp", accel="NvidiaTeslaT4", internet=False,
+    trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
+    kernel_sources=[f"{OWNER}/boop2-chat-data", f"{OWNER}/boop-gpu-trainer"],
+    cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(samples.jsonl)",
+         "--out", "/kaggle/working"])
+STAGES["penalty-gpu"] = dict(  # decode-only studies on round-two weights; its own slug keeps boop2-chat-exp's output intact
+    slug="boop2-penalty-study", accel="NvidiaTeslaT4", internet=False,
+    trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
+    kernel_sources=[f"{OWNER}/boop2-chat-data", f"{OWNER}/boop-gpu-trainer", f"{OWNER}/boop2-chat-exp"],
+    cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(samples.jsonl)",
+         "--out", "/kaggle/working"])
+STAGES["round2b-gpu"] = dict(  # round two phase B: k1, c5 on k1, matched c5 control, DEV/DEV2 evaluation (no FINAL)
+    slug="boop2-round2b", accel="NvidiaTeslaT4", internet=False,
+    trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
+    kernel_sources=[f"{OWNER}/boop2-chat-data-c5", f"{OWNER}/boop2-cpt-data", f"{OWNER}/boop-gpu-trainer"],
+    dataset_sources=[f"{OWNER}/boop2-baselines"],
+    cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(mix_c5.train.tokens.npy)",
+         "--out", "/kaggle/working"])
+STAGES["round2c-gpu"] = dict(  # Boop 2 phase B (after Start): fine-tunes from k1-end on the c5v2 and c6 builds
+    slug="boop2-phaseb-c1", accel="NvidiaTeslaT4", internet=False,
+    trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
+    kernel_sources=[f"{OWNER}/boop2-chat-data-c6", f"{OWNER}/boop2-chat-data-c5v2", f"{OWNER}/boop-gpu-trainer",
+                    f"{OWNER}/boop2-round2b-r2"],
+    cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(mix_c6.train.tokens.npy)",
+         "--out", "/kaggle/working"])
+STAGES["phaseb-gpu"] = dict(  # Boop 2 phase B cycles: give --slug and attach the data builds with --kernel-source
+    slug="boop2-phaseb", accel="NvidiaTeslaT4", internet=False,
+    trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
+    kernel_sources=[f"{OWNER}/boop-gpu-trainer", f"{OWNER}/boop2-round2b-r2"],
+    cmd=["python", "-I", "training/kaggle/chat_experiments.py", "--plan", "@ARG(plan)", "--data", "@INPUT(sft.dev.tokens.npy)",
+         "--out", "/kaggle/working"])
 STAGES["eval-all-gpu"] = dict(
     slug="boop2-eval-gpu", accel="NvidiaTeslaT4", internet=False, trees=TRAINING_TREES,
     kernel_sources=[DATA_IN, f"{OWNER}/boop-gpu-trainer"], dataset_sources=[f"{OWNER}/boop2-baselines"],
@@ -88,7 +142,7 @@ def main():
     ap.add_argument("--stage", required=True, choices=sorted(STAGES))
     ap.add_argument("--out", required=True)
     ap.add_argument("--arg", action="append", default=[], help="key=value passed to the stage")
-    ap.add_argument("--extra", nargs="*", default=[])
+    ap.add_argument("--extra", action="append", default=[], help="one extra command-line argument (repeatable; use --extra=--flag)")
     ap.add_argument("--slug", help="override the kernel slug")
     ap.add_argument("--kernel-source", action="append", default=[], help="extra kernel output to attach")
     a = ap.parse_args()

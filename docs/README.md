@@ -9,6 +9,7 @@
 | [Browser inference](browser-inference.md) | How the web app runs models locally, numerical parity and speed |
 | [The web app](web-app.md) | Developing, testing and deploying the site |
 | [Releasing](releasing.md) | Version numbers, release contents and the release workflow |
+| [Boop 2: resume here](boop-2/RESUME.md) | Boop 2 status, handover, personality, experiments, recovery and release plan |
 
 Per-model documentation lives with each model: [Boop-1.7](../models/boop-1.7/README.md), [Boop-1.6](../models/boop-1.6/README.md), [Boop-1.5](../models/boop-1.5/README.md), [Boop-1.1](../models/boop-1.1/README.md) and [Boop-1](../models/boop-1/README.md).
 Release notes are in [`releases/`](releases).

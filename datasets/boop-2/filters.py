@@ -3,6 +3,7 @@
 Every rejection returns a short reason code so the manifest can count them.
 """
 
+from pathlib import Path
 import hashlib
 import re
 import unicodedata
@@ -47,6 +48,13 @@ OTHER_IDENTITY = re.compile(
     r"open[\s-]?assistant|\blaion\b|chat\s?gpt|\bopenai\b|\bgpt-?[2345]\b|\bbard\b|\bclaude\b|\bgemini\b|\bllama\b"
     r"|(?:language|ai) model (?:developed|created|trained|made|built) by|as an ai language model"
     r"|i(?:'m| am) an? (?:ai|artificial intelligence|large language model|language model)\b"
+    r"|\bmy name is (?!boop)\w+", re.I)
+
+# Owner-written Boop material may say plainly that Boop is an AI; other assistants' names and the stock
+# "as an AI language model" disclaimer stay excluded.
+OTHER_IDENTITY_OWNER = re.compile(
+    r"open[\s-]?assistant|\blaion\b|chat\s?gpt|\bopenai\b|\bgpt-?[2345]\b|\bbard\b|\bclaude\b|\bgemini\b|\bllama\b"
+    r"|(?:language|ai) model (?:developed|created|trained|made|built) by|as an ai language model"
     r"|\bmy name is (?!boop)\w+", re.I)
 
 MOJIBAKE = re.compile(r"Ã[\x80-\xbf¡-ÿ]|â€|Â[\x80-\xbf ]|\ufffd")
@@ -98,12 +106,12 @@ def prose_reject(text, min_chars=400):
     return None
 
 
-def message_reject(text, role):
+def message_reject(text, role, owner=False):
     if SECRET.search(text):
         return "secret"
     if EMAIL.search(text) or PHONE.search(text) or NATIONAL_ID.search(text):
         return "private-identifier"
-    if role == "assistant" and OTHER_IDENTITY.search(text):
+    if role == "assistant" and (OTHER_IDENTITY_OWNER if owner else OTHER_IDENTITY).search(text):
         return "other-assistant-identity"
     if MOJIBAKE.search(text):
         return "broken-encoding"
@@ -152,3 +160,29 @@ def shingles(text, n=10):
     """Hashes of n-word shingles of lower-cased word sequences, for evaluation-overlap checks."""
     w = re.findall(r"[a-z0-9']+", text.lower())
     return {hashlib.blake2b(" ".join(w[i:i + n]).encode(), digest_size=8).hexdigest() for i in range(len(w) - n + 1)}
+
+
+# Claude's illustrative conversation in docs/boop-2/PERSONALITY.md is documentation only. The owner's rule forbids
+# Claude-written training conversations, so owner material that copies it is rejected (exact utterances of four or more
+# words, or any shared six-word run).
+ILLUSTRATION_DOC = Path(__file__).resolve().parents[2] / "docs/boop-2/PERSONALITY.md"
+_ILLUSTRATION = None
+
+
+def _illustration():
+    global _ILLUSTRATION
+    if _ILLUSTRATION is None:
+        if not ILLUSTRATION_DOC.exists():
+            raise FileNotFoundError(f"{ILLUSTRATION_DOC} is needed to screen owner material")
+        doc = ILLUSTRATION_DOC.read_text(encoding="utf-8")
+        block = doc.split("<!-- illustration:start -->", 1)[1].split("<!-- illustration:end -->", 1)[0]
+        lines = [re.sub(r"^\s*(?:Person|Boop):\s*", "", ln) for ln in block.splitlines()]
+        lines = [ln for ln in lines if ln.strip() and not ln.startswith("```")]
+        _ILLUSTRATION = ({norm_key(ln) for ln in lines if len(ln.split()) >= 4},
+                         set().union(*(shingles(ln, 6) for ln in lines)))
+    return _ILLUSTRATION
+
+
+def copies_illustration(text):
+    keys, sh = _illustration()
+    return (len(text.split()) >= 4 and norm_key(text) in keys) or bool(shingles(text, 6) & sh)

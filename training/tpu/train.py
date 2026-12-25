@@ -10,6 +10,7 @@ the checks. See docs/training.md.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -54,6 +55,15 @@ def worker(*a):
     cli.run_session(x, args, plan, body, "tpu_report")
 
 
+def single_host_env():
+    """Kaggle's TPU image presets variables for a multi-host job. With them, every one of the eight processes
+    fails at start-up ("Expected 8 worker addresses, got 1"); PyTorch/XLA's own Kaggle example removes them."""
+    preset = {k: v for k, v in sorted(os.environ.items()) if k.startswith(("TPU_", "CLOUD_TPU_", "PJRT_", "XLA_"))}
+    print("TPU environment before launch:", preset, flush=True)  # for diagnosing a failed start; no secrets
+    for name in ("TPU_PROCESS_ADDRESSES", "CLOUD_TPU_TASK_ID"):
+        os.environ.pop(name, None)
+
+
 def main(argv=None):
     ap = cli.parser("v5e-8", __doc__.split("\n\n")[0])
     ap.add_argument("--batch", type=int, default=8, help="micro-batch rows per chip with --skip-device-check")
@@ -61,6 +71,7 @@ def main(argv=None):
     ap.add_argument("--attn", choices=["sdpa", "flash"], default="flash", help="attention with --skip-device-check")
     args = cli.finish_args(ap.parse_args(argv))
     config.load(args.model, args.hardware)  # fail fast on a bad config before spawning eight workers
+    single_host_env()
     import torch_xla
     if hasattr(torch_xla, "launch"):
         torch_xla.launch(worker, args=(args,))

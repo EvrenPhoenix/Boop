@@ -1,0 +1,300 @@
+{
+ "stage": "gpu_report",
+ "started_utc": "2026-12-20T18:20:17Z",
+ "config": {
+  "model": "configs/models/boop-2-chat-c6p.json",
+  "hardware": "configs/gpu/t4x2.json"
+ },
+ "recipe_sha256": "882aa939e3c75feeb28e760719ef026eaa9021ccf4a54efd86381e89a224523f",
+ "start": "fresh",
+ "hardware": "t4x2",
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "nccl": "2.28.9",
+  "numpy": "2.1.3"
+ },
+ "preflight": {
+  "config": {
+   "ok": true,
+   "detail": {
+    "recipe_sha256": "882aa939e3c75feeb28e760719ef026eaa9021ccf4a54efd86381e89a224523f"
+   }
+  },
+  "data": {
+   "ok": true,
+   "detail": {
+    "sha256sums": "3de2feadbffc989197c60985f29e3062eb507e31f914b88959b0de0ce0900857",
+    "files_hashed": 0,
+    "files_present": 32,
+    "verify": "quick"
+   }
+  },
+  "tokeniser": {
+   "ok": true,
+   "detail": {
+    "sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120",
+    "vocab": 20480
+   }
+  },
+  "memory": {
+   "ok": true,
+   "detail": {
+    "host_available_bytes": 30870003712,
+    "device": {
+     "used_bytes": 225312768,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 0,
+     "peak_bytes": 1024,
+     "reserved_bytes": 2097152,
+     "used_percent": 1.4
+    }
+   }
+  },
+  "fingerprints": {
+   "recipe_sha256": "882aa939e3c75feeb28e760719ef026eaa9021ccf4a54efd86381e89a224523f",
+   "tokenizer_sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120",
+   "data_sha256": "3de2feadbffc989197c60985f29e3062eb507e31f914b88959b0de0ce0900857",
+   "model": "boop-2-chat-c6p",
+   "code_sha256": "b6e303210aa7eb990aef7726ff09f4c7e8c7c922f2452420fe2df77fea8a4c3b"
+  },
+  "start": {
+   "ok": true,
+   "detail": {
+    "start": "fresh",
+    "compatible_checkpoints_ignored": 0
+   }
+  }
+ },
+ "device_check": {
+  "identity": "Tesla T4",
+  "numerical": "skipped"
+ },
+ "chosen": {
+  "batch_per_gpu": 8,
+  "accum": 4,
+  "compiled": true
+ },
+ "fingerprints": {
+  "recipe_sha256": "882aa939e3c75feeb28e760719ef026eaa9021ccf4a54efd86381e89a224523f",
+  "tokenizer_sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120",
+  "data_sha256": "3de2feadbffc989197c60985f29e3062eb507e31f914b88959b0de0ce0900857",
+  "model": "boop-2-chat-c6p",
+  "code_sha256": "b6e303210aa7eb990aef7726ff09f4c7e8c7c922f2452420fe2df77fea8a4c3b"
+ },
+ "attention": "sdpa",
+ "batch_per_device": 8,
+ "accum": 4,
+ "parameters": 100682496,
+ "backend": "GpuEngine",
+ "resumed_from": null,
+ "initialised_from_weights": {
+  "file": "boop-2-cpt-k1-cpt-end.pt",
+  "source": {
+   "phase": "cpt",
+   "backend": "GpuEngine",
+   "code_sha256": "e1a152f85cb9b18c38b2af26e8fa6fd4904f9bf098c0bf9b927c3b2398edbcb1"
+  }
+ },
+ "phases": {
+  "chat": {
+   "phase": "chat",
+   "updates": 305,
+   "dropped_rows": 8,
+   "main_rows_per_update": 48,
+   "replay_rows_per_update": 16
+  }
+ },
+ "stopped_because": null,
+ "timing": {
+  "first_update_s": 46.2,
+  "first10": {
+   "updates": 10,
+   "slowest_rank_s": 19.64,
+   "nonpad_tokens": 574084,
+   "tokens_per_s": 29235,
+   "supervised_targets_per_s": 16051,
+   "step_s": 1.964,
+   "host_input_s_per_update": 0.0427,
+   "batch_per_device": 8,
+   "accum": 4
+  },
+  "steady50": {
+   "updates": 50,
+   "slowest_rank_s": 131.88,
+   "nonpad_tokens": 3126107,
+   "tokens_per_s": 23703,
+   "supervised_targets_per_s": 13024,
+   "step_s": 2.638,
+   "host_input_s_per_update": 0.0001,
+   "batch_per_device": 8,
+   "accum": 4
+  }
+ },
+ "memory": {
+  "startup": {
+   "used_bytes": 2364407808,
+   "total_bytes": 15636037632,
+   "allocated_bytes": 1616687104,
+   "peak_bytes": 2020989952,
+   "reserved_bytes": 2141192192,
+   "used_percent": 15.1
+  },
+  "after_first_update": {
+   "used_bytes": 6342770688,
+   "total_bytes": 15636037632,
+   "allocated_bytes": 1634647040,
+   "peak_bytes": 5284840448,
+   "reserved_bytes": 6098518016,
+   "used_percent": 40.6
+  },
+  "after10": {
+   "used_bytes": 6342770688,
+   "total_bytes": 15636037632,
+   "allocated_bytes": 1634647040,
+   "peak_bytes": 5284841472,
+   "reserved_bytes": 6098518016,
+   "used_percent": 40.6
+  },
+  "steady": {
+   "used_bytes": 6342770688,
+   "total_bytes": 15636037632,
+   "allocated_bytes": 1634647040,
+   "peak_bytes": 5284841472,
+   "reserved_bytes": 6098518016,
+   "used_percent": 40.6
+  }
+ },
+ "counters": {
+  "input_positions": 19988480,
+  "nonpad_tokens": 19455895,
+  "supervised_targets": 10680135,
+  "by_phase": {
+   "chat": {
+    "updates": 305,
+    "nonpad_tokens": 19455895,
+    "supervised_targets": 10680135,
+    "input_positions": 19988480
+   }
+  },
+  "best_chat": 2.2982
+ },
+ "finished": true,
+ "loss_scale": {
+  "final": 32768.0,
+  "skipped_updates": 0
+ },
+ "compiled": true,
+ "memory_by_rank": [
+  {
+   "rank": 0,
+   "device": "cuda:0",
+   "samples": {
+    "startup": {
+     "used_bytes": 2364407808,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 1616687104,
+     "peak_bytes": 2020989952,
+     "reserved_bytes": 2141192192,
+     "used_percent": 15.1
+    },
+    "after_first_update": {
+     "used_bytes": 6342770688,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 1634647040,
+     "peak_bytes": 5284840448,
+     "reserved_bytes": 6098518016,
+     "used_percent": 40.6
+    },
+    "after10": {
+     "used_bytes": 6342770688,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 1634647040,
+     "peak_bytes": 5284841472,
+     "reserved_bytes": 6098518016,
+     "used_percent": 40.6
+    },
+    "steady": {
+     "used_bytes": 6342770688,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 1634647040,
+     "peak_bytes": 5284841472,
+     "reserved_bytes": 6098518016,
+     "used_percent": 40.6
+    }
+   },
+   "end": {
+    "used_bytes": 6342770688,
+    "total_bytes": 15636037632,
+    "allocated_bytes": 1634647040,
+    "peak_bytes": 5284841472,
+    "reserved_bytes": 6098518016,
+    "used_percent": 40.6
+   },
+   "updates": {
+    "chat": {
+     "updates": 305,
+     "nonpad_tokens": 19455895,
+     "supervised_targets": 10680135,
+     "input_positions": 19988480
+    }
+   }
+  },
+  {
+   "rank": 1,
+   "device": "cuda:1",
+   "samples": {
+    "startup": {
+     "used_bytes": 2364407808,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 1616687104,
+     "peak_bytes": 2020989952,
+     "reserved_bytes": 2141192192,
+     "used_percent": 15.1
+    },
+    "after_first_update": {
+     "used_bytes": 6342770688,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 1634647040,
+     "peak_bytes": 5284840448,
+     "reserved_bytes": 6098518016,
+     "used_percent": 40.6
+    },
+    "after10": {
+     "used_bytes": 6342770688,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 1634647040,
+     "peak_bytes": 5284841472,
+     "reserved_bytes": 6098518016,
+     "used_percent": 40.6
+    },
+    "steady": {
+     "used_bytes": 6342770688,
+     "total_bytes": 15636037632,
+     "allocated_bytes": 1634647040,
+     "peak_bytes": 5284841472,
+     "reserved_bytes": 6098518016,
+     "used_percent": 40.6
+    }
+   },
+   "end": {
+    "used_bytes": 6342770688,
+    "total_bytes": 15636037632,
+    "allocated_bytes": 1634647040,
+    "peak_bytes": 5284841472,
+    "reserved_bytes": 6098518016,
+    "used_percent": 40.6
+   },
+   "updates": {
+    "chat": {
+     "updates": 305,
+     "nonpad_tokens": 19455895,
+     "supervised_targets": 10680135,
+     "input_positions": 19988480
+    }
+   }
+  }
+ ],
+ "ok": true,
+ "seconds": 865
+}

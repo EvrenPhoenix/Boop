@@ -1,6 +1,7 @@
 """Host checks for the Boop 2 evaluator's plumbing. Tiny random stand-in models only: no Boop
 weights are loaded and nothing here evaluates a Boop model (that runs on Kaggle T4 x2)."""
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -171,3 +172,108 @@ def test_sliding_window_counts_every_position_once(monkeypatch, tmp_path):
     # 101 ids ("\n" + 100 chars) -> 100 predictions of a uniform 10-way choice, 100 bytes
     assert res["prose"]["boop17_bits_per_byte"] == pytest.approx(np.log2(10), abs=1e-4)
     assert res["prose"]["boop2_bits_per_byte"] == pytest.approx(np.log2(10), abs=1e-4)
+
+
+def test_penalty_study_plumbing(monkeypatch):
+    """Round-two repetition-penalty study helpers: trimmed generation equals untrimmed generation on a
+    full-precision CPU model, exempt tokens escape the penalty, and reply NLL is finite."""
+    import eval2
+    from boop import model2
+    tok = tiny_tok()
+    torch.manual_seed(0)
+    ad = eval2.Boop2Adapter.__new__(eval2.Boop2Adapter)
+    ad.torch, ad.x, ad.tok, ad.stop = torch, FakeX(), tok, {5, 1}
+    ad.m = model2.Boop2(model2.Config(vocab=300, width=32, layers=1, heads=2, head_dim=16, ffn=64)).eval()
+    prompts = [ad.prompt([], "the cat sat"), ad.prompt([("lavender heart", "Evren Phoenix")], "and you?")]
+    jobs = [{"prompt": p, "seed": s} for p in prompts for s in (None, 3)]
+    monkeypatch.setattr(eval2, "MAX_NEW", 12)
+    monkeypatch.setattr(eval2, "TRIM_PAD", False)
+    full = eval2.generate(ad, jobs, {"rep_penalty": 1.3, "rep_exempt": True})
+    monkeypatch.setattr(eval2, "TRIM_PAD", True)
+    trimmed = eval2.generate(ad, jobs, {"rep_penalty": 1.3, "rep_exempt": True})
+    assert full == trimmed
+
+    ex = eval2.exempt_ids(ad)
+    the = tok.encode(" the")
+    assert len(the) == 1 and the[0] in ex
+    assert not any(c.isalnum() for i in ex for c in ad.decode([i]) if ad.decode([i]).strip().lower() not in eval2.FUNCTION_WORDS)
+    row = np.full(300, 2.0, np.float32)
+    out = eval2.adjust(row, [the[0], 200], {"rep_penalty": 2.0, "_exempt": ex})
+    assert out[the[0]] == 2.0 and (out[200] == 1.0 or 200 in ex)
+
+    nll = eval2.reply_nll(ad, prompts, ["the cat", "Evren Phoenix"])
+    assert len(nll) == 2 and all(0 < v < 20 for v in nll)
+    rows = [{"id": "p", "category": "chat", "sampled_replies": ["the cat", "", "mat"]}]
+    sm = {}
+    eval2.distortion(ad, rows, [{"id": "p", "history": [], "user": "the cat sat"}], sm)
+    assert rows[0]["reply_nll"][1] is None and sm["reply_nll_by_category"]["chat"] > 0
+    assert eval2._distinct2(["a b a b", "x y z"]) == pytest.approx((2 / 3 + 1) / 2)
+
+
+def test_diagnostic_and_blind_sheet(tmp_path):
+    """Complementary measures: strict re-scoring ignores echoed and weak cues; the blind sheet hides
+    which system wrote which reply and its scorer counts wins from the key."""
+    import csv
+    import json
+    import diagnostic as D
+    import human_sheet as H
+    spec = D.probe_specs()
+    pid, p = next((k, v) for k, v in spec.items() if v["category"] == "emotion" and k.startswith("b2-dev2"))
+    assert D.strict_passes("Oh no, that sounds awful.", p)
+    assert not D.strict_passes("I'm sorry, I didn't understand your request.", p)
+    rows = [{"id": pid, "category": "emotion", "sampled_replies": ["Oh no, that sounds awful."] * 3}]
+    assert D.diagnose(rows, spec)["strict_macro_sampled"] == 1.0
+    ids = sorted(k for k in spec if k.startswith("b2-dev2"))
+    mk = lambda txt: [{"id": i, "category": spec[i]["category"], "sampled_replies": [txt] * 3} for i in ids]  # noqa: E731
+    rep = {"candidates": [{"file": "/x/best-chat.pt", "decoding": {"name": "baseline"}, "rows_dev2": mk("new reply")}],
+           "baseline_boop17": {"rows_dev2": mk("old reply")}}
+    (tmp_path / "r.json").write_text(json.dumps(rep))
+    H.main(["make", "--report", str(tmp_path / "r.json"), "--a", "best-chat.pt:baseline", "--b", "boop-1.7",
+            "--sheet", str(tmp_path / "s.md"), "--answers", str(tmp_path / "a.csv"), "--key", str(tmp_path / "k.json")])
+    sheet = (tmp_path / "s.md").read_text()
+    assert "best-chat" not in sheet and "1.7" not in sheet and sheet.count("## Item") == len(ids)
+    key = json.loads((tmp_path / "k.json").read_text())
+    with open(tmp_path / "a.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["item", "choice", "both_bad"])
+        for i, k in key["items"].items():  # always choose the new system's reply
+            w.writerow([i, "1" if k["1"] == "best-chat.pt:baseline" else "2", ""])
+    res = H.main(["score", "--answers", str(tmp_path / "a.csv"), "--key", str(tmp_path / "k.json")])
+    assert res["best-chat.pt:baseline"] == len(ids) and res["sign_test_p"] < 0.001
+
+
+def test_browser_exempt_rule_matches_evaluator(tmp_path):
+    """bpe2.rep_exempt_ids (written into the browser manifest) equals eval2.exempt_ids, and the exporter records the
+    system prompt version and decoding settings."""
+    import eval2
+    from boop import bpe2
+    tok = tiny_tok()
+    ad = eval2.Boop2Adapter.__new__(eval2.Boop2Adapter)
+    ad.tok = tok
+    assert bpe2.FUNCTION_WORDS == eval2.FUNCTION_WORDS
+    assert set(bpe2.rep_exempt_ids(tok)) == set(eval2.exempt_ids(ad))
+    from boop import export2, model2
+    cfg = model2.Config(vocab=300, width=32, layers=1, heads=2, head_dim=16, ffn=64)
+    torch.save(model2.Boop2(cfg).state_dict(), tmp_path / "w.pt")
+    (tmp_path / "tok.json").write_text(tok.tok.to_str())
+    m = export2.export(tmp_path / "w.pt", tmp_path / "tok.json", "f32", tmp_path / "out", model_id="t", config=cfg,
+                       system_prompt="v2", decoding={"temperature": 0.7, "top_k": 15, "rep_penalty": 1.3, "rep_exempt": True})
+    assert m["chat"]["system_prompt"] == bpe2.SYSTEM_PROMPTS["v2"] and m["chat"]["system_prompt_version"] == "v2"
+    assert m["chat"]["decoding"]["rep_exempt_ids"] == bpe2.rep_exempt_ids(tok) and m["chat"]["decoding"]["rep_penalty"] == 1.3
+    btok = json.loads((tmp_path / "out" / "t.tokenizer.json").read_text())
+    assert btok["system_prompt"] == bpe2.SYSTEM_PROMPTS["v2"]
+
+
+def test_mixed8_keeps_sensitive_tensors_in_float32():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    import torch
+    from boop import quant2
+    m = torch.zeros(4, 4)
+    assert quant2.plan_for("embed.weight", m, "mixed8") == "f32"
+    assert quant2.plan_for("blocks.0.wq.weight", m, "mixed8") == "f32"
+    assert quant2.plan_for("blocks.11.w2.weight", m, "mixed8") == "f32"
+    assert quant2.plan_for("blocks.1.wq.weight", m, "mixed8") == "int8r"
+    assert quant2.plan_for("blocks.10.w1.weight", m, "mixed8") == "int8r"
+    assert quant2.plan_for("blocks.5.attn_norm.weight", torch.zeros(4), "mixed8") == "f32"

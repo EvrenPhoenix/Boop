@@ -1,0 +1,356 @@
+{
+ "note": "Pinned upstream files for the Boop 2 conversational data build. Every file is downloaded at a fixed revision and checked against its size and SHA-256 before use.",
+ "sources": {
+  "google-research-datasets/Taskmaster": {
+   "host": "github",
+   "revision": "d92cb6af3005f1dc09c39e75e7daf4a04905e00b",
+   "licence": "CC-BY-4.0",
+   "licence_evidence": "TM-*/README.md: 'made available under the Creative Commons Attribution 4.0 License'",
+   "attribution": "Taskmaster-1/2/3 by Bill Byrne et al., Google LLC (CC BY 4.0)",
+   "files": [
+    {
+     "path": "TM-1-2019/README.md",
+     "size": 8046,
+     "sha256": "05e1bc05724716ca7905f567a2ec30d99c8d2f5f58e926c2ca7d9da116002446",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-1-2019/README.md"
+    },
+    {
+     "path": "TM-1-2019/self-dialogs.json",
+     "size": 65748638,
+     "sha256": "1e590ed0ccee279e40c2fb9e083d3b9417477c6bfe35ce5b2277167698dd858d",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-1-2019/self-dialogs.json"
+    },
+    {
+     "path": "TM-1-2019/woz-dialogs.json",
+     "size": 37204053,
+     "sha256": "cd3bc4e968487315d412c044d30af2bf0a4b33c3ef8b74c589f1e1fa832bf72f",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-1-2019/woz-dialogs.json"
+    },
+    {
+     "path": "TM-2-2020/README.md",
+     "size": 7530,
+     "sha256": "0e707d4cc31869e0c0337979f72ecef61fc4fcab2bfe3a4ec1a546b84bc17463",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/README.md"
+    },
+    {
+     "path": "TM-2-2020/data/flights.json",
+     "size": 23029880,
+     "sha256": "86b37b5ae25f530fd18ced78800d30c3b54f7b34bb208ecb51842718f04e760b",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/data/flights.json"
+    },
+    {
+     "path": "TM-2-2020/data/food-ordering.json",
+     "size": 5376675,
+     "sha256": "0a042e566a816a5d0abebe6f7e8cfd6abaa89729ffc42f433d327df7342b12f8",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/data/food-ordering.json"
+    },
+    {
+     "path": "TM-2-2020/data/hotels.json",
+     "size": 22507266,
+     "sha256": "975b0242f1e37ea1ab94ccedd7e0d6ee5831599d5df1f16143e71110d6c6006a",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/data/hotels.json"
+    },
+    {
+     "path": "TM-2-2020/data/movies.json",
+     "size": 21189893,
+     "sha256": "6f67c9a1f04abc111186e5bcfbe3050be01d0737fd6422901402715bc1f3dd0d",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/data/movies.json"
+    },
+    {
+     "path": "TM-2-2020/data/music.json",
+     "size": 8981720,
+     "sha256": "e5db60d6576fa010bef87a70a8b371d293d48cde8524c1d3ed7c3022f079d95d",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/data/music.json"
+    },
+    {
+     "path": "TM-2-2020/data/restaurant-search.json",
+     "size": 21472680,
+     "sha256": "fb9735f89e7ebc7c877f976da4c30391af6a6277991b597c0755564657ff8f47",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/data/restaurant-search.json"
+    },
+    {
+     "path": "TM-2-2020/data/sports.json",
+     "size": 19549440,
+     "sha256": "8191531bfa5a8426b1508c396ab9886a19c7c620b443c436ec10d8d4708d0eac",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-2-2020/data/sports.json"
+    },
+    {
+     "path": "TM-3-2020/README.md",
+     "size": 8441,
+     "sha256": "e80b5ecc4011ef75eea94be5c3beba927e54673db25fd60fc2ca8d5a413ca928",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-3-2020/README.md"
+    },
+    {
+     "path": "TM-3-2020/data/data_00.json",
+     "size": 15832328,
+     "sha256": "4edf97557e1aa7f654bf97994b5eae42653ef6d4f5e50136f7664d7e5cdff7b6",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-3-2020/data/data_00.json"
+    },
+    {
+     "path": "TM-3-2020/data/data_01.json",
+     "size": 15881778,
+     "sha256": "a4fef75ec7824bb3fb29b8afe9ed63f3354b81077bb9b6f58f2349bb60d660fc",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-3-2020/data/data_01.json"
+    },
+    {
+     "path": "TM-3-2020/data/data_02.json",
+     "size": 15487631,
+     "sha256": "25cb4788c4c857740152612397b0e687dfeade14c7dbfeed501a53290725aedf",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-3-2020/data/data_02.json"
+    },
+    {
+     "path": "TM-3-2020/data/data_03.json",
+     "size": 15728910,
+     "sha256": "5e1f15544f259c804438458f34a6c7f00400e30dba7648c37a0b31886c5dd903",
+     "url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-3-2020/data/data_03.json"
+    }
+   ]
+  },
+  "budzianowski/multiwoz": {
+   "host": "github",
+   "revision": "fe0c8e65cfcd8462bd33c86e35f21addc84ca82b",
+   "licence": "MIT",
+   "licence_evidence": "LICENSE: The MIT License (MIT), Copyright (c) 2019 Pawe\u0142 Budzianowski",
+   "attribution": "MultiWOZ 2.2 (Budzianowski et al.; Zang et al.), MIT",
+   "files": [
+    {
+     "path": "LICENSE",
+     "size": 1086,
+     "sha256": "d84d5c0261e1cfc4b4f10f16497feb217800ae6bf89240ee5622a75f659f5124",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/LICENSE"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_001.json",
+     "size": 10678768,
+     "sha256": "895a8109bf01fa5ecf15ccdbd2dfe1628bd923f6b61dcd2e26b10ee5076a1596",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_001.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_002.json",
+     "size": 10779713,
+     "sha256": "2f3ea771d4e01cb2780357738cff7f7496b87d34c221cc240df74501312438d3",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_002.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_003.json",
+     "size": 9980098,
+     "sha256": "da24961d28486be2d8462ee4d86a809db819d588ba90ae1a783383d95eb85daa",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_003.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_004.json",
+     "size": 10267341,
+     "sha256": "30c1172db1071c853b16215d1946de908d68d2b6ff8da7801de307000a179106",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_004.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_005.json",
+     "size": 10518980,
+     "sha256": "eaf58716df5de99524b3e0e7edf477b74749512788a6a51f53f2bdd76768d39a",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_005.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_006.json",
+     "size": 10567400,
+     "sha256": "8e75fd543b1964bc5e7118085d977f479c98fcdf6d606b971f67a45fb1745c83",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_006.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_007.json",
+     "size": 10362425,
+     "sha256": "02323f8298439d713c6d7d226f4bd7ec246ec993ee11911b54f98cb8a598f206",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_007.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_008.json",
+     "size": 10207271,
+     "sha256": "1129fbed480352ae304f0ae5b4915c194e9619c43f1577ccb0d450e10d24ea98",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_008.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_009.json",
+     "size": 10168917,
+     "sha256": "87d9e43b1ba51a4a4688703da79d3a09b14d8013570545da24c597daa18e2f45",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_009.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_010.json",
+     "size": 10539061,
+     "sha256": "e7ad0d5da2909b08197295e45fe4695b9dc2f67d458374b2aab8db5094e97b26",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_010.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_011.json",
+     "size": 10326640,
+     "sha256": "82e2d2900a037b866a01d05974734dd419e89b329fe29ef93b35eea96d27feb8",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_011.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_012.json",
+     "size": 10584880,
+     "sha256": "b6bf292325db67682dd7b6fafbf1051cc2262e92f7c37cab213e975888594bb2",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_012.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_013.json",
+     "size": 10471034,
+     "sha256": "c33fe4b3952c016e1e1645f472a7097f93dfb476a19940fd9386865ef9adf685",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_013.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_014.json",
+     "size": 10260484,
+     "sha256": "ce33dbbf93a40d0dcc671a9d6a2ed1f987914f5b5f05f6df493a5b342efda954",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_014.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_015.json",
+     "size": 10423185,
+     "sha256": "d895c0439bc2ad89ef1689896e3be630eadebc33dae77b42a426fd16a271718e",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_015.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_016.json",
+     "size": 10218682,
+     "sha256": "3e6bc0bca4262022ccbce0d5ce3150e536e7d21aeb9fbdef9e83cced4dfd124b",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_016.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/train/dialogues_017.json",
+     "size": 5020445,
+     "sha256": "b6ab2cd9b6e8983364526845b7cbec1749338209bf7ac2313c25e1e2226ebab5",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train/dialogues_017.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/dev/dialogues_001.json",
+     "size": 11771811,
+     "sha256": "e7ddb563e4da5766ea820cc826dead77e7ca219c19b761e218d62d9c999a252e",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/dev/dialogues_001.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/dev/dialogues_002.json",
+     "size": 10708830,
+     "sha256": "ede6a2c17fd6c5846214b8cabc1ef8f7cc8be01cfbacaa162bcafec9e87724e9",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/dev/dialogues_002.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/test/dialogues_001.json",
+     "size": 11781808,
+     "sha256": "d6f43876cf130fdb2dfa8f96bc056b0995354137f02122e004925d01264ed386",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/test/dialogues_001.json"
+    },
+    {
+     "path": "data/MultiWOZ_2.2/test/dialogues_002.json",
+     "size": 10771758,
+     "sha256": "89af95d8f596a448e733d59b31be78f1dd1632eddd99d5cb298a3fcb1ac9d185",
+     "url": "https://raw.githubusercontent.com/budzianowski/multiwoz/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/test/dialogues_002.json"
+    }
+   ]
+  },
+  "CohereLabs/aya_dataset": {
+   "host": "huggingface",
+   "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+   "licence": "Apache-2.0",
+   "licence_evidence": "dataset card licence: apache-2.0",
+   "attribution": "Aya Dataset, Cohere For AI (Apache 2.0)",
+   "files": [
+    {
+     "path": "data/train-00000-of-00001.parquet",
+     "size": 137195800,
+     "sha256": "51baa85043b569ba117f41516b32d1b0e4e2647fb203a08933f98a556fb1fb06",
+     "url": "https://huggingface.co/datasets/CohereLabs/aya_dataset/resolve/f9ea04583f02a8f86404ff6c58bf75fe637df8a2/data/train-00000-of-00001.parquet"
+    },
+    {
+     "path": "data/test-00000-of-00001.parquet",
+     "size": 977517,
+     "sha256": "52bbb79461bff9887c9987a5737d9a06f5ec6c78c08d770828c37fc182ce2cca",
+     "url": "https://huggingface.co/datasets/CohereLabs/aya_dataset/resolve/f9ea04583f02a8f86404ff6c58bf75fe637df8a2/data/test-00000-of-00001.parquet"
+    }
+   ]
+  },
+  "openai/gsm8k": {
+   "host": "huggingface",
+   "revision": "740312add88f781978c0658806c59bc2815b9866",
+   "licence": "MIT",
+   "licence_evidence": "dataset card licence: ['mit']",
+   "attribution": "GSM8K, OpenAI (MIT)",
+   "files": [
+    {
+     "path": "main/train-00000-of-00001.parquet",
+     "size": 2306545,
+     "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+     "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/train-00000-of-00001.parquet"
+    },
+    {
+     "path": "main/test-00000-of-00001.parquet",
+     "size": 419088,
+     "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+     "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet"
+    }
+   ]
+  },
+  "ChilleD/SVAMP": {
+   "host": "huggingface",
+   "revision": "5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef",
+   "licence": "MIT",
+   "licence_evidence": "dataset card licence: mit",
+   "attribution": "SVAMP, Patel et al. (MIT)",
+   "files": [
+    {
+     "path": "data/train-00000-of-00001.parquet",
+     "size": 111457,
+     "sha256": "c910f362fb2e863642414e9957d7712c82261f266ebe8d5681f5519a4a28248a",
+     "url": "https://huggingface.co/datasets/ChilleD/SVAMP/resolve/5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef/data/train-00000-of-00001.parquet"
+    },
+    {
+     "path": "data/test-00000-of-00001.parquet",
+     "size": 54769,
+     "sha256": "9e77ea83fd48aa4a7840fd5f15efaf1cb6eacffda414dd87d5a952012b5ac1fe",
+     "url": "https://huggingface.co/datasets/ChilleD/SVAMP/resolve/5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef/data/test-00000-of-00001.parquet"
+    }
+   ]
+  },
+  "allenai/qasc": {
+   "host": "huggingface",
+   "revision": "a34ba204eb9a33b919c10cc08f4f1c8dae5ec070",
+   "licence": "CC-BY-4.0",
+   "licence_evidence": "dataset card licence: ['cc-by-4.0']",
+   "attribution": "QASC, Allen Institute for AI (CC BY 4.0)",
+   "files": [
+    {
+     "path": "data/train-00000-of-00001.parquet",
+     "size": 1967904,
+     "sha256": "b9a297b5ab55f1605c7682ffbb7042c26d7ecb9ff1e1aa5a820d4e791c8302d1",
+     "url": "https://huggingface.co/datasets/allenai/qasc/resolve/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/data/train-00000-of-00001.parquet"
+    },
+    {
+     "path": "data/validation-00000-of-00001.parquet",
+     "size": 223553,
+     "sha256": "d1ae34ae13c5fce2c55305372c203c6cdb789728d0d7e5ea2956d55bc33f40ae",
+     "url": "https://huggingface.co/datasets/allenai/qasc/resolve/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/data/validation-00000-of-00001.parquet"
+    }
+   ]
+  },
+  "rajpurkar/squad_v2": {
+   "host": "huggingface",
+   "revision": "3ffb306f725f7d2ce8394bc1873b24868140c412",
+   "licence": "CC-BY-SA-4.0",
+   "licence_evidence": "https://rajpurkar.github.io/SQuAD-explorer/: 'distributed under the CC BY-SA 4.0 license'; dataset card (same revision): 'The dataset is distributed under the CC BY-SA 4.0 license.' Checked 20 December 2026.",
+   "attribution": "SQuAD 2.0 by Pranav Rajpurkar, Robin Jia and Percy Liang, Stanford University (CC BY-SA 4.0). Passages from Wikipedia (CC BY-SA). Questions and answers written by crowdworkers in 2016-2018.",
+   "files": [
+    {
+     "path": "squad_v2/train-00000-of-00001.parquet",
+     "size": 16369982,
+     "sha256": "f6da32ffb482ff463ad056477740d1bb284b96a45db3a08bee6a225ca6abf291",
+     "url": "https://huggingface.co/datasets/rajpurkar/squad_v2/resolve/3ffb306f725f7d2ce8394bc1873b24868140c412/squad_v2/train-00000-of-00001.parquet"
+    },
+    {
+     "path": "squad_v2/validation-00000-of-00001.parquet",
+     "size": 1350511,
+     "sha256": "0560174ab095c5ac0a8c8dc8da05f1625453c45a77e4ce9cabc6947ddfdd24cb",
+     "url": "https://huggingface.co/datasets/rajpurkar/squad_v2/resolve/3ffb306f725f7d2ce8394bc1873b24868140c412/squad_v2/validation-00000-of-00001.parquet"
+    }
+   ]
+  }
+ }
+}

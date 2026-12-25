@@ -1,0 +1,82 @@
+{
+ "format": 2,
+ "name": "boop-2-chat-c8e",
+ "architecture": "boop2",
+ "frozen_on": "2026-12-20",
+ "notes": "Phase B cycle 4 (20 Dec 2026): from k1-end on boop2-chat-data-c6v1s9 (the c6 mix with system prompt v1 and 9,000 SQuAD 2.0 reading conversations). Data-order seed 20261222 (c8b 20261217, c8c 20261220).",
+ "model": {
+  "vocab": 20480,
+  "width": 768,
+  "layers": 12,
+  "heads": 12,
+  "head_dim": 64,
+  "ffn": 2048,
+  "context": 1024,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-05,
+  "parameters": 100682496,
+  "init_seed": 2026
+ },
+ "tokenizer": {
+  "vocab": 20480,
+  "sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120"
+ },
+ "data": {
+  "kaggle_kernel": "evrenphoenix/boop2-chat-data-c6v1s9",
+  "sha256sums_sha256": "d6f1968284110cc122977a64acb388c7bf6c6b8e5602f9e944eb3178dff242a3",
+  "summary": "datasets/boop-2-chat/build-summary-c6v1s9.json",
+  "train_arrays": [
+   "mix_c6.train",
+   "replay.train"
+  ]
+ },
+ "training": {
+  "seq": 1024,
+  "global_positions_per_update": 65536,
+  "global_rows_per_update": 64,
+  "data_seed": 20261222,
+  "optimizer": {
+   "name": "AdamW (decoupled)",
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "eps": 1e-08,
+   "weight_decay": 0.1,
+   "decay_applies_to": "2-D projection matrices in attention and feed-forward; not the tied embedding, not norm scales",
+   "clip_global_norm": 1.0,
+   "clip_after": "one averaging all-reduce of gradients (xm.reduce_gradients), then clip, then a plain optimiser step"
+  },
+  "loss": "sum of token cross-entropy over valid targets, scaled per rank by world_size / global valid targets of the whole update; gradients averaged across 8 replicas",
+  "phases": [
+   {
+    "name": "chat",
+    "data": "mix_c6.train",
+    "epochs": 4,
+    "replay": {
+     "data": "replay.train",
+     "rows_per_update": 16,
+     "seed_offset": 11
+    },
+    "peak_lr": 0.0001,
+    "warmup_updates": 20,
+    "final_lr_fraction": 0.1,
+    "schedule": "linear warm-up, then cosine; 48 dialogue rows and 16 replayed prose rows per update",
+    "snapshots": 2,
+    "eval_every": 25
+   }
+  ],
+  "checkpoint": {
+   "every_minutes": 22,
+   "keep_verified": 2,
+   "best": "model-only file per phase, rewritten when the phase's development metric improves (pretrain: mean held-out dev bits per byte; sft: dialogue dev loss)"
+  },
+  "eval": {
+   "every_updates": 1000,
+   "heldout_rows_per_source": 32,
+   "sft_dev_rows": 110
+  },
+  "precision": "mixed: half-precision forward matmuls (bfloat16 on TPU, float16 with dynamic loss scaling on GPU); float32 master weights, optimiser state, norms, softmax statistics and loss",
+  "long_context_phase": "not planned for v1.0.0: the app supplies at most 1,024 tokens"
+ }
+}

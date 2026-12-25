@@ -1,0 +1,216 @@
+{
+ "seed": 20261218,
+ "seq": 1025,
+ "rule": {
+  "min_words": 250,
+  "max_grade": 10.5,
+  "min_topic_per_1000": 18.0,
+  "max_grade_by_source": {
+   "libretexts": 12.0,
+   "pressbooks": 12.0,
+   "oercommons": 12.0
+  }
+ },
+ "caps_tokens": {
+  "libretexts": 25000000,
+  "pressbooks": 25000000,
+  "oercommons": 8000000,
+  "news": 12000000,
+  "foodista": 1500000
+ },
+ "openstax_repeat": 2,
+ "sources": {
+  "libretexts": {
+   "upstream": "common-pile/libretexts_filtered",
+   "revision": "70388bca52b4a93515e14b1d56618fd7944988fd",
+   "licence": "per-document (first build's admission: CC BY, CC0 or public domain)"
+  },
+  "pressbooks": {
+   "upstream": "common-pile/pressbooks_filtered",
+   "revision": "1a1d3b50d77f834370f8eb4c0d174668dd1676bb",
+   "licence": "per-document (first build's admission: CC BY, CC0 or public domain)"
+  },
+  "oercommons": {
+   "upstream": "common-pile/oercommons_filtered",
+   "revision": "506b6159dadcbc0dc67611cea024eedb04232fb2",
+   "licence": "per-document (first build's admission: CC BY, CC0 or public domain)"
+  },
+  "news": {
+   "upstream": "common-pile/news_filtered",
+   "revision": "59aaa8f104e189e6fb8033f0ed319c5c343a03b1",
+   "licence": "per-document (first build's admission: CC BY, CC0 or public domain)"
+  },
+  "foodista": {
+   "upstream": "common-pile/foodista_filtered",
+   "revision": "bf2c7aaa2d32be1e7d4d4779a6017407236831de",
+   "licence": "per-document (first build's admission: CC BY, CC0 or public domain)"
+  },
+  "openstax/osbooks-physics": {
+   "revision": "56e71824e73e371c0d20eb68a77611aa438b5f89",
+   "licence": "CC-BY-4.0",
+   "evidence": "collections/physics.collection.xml: <md:license url=\"http://creativecommons.org/licenses/by/4.0/\">; repository LICENSE: Attribution 4.0 International; no module carries its own md:license",
+   "attribution": "OpenStax, Physics (Rice University), CC BY 4.0, https://openstax.org/details/books/physics"
+  },
+  "openstax/osbooks-statistics": {
+   "revision": "7dea80ae2800386d470b11f6528962f9c4992d15",
+   "licence": "CC-BY-4.0",
+   "evidence": "collections/statistics.collection.xml: <md:license url=\"http://creativecommons.org/licenses/by/4.0/\">; repository LICENSE: Attribution 4.0 International; no module carries its own md:license",
+   "attribution": "OpenStax, Statistics (Rice University), CC BY 4.0, https://openstax.org/details/books/statistics"
+  }
+ },
+ "filter_stats": {
+  "foodista:kept:dev": 34,
+  "foodista:kept:train": 2087,
+  "foodista:over-cap": 10376,
+  "foodista:rejected:broken-encoding": 3,
+  "foodista:rejected:focus:advanced-subject": 255,
+  "foodista:rejected:focus:off-topic": 267,
+  "foodista:rejected:focus:reading-grade": 3459,
+  "foodista:rejected:focus:short": 36695,
+  "foodista:rejected:low-letter-ratio": 5,
+  "foodista:rejected:not-english": 452,
+  "foodista:rejected:not-english-or-ocr-noise": 6987,
+  "foodista:rejected:repetitive": 3,
+  "foodista:rejected:too-short": 4989,
+  "foodista:seen": 65640,
+  "foodista:test-split-skipped": 28,
+  "heldout-focus:documents": 51,
+  "heldout-focus:fallback-from-train": 0,
+  "libretexts:kept:dev": 5,
+  "libretexts:kept:train": 4223,
+  "libretexts:rejected:focus:advanced-subject": 4989,
+  "libretexts:rejected:focus:off-topic": 3801,
+  "libretexts:rejected:focus:reading-grade": 8564,
+  "libretexts:rejected:focus:short": 2906,
+  "libretexts:rejected:licence": 13593,
+  "libretexts:rejected:low-letter-ratio": 362,
+  "libretexts:rejected:not-english": 41,
+  "libretexts:rejected:not-english-or-ocr-noise": 273,
+  "libretexts:rejected:repetitive": 1267,
+  "libretexts:rejected:secret": 4,
+  "libretexts:rejected:too-short": 12,
+  "libretexts:seen": 40049,
+  "libretexts:test-split-skipped": 9,
+  "news:kept:dev": 6,
+  "news:kept:train": 2754,
+  "news:rejected:broken-encoding": 1,
+  "news:rejected:focus:advanced-subject": 949,
+  "news:rejected:focus:off-topic": 2266,
+  "news:rejected:focus:reading-grade": 30722,
+  "news:rejected:focus:short": 17266,
+  "news:rejected:licence": 16735,
+  "news:rejected:low-letter-ratio": 1,
+  "news:rejected:not-english": 922,
+  "news:rejected:not-english-or-ocr-noise": 75,
+  "news:rejected:repetitive": 23,
+  "news:rejected:too-short": 54945,
+  "news:seen": 126673,
+  "news:test-split-skipped": 8,
+  "oercommons:kept:dev": 3,
+  "oercommons:kept:train": 547,
+  "oercommons:rejected:broken-encoding": 6,
+  "oercommons:rejected:focus:off-topic": 749,
+  "oercommons:rejected:focus:reading-grade": 1859,
+  "oercommons:rejected:focus:short": 1393,
+  "oercommons:rejected:licence": 424,
+  "oercommons:rejected:low-letter-ratio": 4,
+  "oercommons:rejected:not-english": 3,
+  "oercommons:rejected:not-english-or-ocr-noise": 35,
+  "oercommons:rejected:repetitive": 14,
+  "oercommons:rejected:secret": 3,
+  "oercommons:rejected:too-short": 209,
+  "oercommons:seen": 5249,
+  "pressbooks:duplicate-text": 1,
+  "pressbooks:kept:dev": 3,
+  "pressbooks:kept:train": 6987,
+  "pressbooks:rejected:broken-encoding": 8,
+  "pressbooks:rejected:focus:advanced-subject": 2593,
+  "pressbooks:rejected:focus:off-topic": 8878,
+  "pressbooks:rejected:focus:reading-grade": 19896,
+  "pressbooks:rejected:focus:short": 7144,
+  "pressbooks:rejected:licence": 7832,
+  "pressbooks:rejected:low-letter-ratio": 105,
+  "pressbooks:rejected:not-english": 59,
+  "pressbooks:rejected:not-english-or-ocr-noise": 651,
+  "pressbooks:rejected:repetitive": 218,
+  "pressbooks:rejected:secret": 22,
+  "pressbooks:rejected:too-short": 55,
+  "pressbooks:seen": 54455,
+  "pressbooks:test-split-skipped": 3
+ },
+ "packed": {
+  "cpt.train": {
+   "rows": 41216,
+   "tokens": 42246123,
+   "padding": 277,
+   "documents": 17000,
+   "by_source_tokens": {
+    "pressbooks": 21208609,
+    "libretexts": 12355233,
+    "foodista": 1674049,
+    "oercommons": 1736319,
+    "news": 3212905,
+    "openstax": 2059008
+   }
+  },
+  "heldout.dev.focus": {
+   "rows": 64,
+   "tokens": 72342,
+   "padding": 433,
+   "documents": 51,
+   "by_source_tokens": {
+    "libretexts": 26655,
+    "pressbooks": 9009,
+    "oercommons": 8491,
+    "news": 5254,
+    "foodista": 22933
+   }
+  },
+  "replay.train": {
+   "rows": 48000,
+   "source_rows_sha256": "b85deb9b8082eb26717a7a16a4499f1b12a23a9fcd0700e7d5ffc7422b1a924e"
+  },
+  "heldout.dev.arxiv_abstracts": {
+   "rows": 64
+  },
+  "heldout.dev.doab": {
+   "rows": 64
+  },
+  "heldout.dev.foodista": {
+   "rows": 53
+  },
+  "heldout.dev.library_of_congress": {
+   "rows": 64
+  },
+  "heldout.dev.libretexts": {
+   "rows": 64
+  },
+  "heldout.dev.news": {
+   "rows": 64
+  },
+  "heldout.dev.oercommons": {
+   "rows": 17
+  },
+  "heldout.dev.pre_1929_books": {
+   "rows": 64
+  },
+  "heldout.dev.pressbooks": {
+   "rows": 64
+  },
+  "heldout.dev.project_gutenberg": {
+   "rows": 64
+  },
+  "heldout.dev.uk_hansard": {
+   "rows": 64
+  },
+  "heldout.dev.usgpo": {
+   "rows": 64
+  },
+  "sft.dev": {
+   "rows": 284
+  }
+ },
+ "base_manifest_sha256": "b907d4c272382cf5ecc1b6026ba11ed2679afbd93389651082c3ef879e6b7ea1",
+ "probe_ngrams_sha256": "79f558d530d9f8a0ed842a00c45e330e0b9dd1f4b59b724bd8282cebcaca516d",
+ "seconds": 1080
+}

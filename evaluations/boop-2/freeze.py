@@ -22,13 +22,16 @@ import probes  # noqa: E402
 
 FROZEN_FILES = ["evaluations/boop-2/probes.py", "evaluations/boop-1.7/handwritten.py",
                 "datasets/boop-1.7/v6/test_probes.jsonl", "datasets/boop-1.7/v6/dev_probes.jsonl",
-                "evaluations/boop-2/probes_extra.py"]  # supplementary set, frozen 18 December 2026
+                "evaluations/boop-2/probes_extra.py",  # supplementary set, frozen 18 December 2026
+                "evaluations/boop-2/probes_v2.py"]  # DEV2 and FINAL, frozen 18 December 2026
 
 
 def user_messages():
     sys.path.insert(0, str(ROOT / "evaluations/boop-1.7"))
     import handwritten as hw17
-    sets = [probes.DEV, probes.TEST, hw17.DEV, hw17.TEST]
+    import probes_extra
+    import probes_v2
+    sets = [probes.DEV, probes.TEST, hw17.DEV, hw17.TEST, probes_extra.EXTRA, probes_v2.DEV2, probes_v2.FINAL]
     for f in ("test_probes.jsonl", "dev_probes.jsonl"):
         sets.append([json.loads(l) for l in open(ROOT / "datasets/boop-1.7/v6" / f, encoding="utf-8")])
     for s in sets:
@@ -56,10 +59,17 @@ def main():
     ng = {"note": "Hashes of probe user messages; build.py drops training text that overlaps them.",
           "messages": sorted(F.norm_key(m).hex() for m in msgs), "shingles8": sorted(sh)}
     (HERE / "probe_ngrams.json").write_text(json.dumps(ng))
-    frozen.write_text(json.dumps({"frozen_on": "2026-12-17", "sha256": hashes,
-                                  "counts": {"boop2_dev": len(probes.DEV), "boop2_test": len(probes.TEST)},
-                                  "rule": "TEST probes are scored once, on the frozen candidate and baselines; never used for tuning."},
-                                 indent=1))
+    old = json.loads(frozen.read_text()) if frozen.exists() else {}
+    old.setdefault("frozen_on", "2026-12-17")
+    old["sha256"] = {**old.get("sha256", {}), **hashes}
+    import probes_extra
+    import probes_v2
+    old["counts"] = {"boop2_dev": len(probes.DEV), "boop2_test": len(probes.TEST), "boop2_supplementary": len(probes_extra.EXTRA),
+                     "boop2_dev2": len(probes_v2.DEV2), "boop2_final": len(probes_v2.FINAL)}
+    old.setdefault("rule", "TEST probes are scored once, on the frozen candidate and baselines; never used for tuning.")
+    old["v2"] = ("probes_v2.py frozen on 2026-12-18 before any second-round data, training or decoding experiment: DEV2 guides "
+                 "choices; FINAL is scored once at the end and never used to choose.")
+    frozen.write_text(json.dumps(old, indent=1))
     print(len(msgs), "user messages,", len(sh), "shingles;", len(probes.DEV), "dev and", len(probes.TEST), "test probes")
     return 0
 

@@ -28,7 +28,8 @@ def files_of(trees):
             out.add(t)
             continue
         for f in p.rglob("*"):
-            if f.is_file() and "__pycache__" not in f.parts and f.suffix not in (".pyc",) and not f.name.startswith("."):
+            if f.is_file() and "__pycache__" not in f.parts and f.suffix not in (".pyc",) and not f.name.startswith(".") \
+                    and "results" not in f.relative_to(p).parts:  # past evaluation outputs are not code
                 rel = str(f.relative_to(ROOT))
                 if rel.endswith((".py", ".json", ".md", ".txt")):
                     out.add(rel)

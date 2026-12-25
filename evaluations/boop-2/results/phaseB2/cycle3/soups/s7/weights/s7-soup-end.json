@@ -1,0 +1,39 @@
+{
+ "format": "boop-weights/1",
+ "name": "s7",
+ "recipe_sha256": "c05f8359e8bfb2323f9b2c3f708d44d4e78d7f066cd0121826bd94d7416286f9",
+ "tokenizer_sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120",
+ "model": {
+  "vocab": 20480,
+  "width": 768,
+  "layers": 12,
+  "heads": 12,
+  "head_dim": 64,
+  "ffn": 2048,
+  "context": 1024,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-05,
+  "parameters": 100682496,
+  "init_seed": 2026
+ },
+ "source": {
+  "soup_of": [
+   {
+    "file": "/kaggle/input/notebooks/evrenphoenix/boop2-phaseb-c2/runs/c7s/weights/boop-2-chat-c7s-chat-end.pt",
+    "sha256": "f987f93aaaf85b3a2dd1927f0835a9a061410992ba4d2909b73134f5af6611de",
+    "recipe_sha256": "c05f8359e8bfb2323f9b2c3f708d44d4e78d7f066cd0121826bd94d7416286f9"
+   },
+   {
+    "file": "/kaggle/working/runs/c8a/weights/boop-2-chat-c8a-chat-end.pt",
+    "sha256": "cd64436e4f3aac99fccc55ce38750fb456cc1c13709f1b45bd7be9728c4ca477",
+    "recipe_sha256": "fcb7401b80cb498a1d433a4171c0e4f99a2eb5b1c42d95a86a8b3e8783bbc272"
+   }
+  ]
+ },
+ "counters": {},
+ "parameters": 100682496,
+ "written_utc": "2026-12-20T21:41:00Z",
+ "file": "s7-soup-end.pt",
+ "sha256": "206e62fa67eb2df3bf410c9eb9c0ea7755e5f19175907f44f8f59974bf7bae23",
+ "bytes": 402765379
+}

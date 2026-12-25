@@ -1,0 +1,38 @@
+{
+ "plan": "training/kaggle/plans/round2-b2.json",
+ "started": "2026-12-18T15:50:05Z",
+ "items": [
+  {
+   "run": "k1",
+   "model": "boop-2-cpt-k1",
+   "init": "/kaggle/input/notebooks/evrenphoenix/boop-gpu-trainer/weights/boop-2-pretrain-end.pt",
+   "data": "/kaggle/input/notebooks/evrenphoenix/boop2-cpt-data/data",
+   "train_rc": 0,
+   "finished": true,
+   "stopped_because": null,
+   "checkpoints": "deleted after weights and evaluation were written"
+  },
+  {
+   "run": "c5k1",
+   "model": "boop-2-chat-c5-k1",
+   "init": "/kaggle/working/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c5/data",
+   "train_rc": 0,
+   "finished": true,
+   "stopped_because": null,
+   "eval_rc": 0,
+   "checkpoints": "deleted after weights and evaluation were written"
+  },
+  {
+   "run": "c5ctrl",
+   "model": "boop-2-chat-c5-ctrl",
+   "init": "/kaggle/input/notebooks/evrenphoenix/boop-gpu-trainer/weights/boop-2-pretrain-end.pt",
+   "data": "/kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c5/data",
+   "train_rc": 0,
+   "finished": true,
+   "stopped_because": null,
+   "eval_rc": 0,
+   "checkpoints": "deleted after weights and evaluation were written"
+  }
+ ]
+}

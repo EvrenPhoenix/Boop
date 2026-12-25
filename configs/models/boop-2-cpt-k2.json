@@ -1,0 +1,90 @@
+{
+ "format": 2,
+ "name": "boop-2-cpt-k2",
+ "architecture": "boop2",
+ "frozen_on": "2026-12-21",
+ "notes": "Phase B continued pre-training k2 on the TPU (owner authorised, 21 Dec 2026). Starts from k1-end portable weights. One pass over boop2-cpt-k2-data: FineWeb-Edu educational web text, Wikipedia (English leads and Simple English, twice) and computed arithmetic practice, about 2.1B tokens, with 32 replayed first-build rows in every 128-row update. Peak learning rate 1.5e-4, cosine to 10%. Forgetting guard relaxed to a 5% rise in held-out bits per byte on the first build's sources, because the new data deliberately shifts the domain.",
+ "model": {
+  "vocab": 20480,
+  "width": 768,
+  "layers": 12,
+  "heads": 12,
+  "head_dim": 64,
+  "ffn": 2048,
+  "context": 1024,
+  "rope_theta": 10000.0,
+  "norm_eps": 1e-05,
+  "parameters": 100682496,
+  "init_seed": 2026
+ },
+ "tokenizer": {
+  "vocab": 20480,
+  "sha256": "a8770b161146a83ac27076d1bdbcf31b41962122b8ce5fd950c0e3a6f44c1120"
+ },
+ "data": {
+  "kaggle_kernel": "evrenphoenix/boop2-cpt-k2-data",
+  "sha256sums_sha256": "4788fc68a9517709b84a66782e2055fd1b2746cf9360afb43d23740a1edbb733",
+  "summary": "datasets/boop-2-cpt/build-summary-k2.json",
+  "train_arrays": [
+   "cpt.train",
+   "replay.train"
+  ]
+ },
+ "training": {
+  "seq": 1024,
+  "global_positions_per_update": 131072,
+  "global_rows_per_update": 128,
+  "data_seed": 20261217,
+  "optimizer": {
+   "name": "AdamW (decoupled)",
+   "betas": [
+    0.9,
+    0.95
+   ],
+   "eps": 1e-08,
+   "weight_decay": 0.1,
+   "decay_applies_to": "2-D projection matrices in attention and feed-forward; not the tied embedding, not norm scales",
+   "clip_global_norm": 1.0,
+   "clip_after": "one averaging all-reduce of gradients (xm.reduce_gradients), then clip, then a plain optimiser step"
+  },
+  "loss": "sum of token cross-entropy over valid targets, scaled per rank by world_size / global valid targets of the whole update; gradients averaged across 8 replicas",
+  "phases": [
+   {
+    "name": "cpt",
+    "data": "cpt.train",
+    "epochs": 1,
+    "replay": {
+     "data": "replay.train",
+     "rows_per_update": 32,
+     "seed_offset": 13
+    },
+    "peak_lr": 0.00015,
+    "warmup_updates": 300,
+    "final_lr_fraction": 0.1,
+    "schedule": "linear warm-up, then cosine; 96 new rows and 32 replayed first-build rows per update",
+    "metric": "heldout_bpb",
+    "forgetting_guard": {
+     "max_rise": 0.05,
+     "exclude_prefixes": [
+      "heldout.dev.focus",
+      "heldout.dev.k2_"
+     ]
+    },
+    "snapshots": 4,
+    "eval_every": 1000
+   }
+  ],
+  "checkpoint": {
+   "every_minutes": 22,
+   "keep_verified": 2,
+   "best": "model-only file per phase, rewritten when the phase's development metric improves (cpt: mean held-out dev bits per byte over all held-out sources, the focus set included)"
+  },
+  "eval": {
+   "every_updates": 1000,
+   "heldout_rows_per_source": 32,
+   "sft_dev_rows": 256
+  },
+  "precision": "mixed: half-precision forward matmuls (bfloat16 on TPU, float16 with dynamic loss scaling on GPU); float32 master weights, optimiser state, norms, softmax statistics and loss",
+  "long_context_phase": "not planned for v1.0.0: the app supplies at most 1,024 tokens"
+ }
+}
