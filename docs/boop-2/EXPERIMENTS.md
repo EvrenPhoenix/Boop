@@ -357,3 +357,18 @@ question met with 'What are you asking about?', and muddled recall. No further r
   programs. It also runs on one device, and the whole device check passed in an XLA CPU rehearsal (plain attention, so
   memory use on a real chip and flash attention are still unproved).
 - **Version 7** submitted 24 December 18:29 UTC, with the same settings.
+
+## Open-model conversations, runs s3 to s7 (24 to 25 December 2026)
+
+Five Kaggle CPU runs of `gen_open.py` (Qwen3-30B-A3B, seeds 3 to 7, 11 h each), at the owner's request.
+
+| Run | Kept | Not JSON | Duplicate | Other rejections |
+|---|---|---|---|---|
+| s3 | 2,689 | 1,163 | 22 | 7 |
+| s4 | 2,896 | 1,227 | 34 | 5 |
+| s5 | 2,562 | 1,280 | 21 | 32 |
+| s6 | 2,611 | 1,328 | 37 | 16 |
+| s7 | 2,692 | 1,100 | 23 | 19 |
+
+13,450 kept in total. The figures come from the run logs. No sample has been read yet, because the output download was
+rate limited, and none of these conversations is in any training data. Runs s8 to s12 started on 25 December.

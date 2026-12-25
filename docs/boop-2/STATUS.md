@@ -10,7 +10,7 @@
 | Strongest Boop 2 | c10a (cycle 6) with rp1.3x. Official dev 0.487, strict 0.309 (Boop-1.7: 0.528 and 0.401). DEV2 level with Boop-1.7; DEV 0.11 behind |
 | FINAL benchmark | Never opened or run |
 | GPU use | Phase B: 7.93 of 10 GPU hours. Round two: about 6.0 (closed) |
-| Kaggle jobs | 24 December: TPU k2 training (boop-tpu-trainer version 7) queued; five CPU conversation runs (boop2-open-gen-s3 to s7) running |
+| Kaggle jobs | 25 December: TPU k2 training (boop-tpu-trainer version 7) queued; five CPU conversation runs (boop2-open-gen-s8 to s12) running |
 | Backups | `boop2-checkpoints-backup` (17 weight files, verified), `boop2-phaseb-best` (s8, c10a), `boop2-private-records` |
 | Working branch | `claude/boop-2-chat` (draft PR #19, stacked on draft PR #7). Nothing merged to `main` |
 | Next task | See `state.json` → `next_task` |
