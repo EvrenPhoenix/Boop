@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "project": "Boop 2",
   "phase": "B-active-gate1-not-met",
   "status": "PHASE B. Boop-voice material (owner amendment 21 Dec 2026) lifted Boop 2 to 0.487 (c10a); DEV2 level with Boop-1.7, DEV 0.11 behind (facts, sums). Gate 1 not met: FINAL not run, no release. Now: k2 continued pre-training on the TPU (boop-tpu-trainer version 7, submitted 24 December 18:29 UTC, after version 6 ran out of chip memory in the device check); then cycle 8 (c12a, c13) on GPU.",
@@ -80,8 +80,8 @@
   },
   "open_model_data": {
     "script": "datasets/boop-2-chat/gen_open.py",
-    "status": "s1 and s2 complete: 6,047 conversations (5,989 in c13). On 24 December about 17:45 UTC, at the owner's request, five more 11 h runs on all free Kaggle CPU slots: evrenphoenix/boop2-open-gen-s3 to s7 (seeds 3 to 7, commit d42cf4f)",
-    "next": "when s3 to s7 are COMPLETE, read the stats from their logs; add them to a later chat data build only if cycle 8 shows that c13 beats c12a"
+    "status": "s1 and s2 complete: 6,047 conversations (5,989 in c13). s3 to s7 complete (25 December): 13,450 more (2,689, 2,896, 2,562, 2,611, 2,692), not yet read by eye (output download rate limited) and not yet used. s8 to s12 (seeds 8 to 12, 11 h) started 25 December about 06:30 UTC",
+    "next": "read a sample of s3 to s7 when the download works; add the new conversations to a later chat data build only if cycle 8 shows that c13 beats c12a"
   },
   "tpu_generation": {
     "script": "datasets/boop-2-chat/gen_tpu.py",
