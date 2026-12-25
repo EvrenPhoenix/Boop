@@ -372,3 +372,13 @@ Five Kaggle CPU runs of `gen_open.py` (Qwen3-30B-A3B, seeds 3 to 7, 11 h each), 
 
 13,450 kept in total. The figures come from the run logs. No sample has been read yet, because the output download was
 rate limited, and none of these conversations is in any training data. Runs s8 to s12 started on 25 December.
+
+### TPU trainer: attention fall-back (25 December 2026)
+
+Found while version 7 was queued, by reading the code that has not yet run on a chip: the flash-attention check used
+32-bit inputs although training passes bfloat16, and if flash had passed the check but failed in calibration the run
+would have stopped. The check now covers both types, and a calibration with no fitting candidate under flash is
+repeated with plain attention. Rehearsed on XLA CPU with a stand-in that fails in calibration (fell back, trained 20
+updates, resume test equal). Version 7 was not resubmitted, to keep its place in the queue; any later submission or
+resume includes the change.
+
