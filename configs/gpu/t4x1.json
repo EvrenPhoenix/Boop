@@ -34,5 +34,6 @@
  "session": {
   "cap_hours": 12.0,
   "safety_margin_minutes": 2
- }
+ },
+ "checkpoint_every_minutes": 10
 }
