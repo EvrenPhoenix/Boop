@@ -33,3 +33,24 @@ def test_classic_data_calls_itself_boop_2():
     text = json.dumps(convs)
     assert "Boop-1.7" not in text and "ten million" not in text.lower()
     assert all([r for r, _ in c["turns"][:2]] == ["user", "assistant"] for c in convs)
+
+
+def test_open_chat_can_skip_kinds_and_not_repeat_emotion(tmp_path):
+    from collections import Counter
+    import build_chat as B
+    p = tmp_path / "open.jsonl"
+    p.write_text("".join(json.dumps(r) + "\n" for r in [
+        {"kind": "feelings", "turns": [["user", "I feel so sad today"], ["assistant", "That must feel heavy."]]},
+        {"kind": "advice", "turns": [["user", "I feel worried about my garden"], ["assistant", "Water it in the evening."]]},
+    ]))
+    probe = {"ngrams": set(), "messages": set()}
+    screen = B.screen
+    B.screen = lambda turns, *a, **k: turns  # the overlap screen has its own tests
+    try:
+        st = Counter()
+        got = B.open_chat([p], probe, st, skip_kinds={"feelings"}, emotion_repeat=False)
+        assert [c["turns"][1][1] for c in got] == ["Water it in the evening."]
+        assert not got[0]["emotion"] and st["open:skipped-kind"] == 1
+        assert [c["emotion"] for c in B.open_chat([p], probe, Counter())] == [True, True]
+    finally:
+        B.screen = screen

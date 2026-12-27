@@ -325,13 +325,18 @@ def open_files(paths):
     return found
 
 
-def open_chat(files, probe, st):
+def open_chat(files, probe, st, skip_kinds=(), emotion_repeat=True):
     """Conversations written by an open-weight model (gen_open.py), screened like every other source and kept
-    once each."""
+    once each. skip_kinds leaves out whole kinds of conversation (c16 drops 'feelings', whose replies were generic);
+    emotion_repeat=False stops emotional ones being repeated, which was meant for OpenAssistant."""
     out, seen = [], set()
     for path in files:
         for line in open(path, encoding="utf-8"):
-            turns = merge_turns([tuple(t) for t in json.loads(line)["turns"]])
+            row = json.loads(line)
+            if row.get("kind") in skip_kinds:
+                st["open:skipped-kind"] += 1
+                continue
+            turns = merge_turns([tuple(t) for t in row["turns"]])
             if any(F.copies_illustration(t) for _, t in turns):
                 st["open:copies-illustration"] += 1
                 continue
@@ -340,7 +345,7 @@ def open_chat(files, probe, st):
             if turns and key not in seen:
                 seen.add(key)
                 out.append({"source": "open", "turns": turns, "split": F.split_of(f"open:{key}", 0, 0), "keep": "end",
-                            "emotion": bool(EMOTION.search(turns[0][1]))})
+                            "emotion": emotion_repeat and bool(EMOTION.search(turns[0][1]))})
     return out
 
 
@@ -552,6 +557,9 @@ def main():
                     help="with --boop-voice: how often one long Boop-voice reply may appear (other sources keep 3)")
     ap.add_argument("--open-chat", nargs="*", default=[],
                     help="open.jsonl files or folders: conversations written by an open-weight model (gen_open.py)")
+    ap.add_argument("--open-skip-kinds", nargs="*", default=[], help="kinds of --open-chat conversation to leave out")
+    ap.add_argument("--no-open-emotion-repeat", action="store_true",
+                    help="do not repeat emotional --open-chat conversations in the training mix")
     ap.add_argument("--boop-classic", type=int, default=0,
                     help="conversations from Boop-1.7's dialogue generator, rewritten for Boop 2 (boop_classic.py)")
     ap.add_argument("--classic-seed", type=int, default=20261227)
@@ -612,7 +620,7 @@ def main():
         convs += got
     files = open_files(a.open_chat) if a.open_chat else []
     if files:
-        got = open_chat(files, probe, st)
+        got = open_chat(files, probe, st, set(a.open_skip_kinds), not a.no_open_emotion_repeat)
         say("open", len(got))
         convs += got
     if a.boop_classic:
@@ -719,6 +727,7 @@ def main():
                                 "author": "Claude, for Boop-1.7 at the owner's request (datasets/boop-1.7/README.md)"}
                if a.boop_classic else None,
                "open_chat_sha256": [sha256_file(f) for f in files],
+               "open_skip_kinds": sorted(a.open_skip_kinds), "open_emotion_repeat": not a.no_open_emotion_repeat,
                "boop_voice": {"n": a.boop_voice, "seed": a.boop_voice_seed, "version": a.boop_voice_version,
                               "reply_max": a.voice_reply_max,
                               "author": "Claude, at the owner's request (docs/boop-2/DIRECTIVE.md, 21 December 2026)"}
