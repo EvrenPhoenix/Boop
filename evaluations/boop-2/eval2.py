@@ -1028,6 +1028,11 @@ def main():
     ap.add_argument("--model", default="boop-2")
     ap.add_argument("--hardware", help="default: t4x2 for gpu, v5e-8 for tpu")
     args = ap.parse_args()
+    if args.weights and "*" in args.weights:  # a kernel attaches earlier outputs under paths it cannot name
+        hits = sorted(glob.glob(args.weights, recursive=True))
+        if len(hits) != 1:
+            raise SystemExit(f"expected exactly one file for {args.weights}, found {hits}")
+        args.weights = hits[0]
     if args.backend == "gpu":  # already one process per GPU under torchrun
         worker(args)
         return
