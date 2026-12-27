@@ -46,3 +46,22 @@ def test_a_changed_shard_is_refused(tmp_path):
     p.write_bytes(p.read_bytes()[:-1] + b"\x00" if p.read_bytes()[-1:] != b"\x00" else p.read_bytes()[:-1] + b"\x01")
     with pytest.raises(SystemExit):
         main("tiny", release, tmp_path)
+
+
+def test_a_file_kept_in_parts_is_joined_and_checked(tmp_path):
+    release, _, _ = repo(tmp_path)
+    data = (release / "tiny.pt").read_bytes()
+    (release / "tiny.pt").unlink()
+    (release / "tiny.pt.part-000").write_bytes(data[:3])
+    (release / "tiny.pt.part-001").write_bytes(data[3:])
+    main("tiny", release, tmp_path)
+    assert (release / "tiny.pt").read_bytes() == data
+    assert not list(release.glob("*.part-*"))
+
+
+def test_a_missing_part_is_refused(tmp_path):
+    release, _, _ = repo(tmp_path)
+    (release / "tiny.pt").rename(release / "tiny.pt.part-000")
+    (release / "tiny.pt.part-002").write_bytes(b"x")
+    with pytest.raises(SystemExit):
+        main("tiny", release, tmp_path)
