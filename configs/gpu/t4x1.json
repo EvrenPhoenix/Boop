@@ -30,7 +30,7 @@
  ],
  "candidates_note": "[micro-batch rows per GPU, torch.compile]; each is timed on throw-away updates and the fastest that works is used",
  "min_free_gpu_bytes": 12000000000,
- "min_host_ram_bytes": 12000000000,
+ "min_host_ram_bytes": 9000000000,
  "session": {
   "cap_hours": 12.0,
   "safety_margin_minutes": 2
