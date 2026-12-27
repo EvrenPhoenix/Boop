@@ -391,6 +391,16 @@ def content_hash(state):
     return h.hexdigest()
 
 
+def one_file(pattern):
+    """The path itself, or the single file a glob pattern matches."""
+    if "*" not in pattern:
+        return pattern
+    hits = sorted(glob.glob(pattern, recursive=True))
+    if len(hits) != 1:
+        raise SystemExit(f"expected exactly one file for {pattern}, found {hits}")
+    return hits[0]
+
+
 def load_state(path):
     import torch
     st = torch.load(path, map_location="cpu", weights_only=False)
@@ -1028,11 +1038,10 @@ def main():
     ap.add_argument("--model", default="boop-2")
     ap.add_argument("--hardware", help="default: t4x2 for gpu, v5e-8 for tpu")
     args = ap.parse_args()
-    if args.weights and "*" in args.weights:  # a kernel attaches earlier outputs under paths it cannot name
-        hits = sorted(glob.glob(args.weights, recursive=True))
-        if len(hits) != 1:
-            raise SystemExit(f"expected exactly one file for {args.weights}, found {hits}")
-        args.weights = hits[0]
+    if args.weights:  # a kernel attaches earlier outputs under paths it cannot name
+        args.weights = one_file(args.weights)
+    if args.final_systems:  # fail before any generation if a listed system's weights are missing or ambiguous
+        args.final_systems = json.dumps([dict(s, weights=one_file(s["weights"])) for s in json.loads(args.final_systems)])
     if args.backend == "gpu":  # already one process per GPU under torchrun
         worker(args)
         return
