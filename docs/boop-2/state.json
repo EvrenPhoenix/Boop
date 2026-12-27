@@ -3,7 +3,7 @@
  "updated": "2026-12-27",
  "project": "Boop 2",
  "phase": "B-final-cycle",
- "status": "FINISHING BOOP 2 (owner, 27 December 2026). c14 data built: 36M tokens, six times cycle 6's (34,000 open-model conversations and 166,000 from Boop-1.7's dialogue generator). Running: c14a/c14b fine-tunes (boop2-phaseb-c9, T4 x2), conversation generation (boop2-open-gen-gpu on T4 x2 and a free Colab T4), k2 pre-training (TPU, version 8).",
+ "status": "FINISHING BOOP 2 (owner, 27 December 2026). c14b beats Boop-1.7 on DEV and DEV2 (official 0.660 v 0.528, strict 0.524 v 0.401). Running: boop2-chat-data-c15 (CPU), boop2-cpt-k3 (T4 x2), boop2-quant-c14b (T4 x2), TPU k2 queued. FINAL not yet used.",
  "activation": {
   "command": "Start",
   "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
@@ -28,20 +28,19 @@
   "weekly_quota_27_december": "0 of 30 h used at 05:25 UTC; the owner allows all of it (DIRECTIVE.md, 27 December)"
  },
  "best": {
-  "candidate": "c10a (cycle 6, boop2-chat-data-c10, voice v2)",
-  "candidate_sha256": "d67ca31abe5dfa91fbf20e00121e80988b067b4c35124b3d2cafcc0356df823e",
-  "location": "private Kaggle dataset evrenphoenix/boop2-phaseb-best; kernel output evrenphoenix/boop2-phaseb-c6 runs/c10a/weights/",
+  "candidate": "c14b (boop2-chat-data-c14, lr 3e-4)",
+  "location": "kernel output evrenphoenix/boop2-phaseb-c9 runs/c14b/weights/",
   "decoding": "rp1.3x",
-  "official_dev": 0.4865,
-  "strict_dev": 0.3086,
+  "official_dev": 0.6599,
+  "strict_dev": 0.5241,
   "boop17_official_dev": 0.5282,
   "boop17_strict_dev": 0.4005,
   "vs_boop17": {
-   "dev": "-0.106 [-0.198, -0.017]",
-   "dev2": "+0.022 [-0.077, +0.120]"
+   "dev": "+0.132 [+0.028, +0.230]",
+   "dev2": "+0.132 [+0.020, +0.251]"
   },
-  "base_for_next_finetune": "phaseB_k1-cpt-end.pt",
-  "base_sha256": "5c99e70d45f651ff79d4048e4366a65ed824061832b91d9659fa5081085256f5"
+  "base_for_next_finetune": "phaseB_k1-cpt-end.pt, or k3 if it helps",
+  "runner_up": "c14a official 0.682, strict 0.495"
  },
  "backups": {
   "weights": "kaggle dataset evrenphoenix/boop2-checkpoints-backup (private, 17 .pt files)",
@@ -59,7 +58,7 @@
   "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up",
   "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
  ],
- "next_task": "Read c14a/c14b DEV and DEV2 results against Boop-1.7; build the next data set with the new generated conversations; if gate 1 passes, follow RELEASE-PLAN.md.",
+ "next_task": "Read c15 data summary; train c15 on k1-end; when k3 finishes, train c15 on k3-end; pick the candidate on DEV/DEV2; back it up; blind ratings; FINAL once; quantise and release.",
  "branches": {
   "working": "claude/boop-2-chat",
   "pull_requests": {

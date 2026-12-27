@@ -401,3 +401,22 @@ The generator's turns are screened against the frozen probes' hashes like every 
 short for overlap).
 
 **Runs** (`boop2-phaseb-c9`, from k1-end, 4 epochs): c14a at peak learning rate 1e-4 (the cycle 6 value), c14b at 3e-4.
+
+### c14 results (27 December 2026)
+
+Both runs finished (about 1.9 hours of training each). DEV and DEV2, rp1.3x, against Boop-1.7 (paired bootstrap, 95%):
+
+| Model | Official | Strict | Identity | Emotion | Recall | DEV vs Boop-1.7 | DEV2 vs Boop-1.7 |
+|---|---|---|---|---|---|---|---|
+| Boop-1.7 | 0.528 | 0.401 | 0.712 | 0.584 | 0.427 | – | – |
+| c10a (previous best) | 0.487 | 0.309 | 0.80 | 0.54 | 0.40 | −0.106 | +0.022 |
+| c14a (lr 1e-4) | 0.682 | 0.495 | 0.756 | 0.584 | 0.677 | +0.170 [+0.089, +0.250] | +0.136 [+0.047, +0.224] |
+| c14b (lr 3e-4) | 0.660 | 0.524 | 0.911 | 0.767 | 0.681 | +0.132 [+0.028, +0.230] | +0.132 [+0.020, +0.251] |
+
+c14b is the stronger candidate: higher strict score, identity above the 90% target, emotion close to 80% and fewer made-up
+answers. Maths (0.33) and following an instruction's format are still weak. Reports are in
+[results/final-cycle](../../evaluations/boop-2/results/final-cycle/).
+
+**Next:** c15 adds about 109,000 conversations from Qwen3-14B (Apache 2.0), 9,000 written on Colab and 25,000 computed
+sums (`boop2-chat-data-c15`); k3 continues pre-training from k1-end on T4 x2 over 500,000 rows of the k2 data.
+
