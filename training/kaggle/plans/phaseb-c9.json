@@ -1,0 +1,34 @@
+{
+ "purpose": "Boop 2 final cycle (27 Dec 2026). Chat fine-tunes from k1-end on boop2-chat-data-c14: c14a at the cycle 6 learning rate (1e-4), c14b at 3e-4. DEV and DEV2, rp1.3x, end weights. FINAL is not used.",
+ "eval_flags": [
+  "--trim-pad",
+  "--distortion"
+ ],
+ "system_prompt": "v1",
+ "eval_snapshots": false,
+ "decodings": [
+  {
+   "name": "rp1.3x",
+   "rep_penalty": 1.3,
+   "rep_exempt": true
+  }
+ ],
+ "decode_only": [],
+ "runs": [
+  {
+   "id": "c14a",
+   "model": "boop-2-chat-c14a",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c14/**/manifest.json",
+   "max_hours": 2.6
+  },
+  {
+   "id": "c14b",
+   "model": "boop-2-chat-c14b",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c14/**/manifest.json",
+   "max_hours": 2.6
+  }
+ ],
+ "soups": []
+}
