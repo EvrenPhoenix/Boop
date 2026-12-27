@@ -3,7 +3,7 @@
  "updated": "2026-12-27",
  "project": "Boop 2",
  "phase": "B-final-cycle",
- "status": "FINISHING BOOP 2 (owner, 27 December 2026). c14b beats Boop-1.7 on DEV and DEV2 (official 0.660 v 0.528, strict 0.524 v 0.401). Running: boop2-chat-data-c15 (CPU), boop2-cpt-k3 (T4 x2), boop2-quant-c14b (T4 x2), TPU k2 queued. FINAL not yet used.",
+ "status": "FINISHING BOOP 2 (owner, 27 December 2026). c15b at temperature 0.5 leads: official 0.739 v Boop-1.7 0.528, strict 0.540 v 0.401. Running: boop2-cpt-k3 (T4 x2), boop2-phaseb-c12 (c16 from k1-end, queued at 18:38 UTC). FINAL not yet used.",
  "activation": {
   "command": "Start",
   "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
@@ -28,19 +28,19 @@
   "weekly_quota_27_december": "0 of 30 h used at 05:25 UTC; the owner allows all of it (DIRECTIVE.md, 27 December)"
  },
  "best": {
-  "candidate": "c14b (boop2-chat-data-c14, lr 3e-4)",
-  "location": "kernel output evrenphoenix/boop2-phaseb-c9 runs/c14b/weights/",
-  "decoding": "rp1.3x",
-  "official_dev": 0.6599,
-  "strict_dev": 0.5241,
+  "candidate": "c15b (boop2-chat-data-c15, lr 3e-4)",
+  "location": "kernel output evrenphoenix/boop2-phaseb-c10 runs/c15b/weights/",
+  "decoding": "rp1.3x_t0.5",
+  "official_dev": 0.7393,
+  "strict_dev": 0.5401,
   "boop17_official_dev": 0.5282,
   "boop17_strict_dev": 0.4005,
   "vs_boop17": {
-   "dev": "+0.132 [+0.028, +0.230]",
-   "dev2": "+0.132 [+0.020, +0.251]"
+   "dev": "+0.228 [+0.126, +0.326]",
+   "dev2": "+0.195 [+0.087, +0.298]"
   },
-  "base_for_next_finetune": "phaseB_k1-cpt-end.pt, or k3 if it helps",
-  "runner_up": "c14a official 0.682, strict 0.495"
+  "weakness": "emotion 0.575 (Boop-1.7 0.584); c16 addresses it",
+  "previous_best": "c14b official 0.660, strict 0.524, emotion 0.767, identity 0.911"
  },
  "backups": {
   "weights": "kaggle dataset evrenphoenix/boop2-checkpoints-backup (private, 17 .pt files)",
@@ -58,7 +58,7 @@
   "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up",
   "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
  ],
- "next_task": "Read c15 data summary; train c15 on k1-end; when k3 finishes, train c15 on k3-end; pick the candidate on DEV/DEV2; back it up; blind ratings; FINAL once; quantise and release.",
+ "next_task": "When boop2-phaseb-c12 completes, compare c16 with c15b. When k3 completes, submit phaseb-c13 (c16 from k3-end). Choose the candidate on DEV/DEV2; back it up; blind ratings; FINAL once; quantise and release.",
  "branches": {
   "working": "claude/boop-2-chat",
   "pull_requests": {
