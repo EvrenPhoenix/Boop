@@ -357,6 +357,20 @@ def classic(n, seed, probe, st):
     return out
 
 
+def maths(n, seed, probe, st):
+    """Short sum conversations from boop_voice.maths3, which computes every answer and never uses an operand pair
+    seen in development probes; screened like every other source."""
+    sys.path.insert(0, str(HERE))
+    import boop_voice
+    rng = random.Random(seed)
+    out = []
+    for _ in range(n):
+        turns = screen(merge_turns(boop_voice.maths3(rng)), probe, st, "maths", owner=True, own_voice=True)
+        if turns:
+            out.append({"source": "maths", "turns": turns, "split": "train", "keep": "end"})
+    return out
+
+
 def squad(raw, sources, probe, st, system):
     """SQuAD 2.0 as short reading conversations: one Wikipedia passage and up to three of its crowd-written
     questions, asked one per turn. Half the passages are given in the person's first turn and half in the system
@@ -503,7 +517,7 @@ def copy_rows(base, out, name, new_name, rows):
 
 # ---------------------------------------------------------------------------------------- main
 CAPS = {"tm1": 3000, "tm2": 3000, "tm3": 1500, "multiwoz": 3000, "gsm8k": 2500, "qasc": 2500, "svamp": 10000,
-        "aya": 10000, "oasst": 100000, "identity": 100000, "open": 2_000_000, "classic": 2_000_000}
+        "aya": 10000, "oasst": 100000, "identity": 100000, "open": 2_000_000, "classic": 2_000_000, "maths": 2_000_000}
 TASK = {"tm1", "tm2", "tm3", "multiwoz"}
 
 
@@ -543,6 +557,8 @@ def main():
     ap.add_argument("--classic-seed", type=int, default=20261227)
     ap.add_argument("--classic-reply-max", type=int, default=2000,
                     help="with --boop-classic: how often one of its long replies may appear")
+    ap.add_argument("--maths", type=int, default=0, help="sum conversations with computed answers (boop_voice.maths3)")
+    ap.add_argument("--maths-seed", type=int, default=20261228)
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", default="/tmp/boop-chat-work")
     a = ap.parse_args()
@@ -603,10 +619,14 @@ def main():
         got = classic(a.boop_classic, a.classic_seed, probe, st)
         say("classic", len(got))
         convs += got
+    if a.maths:
+        got = maths(a.maths, a.maths_seed, probe, st)
+        say("maths", len(got))
+        convs += got
     # Duplicates: identical conversations once; a long reply (6+ words) at most three times in training.
     rng = random.Random(SEED)
     rng.shuffle(convs)
-    seen, reply_n, classic_n, kept = set(), Counter(), Counter(), []
+    seen, reply_n, classic_n, maths_n, kept = set(), Counter(), Counter(), Counter(), []
     for c in convs:
         key = hashlib.sha1(json.dumps(c["turns"]).encode()).hexdigest()
         if key in seen:
@@ -615,7 +635,7 @@ def main():
         seen.add(key)
         if c["split"] == "train":
             long = [F.norm_key(t).hex() for r, t in c["turns"] if r == "assistant" and len(t.split()) >= 6]
-            counts = classic_n if c["source"] == "classic" else reply_n  # its template lines do not use up others' share
+            counts = classic_n if c["source"] == "classic" else maths_n if c["source"] == "maths" else reply_n  # template lines do not use up others' share
             cap = (a.classic_reply_max if c["source"] == "classic" else
                    a.voice_reply_max if (a.boop_voice and c["source"] == "identity") else 3)
             if any(counts[k] >= cap for k in long):

@@ -45,6 +45,8 @@ class PhaseOrder:
         self.replay_rows = rep["rows_per_update"] if rep else 0
         self.main_rows = self.G - self.replay_rows
         order = np.concatenate([permutation(n, data_seed * 100 + e) for e in range(epochs)])
+        if phase.get("max_rows"):  # a random subset (the permutation's first rows), so one session can finish a phase
+            order = order[: phase["max_rows"]]
         self.updates = len(order) // self.main_rows  # incomplete final batch is dropped (logged)
         self.dropped_rows = len(order) - self.updates * self.main_rows
         self.order = order[: self.updates * self.main_rows]
