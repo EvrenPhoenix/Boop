@@ -382,3 +382,22 @@ repeated with plain attention. Rehearsed on XLA CPU with a stand-in that fails i
 updates, resume test equal). Version 7 was not resubmitted, to keep its place in the queue; any later submission or
 resume includes the change.
 
+
+## Final cycle, 27 December 2026
+
+**Why.** Boop-1.7, about a ninth of Boop 2's size, learnt from 400,000 conversations. Boop 2's best run had about
+20,000. The amount of conversation is the main thing left to change.
+
+**Data `boop2-chat-data-c14`** (CPU build; 36.0 million tokens, 11.4 million of them targets):
+
+| Source | Conversations in the mix |
+|---|---|
+| Boop-1.7's dialogue generator (`boop_classic.py`, Claude-written templates) | 165,747 |
+| Open-model conversations (Qwen3-30B-A3B, Apache 2.0) | 33,954 |
+| Boop's own material, voice version 2 (identity, counted twice) | 22,270 |
+| SQuAD 2.0, OASST2, Aya, GSM8K, SVAMP, QASC, Taskmaster, MultiWOZ | 24,872 |
+
+The generator's turns are screened against the frozen probes' hashes like every other source (47,325 conversations cut
+short for overlap).
+
+**Runs** (`boop2-phaseb-c9`, from k1-end, 4 epochs): c14a at peak learning rate 1e-4 (the cycle 6 value), c14b at 3e-4.
