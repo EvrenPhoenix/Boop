@@ -152,6 +152,7 @@ def main():
     ap.add_argument("--extra", action="append", default=[], help="one extra command-line argument (repeatable; use --extra=--flag)")
     ap.add_argument("--slug", help="override the kernel slug")
     ap.add_argument("--kernel-source", action="append", default=[], help="extra kernel output to attach")
+    ap.add_argument("--dataset-source", action="append", default=[], help="extra private dataset to attach")
     a = ap.parse_args()
     st = dict(STAGES[a.stage])
     if a.slug:
@@ -165,7 +166,7 @@ def main():
     body = RUNNER.format(stage=a.stage, sha=sha, cmd=st["cmd"], args=args, git=git_describe())
     body = body.replace("blob = base64", "BUNDLE = " + repr(b64(blob)) + "\nblob = base64", 1)
     (out / "run.py").write_text(body)
-    meta = metadata(st["slug"], st["accel"], st["internet"], st.get("kernel_sources", []) + a.kernel_source, st.get("dataset_sources", []))
+    meta = metadata(st["slug"], st["accel"], st["internet"], st.get("kernel_sources", []) + a.kernel_source, st.get("dataset_sources", []) + a.dataset_source)
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
     print(json.dumps({"dir": str(out), "code_sha256": sha, "bytes": len(body), "accelerator": st["accel"]}))
 
