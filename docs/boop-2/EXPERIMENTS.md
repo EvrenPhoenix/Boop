@@ -440,3 +440,19 @@ Official is the mean of the two sets.
 - c16 removes the open-model 'feelings' conversations (21,598), does not repeat the other emotional ones and holds
   Boop's own voice material three times (32,600 examples). `boop2-phaseb-c12` trains it from k1-end.
 
+### c16 result (27 December 2026, about 23:00 UTC)
+
+c16 trained from k1-end (`boop2-phaseb-c12`). DEV and DEV2, rp1.3x.
+
+| System | Decoding | Official | Strict | Maths | Facts | Recall | Emotion | Identity |
+|---|---|---|---|---|---|---|---|---|
+| c16 | temperature 0.7 | 0.725 | 0.572 | 0.750 | 0.555 | 0.745 | 0.692 | 0.811 |
+| c16 | temperature 0.5 | 0.733 | 0.560 | 0.722 | 0.667 | 0.733 | 0.675 | 0.811 |
+| c15b | temperature 0.5 | 0.739 | 0.540 | 0.792 | 0.778 | 0.734 | 0.575 | 0.911 |
+
+- Against Boop-1.7, c16 at 0.5 is ahead by 0.189 on DEV [0.080, 0.294] and 0.222 on DEV2 [0.124, 0.316].
+- Against c15b at 0.5 it is level: DEV −0.039 [−0.087, +0.006], DEV2 +0.027 [−0.033, +0.097].
+- Removing the generic feelings replies worked: emotion rose from 0.575 to about 0.69 and the strict score rose.
+  Identity fell to 0.81; several of those failures are replies such as 'I was created by Evren Phoenix' to 'who r u',
+  which answer without saying 'Boop'.
+
