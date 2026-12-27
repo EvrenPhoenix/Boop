@@ -12,9 +12,9 @@
 
 ## Always
 
-- **Compute.** Model training and inference run only on the owner's free Kaggle resources (account `evrenphoenix`; T4 x2
-  for GPU work). They never run on this container, in CI, or on Camber, Azure or any paid service. No TPU without
-  separate authorisation.
+- **Compute.** Model training and inference run only on the owner's free resources: Kaggle (account `evrenphoenix`;
+  T4 x2 for GPU work) and, since 27 December 2026, free Colab and other free compute the owner has connected
+  (DIRECTIVE.md, amendments). They never run on this container, in CI, or on any paid service.
 - **FINAL.** Never open, inspect or run the FINAL probe set (`evaluations/boop-2/probes_v2.py`) except for the single
   release-candidate evaluation described in [docs/boop-2/RELEASE-PLAN.md](docs/boop-2/RELEASE-PLAN.md).
 - **Training data.**
