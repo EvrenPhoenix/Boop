@@ -1,0 +1,332 @@
+"""Conversations for Boop written by an open-weight model on a GPU, many at a time, with vLLM.
+
+The owner asked on 27 December 2026 for more generated conversations and for the Kaggle GPUs to be used at full scale
+(DIRECTIVE.md). The model is Qwen3-14B-AWQ (Apache 2.0, which places no limit on training with its outputs). Screening
+and the output format are gen_open.py's, so build_chat.py --open-chat reads the result. Sums are never taken from the
+model; the data builds compute them.
+
+    python datasets/boop-2-chat/gen_vllm.py --out /kaggle/working --max-hours 6 --seed 1001
+
+With several GPUs one process is started per GPU, each with its own seed and folder (g0, g1, ...). The model is never
+shown evaluation prompts.
+"""
+
+import argparse
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # the Kaggle runner starts Python with -I
+import gen_open as G  # noqa: E402
+
+MODEL = {"repo": "Qwen/Qwen3-14B-AWQ", "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3", "licence": "Apache-2.0"}
+VLLM = "vllm==0.36.0"
+
+
+def split(text):
+    return [" ".join(t.split()) for t in text.split(";") if t.strip()]
+
+
+SUBJECTS = split("""
+cows; sheep; pigs; hens and eggs; ducks; geese; horses; donkeys; goats; dogs; cats; rabbits; hamsters; guinea pigs;
+goldfish; budgies; tortoises; hedgehogs; foxes; badgers; squirrels; deer; mice; rats; bats; owls; robins; blackbirds;
+pigeons; swans; seagulls; eagles; penguins; parrots; ostriches; flamingos; woodpeckers; cuckoos; bees; wasps; ants;
+butterflies; moths; ladybirds; spiders; worms; snails; slugs; beetles; dragonflies; frogs; toads; newts; snakes;
+lizards; crocodiles; turtles; sharks; whales; dolphins; seals; otters; octopuses; crabs; lobsters; jellyfish;
+starfish; salmon; lions; tigers; elephants; giraffes; zebras; monkeys; gorillas; bears; pandas; polar bears; wolves;
+camels; kangaroos; koalas; dinosaurs; fossils; the Sun; the Moon; the Earth; Mars; Venus; Jupiter; Saturn; Mercury;
+stars; comets; meteors; astronauts; rockets; gravity; day and night; the seasons; spring; summer; autumn; winter;
+rain; snow; frost; fog; wind; clouds; thunder and lightning; rainbows; tides; rivers; lakes; oceans; islands;
+mountains; volcanoes; earthquakes; caves; deserts; rainforests; woodland; grass; trees; oak trees; pine trees; leaves;
+roots; seeds; flowers; roses; daffodils; sunflowers; daisies; mushrooms; moss; cacti; apples; pears; bananas; oranges;
+lemons; strawberries; grapes; cherries; plums; tomatoes; potatoes; carrots; onions; peas; beans; cabbages; lettuce;
+cucumbers; pumpkins; wheat; rice; oats; maize; sugar; salt; honey; milk; butter; cheese; yoghurt; bread; flour; pasta;
+chocolate; tea; coffee; cocoa; jam; soup; porridge; pancakes; cakes; biscuits; ice cream; the heart; the lungs; the
+brain; the stomach; bones; muscles; skin; blood; teeth; hair and nails; eyes; ears; the nose; the tongue; sleep;
+germs; colds; vitamins; water in the body; exercise; electricity; batteries; magnets; light; shadows; mirrors;
+colours; sound; echoes; heat; ice; steam; air; oxygen; metals; iron; gold; silver; copper; glass; paper; wood;
+plastic; rubber; wool; cotton; silk; leather; stone; sand; clay; coal; wheels; levers; pulleys; gears; clocks;
+thermometers; compasses; telescopes; microscopes; cameras; radios; telephones; computers; the internet; fridges;
+ovens; washing machines; kettles; light bulbs; bicycles; cars; buses; trains; aeroplanes; helicopters; hot-air
+balloons; ships; boats; submarines; lighthouses; bridges; tunnels; canals; roads; windmills; dams; the calendar; days
+of the week; months; leap years; hours and minutes; shapes; circles; triangles; squares; odd and even numbers;
+measuring length; measuring weight; money; banks; England; Scotland; Wales; Northern Ireland; Ireland; London;
+Edinburgh; Cardiff; Belfast; France; Spain; Italy; Germany; Greece; Portugal; the Netherlands; Norway; Sweden; Poland;
+Russia; China; Japan; India; Egypt; Kenya; South Africa; Nigeria; Morocco; Canada; the United States; Mexico; Brazil;
+Peru; Argentina; Australia; New Zealand; Antarctica; the Arctic; capital cities; flags; languages; famous rivers;
+the Thames; the Nile; the Amazon; the Alps; the Himalayas; ancient Egypt; pyramids; the Romans; ancient Greece; the
+Vikings; castles; knights; kings and queens; the Stone Age; inventors; the printing press; the steam engine;
+libraries; books; fairy tales; poems; painting; drawing; sculpture; music; pianos; guitars; violins; drums; flutes;
+singing; dancing; theatre; films; football; cricket; rugby; tennis; swimming; athletics; golf; cycling; chess;
+draughts; card games; jigsaws; gardening; knitting; sewing; baking; cooking; camping; fishing; birdwatching; doctors;
+nurses; dentists; vets; teachers; farmers; bakers; firefighters; police officers; postal workers; builders;
+plumbers; electricians; pilots; sailors; librarians; chefs; hospitals; schools; shops; markets; post offices; farms;
+zoos; museums; parks; beaches; recycling; rubbish; saving energy
+""")
+
+ASPECTS = split("""
+what it is; what it needs or eats; where it comes from or lives; what it looks, sounds or feels like; what people use it
+for; how it works or grows; how it differs from something similar; the young, the parts or the names used for it; the
+simplest facts a child would ask about it
+""")
+
+NAMES = split("""
+Ada; Aisha; Alfie; Amara; Amit; Anya; Archie; Arthur; Ava; Beth; Bilal; Bronwen; Callum; Carys; Chen; Chloe; Ciara;
+Connor; Daisy; Dafydd; Daniel; Deepa; Dylan; Eilidh; Eleni; Elsie; Emeka; Erin; Ewan; Farah; Finn; Fiona; Freya;
+Gareth; George; Grace; Hamza; Hana; Harriet; Harvey; Hazel; Hugo; Ibrahim; Imogen; Iris; Isla; Ivy; Jack; Jamal; Jasmine;
+Jonah; Kai; Keira; Kenji; Kofi; Lachlan; Layla; Leon; Lewis; Lily; Lucia; Maeve; Malik; Mabel; Marta; Megan; Mei;
+Mohammed; Molly; Nadia; Niamh; Noah; Nora; Olive; Omar; Orla; Oscar; Owen; Poppy; Priya; Rafael; Rhys; Rohan; Rosa;
+Rory; Ruby; Sam; Sana; Seren; Siobhan; Sofia; Tariq; Tess; Theo; Tomasz; Una; Vera; Wren; Yusuf; Zara; Zoe
+""")
+PETS = split("""
+Biscuit; Pickle; Mochi; Bramble; Pepper; Waffle; Ziggy; Nutmeg; Clover; Domino; Fudge; Juno; Kipper; Luna; Marble;
+Nibbles; Otis; Peanut; Pudding; Rolo; Shadow; Sooty; Toffee; Widget; Basil; Crumpet; Dotty; Figaro; Gizmo; Hector
+""")
+DETAILS = split("""
+their name; their pet's name and what kind of animal it is; their favourite colour; their favourite food; their job;
+the town they live in; their hobby; their brother's or sister's name; their best friend's name; the month of their
+birthday; the colour of their bike; the thing they are cooking tonight; where they are going on holiday; what they are
+learning; their favourite season; the instrument they play
+""")
+FEELINGS = split("""
+happy; excited; proud; grateful; relieved; hopeful; calm; sad; lonely; homesick; angry; annoyed; frustrated;
+disappointed; worried; nervous; scared; tired; stressed; overwhelmed; bored; confused; embarrassed; jealous; guilty;
+unwell; heartbroken; grieving a pet; grieving a relative
+""")
+EVENTS = split("""
+school or college; work; a job interview; an exam; moving house; a friend; a falling out; a family visit; a new baby;
+a pet; a birthday; a holiday; a journey; money; sleep; being ill; a hobby; a competition; a performance; cooking; the
+garden; the weather; a lost thing; something broken; a long day; a quiet evening; starting something new; finishing
+something hard; being left out; good news; bad news
+""")
+UNKNOWABLE = split("""
+what the person had for breakfast, is wearing, is holding or has in a pocket or a room; the person's age, height, hair
+colour, street or phone number, which they never said; what another person the person knows is thinking or did today;
+what number or word the person is thinking of; tomorrow's lottery numbers, match results or whether it will rain where
+they are; what the person dreamed last night; what time it is for them right now; today's news
+""")
+CREATIVE = split("""
+a very short rhyme of two lines; a tiny story of two or three sentences; a silly name for something; a gentle joke; a
+riddle and, when asked, its answer; three words that rhyme; an idea for a rainy afternoon; an idea for a small present
+""")
+SOCIAL = split("""
+saying hello; saying goodbye; good morning; good night; saying thank you; paying Boop a compliment; being a bit rude
+to Boop; apologising to Boop; asking how Boop is; asking what Boop can do; asking Boop for help with something vague
+""")
+
+# kind -> (weight, shortest acceptable conversation in turns)
+KINDS = {"facts": (10, 2), "yes-no": (3, 2), "why-how": (3, 2), "meaning": (2, 2), "follow-up": (3, 4),
+         "recall": (4, 4), "correction": (3, 4), "feelings": (6, 2), "unknowable": (3, 2), "clarify": (1, 4),
+         "creative": (2, 2), "social": (2, 2), "advice": (2, 2), "negation": (1, 2)}
+
+
+def two(kind):
+    if kind[1] >= 4:
+        return (' Each conversation has at least two turns from the person and two from Boop, like '
+                '{"turns": [["user", "..."], ["assistant", "..."], ["user", "..."], ["assistant", "..."]]}.')
+    return ""
+
+
+def request(rng, n=8):
+    """(kind, topic, prompt)."""
+    kind = rng.choices(list(KINDS), weights=[w for w, _ in KINDS.values()])[0]
+    subject = rng.choice(SUBJECTS)
+    topic = subject
+    if kind == "facts":
+        body = (f"about {subject}, mostly {rng.choice(ASPECTS)}. Each has one short everyday question and Boop's correct "
+                "answer as a full sentence that repeats the main words of the question. Ask about different facts.")
+    elif kind == "yes-no":
+        body = (f"about {subject}. Each is one yes-or-no question, some with a mistaken idea in it. Boop starts with Yes "
+                "or No and then states the correct fact in a few words.")
+    elif kind == "why-how":
+        body = f"about {subject}. Each asks why or how something is so, and Boop explains it simply and correctly."
+    elif kind == "meaning":
+        body = (f"each asking what a word to do with {subject} means, or for an opposite or a word with a similar "
+                "meaning. Boop gives it clearly, sometimes with a tiny example.")
+    elif kind == "follow-up":
+        body = f"about {subject}. The person's second question uses 'it' or 'they' and only makes sense after the first answer."
+    elif kind == "recall":
+        topic = rng.choice(DETAILS)
+        body = (f"in which the person first tells Boop {topic}, then talks about {rng.choice(EVENTS)} for a turn, then asks "
+                "Boop for that detail. Boop's last reply contains the exact detail. Use a different detail every time, "
+                f"with names such as {', '.join(rng.sample(NAMES, 4))} or pets such as {', '.join(rng.sample(PETS, 3))}.")
+    elif kind == "correction":
+        topic = rng.choice(DETAILS)
+        body = (f"in which the person tells Boop {topic}, then says it was wrong and gives the right one, then asks Boop "
+                "about it. Boop accepts the change without fuss and answers with the new detail only. Use names such as "
+                f"{', '.join(rng.sample(NAMES, 4))} or pets such as {', '.join(rng.sample(PETS, 3))}.")
+    elif kind == "feelings":
+        topic = rng.choice(FEELINGS)
+        body = (f"in which the person is {topic} because of something to do with {rng.choice(EVENTS)}. Boop's first reply "
+                "names the feeling or says how it must be, mentions what happened, and may ask one gentle question. Boop "
+                "never invents facts about the person and never just repeats their words.")
+    elif kind == "unknowable":
+        topic = rng.choice(UNKNOWABLE)
+        body = (f"in which the person asks Boop about {topic}. Boop says plainly that it does not know or cannot see it, "
+                "never guesses, and may invite the person to tell it.")
+    elif kind == "clarify":
+        body = ("in which the person's first message is too vague to answer (such as asking about 'it' or 'that thing'), "
+                "Boop asks one short question to find out what they mean, the person says, and Boop answers.")
+    elif kind == "creative":
+        topic = rng.choice(CREATIVE)
+        body = f"in which the person asks for {topic} about {subject}, and Boop gives it, short and pleasant."
+    elif kind == "social":
+        topic = rng.choice(SOCIAL)
+        body = f"in which the person is {topic}. Boop answers warmly in one short sentence."
+    elif kind == "advice":
+        topic = rng.choice(EVENTS)
+        body = (f"in which the person asks what to do about a small everyday problem to do with {topic} or a friend or "
+                "relative. Boop gives one kind, sensible suggestion.")
+    else:
+        body = (f"about {subject}. Each asks for something that is not so, such as 'name one that is not ...' or 'which "
+                "of these does not ...', and Boop answers correctly.")
+    casual = " Some people write in lower case, briefly or with a small typo." if rng.random() < 0.4 else ""
+    return kind, topic, (f"Write {n} different conversations {body}{two(KINDS[kind])}{casual} "
+                         f"{rng.choice(G.VARIETY)}")
+
+
+_WORDS = re.compile(r"[a-z]{3,}")
+_COMMON = set("the and you your are was were for that this with have has had not but its it's did said told name can "
+              "what which who how when where does yes about like love one some they them their there here just".split())
+
+
+def remembered(turns):
+    """True when Boop's last reply repeats a detail the person gave earlier (for recall and correction)."""
+    said = set(_WORDS.findall(" ".join(t for r, t in turns[:-2] if r == "user").lower())) - _COMMON
+    return bool(said & set(_WORDS.findall(turns[-1][1].lower())))
+
+
+class Keeper(G.Keeper):
+    """gen_open's screen and de-duplication; a fact may be met a few more times, asked in different words."""
+
+    def take(self, line, min_turns=2, max_reply=2, recall=False):
+        turns, why = G.clean(line)
+        if turns and len(turns) < min_turns:
+            turns, why = None, "too-few-turns"
+        if turns and recall and not remembered(turns):
+            turns, why = None, "forgot"
+        if not turns:
+            self.stats[why] += 1
+            return None
+        k = G.key(turns[0][1] + " | " + turns[1][1])
+        long = [G.key(t) for r, t in turns if r == "assistant" and len(t.split()) >= 6]
+        if k in self.seen or any(self.replies[h] >= max_reply for h in long):
+            self.stats["duplicate"] += 1
+            return None
+        self.seen.add(k)
+        self.replies.update(long)
+        self.stats["kept"] += 1
+        return turns
+
+
+def worker(a):
+    from vllm import LLM, SamplingParams
+    t0 = time.time()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    llm = LLM(model=a.model, revision=a.revision, dtype="float16", max_model_len=2048, gpu_memory_utilization=a.memory,
+              max_num_seqs=a.parallel, seed=a.seed)
+    print(f"model ready after {time.time() - t0:.0f} s", flush=True)
+    rng, keeper, tokens, batches = random.Random(a.seed), Keeper(), 0, 0
+    start = time.time()
+
+    def stats():
+        return {"batches": batches, "completion_tokens": tokens, "tokens_per_s": round(tokens / max(1.0, time.time() - start), 1),
+                "stats": dict(keeper.stats), "seed": a.seed, "model": {**MODEL, "repo": a.model}, "elapsed_s": round(time.time() - t0)}
+
+    with open(out / "open.jsonl", "a", encoding="utf-8") as f:
+        while keeper.stats["kept"] < a.target and time.time() - t0 < a.max_hours * 3600:
+            reqs = [request(rng) for _ in range(a.batch)]
+            msgs = [[{"role": "system", "content": G.SYSTEM}, {"role": "user", "content": u}] for _, _, u in reqs]
+            sp = SamplingParams(temperature=0.85, top_p=0.95, max_tokens=800, seed=a.seed * 1_000_003 + batches)
+            res = llm.chat(msgs, sp, chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
+            batches += 1
+            for (kind, topic, _), r in zip(reqs, res):
+                o = r.outputs[0]
+                tokens += len(o.token_ids)
+                for line in G.conversations(o.text):
+                    turns = keeper.take(line, KINDS[kind][1], 4 if kind in ("facts", "yes-no", "unknowable") else 2,
+                                        kind in ("recall", "correction"))
+                    if turns:
+                        f.write(json.dumps({"turns": turns, "kind": kind, "topic": topic}, ensure_ascii=False) + "\n")
+            f.flush()
+            st = stats()
+            (out / "open-stats.json").write_text(json.dumps(st, indent=1))
+            print(json.dumps({k: st[k] for k in ("batches", "tokens_per_s", "stats", "elapsed_s")}), flush=True)
+    st = stats()
+    (out / "open-stats.json").write_text(json.dumps(st, indent=1))
+    print("done", json.dumps(st["stats"]), flush=True)
+
+
+def environment(venv="/tmp/vllm-venv"):
+    """A Python that can import vLLM. Where the machine lacks it, it goes in its own environment so that the
+    machine's other packages cannot clash with it."""
+    try:
+        import vllm  # noqa: F401
+        return sys.executable
+    except ImportError:
+        pass
+    python = venv + "/bin/python"
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv"], check=True)
+    subprocess.run([sys.executable, "-m", "uv", "venv", "-q", venv], check=True)
+    subprocess.run([sys.executable, "-m", "uv", "pip", "install", "-q", "--python", python, VLLM], check=True)
+    return python
+
+
+def gpus():
+    r = subprocess.run(["nvidia-smi", "--query-gpu=index", "--format=csv,noheader"], capture_output=True, text=True)
+    return [x.strip() for x in r.stdout.split()] if r.returncode == 0 else []
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=1001)
+    ap.add_argument("--max-hours", type=float, default=6.0)
+    ap.add_argument("--target", type=int, default=600000, help="stop after this many kept conversations per GPU")
+    ap.add_argument("--batch", type=int, default=384, help="requests handed to vLLM at a time")
+    ap.add_argument("--parallel", type=int, default=128, help="sequences decoded at once")
+    ap.add_argument("--memory", type=float, default=0.92)
+    ap.add_argument("--model", default=MODEL["repo"])
+    ap.add_argument("--revision", default=MODEL["revision"])
+    ap.add_argument("--worker", action="store_true", help="run in this process on the visible GPU")
+    a = ap.parse_args(argv)
+    if a.worker:
+        return worker(a)
+    python = environment()
+    ids = gpus()
+    if not ids:
+        raise SystemExit("no GPU")
+    procs = []
+    for i, g in enumerate(ids):
+        args = [python, str(Path(__file__).resolve()), "--worker", "--out", str(Path(a.out) / f"g{g}"),
+                "--seed", str(a.seed + i), "--max-hours", str(a.max_hours), "--target", str(a.target),
+                "--batch", str(a.batch), "--parallel", str(a.parallel), "--memory", str(a.memory),
+                "--model", a.model, "--revision", a.revision]
+        Path(a.out, f"g{g}").mkdir(parents=True, exist_ok=True)
+        log = open(Path(a.out, f"g{g}", "worker.log"), "w")
+        procs.append((g, subprocess.Popen(args, env=dict(os.environ, CUDA_VISIBLE_DEVICES=g), stdout=log,
+                                          stderr=subprocess.STDOUT)))
+        time.sleep(120 if i + 1 < len(ids) else 0)  # one download and one compile at a time
+    t0 = time.time()
+    while any(p.poll() is None for _, p in procs):
+        time.sleep(600 if time.time() - t0 > 900 else 60)
+        for g, _ in procs:
+            s = Path(a.out, f"g{g}", "open-stats.json")
+            if s.exists():
+                d = json.loads(s.read_text())
+                print(f"gpu {g}", json.dumps({k: d[k] for k in ("tokens_per_s", "stats", "elapsed_s")}), flush=True)
+    bad = [(g, p.returncode) for g, p in procs if p.returncode]
+    for g, _ in bad:
+        print(Path(a.out, f"g{g}", "worker.log").read_text()[-3000:], flush=True)
+    if len(bad) == len(procs):
+        raise SystemExit(f"every worker failed: {bad}")
+
+
+if __name__ == "__main__":
+    main()

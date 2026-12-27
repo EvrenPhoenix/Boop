@@ -709,3 +709,27 @@ unchanged: free resources only, no evaluation prompts in data, FINAL sealed, the
 
 **How it is applied.** This lifts the earlier self-imposed limit of two CPU sessions. Five runs of `gen_open.py`
 (Qwen3-30B-A3B) use the five free slots. The owner's own jobs are never stopped or changed.
+
+## Amendment, 27 December 2026 (owner's message): finish Boop 2
+
+> GPU quota is full, now finish boop 2 completey. Take as much as you want. Use the conversations you generated,
+> generate more using CPU or GPU if you want. But it must be the end, and it must be a significant, and flagship upgrade
+> over previous boop model. Colab is connected through MCP, you can use it's compute too. And don't forget to use both
+> Kaggle GPU at max scale. Go
+
+**What changes.**
+
+- The 10-GPU-hour limit for phase B no longer applies: the owner's weekly Kaggle GPU quota may be used.
+- Free Colab runtimes connected to the session may be used.
+- The generated conversations are to be used, and more may be generated on CPU or GPU.
+
+**What stays.** Free resources only; no evaluation prompts or answers in training; no personal data or secrets; FINAL
+sealed until the one release-candidate run; the release rules are unchanged; the owner's other jobs are not touched.
+
+**How it is applied.**
+
+- Generation: `datasets/boop-2-chat/gen_vllm.py`, Qwen3-14B-AWQ (Apache 2.0) with vLLM on Colab's free T4 and on both
+  Kaggle T4s.
+- Training data: the generated conversations, plus Boop-1.7's deterministic dialogue generator
+  (`datasets/boop-2-chat/boop_classic.py`; Claude wrote it at the owner's request, and it predates the Boop 2 probes).
+  Everything is screened against the frozen probes' hashes as before.

@@ -61,6 +61,10 @@ STAGES["open-gen-tpu"] = dict(  # TPU: conversations from Qwen3-32B (datasets/bo
     slug="boop2-open-gen-tpu", accel="TpuV5E8", internet=True,
     trees=["datasets/boop-2-chat/gen_open.py", "datasets/boop-2-chat/gen_tpu.py"],
     cmd=["python", "-I", "datasets/boop-2-chat/gen_tpu.py", "--out", "/kaggle/working"])
+STAGES["open-gen-gpu"] = dict(  # GPU: conversations from Qwen3-14B with vLLM, one process per T4 (datasets/boop-2-chat/gen_vllm.py)
+    slug="boop2-open-gen-gpu", accel="NvidiaTeslaT4", internet=True,
+    trees=["datasets/boop-2-chat/gen_open.py", "datasets/boop-2-chat/gen_vllm.py"],
+    cmd=["python", "-I", "datasets/boop-2-chat/gen_vllm.py", "--out", "/kaggle/working"])
 STAGES["chat-exp-gpu"] = dict(
     slug="boop2-chat-exp", accel="NvidiaTeslaT4", internet=False,
     trees=TRAINING_TREES + ["training/kaggle/chat_experiments.py", "training/kaggle/plans"],
