@@ -57,25 +57,9 @@ jobs:
           # checkpoints) stay on the assets branch.
           find release -mindepth 1 -type d -prune -exec rm -rf {} +
           (cd release && sha256sum --check --strict SHA256SUMS.txt)
-          cp "models/$MODEL/browser/$MODEL.weights.bin" "models/$MODEL/browser/$MODEL.manifest.json" release/
           cp "models/$MODEL/tokenizer.json" "release/$MODEL-tokenizer.json"
           cp "models/$MODEL/config.json" "release/$MODEL-config.json"
-          python3 - <<'PY'
-          import hashlib, json, os, sys
-          model = os.environ["MODEL"]
-          cfg = json.load(open(f"models/{model}/config.json"))
-          man = json.load(open(f"release/{model}.manifest.json"))
-          def sha(p):
-              return hashlib.sha256(open(p, "rb").read()).hexdigest()
-          bad = [a["file"] for a in cfg["assets"] if sha(f"release/{a['file']}") != a["sha256"]]
-          if sha(f"release/{model}.weights.bin") != man["weights"]["sha256"]:
-              bad.append("browser weights")
-          if man["source"]["sha256"] != cfg["weights"]["sha256"]:
-              bad.append("browser export source")
-          if bad:
-              sys.exit(f"checksum mismatch: {bad}")
-          print("all assets match config.json and the browser manifest")
-          PY
+          python3 scripts/release_assets.py "$MODEL" release
           (cd release && rm SHA256SUMS.txt && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
       - name: Create the release
