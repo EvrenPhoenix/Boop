@@ -733,3 +733,15 @@ sealed until the one release-candidate run; the release rules are unchanged; the
 - Training data: the generated conversations, plus Boop-1.7's deterministic dialogue generator
   (`datasets/boop-2-chat/boop_classic.py`; Claude wrote it at the owner's request, and it predates the Boop 2 probes).
   Everything is screened against the frozen probes' hashes as before.
+
+## Amendment, 27 December 2026 (second message)
+
+The owner wrote:
+
+> Don't wait for TPU, use GPUs so that there will be no queue. Keep going. NO rush. Do everything perfectly. Use
+> Colab, Kaggle, Deepnote, etc whatever compute connected as much as you want
+
+**What changes.** The critical path does not depend on the TPU. Training and evaluation may also run on free Colab (and
+other free compute the owner has connected), not only on Kaggle. **What stays:** free resources only, and everything
+listed above.
+
