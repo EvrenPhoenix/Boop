@@ -104,14 +104,14 @@ def path_of(raw, name, p):
 
 
 # ------------------------------------------------------------------------------------- filters
-def reply_problem(text, max_chars=700, owner=False):
+def reply_problem(text, max_chars=700, owner=False, own_voice=False):
     if not text.strip():
         return "empty"
     if len(text) > max_chars:
         return "too-long"
     if CODE.search(text):
         return "code"
-    if BOILER.search(text):
+    if BOILER.search(text) and not own_voice:  # "I'm an AI" is Boop's own honest answer, not another assistant's
         return "boilerplate"
     if len(LIST_LINE.findall(text)) > 4:
         return "long-list"
@@ -146,14 +146,14 @@ def merge_turns(pairs):
     return out
 
 
-def screen(turns, probe, st, src, cut_actions=False, max_turns=24, owner=False):
+def screen(turns, probe, st, src, cut_actions=False, max_turns=24, owner=False, own_voice=False):
     """Keep the longest prefix whose every turn passes; it must end with an assistant reply."""
     keep = []
     for role, text in turns[:max_turns]:
         if role == "user":
             why = user_problem(text, probe)
         else:
-            why = reply_problem(text, owner=owner) or ("claims-action" if cut_actions and ACTION.search(text) else None)
+            why = reply_problem(text, owner=owner, own_voice=own_voice) or ("claims-action" if cut_actions and ACTION.search(text) else None)
         if why:
             st[f"{src}:cut:{role}:{why}"] += 1
             break
@@ -344,6 +344,19 @@ def open_chat(files, probe, st):
     return out
 
 
+def classic(n, seed, probe, st):
+    """Boop-1.7's dialogue generator (boop_classic.py), screened like every other source."""
+    sys.path.insert(0, str(HERE))
+    import boop_classic
+    out = []
+    for c in boop_classic.generate(n, seed):
+        turns = merge_turns([tuple(t) for t in c["turns"]])
+        turns = screen(turns, probe, st, "classic", owner=True, own_voice=True)
+        if turns:
+            out.append({"source": "classic", "turns": turns, "split": "train", "keep": "end"})
+    return out
+
+
 def squad(raw, sources, probe, st, system):
     """SQuAD 2.0 as short reading conversations: one Wikipedia passage and up to three of its crowd-written
     questions, asked one per turn. Half the passages are given in the person's first turn and half in the system
@@ -490,7 +503,7 @@ def copy_rows(base, out, name, new_name, rows):
 
 # ---------------------------------------------------------------------------------------- main
 CAPS = {"tm1": 3000, "tm2": 3000, "tm3": 1500, "multiwoz": 3000, "gsm8k": 2500, "qasc": 2500, "svamp": 10000,
-        "aya": 10000, "oasst": 100000, "identity": 100000, "open": 100000}
+        "aya": 10000, "oasst": 100000, "identity": 100000, "open": 2_000_000, "classic": 2_000_000}
 TASK = {"tm1", "tm2", "tm3", "multiwoz"}
 
 
@@ -525,6 +538,11 @@ def main():
                     help="with --boop-voice: how often one long Boop-voice reply may appear (other sources keep 3)")
     ap.add_argument("--open-chat", nargs="*", default=[],
                     help="open.jsonl files or folders: conversations written by an open-weight model (gen_open.py)")
+    ap.add_argument("--boop-classic", type=int, default=0,
+                    help="conversations from Boop-1.7's dialogue generator, rewritten for Boop 2 (boop_classic.py)")
+    ap.add_argument("--classic-seed", type=int, default=20261227)
+    ap.add_argument("--classic-reply-max", type=int, default=2000,
+                    help="with --boop-classic: how often one of its long replies may appear")
     ap.add_argument("--out", required=True)
     ap.add_argument("--work", default="/tmp/boop-chat-work")
     a = ap.parse_args()
@@ -581,10 +599,14 @@ def main():
         got = open_chat(files, probe, st)
         say("open", len(got))
         convs += got
+    if a.boop_classic:
+        got = classic(a.boop_classic, a.classic_seed, probe, st)
+        say("classic", len(got))
+        convs += got
     # Duplicates: identical conversations once; a long reply (6+ words) at most three times in training.
     rng = random.Random(SEED)
     rng.shuffle(convs)
-    seen, reply_n, kept = set(), Counter(), []
+    seen, reply_n, classic_n, kept = set(), Counter(), Counter(), []
     for c in convs:
         key = hashlib.sha1(json.dumps(c["turns"]).encode()).hexdigest()
         if key in seen:
@@ -593,11 +615,13 @@ def main():
         seen.add(key)
         if c["split"] == "train":
             long = [F.norm_key(t).hex() for r, t in c["turns"] if r == "assistant" and len(t.split()) >= 6]
-            cap = a.voice_reply_max if (a.boop_voice and c["source"] == "identity") else 3
-            if any(reply_n[k] >= cap for k in long):
+            counts = classic_n if c["source"] == "classic" else reply_n  # its template lines do not use up others' share
+            cap = (a.classic_reply_max if c["source"] == "classic" else
+                   a.voice_reply_max if (a.boop_voice and c["source"] == "identity") else 3)
+            if any(counts[k] >= cap for k in long):
                 st[f"{c['source']}:repeated-reply"] += 1
                 continue
-            reply_n.update(long)
+            counts.update(long)
         kept.append(c)
     by = defaultdict(lambda: defaultdict(list))
     for c in kept:
@@ -671,6 +695,9 @@ def main():
                "sources_sha256": sha256_file(HERE / "sources.json"),
                "probe_ngrams_sha256": sha256_file(ROOT / "evaluations/boop-2/probe_ngrams.json"),
                "identity_sha256": sha256_file(a.identity) if a.identity else None,
+               "boop_classic": {"n": a.boop_classic, "seed": a.classic_seed, "reply_max": a.classic_reply_max,
+                                "author": "Claude, for Boop-1.7 at the owner's request (datasets/boop-1.7/README.md)"}
+               if a.boop_classic else None,
                "open_chat_sha256": [sha256_file(f) for f in files],
                "boop_voice": {"n": a.boop_voice, "seed": a.boop_voice_seed, "version": a.boop_voice_version,
                               "reply_max": a.voice_reply_max,

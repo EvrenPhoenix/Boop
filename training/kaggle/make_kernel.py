@@ -40,7 +40,8 @@ for _hw, _shape in (("gpu", "NvidiaTeslaT4"), ("tpu", "TpuV5E8")):
                                "--baselines", "@INPUT(test_probes.jsonl)"])
 
 STAGES["chat-data"] = dict(
-    slug="boop2-chat-data", accel=None, internet=True, trees=DATA_TREES + ["datasets/boop-2-chat", "docs/boop-2/PERSONALITY.md"],
+    slug="boop2-chat-data", accel=None, internet=True,
+    trees=DATA_TREES + ["datasets/boop-2-chat", "datasets/boop-1.7/v6", "docs/boop-2/PERSONALITY.md"],
     kernel_sources=[DATA_IN, f"{OWNER}/boop2-data-acquire"],
     cmd=["python", "-I", "datasets/boop-2-chat/build_chat.py", "--raw", "/tmp/raw-chat", "--download",
          "--base", "@INPUT(data/manifest.json)", "--oasst-raw", "@INPUT(acquire.json)", "--out", "/kaggle/working/data"])
