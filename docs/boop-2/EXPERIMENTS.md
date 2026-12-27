@@ -456,3 +456,6 @@ c16 trained from k1-end (`boop2-phaseb-c12`). DEV and DEV2, rp1.3x.
   Identity fell to 0.81; several of those failures are replies such as 'I was created by Evren Phoenix' to 'who r u',
   which answer without saying 'Boop'.
 
+An average of the c15b and c16 weights was also tried (on free Colab). It scored 0.694 at temperature 0.5 and 0.695 at
+0.7, with facts near 0.55, so like the earlier average it is dropped.
+
