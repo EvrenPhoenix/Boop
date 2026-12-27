@@ -139,6 +139,8 @@ def train(x, args, plan, report):
     sess = plan["session"]
     cap_s = min(sess["cap_hours"], args.max_hours or sess["cap_hours"]) * 3600
     deadline = T_START + cap_s - sess["safety_margin_minutes"] * 60
+    # hardware that can vanish without notice (free Colab) saves more often than the recipe asks
+    ck_minutes = plan["hardware"].get("checkpoint_every_minutes", plan["checkpoint"]["every_minutes"])
     _Stop.install()
     pi, u0 = 0, 0
     counters = {"input_positions": 0, "nonpad_tokens": 0, "supervised_targets": 0, "by_phase": {}}
@@ -320,7 +322,7 @@ def train(x, args, plan, report):
                 me = x.rank == 0
                 want = [1.0 if (me and time.time() > deadline) else 0.0, 0.0,
                         1.0 if _Stop.requested else 0.0,
-                        1.0 if (me and time.time() - last_ck > plan["checkpoint"]["every_minutes"] * 60) else 0.0]
+                        1.0 if (me and time.time() - last_ck > ck_minutes * 60) else 0.0]
                 dec = x.all_reduce_sum(torch.tensor(want, device=x.device)).cpu().tolist()
                 why = [n for n, v in zip(("deadline", "update budget", "interrupt signal"), dec[:3]) if v > 0]
                 if why and u < order.updates:
