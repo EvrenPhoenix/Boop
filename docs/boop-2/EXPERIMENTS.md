@@ -420,3 +420,23 @@ answers. Maths (0.33) and following an instruction's format are still weak. Repo
 **Next:** c15 adds about 109,000 conversations from Qwen3-14B (Apache 2.0), 9,000 written on Colab and 25,000 computed
 sums (`boop2-chat-data-c15`); k3 continues pre-training from k1-end on T4 x2 over 500,000 rows of the k2 data.
 
+## c15b, a weight average and c16 (27 December 2026, evening)
+
+c15b is c14b's recipe on c15 (154,000 open-model conversations and 25,000 requested sums). DEV and DEV2, rp1.3x.
+Official is the mean of the two sets.
+
+| System | Decoding | Official | Strict | Maths | Facts | Recall | Emotion | Identity |
+|---|---|---|---|---|---|---|---|---|
+| Boop-1.7 | own | 0.528 | 0.401 | 0.348 | 0.666 | 0.427 | 0.584 | 0.712 |
+| c14b | temperature 0.7 | 0.660 | 0.524 | 0.334 | 0.723 | 0.681 | 0.767 | 0.911 |
+| c15b | temperature 0.7 | 0.695 | 0.529 | 0.792 | 0.778 | 0.687 | 0.492 | 0.867 |
+| c15b | temperature 0.5 | 0.739 | 0.540 | 0.792 | 0.778 | 0.734 | 0.575 | 0.911 |
+| average of c14b and c15b | temperature 0.7 | 0.674 | 0.561 | 0.570 | 0.528 | 0.722 | 0.666 | 0.855 |
+
+- c15b at 0.5 is ahead of Boop-1.7 by 0.228 on DEV [0.126, 0.326] and 0.195 on DEV2 [0.087, 0.298].
+- Emotion fell in c15b. The open-model conversations answer news with a generic 'That must feel…', and the data build
+  repeated their emotional ones twice, which was meant only for OpenAssistant.
+- The average lost most of c15b's gain in facts, so it is dropped.
+- c16 removes the open-model 'feelings' conversations (21,598), does not repeat the other emotional ones and holds
+  Boop's own voice material three times (32,600 examples). `boop2-phaseb-c12` trains it from k1-end.
+
