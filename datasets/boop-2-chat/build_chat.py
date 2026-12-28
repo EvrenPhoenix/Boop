@@ -328,16 +328,20 @@ def open_files(paths, name="open.jsonl"):
     return found
 
 
-def open_chat(files, probe, st, skip_kinds=(), emotion_repeat=True):
+def open_chat(files, probe, st, skip_kinds=(), emotion_repeat=True, keep=None):
     """Conversations written by an open-weight model (gen_open.py), screened like every other source and kept
     once each. skip_kinds leaves out whole kinds of conversation (c16 drops 'feelings', whose replies were generic);
-    emotion_repeat=False stops emotional ones being repeated, which was meant for OpenAssistant."""
+    emotion_repeat=False stops emotional ones being repeated, which was meant for OpenAssistant. keep(row) can
+    refuse a row (targeted conversations must still have the shape they were asked for)."""
     out, seen = [], set()
     for path in files:
         for line in open(path, encoding="utf-8"):
             row = json.loads(line)
             if row.get("kind") in skip_kinds:
                 st["open:skipped-kind"] += 1
+                continue
+            if keep and not keep(row):
+                st["open:wrong-shape"] += 1
                 continue
             turns = merge_turns([tuple(t) for t in row["turns"]])
             if any(F.copies_illustration(t) for _, t in turns):
@@ -635,7 +639,11 @@ def main():
         convs += got
     targeted = open_files(a.targeted_chat, "targeted.jsonl") if a.targeted_chat else []
     if targeted:
-        got = [dict(c, targeted=True) for c in open_chat(targeted, probe, st, emotion_repeat=False)]
+        sys.path.insert(0, str(HERE))
+        from gen_vllm import sound
+
+        shaped = lambda row: sound(row["kind"], row["turns"])  # noqa: E731  (some generation runs used an older filter)
+        got = [dict(c, targeted=True) for c in open_chat(targeted, probe, st, emotion_repeat=False, keep=shaped)]
         say("targeted", len(got))
         convs += got
     if a.boop_classic:
