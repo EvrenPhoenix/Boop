@@ -642,7 +642,7 @@ def main():
         sys.path.insert(0, str(HERE))
         from gen_vllm import sound
 
-        shaped = lambda row: sound(row["kind"], row["turns"])  # noqa: E731  (some generation runs used an older filter)
+        shaped = lambda row: sound(row["kind"], row["turns"])  # some generation runs used an older filter
         got = [dict(c, targeted=True) for c in open_chat(targeted, probe, st, emotion_repeat=False, keep=shaped)]
         say("targeted", len(got))
         convs += got
