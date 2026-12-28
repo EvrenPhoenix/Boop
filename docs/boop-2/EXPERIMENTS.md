@@ -493,3 +493,38 @@ a small rise on the Common Pile sources (mean metric 1.037 to 1.056). c16k is c1
   5.3 s, WebAssembly; three scripted turns, then a reload from the browser's cache; no errors or outside requests).
 - Deployed site, app and format 4 tests including 1.x parity with PyTorch: 20 of 20 pass.
 - All 19 files listed in the release's `SHA256SUMS.txt` match.
+
+## GPT-1 comparison, 28 December 2026
+
+The owner asked for Boop 2 to be improved, not replaced, until it beats GPT-1. GPT-1 is
+`openai-community/openai-gpt` (about 117 million parameters, 512 tokens of context). Scripts and results are in
+[evaluations/boop-2/gpt1](../../evaluations/boop-2/gpt1/); everything ran on free Colab.
+
+**Language benchmarks** (zero-shot, the same seeded sample of at most 1,500 questions for both, evaluation only):
+
+| Benchmark | Boop 2.0.0 | GPT-1 | Difference, 95% interval (points) |
+|---|---|---|---|
+| HellaSwag | 29.5% | 23.7% | +3.3 to +8.1 |
+| ARC-Easy | 39.1% | 35.3% | +0.9 to +6.4 |
+| OpenBookQA | 24.6% | 25.4% | −4.6 to +2.8 |
+| PIQA | 57.3% | 57.9% | −3.8 to +2.6 |
+| WinoGrande | 49.3% | 52.8% | −7.3 to +0.3 |
+| LAMBADA | 19.2% | 51.5% | −35.1 to −29.5 |
+
+LAMBADA passages come from the book collection GPT-1 was trained on, over many more passes than Boop 2 has had of
+anything. Fine-tuning on conversations will not close that gap.
+
+**Chat** (`probes_v3.py`, frozen before any training; 55 DEV probes, strict automatic scoring). GPT-1 was never
+trained to chat, so it was given four prompt formats at three temperatures and its best one kept (question and answer
+form, temperature 0.3).
+
+| System | Macro | Per probe | Greedy |
+|---|---|---|---|
+| Boop 2.0.0 | 0.612 | 0.642 | 0.623 |
+| GPT-1, best format | 0.381 | 0.345 | 0.343 |
+
+Boop 2.0.0's weakest DEV categories were clarifying questions, who-did-what, recall, correction, negation, advice and
+instructions. The probes were written by Claude, and the scoring is automatic: treat small differences with caution.
+
+**Next:** more conversations from Qwen3-14B aimed at those skills (`gen_vllm.py --mix`, with a shape filter for the
+memory kinds), then two fine-tunes on data build c17 (`training/kaggle/plans/gpt1-c17.json`).
