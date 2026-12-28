@@ -4,6 +4,20 @@ All notable changes to this repository are recorded here. Model releases have th
 (`boop-1-v1.0.0`) and notes in [`docs/releases/`](docs/releases); see [Releasing](docs/releasing.md).
 Dates are in UK format.
 
+## [0.5.1] – 28 December 2026: a plain chat page
+
+### Changed
+- The web app was redesigned as a plain chat page: a chat list in a sidebar, replies as ordinary text, the message box
+  in the middle of a new chat, and light and dark themes in Settings. It uses the device's own fonts.
+- Each chat has a menu to rename, export or delete it. 'Delete all chats' moved into Settings.
+
+### Removed
+- The mascot, its bundled fonts and the decorative status dot.
+
+### Maintenance
+- TypeScript 7.1.2, Vite 8.4.6 and Playwright 1.66.1. Node types stay on 22, to match the Node version CI uses.
+- The phase B handover moved to `docs/boop-2/archive`; new index pages for the records, configurations and results.
+
 ## [0.5.0] – 28 December 2026: Boop 2
 
 ### Added

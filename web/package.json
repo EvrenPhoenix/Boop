@@ -1,7 +1,7 @@
 {
   "name": "boop-web",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Boop's web app: chat with Boop models running entirely in your browser.",
   "license": "UNLICENSED",
   "author": "Evren Phoenix",
@@ -18,15 +18,11 @@
     "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@types/node": "22.19.1",
     "@webgpu/types": "0.1.74",
-    "typescript": "5.9.3",
-    "vite": "8.4.4",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
     "vitest": "5.1.2"
-  },
-  "dependencies": {
-    "@fontsource-variable/fredoka": "5.3.1",
-    "@fontsource-variable/nunito": "5.3.1"
   }
 }

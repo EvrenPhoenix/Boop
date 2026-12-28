@@ -1,7 +1,7 @@
 // Boop's service worker: keeps the app shell available offline. Scope: the site's base (/Boop/).
 // Model weights are cached separately by the engine, verified by SHA-256 ('boop-models-v1'), so
 // this worker never touches /models/ files except the small registry. Nothing is sent anywhere.
-const SHELL = 'boop-shell-v1';
+const SHELL = 'boop-shell-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {

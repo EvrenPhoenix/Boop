@@ -24,10 +24,16 @@
 The full report is in [evaluations/boop-2/README.md](../../evaluations/boop-2/README.md). FINAL has been used and must
 not be used to choose anything from now on.
 
-## Left over
+## Current work
 
-A superseded TPU run (`boop-tpu-trainer` version 8) was still queued on Kaggle at release. It can be cancelled on the
-Kaggle website; nothing depends on it.
+The owner's requests of 28 December 2026, in order:
+
+1. A plain chat page without the mascot, and a tidy repository (in progress).
+2. All of the owner's own material under the proprietary terms, with no open-source licence text (next).
+3. A better Boop 2 that beats GPT-1: the existing model improved, not a new one (after that).
+
+The superseded TPU run that was still queued at release has been removed, and the TPU notebook saved again without
+running it.
 
 ## Next, if there is ever another version
 
