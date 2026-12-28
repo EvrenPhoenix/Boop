@@ -277,3 +277,57 @@ def test_mixed8_keeps_sensitive_tensors_in_float32():
     assert quant2.plan_for("blocks.1.wq.weight", m, "mixed8") == "int8r"
     assert quant2.plan_for("blocks.10.w1.weight", m, "mixed8") == "int8r"
     assert quant2.plan_for("blocks.5.attn_norm.weight", torch.zeros(4), "mixed8") == "f32"
+
+
+def test_final_mode_report_plumbing(monkeypatch, tmp_path):
+    """mode_final end to end on stand-in probes and replies. FINAL is never imported: every probe set is replaced."""
+    import argparse
+    import eval2
+
+    def probes(prefix, n=8):
+        cats = ["identity", "emotion-bad", "correction", "copy", "recall5", "fact"]
+        return [{"id": f"{prefix}-{i}", "number": i, "category": cats[i % len(cats)], "history": [], "user": "hi"} for i in range(n)]
+
+    def fake_rows(x, adapter, ps, dec=None):
+        good = adapter.name != "boop-1.7"
+        return [{"id": p["id"], "category": p["category"], "greedy": int(good), "sampled": [int(good)] * eval2.SAMPLES,
+                 "greedy_reply": "I'm Boop.", "sampled_replies": ["I'm Boop."] * eval2.SAMPLES} for p in ps]
+
+    class Fake:
+        def __init__(self, *a, **k):
+            self.name = "boop-2"
+
+    class Fake17(Fake):
+        def __init__(self, *a, **k):
+            self.name = "boop-1.7"
+
+    class Eng:
+        pass
+
+    monkeypatch.setattr(eval2, "probe_sets", lambda: (probes("dev"), probes("test")))
+    monkeypatch.setattr(eval2, "v2_sets", lambda: (probes("dev2"), probes("standin")))
+    monkeypatch.setattr(eval2, "historical", lambda b: probes("hist"))
+    monkeypatch.setattr(eval2, "extra_set", lambda: probes("extra"))
+    monkeypatch.setattr(eval2, "run_probes", fake_rows)
+    monkeypatch.setattr(eval2, "Boop2Adapter", Fake)
+    monkeypatch.setattr(eval2, "Boop17Adapter", Fake17)
+    monkeypatch.setattr(eval2, "load_state", lambda p: {})
+    monkeypatch.setattr(eval2, "engine_with", lambda *a: Eng())
+    monkeypatch.setattr(eval2, "heldout_bpb", lambda *a, **k: {"heldout.test.x": {"bits_per_byte": 1.0}})
+    monkeypatch.setattr(eval2, "same_text_likelihood", lambda *a: {"ok": 1})
+    monkeypatch.setattr(eval2, "generation_speed", lambda x, a: {"ok": 1})
+    monkeypatch.setattr(eval2, "memorisation", lambda *a: {"exact_copies": 0})
+    from boop import bpe2
+    monkeypatch.setattr(bpe2, "Bpe2", lambda *a, **k: None)
+    systems = [{"name": "orig", "weights": "a.pt"},
+               {"name": "c5k1", "weights": "b.pt", "decoding": {"name": "rp1.3x", "rep_penalty": 1.3, "rep_exempt": True}},
+               {"name": "cand", "weights": "c.pt", "decoding": {"name": "t0.5", "temperature": 0.5}}]
+    args = argparse.Namespace(data=str(tmp_path), baselines=str(tmp_path), final_systems=json.dumps(systems), plan=None)
+    report = {}
+    eval2.mode_final(FakeX(), args, report)
+    json.dumps(report, default=str)
+    assert set(report["final"]) == {"boop-1.7", "orig", "c5k1", "c5k1 (baseline decoding)", "cand", "cand (baseline decoding)"}
+    assert report["differences"]["boop2_test"]["ci95"][0] > 0
+    assert report["promotion"]["1_test_above_boop17_ci_above_0"] and report["promotion"]["2_no_critical_category_more_than_10_points_below"]
+    assert set(report["critical_categories_test"]) == {"identity", "emotion-bad", "correction", "copy"}
+    assert report["owner_targets_final"]["identity"] == 1.0
