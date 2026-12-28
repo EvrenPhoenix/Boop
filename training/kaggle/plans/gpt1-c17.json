@@ -1,0 +1,24 @@
+{
+ "purpose": "Improve Boop 2's replies (owner's request, 28 December 2026). c17k: c16k's recipe on c17 from k3-end. c17f: one more pass over c17 from the released c16k weights. Evaluated afterwards on free Colab, so no evaluation here.",
+ "system_prompt": "v1",
+ "decodings": [{"name": "rp1.3x_t0.5", "rep_penalty": 1.3, "rep_exempt": true, "temperature": 0.5}],
+ "runs": [
+  {
+   "id": "c17f",
+   "model": "boop-2-chat-c17f",
+   "init": "/kaggle/input/**/boop2-phaseb-c13/**/runs/c16k/weights/boop-2-chat-c16k-chat-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c17/**/manifest.json",
+   "max_hours": 1.0,
+   "eval": false
+  },
+  {
+   "id": "c17k",
+   "model": "boop-2-chat-c17k",
+   "init": "/kaggle/input/**/boop2-cpt-k3/**/runs/k3/weights/boop-2-cpt-k3-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c17/**/manifest.json",
+   "max_hours": 3.0,
+   "eval": false
+  }
+ ],
+ "soups": []
+}
