@@ -476,3 +476,13 @@ a small rise on the Common Pile sources (mean metric 1.037 to 1.056). c16k is c1
 - Against c15b at 0.5: DEV +0.004 [−0.046, +0.056], DEV2 +0.064 [+0.003, +0.132].
 - c16k at temperature 0.5 is the candidate.
 
+### The single FINAL run and the browser check (28 December 2026)
+
+- `boop2-final-c16k` (T4 x2), run once: FINAL 0.742 (Boop-1.7 0.541), TEST 0.623 (0.450), historical 0.660 (0.603),
+  supplementary 0.477 (0.280). Promotion conditions 1 and 2 pass. Identity (0.862) and emotion (0.778) missed the
+  owner's targets.
+- `boop2-quant-c16k`: int8 passes (+0.008% bits per byte, 95% identical greedy, DEV −0.74 points); int4 fails.
+- Browser (free Colab, 2 virtual CPUs, WebAssembly): 40/40 greedy replies identical to the int8 Python evaluator,
+  15.2 tokens a second, 553 MiB peak.
+- Released as Boop 2.0.0.
+
