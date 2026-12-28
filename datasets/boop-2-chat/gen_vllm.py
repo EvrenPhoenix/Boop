@@ -274,7 +274,8 @@ def worker(a):
         return {"batches": batches, "completion_tokens": tokens, "tokens_per_s": round(tokens / max(1.0, time.time() - start), 1),
                 "stats": dict(keeper.stats), "seed": a.seed, "model": {**MODEL, "repo": a.model}, "elapsed_s": round(time.time() - t0)}
 
-    with open(out / "open.jsonl", "a", encoding="utf-8") as f:
+    # a targeted mix goes to its own file, so the data build can weight it apart from the ordinary conversations
+    with open(out / ("targeted.jsonl" if a.mix else "open.jsonl"), "a", encoding="utf-8") as f:
         while keeper.stats["kept"] < a.target and time.time() - t0 < a.max_hours * 3600:
             reqs = [request(rng, weights=weights) for _ in range(a.batch)]
             msgs = [[{"role": "system", "content": G.SYSTEM}, {"role": "user", "content": u}] for _, _, u in reqs]
