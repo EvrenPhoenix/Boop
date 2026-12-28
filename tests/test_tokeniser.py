@@ -26,4 +26,4 @@ def test_typographic_characters_are_normalised():
 
 def test_unknown_characters_become_question_marks():
     tok = CharTokeniser.default()
-    assert tok.decode(tok.encode("paw \U0001F43E é")) == "paw ? ?"
+    assert tok.decode(tok.encode("paw \U0001f43e é")) == "paw ? ?"

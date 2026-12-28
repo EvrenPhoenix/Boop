@@ -52,7 +52,15 @@ class WordTokeniser:
 
 
 def test_long_chats_drop_whole_earliest_exchanges():
-    turns = [("user", "a b c"), ("assistant", "d e f"), ("user", "g h i"), ("assistant", "j k l"), ("user", "m")]
+    turns = [
+        ("user", "a b c"),
+        ("assistant", "d e f"),
+        ("user", "g h i"),
+        ("assistant", "j k l"),
+        ("user", "m"),
+    ]
     assert len(bounded_prompt(WordTokeniser(), turns, 100, 10)) == 13
-    assert len(bounded_prompt(WordTokeniser(), turns, 18, 10)) == 7  # the first exchange goes, both halves
+    assert (
+        len(bounded_prompt(WordTokeniser(), turns, 18, 10)) == 7
+    )  # the first exchange goes, both halves
     assert len(bounded_prompt(WordTokeniser(), turns, 12, 10)) == 1

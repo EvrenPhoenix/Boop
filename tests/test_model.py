@@ -11,8 +11,11 @@ from conftest import sha256
 def test_weights_are_byte_identical_to_the_release(boop1_dir, boop1_config):
     w = boop1_dir / boop1_config["weights"]["file"]
     assert w.stat().st_size == boop1_config["weights"]["bytes"]
-    assert sha256(w) == boop1_config["weights"]["sha256"] == \
-        "be205cec35aaa6b35dfc1c5772cc80b0052c39c3e8f0e0e3bd00f1ae55e89be3"
+    assert (
+        sha256(w)
+        == boop1_config["weights"]["sha256"]
+        == "be205cec35aaa6b35dfc1c5772cc80b0052c39c3e8f0e0e3bd00f1ae55e89be3"
+    )
 
 
 def test_original_manifest_still_matches(boop1_dir):
@@ -31,10 +34,17 @@ def test_architecture_matches_config(boop1, boop1_config):
     model, tok = boop1
     arch = boop1_config["architecture"]
     cfg = model.cfg
-    assert (cfg.vocab_size, cfg.block_size, cfg.n_layer, cfg.n_head, cfg.n_embd) == \
-        (arch["vocab_size"], arch["block_size"], arch["n_layer"], arch["n_head"], arch["n_embd"])
+    assert (cfg.vocab_size, cfg.block_size, cfg.n_layer, cfg.n_head, cfg.n_embd) == (
+        arch["vocab_size"],
+        arch["block_size"],
+        arch["n_layer"],
+        arch["n_head"],
+        arch["n_embd"],
+    )
     assert tok.vocab_size == cfg.vocab_size
-    assert model.lm_head.weight is model.tok_emb.weight, "output layer should be tied to the embedding"
+    assert model.lm_head.weight is model.tok_emb.weight, (
+        "output layer should be tied to the embedding"
+    )
 
 
 def test_registry_and_config_agree(root):

@@ -1,4 +1,5 @@
 """The GPU generator's prompts and screen, without a model."""
+
 import json
 import random
 import sys
@@ -21,7 +22,9 @@ def test_every_kind_has_a_prompt():
 
 def test_screen_wants_recall_to_repeat_the_detail_and_drops_sums():
     k = V.Keeper()
-    good = line("my cat is called Pickle", "Lovely.", "what is my cat called?", "Your cat is called Pickle.")
+    good = line(
+        "my cat is called Pickle", "Lovely.", "what is my cat called?", "Your cat is called Pickle."
+    )
     bad = line("my dog is called Rolo", "Lovely.", "what is my dog called?", "I am not sure.")
     assert k.take(good, 4, 2, True)
     assert k.take(bad, 4, 2, True) is None and k.stats["forgot"] == 1
@@ -38,11 +41,29 @@ def test_classic_data_calls_itself_boop_2():
 def test_open_chat_can_skip_kinds_and_not_repeat_emotion(tmp_path):
     from collections import Counter
     import build_chat as B
+
     p = tmp_path / "open.jsonl"
-    p.write_text("".join(json.dumps(r) + "\n" for r in [
-        {"kind": "feelings", "turns": [["user", "I feel so sad today"], ["assistant", "That must feel heavy."]]},
-        {"kind": "advice", "turns": [["user", "I feel worried about my garden"], ["assistant", "Water it in the evening."]]},
-    ]))
+    p.write_text(
+        "".join(
+            json.dumps(r) + "\n"
+            for r in [
+                {
+                    "kind": "feelings",
+                    "turns": [
+                        ["user", "I feel so sad today"],
+                        ["assistant", "That must feel heavy."],
+                    ],
+                },
+                {
+                    "kind": "advice",
+                    "turns": [
+                        ["user", "I feel worried about my garden"],
+                        ["assistant", "Water it in the evening."],
+                    ],
+                },
+            ]
+        )
+    )
     probe = {"ngrams": set(), "messages": set()}
     screen = B.screen
     B.screen = lambda turns, *a, **k: turns  # the overlap screen has its own tests

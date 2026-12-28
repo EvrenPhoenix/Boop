@@ -26,7 +26,9 @@ def test_dataset_regenerates_byte_identically(tmp_path, root, version):
     assert sha256(src / "build_dataset.py") == expected[f"{version}/build_dataset.py"]
     assert sha256(src / "boop_dataset.txt") == expected[f"{version}/boop_dataset.txt"]
     shutil.copy(src / "build_dataset.py", tmp_path)
-    subprocess.run([sys.executable, "-I", str(tmp_path / "build_dataset.py")], check=True, capture_output=True)
+    subprocess.run(
+        [sys.executable, "-I", str(tmp_path / "build_dataset.py")], check=True, capture_output=True
+    )
     for name in ("boop_dataset.txt", "train.txt", "val.txt"):
         assert sha256(tmp_path / name) == expected[f"{version}/{name}"], name
 
@@ -41,12 +43,18 @@ def test_boop_1_1_dataset_regenerates_byte_identically(tmp_path, root):
     src = root / "datasets/boop-1.1/v3"
     assert sha256(src / "build_dataset.py") == expected["v3/build_dataset.py"]
     assert sha256(src / "boop_dataset.txt") == expected["v3/boop_dataset.txt"]
-    for rel in ("datasets/boop-1.1/v3/build_dataset.py", "datasets/boop-1/v2/build_dataset.py",
-                "datasets/boop-1/SHA256SUMS.txt", "evaluations/boop-1.1/prompts.py"):
+    for rel in (
+        "datasets/boop-1.1/v3/build_dataset.py",
+        "datasets/boop-1/v2/build_dataset.py",
+        "datasets/boop-1/SHA256SUMS.txt",
+        "evaluations/boop-1.1/prompts.py",
+    ):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(root / rel, tmp_path / rel)
     out = tmp_path / "datasets/boop-1.1/v3"
-    subprocess.run([sys.executable, "-I", str(out / "build_dataset.py")], check=True, capture_output=True)
+    subprocess.run(
+        [sys.executable, "-I", str(out / "build_dataset.py")], check=True, capture_output=True
+    )
     for name in ("boop_dataset.txt", "train.txt", "val.txt", "retention_val.txt"):
         assert sha256(out / name) == expected[f"v3/{name}"], name
 
@@ -54,8 +62,12 @@ def test_boop_1_1_dataset_regenerates_byte_identically(tmp_path, root):
 def test_v4_regenerates_and_holds_out_final_prompts(tmp_path, root):
     src = root / "datasets/boop-1.5"
     work = tmp_path / "datasets/boop-1.5"
-    for path in ["datasets/boop-1/v2/build_dataset.py", "datasets/boop-1.1/v3/build_dataset.py",
-                 "datasets/boop-1.1/v3/boop_dataset.txt", "evaluations/boop-1.1/prompts.py"]:
+    for path in [
+        "datasets/boop-1/v2/build_dataset.py",
+        "datasets/boop-1.1/v3/build_dataset.py",
+        "datasets/boop-1.1/v3/boop_dataset.txt",
+        "evaluations/boop-1.1/prompts.py",
+    ]:
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(root / path, tmp_path / path)
     for name in ["build_dataset.py", "dialogue.txt", "validation.tsv", "test.txt", "refine.py"]:
@@ -75,14 +87,21 @@ def test_v5_regenerates_byte_identically(tmp_path, root):
     """Dataset v5 (Boop-1.6) reads the held-out probes, the v3 word filter, v4's conversations and
     Boop-1.5's tokeniser, so it is rebuilt in a copy of exactly those parts of the repository."""
     src = root / "datasets/boop-1.6"
-    for rel in ("datasets/boop-1/v2/build_dataset.py", "datasets/boop-1.1/v3/build_dataset.py",
-                "evaluations/boop-1.1/prompts.py", "datasets/boop-1.5/v4/boop_dataset.txt",
-                "evaluations/boop-1.6/probes.py", "datasets/boop-1.6/v5/build_dataset.py",
-                "models/boop-1.5/tokenizer.json"):
+    for rel in (
+        "datasets/boop-1/v2/build_dataset.py",
+        "datasets/boop-1.1/v3/build_dataset.py",
+        "evaluations/boop-1.1/prompts.py",
+        "datasets/boop-1.5/v4/boop_dataset.txt",
+        "evaluations/boop-1.6/probes.py",
+        "datasets/boop-1.6/v5/build_dataset.py",
+        "models/boop-1.5/tokenizer.json",
+    ):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(root / rel, tmp_path / rel)
     out = tmp_path / "datasets/boop-1.6"
-    subprocess.run([sys.executable, "-I", str(out / "v5/build_dataset.py")], check=True, capture_output=True)
+    subprocess.run(
+        [sys.executable, "-I", str(out / "v5/build_dataset.py")], check=True, capture_output=True
+    )
     for line in (src / "SHA256SUMS.txt").read_text().splitlines():
         digest, path = line.split()
         assert sha256(out / path) == digest, path

@@ -11,8 +11,18 @@ from conftest import sha256
 
 def test_export_is_byte_identical_to_the_committed_files(tmp_path, boop1_dir, boop1_config):
     committed = json.loads((boop1_dir / "browser/boop-1.manifest.json").read_text())
-    man, binf = export(boop1_dir / "boop-1.pt", boop1_dir / "tokenizer.json", tmp_path, "boop-1", committed["model"])
-    assert sha256(binf) == sha256(boop1_dir / "browser/boop-1.weights.bin") == committed["weights"]["sha256"]
+    man, binf = export(
+        boop1_dir / "boop-1.pt",
+        boop1_dir / "tokenizer.json",
+        tmp_path,
+        "boop-1",
+        committed["model"],
+    )
+    assert (
+        sha256(binf)
+        == sha256(boop1_dir / "browser/boop-1.weights.bin")
+        == committed["weights"]["sha256"]
+    )
     assert json.loads(man.read_text()) == committed
     assert committed["source"]["sha256"] == boop1_config["weights"]["sha256"]
 

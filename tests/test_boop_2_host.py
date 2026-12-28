@@ -30,25 +30,53 @@ def load(path, name):
 
 def test_parameter_count_matches_design():
     from boop.model2 import EXPECTED_PARAMETERS, Boop2, assert_design
+
     assert assert_design(Boop2()) == EXPECTED_PARAMETERS == 100_682_496
 
 
 def test_licence_admission():
     import filters as F
+
     assert F.licence_class("Public Domain") == "public-domain"
-    assert F.licence_class("Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/") == "cc-by"
-    assert F.licence_class("Creative Commons Zero - Public Domain - https://creativecommons.org/publicdomain/zero/1.0/") == "cc0"
-    assert F.licence_class("Open Parliament Licence - https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/") \
+    assert (
+        F.licence_class(
+            "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/"
+        )
+        == "cc-by"
+    )
+    assert (
+        F.licence_class(
+            "Creative Commons Zero - Public Domain - https://creativecommons.org/publicdomain/zero/1.0/"
+        )
+        == "cc0"
+    )
+    assert (
+        F.licence_class(
+            "Open Parliament Licence - https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/"
+        )
         == "open-parliament-licence"
-    for bad in ("Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/4.0/",
-                "Creative Commons - Attribution NonCommercial - x", "", None, "All rights reserved"):
+    )
+    for bad in (
+        "Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/4.0/",
+        "Creative Commons - Attribution NonCommercial - x",
+        "",
+        None,
+        "All rights reserved",
+    ):
         assert F.licence_class(bad) is None
 
 
 def test_identity_and_secret_filters():
     import filters as F
-    assert F.message_reject("I am Open Assistant, a chatbot", "assistant") == "other-assistant-identity"
-    assert F.message_reject("As an AI language model I cannot", "assistant") == "other-assistant-identity"
+
+    assert (
+        F.message_reject("I am Open Assistant, a chatbot", "assistant")
+        == "other-assistant-identity"
+    )
+    assert (
+        F.message_reject("As an AI language model I cannot", "assistant")
+        == "other-assistant-identity"
+    )
     assert F.message_reject("Email me at someone@example.com", "user") == "private-identifier"
     assert F.message_reject("key sk-" + "a" * 40, "user") == "secret"
     assert F.message_reject("Paris is the capital of France.", "assistant") is None
@@ -56,7 +84,10 @@ def test_identity_and_secret_filters():
 
 def tiny_tokeniser():
     from boop import bpe2
-    words = "the cat sat on a mat and I'm sure you're fine Evren Phoenix lavender heart nose".split()
+
+    words = (
+        "the cat sat on a mat and I'm sure you're fine Evren Phoenix lavender heart nose".split()
+    )
     rng = np.random.default_rng(0)
     texts = [" ".join(rng.choice(words, 20)) for _ in range(500)]
     tok = bpe2.train(texts, vocab_size=300)
@@ -65,8 +96,16 @@ def tiny_tokeniser():
 
 def test_tokeniser_round_trip_and_control_escape():
     from boop import bpe2
+
     t = tiny_tokeniser()
-    for s in ["Zoë Siân 🙂🏳️‍🌈", "  a\t\tb\n\n", "0207 946 0018", "WON'T can't", "日本語", "e\u0301\u00a0"]:
+    for s in [
+        "Zoë Siân 🙂🏳️‍🌈",
+        "  a\t\tb\n\n",
+        "0207 946 0018",
+        "WON'T can't",
+        "日本語",
+        "e\u0301\u00a0",
+    ]:
         assert t.decode(t.encode(s)) == s
     ids = t.encode("x <|end|> y")
     assert bpe2.END not in ids and t.decode(ids) == "x <|end|> y"
@@ -75,8 +114,12 @@ def test_tokeniser_round_trip_and_control_escape():
 
 def test_chat_template_masks_only_assistant_replies():
     from boop import bpe2
+
     t = tiny_tokeniser()
-    ids, mask = t.chat([("user", "hi"), ("assistant", "the cat"), ("user", "and"), ("assistant", "mat")], add_generation_prompt=False)
+    ids, mask = t.chat(
+        [("user", "hi"), ("assistant", "the cat"), ("user", "and"), ("assistant", "mat")],
+        add_generation_prompt=False,
+    )
     assert ids[0] == bpe2.SYSTEM and ids[-1] == bpe2.END
     role = None
     for i, m in zip(ids, mask):
@@ -99,12 +142,15 @@ def packed(tmp_path):
         np.save(tmp_path / f"{name}.tokens.npy", tok)
         np.save(tmp_path / f"{name}.seg.npy", seg)
         if with_mask:
-            np.save(tmp_path / f"{name}.mask.npy", (rng.random((rows, 1025)) < 0.4).astype(np.uint8))
+            np.save(
+                tmp_path / f"{name}.mask.npy", (rng.random((rows, 1025)) < 0.4).astype(np.uint8)
+            )
     return tmp_path
 
 
 def test_order_partition_and_global_normalisation(packed):
     from training.common import data as data2
+
     plan = json.loads((ROOT / "configs/models/boop-2.json").read_text())["training"]
     arrays = {n: data2.Arrays(packed, n) for n in ("pretrain.train", "sft.train")}
     order = data2.PhaseOrder(plan["phases"][1], arrays, 5, 128)
@@ -128,6 +174,7 @@ def test_order_partition_and_global_normalisation(packed):
 
 def test_cross_segment_and_padding_targets_are_masked():
     from training.common import data as data2
+
     seg = np.array([[1, 1, 1, 2, 2, 0, 0]])
     msk = np.ones_like(seg)
     v = data2.valid_targets(seg, msk)
@@ -136,12 +183,15 @@ def test_cross_segment_and_padding_targets_are_masked():
 
 def test_adamw_matches_torch():
     from training.common import optim as xt
+
     torch.manual_seed(0)
     lin = torch.nn.Linear(4, 3, bias=False)
     ref = torch.nn.Linear(4, 3, bias=False)
     ref.load_state_dict(lin.state_dict())
     ours = xt.AdamW(lin, (0.9, 0.95), 1e-8, 0.1)
-    theirs = torch.optim.AdamW(ref.parameters(), lr=1e-2, betas=(0.9, 0.95), eps=1e-8, weight_decay=0.1)
+    theirs = torch.optim.AdamW(
+        ref.parameters(), lr=1e-2, betas=(0.9, 0.95), eps=1e-8, weight_decay=0.1
+    )
     for _ in range(5):
         g = torch.randn(3, 4)
         lin.weight.grad = g.clone()
@@ -153,6 +203,7 @@ def test_adamw_matches_torch():
 
 def test_lr_schedule():
     from training.common import optim as xt
+
     ph = {"peak_lr": 3e-4, "warmup_updates": 400, "final_lr_fraction": 0.1}
     assert xt.lr_at(ph, 0, 10000) == pytest.approx(3e-4 / 400)
     assert xt.lr_at(ph, 399, 10000) == pytest.approx(3e-4)
@@ -161,20 +212,31 @@ def test_lr_schedule():
 
 def test_checkpoint_integrity_and_fallback(tmp_path):
     from training.common import checkpoint as ckpt
+
     fp = {"recipe_sha256": "a", "tokenizer_sha256": "b", "data_sha256": "c", "model": "boop-2"}
 
     def st(u):
-        return {"model": {"w": torch.full((3,), float(u))}, "optimizer": {"m": 1}, "progress": {"phase_index": 0, "update": u}}
+        return {
+            "model": {"w": torch.full((3,), float(u))},
+            "optimizer": {"m": 1},
+            "progress": {"phase_index": 0, "update": u},
+        }
+
     for u in (1, 2, 3):
         ckpt.save(st(u), tmp_path, 0, u, fp, keep=2)
-    assert sorted(p.name for p in tmp_path.glob("*.pt")) == ["ckpt-p0-u000002.pt", "ckpt-p0-u000003.pt"]
+    assert sorted(p.name for p in tmp_path.glob("*.pt")) == [
+        "ckpt-p0-u000002.pt",
+        "ckpt-p0-u000003.pt",
+    ]
     p = tmp_path / "ckpt-p0-u000003.pt"
     b = bytearray(p.read_bytes())
     b[200] ^= 0xFF
     p.write_bytes(bytes(b))
     s, m = ckpt.load_best_available([tmp_path], fp, log=lambda *a: None)
     assert m["progress"]["update"] == 2 and float(s["model"]["w"][0]) == 2.0
-    s, m = ckpt.load_best_available([tmp_path], dict(fp, tokenizer_sha256="other"), log=lambda *a: None)
+    s, m = ckpt.load_best_available(
+        [tmp_path], dict(fp, tokenizer_sha256="other"), log=lambda *a: None
+    )
     assert s is None
 
 
@@ -201,12 +263,20 @@ def test_eval_generation_loop_and_scoring():
         def piece_chars(self, i):
             return len(str(i)) + 1
 
-    jobs = [{"prompt": [1, 2], "seed": None}, {"prompt": [6], "seed": None}, {"prompt": [7], "seed": 3}, {"prompt": [7], "seed": 3}]
+    jobs = [
+        {"prompt": [1, 2], "seed": None},
+        {"prompt": [6], "seed": None},
+        {"prompt": [7], "seed": 3},
+        {"prompt": [7], "seed": 3},
+    ]
     out = ev.generate(Fake(), jobs)
     assert out[0] == "3 4"  # stops before 5
-    assert len(out[1].split()) == ev.MAX_NEW or len(out[1]) <= ev.MAX_CHARS  # never stops: bounded by the limits
+    assert (
+        len(out[1].split()) == ev.MAX_NEW or len(out[1]) <= ev.MAX_CHARS
+    )  # never stops: bounded by the limits
     assert out[2] == out[3]  # same seed, same reply
     import score
+
     probe = {"all": ["cat"], "any": [], "none": ["dog"], "re": [], "nre": []}
     assert score.passes("My cat is fine", probe)[0] and not score.passes("cats and dogs", probe)[0]
 
@@ -217,6 +287,7 @@ def test_owner_material_checker(tmp_path):
     sys.path.insert(0, str(ROOT / "datasets/boop-2-chat"))
     import owner_material as OM
     import filters as F
+
     assert F.message_reject("I'm an AI that Evren made", "assistant") == "other-assistant-identity"
     assert F.message_reject("I'm an AI that Evren made", "assistant", owner=True) is None
     assert F.message_reject("I am ChatGPT", "assistant", owner=True) == "other-assistant-identity"
@@ -225,11 +296,18 @@ def test_owner_material_checker(tmp_path):
     f.write_text(good)
     assert OM.main(["convert", str(f), "--out", str(tmp_path / "m.jsonl")]) == 0
     rows = [json.loads(x) for x in (tmp_path / "m.jsonl").read_text().splitlines()]
-    assert [r["tag"] for r in rows] == ["identity", "recall"] and rows[1]["turns"][2] == ["user", "test line three"]
+    assert [r["tag"] for r in rows] == ["identity", "recall"] and rows[1]["turns"][2] == [
+        "user",
+        "test line three",
+    ]
     probe = {"messages": {F.norm_key("test line one").hex()}, "shingles": set()}
     convs, errs = OM.parse(good)
     e, w, st = OM.check(convs, probe)
-    assert not errs and any("evaluation item" in m for _, m in e) and st["recall"]["conversations"] == 1
+    assert (
+        not errs
+        and any("evaluation item" in m for _, m in e)
+        and st["recall"]["conversations"] == 1
+    )
     bad = "=== nonsense\nB: starts with Boop\nB: twice\n"
     convs, errs = OM.parse(bad)
     e, _, _ = OM.check(convs, {"messages": set(), "shingles": set()})
@@ -246,30 +324,74 @@ def test_cpt_builder_end_to_end(tmp_path, monkeypatch):
     import hashlib
     import subprocess
     from boop import bpe2
+
     raw, base, ox, out = (tmp_path / d for d in ("raw", "base", "ox", "out"))
-    para = ("The river flows to the sea and the rain falls on the hills. Plants need water and light to grow. "
-            "A day has hours and a week has days. The moon goes round the earth. ")
+    para = (
+        "The river flows to the sea and the rain falls on the hills. Plants need water and light to grow. "
+        "A day has hours and a week has days. The moon goes round the earth. "
+    )
     texts = [para * 8 + f" Item {i}." for i in range(40)]
     first = {"sources": {}}
-    srcs = {"libretexts": "common-pile/libretexts_filtered", "pressbooks": "common-pile/pressbooks_filtered",
-            "oercommons": "common-pile/oercommons_filtered", "news": "common-pile/news_filtered",
-            "foodista": "common-pile/foodista_filtered"}
+    srcs = {
+        "libretexts": "common-pile/libretexts_filtered",
+        "pressbooks": "common-pile/pressbooks_filtered",
+        "oercommons": "common-pile/oercommons_filtered",
+        "news": "common-pile/news_filtered",
+        "foodista": "common-pile/foodista_filtered",
+    }
     for k, (src, ds) in enumerate(srcs.items()):
         d = raw / ds.replace("/", "__")
         d.mkdir(parents=True)
         p = d / "part.jsonl.gz"
         with gzip.open(p, "wt") as f:
             for i, t in enumerate(texts):
-                lic = "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/" if i % 5 else "CC BY-NC-SA 4.0"
-                f.write(json.dumps({"text": t + f" {src}", "metadata": {"license": lic, "title": f"T{i}", "url": f"https://x/{src}/{i}"}}) + "\n")
-        first["sources"][ds] = {"revision": "r", "files": [{"path": "part.jsonl.gz", "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}]}
+                lic = (
+                    "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/"
+                    if i % 5
+                    else "CC BY-NC-SA 4.0"
+                )
+                f.write(
+                    json.dumps(
+                        {
+                            "text": t + f" {src}",
+                            "metadata": {
+                                "license": lic,
+                                "title": f"T{i}",
+                                "url": f"https://x/{src}/{i}",
+                            },
+                        }
+                    )
+                    + "\n"
+                )
+        first["sources"][ds] = {
+            "revision": "r",
+            "files": [
+                {"path": "part.jsonl.gz", "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+            ],
+        }
     (tmp_path / "first.json").write_text(json.dumps(first))
-    mod = ('<document><title>Motion</title><content><para>' + para * 4 + '</para>'
-           '<para>Speed is <m:math><m:mi>d</m:mi><m:mo>/</m:mo><m:mi>t</m:mi></m:math>.</para></content></document>')
+    mod = (
+        "<document><title>Motion</title><content><para>" + para * 4 + "</para>"
+        "<para>Speed is <m:math><m:mi>d</m:mi><m:mo>/</m:mo><m:mi>t</m:mi></m:math>.</para></content></document>"
+    )
     (ox / "openstax__t").mkdir(parents=True)
     (ox / "openstax__t" / "modules__m1__index.cnxml").write_text(mod)
-    spec = {"openstax/t": {"revision": "r", "url": "u", "raw_base": "unused", "licence": "CC-BY-4.0", "licence_evidence": "e",
-                           "attribution": "a", "files": [{"path": "modules/m1/index.cnxml", "sha256": hashlib.sha256(mod.encode()).hexdigest()}]}}
+    spec = {
+        "openstax/t": {
+            "revision": "r",
+            "url": "u",
+            "raw_base": "unused",
+            "licence": "CC-BY-4.0",
+            "licence_evidence": "e",
+            "attribution": "a",
+            "files": [
+                {
+                    "path": "modules/m1/index.cnxml",
+                    "sha256": hashlib.sha256(mod.encode()).hexdigest(),
+                }
+            ],
+        }
+    }
     (tmp_path / "ox.json").write_text(json.dumps(spec))
     base.mkdir()
     tok = bpe2.Bpe2(bpe2.train([para] * 50, vocab_size=300).to_str(), expect_vocab=None)
@@ -280,24 +402,62 @@ def test_cpt_builder_end_to_end(tmp_path, monkeypatch):
         np.save(base / f"{name}.tokens.npy", np.full((n, 1025), 7, np.uint16))
         np.save(base / f"{name}.seg.npy", np.ones((n, 1025), np.uint8))
         packed[name] = {"rows": n}
-    (base / "manifest.json").write_text(json.dumps({"seq": 1025, "tokenizer": {"sha256": sha}, "round_trip_ok": True,
-                                                    "token_bytes": [1] * 300, "packed": packed}))
+    (base / "manifest.json").write_text(
+        json.dumps(
+            {
+                "seq": 1025,
+                "tokenizer": {"sha256": sha},
+                "round_trip_ok": True,
+                "token_bytes": [1] * 300,
+                "packed": packed,
+            }
+        )
+    )
     probe = tmp_path / "probe.json"
     env = dict(__import__("os").environ, PYTHONPATH=f"{ROOT}:{ROOT / 'src'}")
-    r = subprocess.run([sys.executable, str(ROOT / "datasets/boop-2-cpt/build_cpt.py"), "--raw", str(raw), "--base", str(base),
-                        "--openstax-raw", str(ox), "--out", str(out), "--work", str(tmp_path / "w"),
-                        "--first-sources", str(tmp_path / "first.json"), "--openstax-spec", str(tmp_path / "ox.json"),
-                        "--replay-rows", "6"], capture_output=True, text=True, env=env, timeout=600)
+    r = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "datasets/boop-2-cpt/build_cpt.py"),
+            "--raw",
+            str(raw),
+            "--base",
+            str(base),
+            "--openstax-raw",
+            str(ox),
+            "--out",
+            str(out),
+            "--work",
+            str(tmp_path / "w"),
+            "--first-sources",
+            str(tmp_path / "first.json"),
+            "--openstax-spec",
+            str(tmp_path / "ox.json"),
+            "--replay-rows",
+            "6",
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+        timeout=600,
+    )
     assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
     man = json.loads((out / "manifest.json").read_text())
     summ = json.loads((out / "build-summary.json").read_text())
     st = summ["filter_stats"]
     assert st["libretexts:rejected:licence"] == 8  # the BY-NC-SA records
     assert man["packed"]["cpt.train"]["by_source_tokens"]["openstax"] > 0
-    assert man["packed"]["replay.train"]["rows"] == 6 and man["packed"]["heldout.dev.alpha"]["rows"] == 3
+    assert (
+        man["packed"]["replay.train"]["rows"] == 6
+        and man["packed"]["heldout.dev.alpha"]["rows"] == 3
+    )
     t = np.load(out / "cpt.train.tokens.npy")
     assert t.shape[1] == 1025 and (t[:, 0] == bpe2.EOT).any()
-    assert "d / t" in __import__("build_cpt").cnxml_text(mod) if str(ROOT / "datasets/boop-2-cpt") in sys.path else True
+    assert (
+        "d / t" in __import__("build_cpt").cnxml_text(mod)
+        if str(ROOT / "datasets/boop-2-cpt") in sys.path
+        else True
+    )
     sums = (out / "SHA256SUMS.txt").read_text()
     assert "cpt.train.tokens.npy" in sums and "manifest.json" in sums
 
@@ -307,13 +467,18 @@ def test_phase_b_chat_builder_additions(tmp_path):
     Claude's illustrative conversation out of owner material (fixture text is plumbing only)."""
     pa = pytest.importorskip("pyarrow")
     import pyarrow.parquet as pq
+
     sys.path.insert(0, str(ROOT / "datasets/boop-2-chat"))
     sys.path.insert(0, str(ROOT / "src"))
     import build_chat as B
     import filters as F
     from boop import bpe2
     from collections import Counter
-    assert bpe2.SYSTEM_PROMPTS["v1"] == bpe2.SYSTEM_PROMPT and "Evren Phoenix" in bpe2.SYSTEM_PROMPTS["v2"]
+
+    assert (
+        bpe2.SYSTEM_PROMPTS["v1"] == bpe2.SYSTEM_PROMPT
+        and "Evren Phoenix" in bpe2.SYSTEM_PROMPTS["v2"]
+    )
     name = "rajpurkar/squad_v2"
     raw = tmp_path / "raw"
     rows = []
@@ -321,13 +486,29 @@ def test_phase_b_chat_builder_additions(tmp_path):
         ctx = f"Passage number {k} says that the tower in town {k} was built in year {1800 + k} by masons."
         for j in range(4):
             ans = {"text": [] if j == 3 else [f"{1800 + k}"], "answer_start": [] if j == 3 else [0]}
-            rows.append({"id": f"q{k}-{j}", "title": "t", "context": ctx, "question": f"Question {j} about tower {k}?",
-                         "answers": ans})
+            rows.append(
+                {
+                    "id": f"q{k}-{j}",
+                    "title": "t",
+                    "context": ctx,
+                    "question": f"Question {j} about tower {k}?",
+                    "answers": ans,
+                }
+            )
     for split in ("train", "validation"):
         p = B.path_of(raw, name, f"squad_v2/{split}-00000-of-00001.parquet")
         p.parent.mkdir(parents=True, exist_ok=True)
         pq.write_table(pa.Table.from_pylist(rows), p)
-    sources = {"sources": {name: {"files": [{"path": f"squad_v2/{s}-00000-of-00001.parquet"} for s in ("train", "validation")]}}}
+    sources = {
+        "sources": {
+            name: {
+                "files": [
+                    {"path": f"squad_v2/{s}-00000-of-00001.parquet"}
+                    for s in ("train", "validation")
+                ]
+            }
+        }
+    }
     st = Counter()
     probe = {"messages": set(), "shingles": set()}
     convs = B.squad(raw, sources, probe, st, "SYS")
@@ -337,19 +518,38 @@ def test_phase_b_chat_builder_additions(tmp_path):
         replies = [t for r, t in c["turns"] if r == "assistant"]
         assert all(t == B.SQUAD_NO_ANSWER or t.endswith(".") for t in replies)
         if "system" in c:
-            assert c["system"].startswith("SYS\n\nPassage") and not c["turns"][0][1].startswith("Passage")
+            assert c["system"].startswith("SYS\n\nPassage") and not c["turns"][0][1].startswith(
+                "Passage"
+            )
         else:
             assert c["turns"][0][1].startswith("Passage") and "\n\nQuestion" in c["turns"][0][1]
     assert any("system" in c for c in convs) and any("system" not in c for c in convs)
-    long = {"source": "oasst", "turns": [("user", "a"), ("assistant", "short reply"), ("user", "b"),
-                                         ("assistant", " ".join(["w"] * 30))], "split": "train", "keep": "end"}
+    long = {
+        "source": "oasst",
+        "turns": [
+            ("user", "a"),
+            ("assistant", "short reply"),
+            ("user", "b"),
+            ("assistant", " ".join(["w"] * 30)),
+        ],
+        "split": "train",
+        "keep": "end",
+    }
     capped = B.cap_reply_words([long], 10, st)
-    assert capped[0]["turns"] == [("user", "a"), ("assistant", "short reply")] and st["oasst:cut:assistant:over-10-words"] == 1
+    assert (
+        capped[0]["turns"] == [("user", "a"), ("assistant", "short reply")]
+        and st["oasst:cut:assistant:over-10-words"] == 1
+    )
     assert B.cap_reply_words([dict(long, turns=long["turns"][2:])], 10, st) == []
-    assert F.copies_illustration("Sea otters hold hands while they sleep so they don't drift apart.")
+    assert F.copies_illustration(
+        "Sea otters hold hands while they sleep so they don't drift apart."
+    )
     assert not F.copies_illustration("My cat likes the rain more than I expected")
     import owner_material as OM
-    convs, errs = OM.parse("=== identity\nU: tell me something\nB: I can't see the news from here, so I honestly don't know.\n")
+
+    convs, errs = OM.parse(
+        "=== identity\nU: tell me something\nB: I can't see the news from here, so I honestly don't know.\n"
+    )
     e, _, _ = OM.check(convs, probe)
     assert any("illustrative conversation" in m for _, m in e)
 
@@ -360,6 +560,7 @@ def test_boop_voice_material_passes_the_build_screens():
     probes, no rejected reply, no copy of the PERSONALITY.md illustration, no American spelling."""
     import json
     import sys
+
     root = Path(__file__).resolve().parents[1]
     for p in (root / "datasets/boop-2-chat", root / "datasets/boop-2"):
         sys.path.insert(0, str(p))
@@ -367,6 +568,7 @@ def test_boop_voice_material_passes_the_build_screens():
     import build_chat as B
     import filters as F
     import owner_material as O
+
     a, b = boop_voice.generate(1500, 7), boop_voice.generate(1500, 7)
     assert a == b and len(a) == 1500
     assert {c["tag"] for c in a} == {"identity", "empathy", "recall", "unknown", "everyday"}
@@ -389,6 +591,7 @@ def test_boop_voice_version_2_sections_and_sums():
     made-up entities; it stays clear of the evaluation probes apart from rare coincidental sums, which the build drops."""
     import re
     import sys
+
     root = Path(__file__).resolve().parents[1]
     for p in (root / "datasets/boop-2-chat", root / "datasets/boop-2"):
         sys.path.insert(0, str(p))
@@ -396,11 +599,21 @@ def test_boop_voice_version_2_sections_and_sums():
     import build_chat as B
     import filters as F
     import owner_material as O
+
     v1 = boop_voice.generate(300, 5)
     assert boop_voice.generate(300, 5, version=1) == v1
     convs = boop_voice.generate(4000, 11, version=2)
-    assert {c["tag"] for c in convs} == {"identity", "empathy", "recall", "unknown", "everyday", "maths", "facts",
-                                         "meaning", "clarify"}
+    assert {c["tag"] for c in convs} == {
+        "identity",
+        "empathy",
+        "recall",
+        "unknown",
+        "everyday",
+        "maths",
+        "facts",
+        "meaning",
+        "clarify",
+    }
     probe, overlap, users = O.load_probe(), 0, 0
     for c in convs:
         for role, text in c["turns"]:
@@ -415,7 +628,12 @@ def test_boop_voice_version_2_sections_and_sums():
             m = re.fullmatch(r"What's (\d+) (plus|minus|times|divided by) (\d+)\?", q)
             if m:
                 x, op, y = int(m.group(1)), m.group(2), int(m.group(3))
-                want = {"plus": x + y, "minus": x - y, "times": x * y, "divided by": x // max(y, 1)}[op]
+                want = {
+                    "plus": x + y,
+                    "minus": x - y,
+                    "times": x * y,
+                    "divided by": x // max(y, 1),
+                }[op]
                 assert re.search(rf"\b{want}\b", a), (q, a)
     assert overlap <= users // 1000
 
@@ -425,24 +643,31 @@ def test_open_model_conversations_are_screened_and_deduplicated():
     import json
     import sys
     from pathlib import Path
+
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "datasets/boop-2-chat"))
     import gen_open as G
+
     k = G.Keeper()
 
     def line(*turns):
         return json.dumps({"turns": [list(t) for t in turns]})
 
-    good = line(("user", "what colour is a ripe lemon?"), ("assistant", "A ripe lemon is a bright yellow color."))
+    good = line(
+        ("user", "what colour is a ripe lemon?"),
+        ("assistant", "A ripe lemon is a bright yellow color."),
+    )
     assert k.take(good)[1][1] == "A ripe lemon is a bright yellow colour."
     assert k.take(good) is None  # the same again
-    for bad in ("Here are the conversations:",
-                line(("assistant", "Hello."), ("user", "hi")),
-                line(("user", "hi")),
-                line(("user", "who are you?"), ("assistant", "I am an AI language model.")),
-                line(("user", "hi"), ("assistant", "Hello \U0001F600")),
-                line(("user", "hi"), ("assistant", "**Hello** there.")),
-                line(("user", "hi"), ("assistant", "word " * 60)),
-                line(("user", "what is 7 times 8?"), ("assistant", "54."))):
+    for bad in (
+        "Here are the conversations:",
+        line(("assistant", "Hello."), ("user", "hi")),
+        line(("user", "hi")),
+        line(("user", "who are you?"), ("assistant", "I am an AI language model.")),
+        line(("user", "hi"), ("assistant", "Hello \U0001f600")),
+        line(("user", "hi"), ("assistant", "**Hello** there.")),
+        line(("user", "hi"), ("assistant", "word " * 60)),
+        line(("user", "what is 7 times 8?"), ("assistant", "54.")),
+    ):
         assert k.take(bad) is None
     assert k.stats["kept"] == 1
     kind, topic, text = G.prompt(__import__("random").Random(1), 8)
@@ -454,10 +679,14 @@ def test_open_model_conversations_enter_the_chat_build(tmp_path):
     import json
     import sys
     from pathlib import Path
+
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "datasets/boop-2-chat"))
     import build_chat as B
+
     (tmp_path / "a").mkdir()
-    rows = [{"turns": [["user", "what colour is grass?"], ["assistant", "Grass is usually green."]]}] * 2
+    rows = [
+        {"turns": [["user", "what colour is grass?"], ["assistant", "Grass is usually green."]]}
+    ] * 2
     (tmp_path / "a" / "open.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     files = B.open_files([str(tmp_path)])
     st = collections.Counter()
@@ -471,11 +700,15 @@ def test_open_model_run_writes_only_what_passes(tmp_path, monkeypatch):
     import sys
     import types
     from pathlib import Path
+
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "datasets/boop-2-chat"))
     import gen_open as G
+
     one = '{"turns": [["user", "hi there"], ["assistant", "hello to you."]]}'
-    two = ('{"turns": [["user", "name a big cat"], ["assistant", "A lion."],\n'
-           ' ["user", "and a small one?"], ["assistant", "An ocelot."]]}')
+    two = (
+        '{"turns": [["user", "name a big cat"], ["assistant", "A lion."],\n'
+        ' ["user", "and a small one?"], ["assistant", "An ocelot."]]}'
+    )
 
     class Llama:
         def __init__(self, **kw):
@@ -494,9 +727,24 @@ def test_open_model_run_writes_only_what_passes(tmp_path, monkeypatch):
     assert [len(r["turns"]) for r in rows] == [2, 4] and rows[0]["turns"][1][1] == "Hello to you."
     assert G.Keeper().take(one, 4) is None
     import random
+
     _, _, user = G.request(random.Random(3), 4)
     assert user.endswith(" /no_think") and any(v in user for v in G.VARIETY)
     (tmp_path / "cpu.max").write_text("100000 100000\n")
     assert G.cpus(tmp_path / "cpu.max") == 1 and G.cpus(tmp_path / "absent") >= 1
-    G.main(["--out", str(tmp_path / "small"), "--model", "small", "--target", "1", "--max-hours", "0.001"])
-    assert json.loads((tmp_path / "small" / "open-stats.json").read_text())["model"]["file"] == "Qwen3-4B-Q4_K_M.gguf"
+    G.main(
+        [
+            "--out",
+            str(tmp_path / "small"),
+            "--model",
+            "small",
+            "--target",
+            "1",
+            "--max-hours",
+            "0.001",
+        ]
+    )
+    assert (
+        json.loads((tmp_path / "small" / "open-stats.json").read_text())["model"]["file"]
+        == "Qwen3-4B-Q4_K_M.gguf"
+    )

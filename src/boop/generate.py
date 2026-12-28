@@ -20,7 +20,12 @@ def main():
     g.add_argument("--raw", help="raw prompt text to continue (use \\n for new lines)")
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--chars", type=int, default=300)
-    ap.add_argument("--temperature", type=float, default=None, help="default: 0.7 (Boop 2: its released setting)")
+    ap.add_argument(
+        "--temperature",
+        type=float,
+        default=None,
+        help="default: 0.7 (Boop 2: its released setting)",
+    )
     ap.add_argument("--top-k", type=int, default=None, help="default: 15")
     ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()

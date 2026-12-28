@@ -21,7 +21,9 @@ DECODING = {"temperature": 0.5, "top_k": 15, "rep_penalty": 1.3, "rep_exempt": T
 def from_checkpoint(ck, tokeniser, decoding=None):
     """Build (model, tokeniser) from a loaded 'boop-weights/1' dictionary and a tokeniser file."""
     fields = model2.Config.__dataclass_fields__
-    model = model2.Boop2(model2.Config(**{k: v for k, v in ck["meta"]["model"].items() if k in fields}))
+    model = model2.Boop2(
+        model2.Config(**{k: v for k, v in ck["meta"]["model"].items() if k in fields})
+    )
     model.load_state_dict(ck["model"])
     model.eval()
     tok = bpe2.Bpe2(str(tokeniser), expect_vocab=model.c.vocab)
@@ -30,7 +32,9 @@ def from_checkpoint(ck, tokeniser, decoding=None):
         raise ValueError("The tokeniser file is not the one these weights were trained with.")
     model.num_params = model.count_parameters
     model.decoding = dict(DECODING, **(decoding or {}))
-    model.exempt = frozenset(bpe2.rep_exempt_ids(tok)) if model.decoding["rep_exempt"] else frozenset()
+    model.exempt = (
+        frozenset(bpe2.rep_exempt_ids(tok)) if model.decoding["rep_exempt"] else frozenset()
+    )
     return model, tok
 
 
@@ -40,14 +44,27 @@ def bounded_prompt(tok, turns, context, reply_budget):
     while True:
         ids = tok.chat(turns[start:])[0]
         if len(ids) + reply_budget <= context or start >= len(turns) - 1:
-            return ids[-(context - reply_budget):]
-        pair = turns[start][0] == "user" and start + 1 < len(turns) and turns[start + 1][0] == "assistant"
+            return ids[-(context - reply_budget) :]
+        pair = (
+            turns[start][0] == "user"
+            and start + 1 < len(turns)
+            and turns[start + 1][0] == "assistant"
+        )
         start += 2 if pair else 1
 
 
 @torch.no_grad()
-def generate_ids(model, ids, max_tokens, temperature, top_k, seed, rep_penalty=1.0, exempt=frozenset(),
-                 stop_ids=(bpe2.END, bpe2.EOT)):
+def generate_ids(
+    model,
+    ids,
+    max_tokens,
+    temperature,
+    top_k,
+    seed,
+    rep_penalty=1.0,
+    exempt=frozenset(),
+    stop_ids=(bpe2.END, bpe2.EOT),
+):
     """Yield new token ids one at a time, using a key and value cache."""
     c = model.c
     empty = torch.zeros(1, c.heads, 0, c.head_dim, dtype=model.embed.weight.dtype)
@@ -59,7 +76,9 @@ def generate_ids(model, ids, max_tokens, temperature, top_k, seed, rep_penalty=1
         pos = torch.arange(past, past + len(new))[None]
         seg_q = torch.ones(1, len(new), dtype=torch.long)
         seg_k = torch.ones(1, past + len(new), dtype=torch.long)
-        h, caches = model.hidden(x, pos, None, caches, model2.segment_mask(seg_q, seg_k, offset=past))
+        h, caches = model.hidden(
+            x, pos, None, caches, model2.segment_mask(seg_q, seg_k, offset=past)
+        )
         past += len(new)
         row = model.logits(h[0, -1]).tolist()
         if rep_penalty != 1.0:
@@ -82,7 +101,9 @@ def _decode_until(model, tok, ids, max_new_chars, temperature, top_k, seed, stop
     top_k = d["top_k"] if top_k is None else top_k
     seed = secrets.randbits(32) if seed is None else seed
     out, text = [], ""
-    for i in generate_ids(model, ids, model.c.context, temperature, top_k, seed, d["rep_penalty"], model.exempt):
+    for i in generate_ids(
+        model, ids, model.c.context, temperature, top_k, seed, d["rep_penalty"], model.exempt
+    ):
         out.append(i)
         text = tok.decode(out)
         if stop_at_newline and "\n" in text:
@@ -92,13 +113,24 @@ def _decode_until(model, tok, ids, max_new_chars, temperature, top_k, seed, stop
     return text[:max_new_chars]
 
 
-def complete(model, tok, prompt, max_new_chars=300, temperature=None, top_k=None, stop_at_newline=True, seed=None):
+def complete(
+    model,
+    tok,
+    prompt,
+    max_new_chars=300,
+    temperature=None,
+    top_k=None,
+    stop_at_newline=True,
+    seed=None,
+):
     """Continue raw text (no chat template). Returns only the new text."""
-    ids = tok.encode(prompt)[-(model.c.context - min(256, math.ceil(max_new_chars / 2))):]
+    ids = tok.encode(prompt)[-(model.c.context - min(256, math.ceil(max_new_chars / 2))) :]
     return _decode_until(model, tok, ids, max_new_chars, temperature, top_k, seed, stop_at_newline)
 
 
-def reply(model, tok, history, user_message, max_new_chars=600, temperature=None, top_k=None, seed=None):
+def reply(
+    model, tok, history, user_message, max_new_chars=600, temperature=None, top_k=None, seed=None
+):
     """Answer `user_message` after `history`, a list of (user, boop) exchanges."""
     turns = []
     for u, b in history:

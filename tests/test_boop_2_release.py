@@ -29,11 +29,17 @@ def test_checksums_and_browser_export():
         assert sha(d / name) == digest, name
     manifest = json.loads((d / cfg["browser"]["manifest"]).read_text())
     assert manifest["source_weights_sha256"] == cfg["weights"]["sha256"]
-    assert manifest["total_bytes"] == cfg["browser"]["weights_bytes"] == sum(s["bytes"] for s in manifest["shards"])
+    assert (
+        manifest["total_bytes"]
+        == cfg["browser"]["weights_bytes"]
+        == sum(s["bytes"] for s in manifest["shards"])
+    )
     assert all(s["bytes"] <= 8 * 2**20 for s in manifest["shards"])
     assert manifest["chat"]["system_prompt"] == cfg["chat_format"]["system_prompt"]
     for f in [manifest["tokenizer"], *manifest["shards"]]:
         p = d / "browser" / f["file"]
         assert p.stat().st_size == f["bytes"] and sha(p) == f["sha256"], f["file"]
     decoding = manifest["chat"]["decoding"]
-    assert all(cfg["sampling_defaults"][k] == decoding[k] for k in ("temperature", "top_k", "rep_penalty"))
+    assert all(
+        cfg["sampling_defaults"][k] == decoding[k] for k in ("temperature", "top_k", "rep_penalty")
+    )
