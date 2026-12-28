@@ -135,6 +135,7 @@ def generate(m, prompts, temperature, top_k, rep_penalty, exempt, seed, stop_ids
 
 
 def boop_replies(m, probes, temperature, seed):
+    from boop.bpe2 import END, EOT
     from boop.inference2 import bounded_prompt
 
     prompts = []
@@ -145,7 +146,7 @@ def boop_replies(m, probes, temperature, seed):
         turns.append(("user", p["user"]))
         prompts.append(bounded_prompt(m.tok, turns, m.context, MAX_NEW))
     d = m.model.decoding
-    out = generate(m, prompts, temperature, d["top_k"], d["rep_penalty"], m.model.exempt, seed, (2, 6))
+    out = generate(m, prompts, temperature, d["top_k"], d["rep_penalty"], m.model.exempt, seed, (END, EOT))
     return [m.tok.decode(o).strip() for o in out]
 
 
