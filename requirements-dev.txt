@@ -1,5 +1,6 @@
 -r requirements.txt
 pytest>=7
+ruff==0.17.8   # formatting: `ruff format .` (CI runs `ruff format --check .`)
 matplotlib>=3.7   # training/boop-1/plot_loss.py
 numpy>=1.26
 tokenizers>=0.22,<1.0  # Boop 2 tokeniser and data tests; the tokeniser was trained with 0.23.3 (1.0 moved the trainer API)

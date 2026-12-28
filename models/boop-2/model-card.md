@@ -1,7 +1,10 @@
 # Boop 2 model card
 
-**Creator and maintainer** Evren Phoenix · **Licence** MIT (weights and code; see 'Data' below) · **Version** 2.0.0 ·
-**Date** 28 December 2026 · **Base model** none (trained from random initialisation)
+**Creator and maintainer** Evren Phoenix · **Version** 2.0.0 · **Date** 28 December 2026 · **Base model** none (trained
+from random initialisation)
+
+**Licence** [Boop's proprietary terms](../../LICENSE): you may view and study the weights and code, and other use needs
+written permission. Earlier Boops keep their MIT licence. Third-party training material keeps its own terms (see 'Data').
 
 Boop 2 is a small English conversational model that runs in a web browser. It is written to be warm and playful, to
 use British English and to say when it is not sure. It has no feelings, no memory between chats, no internet access
@@ -54,7 +57,8 @@ The continued pre-training used FineWeb-Edu (ODC-BY 1.0; the pages come from Com
 and every document was screened against the evaluation probes.
 
 Some training text is share-alike (SQuAD 2.0 and Wikipedia). Whether model weights count as an adaptation of their
-training text is an unsettled legal question. It is stated here so that you can decide for yourself.
+training text is an unsettled legal question. If they did, share-alike terms could apply to these weights in place of
+the terms above. It is stated here so that you can decide for yourself.
 
 No text from any evaluation set was used in training: every source was screened against hashes of the probes.
 
