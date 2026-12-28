@@ -174,8 +174,12 @@ def request(rng, n=8, weights=None):
     elif kind == "correction":
         topic = rng.choice(DETAILS)
         body = (f"in which the person tells Boop {topic}, then says it was wrong and gives the right one, then asks Boop "
-                "about it. Boop accepts the change without fuss and answers with the new detail only. Use names such as "
-                f"{', '.join(rng.sample(NAMES, 4))} or pets such as {', '.join(rng.sample(PETS, 3))}.")
+                "what it is now. Boop accepts the change without fuss and answers with the new detail. The person never "
+                f"asks about Boop's own life. Use names such as {', '.join(rng.sample(NAMES, 4))} or pets such as "
+                f"{', '.join(rng.sample(PETS, 3))}. The shape, with words you must not reuse: "
+                '''{"turns": [["user", "My brother is called Quilla."], ["assistant", "Hello to Quilla."], '''
+                '''["user", "Sorry, I meant Zebedee."], ["assistant", "Zebedee it is."], '''
+                '''["user", "What is my brother called?"], ["assistant", "Your brother is called Zebedee."]]}.''')
     elif kind == "feelings":
         topic = rng.choice(FEELINGS)
         body = (f"in which the person is {topic} because of something to do with {rng.choice(EVENTS)}. Boop's first reply "
@@ -247,6 +251,13 @@ _CHANGES = re.compile(r"\b(sorry|actually|no|not|wrong|meant|mean|changed|instea
 _NEGATION = re.compile(r"\b(not|never|no|cannot|without)\b|n't\b", re.I)
 
 
+_ABOUT_BOOP = re.compile(r"\byour (favourite|name)\b", re.I)
+
+
+def _details(*texts):
+    return set(_WORDS.findall(" ".join(texts).lower())) - _COMMON
+
+
 def sound(kind, turns):
     """Whether a conversation of a memory kind has the shape it was asked for. Used by targeted runs only."""
     if any(n in t for _, t in turns for n in ("Quilla", "Zebedee", "juggl")):  # the prompts' examples
@@ -257,8 +268,14 @@ def sound(kind, turns):
     question, answer = users[-1], turns[-1][1]
     if len(users) < 2 or "?" in users[0] or not _ASKS.search(question) or _NO_ANSWER.search(answer):
         return False
-    if kind == "correction":
-        return any(_CHANGES.search(u) for u in users[1:-1])
+    if kind != "statement-check":
+        if _ABOUT_BOOP.search(question):
+            return False
+        if kind == "correction":  # the answer gives a word that arrived with the correction
+            given = _details(*[u for u in users[1:-1] if _CHANGES.search(u)]) - _details(users[0])
+        else:  # the answer gives an earlier word that the question did not
+            given = _details(*users[:-1]) - _details(question)
+        return bool(given & _details(answer))
     if kind == "statement-check":
         yes_no = re.match(r"\W*(yes|no)\b", answer, re.I)
         said = set(_WORDS.findall(users[0].lower())) - _COMMON

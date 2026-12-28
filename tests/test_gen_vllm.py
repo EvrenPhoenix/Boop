@@ -101,3 +101,8 @@ def test_targeted_screen_wants_the_asked_shape():
     )
     assert not V.sound("relation", turns("Who was it?", "Which?", "The cat", "It was the cat."))
     assert not V.sound("recall", turns("I like Spain", "Ok", "What is my dish?", "I don't know."))
+    moved = ("I'm moving house", "Exciting", "What street am I moving to?")
+    assert not V.sound("recall", turns(*moved, "You're moving to Willow Street."))
+    fixed = ("My pet is Pip", "Ok", "Sorry, I meant Pod", "Noted", "What is my pet called?")
+    assert V.sound("correction", turns(*fixed, "Your pet is called Pod."))
+    assert not V.sound("correction", turns(*fixed, "Your pet is called Pip."))
