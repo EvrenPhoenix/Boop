@@ -227,7 +227,10 @@ def main():
         for name, items in data.items():
             t = time.time()
             results[label][name] = evaluate(m, name, items)
-            print(f"{label:12} {name:11} {results[label][name]['accuracy']:.4f}  {time.time() - t:.0f}s", flush=True)
+            print(
+                f"{label:12} {name:11} {results[label][name]['accuracy']:.4f}  {time.time() - t:.0f}s",
+                flush=True,
+            )
         del m
         torch.cuda.empty_cache()
         for name in data:
