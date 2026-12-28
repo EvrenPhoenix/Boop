@@ -116,12 +116,14 @@ Download `evrenphoenix/boop2-private-records` into `~/boop2-private/`. It holds:
 
 ### Roll back the website to Boop-1.7
 
-Boop-1.7 is the default today, so nothing needs undoing. After any future promotion, roll back with:
+Boop 2 became the default on 28 December 2026. To go back:
 
-1. set `"default": true` on `boop-1.7` and `false` on Boop 2 in `models/registry.json`;
-2. push to `main`. The Pages workflow redeploys.
+1. in `models/registry.json`, set `"default": true` on `boop-1.7` and `false` on `boop-2`;
+2. update `test_boop_2_is_the_default` in `tests/test_boop_2_release.py` to match;
+3. push to `main`. The Pages workflow redeploys.
 
-Released files are never deleted, so Boop-1.7 stays downloadable.
+Visitors who have already chosen Boop 2 keep it until they pick another model; to withdraw it from the site too, also
+set its `status` to `withdrawn` in the registry. Released files are never deleted, so every Boop stays downloadable.
 
 ## 4. Verification on 18 December 2026
 

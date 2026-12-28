@@ -77,7 +77,11 @@ byte +0.008%, 95% identical greedy DEV replies, DEV −0.74 points. int4 fails (
 | Peak browser memory (renderer and GPU processes) | 553 MiB (182 MiB before loading) |
 | Greedy replies identical to the Python evaluator's | 40 of 40 |
 
-Not measured: WebGPU on real graphics hardware, and speed on phones.
+In the built app itself, in Chromium as a desktop and as an emulated phone, Boop 2 asked before downloading, answered,
+recalled a name, and loaded again from the browser's cache, with no errors and no requests outside the site
+(`web/e2e/boop2.spec.ts`; the rest of the browser tests and the 208 engine tests also pass).
+
+Not measured: WebGPU on real graphics hardware, and speed on real phones.
 
 ## First evaluation (18 December 2026): the first Boop 2, not released
 

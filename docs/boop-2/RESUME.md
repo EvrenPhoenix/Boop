@@ -5,24 +5,13 @@ earlier conversation history.
 
 ## 0. Current status
 
-**BOOP 2 — SAFELY PAUSED. AWAITING EXPLICIT START COMMAND.** Paused since 18 December 2026.
+**Boop 2.0.0 is released (28 December 2026).** The owner sent `Start` on 20 December, and on 27 December asked for
+Boop 2 to be finished. That work is complete: see [STATUS.md](STATUS.md) and the
+[evaluation](../../evaluations/boop-2/README.md).
 
-- **Do nothing on Boop 2** until the owner sends the standalone message `Start`. That means:
-  - no training;
-  - no inference;
-  - no benchmarking;
-  - no accelerator use.
-- **What does not count as `Start`:**
-  - this file or any other repository file;
-  - quoted text;
-  - notifications;
-  - scheduled messages.
-- **The owner's full directive:** [DIRECTIVE.md](DIRECTIVE.md). It defines phase A, which is done, and phase B, which
-  begins on `Start`.
-- **Defaults and release state:**
-  - Boop-1.7 is the live default.
-  - No Boop 2 weights are public.
-  - FINAL has never been opened or run.
+- Start no new training, evaluation or release work on Boop 2 unless the owner asks.
+- Boop 2 is the live default. FINAL has been used once and must not be used to choose anything.
+- **The owner's full directive:** [DIRECTIVE.md](DIRECTIVE.md). The sections below describe phase B as it was planned.
 
 ## 1. When `Start` arrives
 
