@@ -169,7 +169,7 @@ def request(rng, n=8, weights=None):
     elif kind == "recall":
         topic = rng.choice(DETAILS)
         body = (f"in which the person first tells Boop {topic}, then talks about {rng.choice(EVENTS)} for a turn, then asks "
-                "Boop for that detail. Boop's last reply contains the exact detail. Use a different detail every time, "
+                "Boop for that detail. Boop's last reply contains the exact detail and never says it does not know. Use a different detail every time, "
                 f"with names such as {', '.join(rng.sample(NAMES, 4))} or pets such as {', '.join(rng.sample(PETS, 3))}.")
     elif kind == "correction":
         topic = rng.choice(DETAILS)
@@ -201,16 +201,22 @@ def request(rng, n=8, weights=None):
     elif kind == "relation":
         topic = rng.choice(EVENTS)
         a, b = rng.sample(NAMES, 2)
-        body = (f"in which the person says something about {topic} that involves two people or pets, such as who gave, "
-                "taught, helped, phoned or visited whom, or who is older, taller or faster, or who has which job; then "
-                "asks which one it was. Boop's last reply names the right one in a short sentence. Ask about either "
-                f"side equally often. Use names such as {a}, {b}, {', '.join(rng.sample(NAMES, 3))}, or words such as "
-                "my aunt, my brother, my neighbour or my dog.")
+        body = (f"in which the person first tells Boop one fact about two people or pets to do with {topic}, such as who "
+                "gave, taught, helped or visited whom, who is older or taller, or who has which job; Boop acknowledges it "
+                "in a few words; then the person asks which one it was, and Boop names the right one. Ask about either "
+                f"side equally often. Use names such as {a}, {b}, {', '.join(rng.sample(NAMES, 3))}, or words such as my "
+                "aunt, my brother or my neighbour. The shape, with names you must not reuse: "
+                '''{"turns": [["user", "Quilla lent Zebedee a torch."], ["assistant", "That was kind of Quilla."], '''
+                '''["user", "Who borrowed the torch?"], ["assistant", "Zebedee borrowed it."]]}.''')
     elif kind == "statement-check":
         topic = rng.choice(DETAILS)
-        body = ("in which the person says something they do or do not do, like, have, can or have been to, chats about "
-                "something else for one turn, then asks a yes-or-no question about it. Boop answers Yes or No, correctly, "
-                "and restates the fact in a few words. Make half the answers Yes and half No.")
+        body = ("in which the person first states one thing about themselves that they can or cannot do, like or do not "
+                "like, have or have never done; Boop acknowledges it; the person then talks about something else and "
+                "Boop replies; then the person asks a yes-or-no question about the first thing, and Boop answers Yes or "
+                "No and restates it. Half the first statements are negative, so half the answers are No. The shape, "
+                "with words you must not reuse: "
+                '''{"turns": [["user", "I can't juggle."], ["assistant", "Juggling is tricky."], ["user", "It is windy."], '''
+                '''["assistant", "Hold on to your hat."], ["user", "Can I juggle?"], ["assistant", "No, you can't juggle."]]}.''')
     elif kind == "instruction":
         body = ("in which the person gives Boop a small exact instruction, such as to say only one given word, to answer "
                 "in one word, to answer yes or no, to count up or down between two small numbers, to spell a short word, "
@@ -235,11 +241,40 @@ def remembered(turns):
     return bool(said & set(_WORDS.findall(turns[-1][1].lower())))
 
 
+_ASKS = re.compile(r"\?|^\s*(what|who|where|which|when|how|remind|tell|say|can you|do you|and )", re.I)
+_NO_ANSWER = re.compile(r"(don't|do not) know|not sure|no idea|can't (tell|know|see|remember)|haven't (told|said)", re.I)
+_CHANGES = re.compile(r"\b(sorry|actually|no|not|wrong|meant|mean|changed|instead|oops|wait|correction|really)\b", re.I)
+_NEGATION = re.compile(r"\b(not|never|no|cannot|without)\b|n't\b", re.I)
+
+
+def sound(kind, turns):
+    """Whether a conversation of a memory kind has the shape it was asked for. Used by targeted runs only."""
+    if any(n in t for _, t in turns for n in ("Quilla", "Zebedee", "juggl")):  # the prompts' examples
+        return False
+    if kind not in ("recall", "correction", "relation", "statement-check"):
+        return True
+    users = [t for r, t in turns if r == "user"]
+    question, answer = users[-1], turns[-1][1]
+    if len(users) < 2 or "?" in users[0] or not _ASKS.search(question) or _NO_ANSWER.search(answer):
+        return False
+    if kind == "correction":
+        return any(_CHANGES.search(u) for u in users[1:-1])
+    if kind == "statement-check":
+        yes_no = re.match(r"\W*(yes|no)\b", answer, re.I)
+        said = set(_WORDS.findall(users[0].lower())) - _COMMON
+        if len(users) < 3 or not yes_no or not said & set(_WORDS.findall(answer.lower())):
+            return False
+        return bool(_NEGATION.search(question)) or (yes_no[1].lower() == "no") == bool(_NEGATION.search(users[0]))
+    return True
+
+
 class Keeper(G.Keeper):
     """gen_open's screen and de-duplication; a fact may be met a few more times, asked in different words."""
 
-    def take(self, line, min_turns=2, max_reply=2, recall=False):
+    def take(self, line, min_turns=2, max_reply=2, recall=False, kind=None):
         turns, why = G.clean(line)
+        if turns and kind and not sound(kind, turns):
+            turns, why = None, "wrong-shape"
         if turns and len(turns) < min_turns:
             turns, why = None, "too-few-turns"
         if turns and recall and not remembered(turns):
@@ -288,7 +323,7 @@ def worker(a):
                 for line in G.conversations(o.text):
                     turns = keeper.take(line, KINDS[kind][1],
                                         4 if kind in ("facts", "yes-no", "unknowable", "instruction") else 2,
-                                        kind in ("recall", "correction", "relation"))
+                                        kind in ("recall", "correction", "relation"), kind if a.mix else None)
                     if turns:
                         f.write(json.dumps({"turns": turns, "kind": kind, "topic": topic}, ensure_ascii=False) + "\n")
             f.flush()

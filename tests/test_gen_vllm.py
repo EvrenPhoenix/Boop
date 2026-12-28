@@ -87,3 +87,17 @@ def test_targeted_files_are_kept_apart_from_the_other_conversations(tmp_path):
         (tmp_path / name).write_text("")
     assert [f.name for f in B.open_files([tmp_path])] == ["open.jsonl"]
     assert [f.name for f in B.open_files([tmp_path], "targeted.jsonl")] == ["targeted.jsonl"]
+
+
+def test_targeted_screen_wants_the_asked_shape():
+    def turns(*texts):
+        return [[("user", "assistant")[i % 2], t] for i, t in enumerate(texts)]
+
+    said = ("I can't ride a horse", "Okay", "It is sunny", "Lovely", "Can I ride a horse?")
+    assert V.sound("statement-check", turns(*said, "No, you can't ride a horse."))
+    assert not V.sound("statement-check", turns(*said, "Yes, you can ride a horse."))
+    assert V.sound(
+        "relation", turns("Mia gave Ben a kite", "Nice", "Who got the kite?", "Ben got it.")
+    )
+    assert not V.sound("relation", turns("Who was it?", "Which?", "The cat", "It was the cat."))
+    assert not V.sound("recall", turns("I like Spain", "Ok", "What is my dish?", "I don't know."))
