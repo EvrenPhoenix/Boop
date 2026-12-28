@@ -22,6 +22,11 @@ Dates are in UK format.
 ### Changed
 - The Python package now needs `tokenizers` as well as PyTorch.
 - If a large download is declined on a first visit, the app loads Boop-1.7 instead.
+- Python code in `src/`, `tests/` and `scripts/` is formatted with Ruff (100-character lines), and CI
+  checks it. Datasets, models, training and evaluation records are left out.
+- Dependabot proposes weekly updates for the web app's packages and the workflows' actions.
+- New work, including Boop 2, is under the [proprietary terms](LICENSE). Earlier MIT releases keep their grant.
+
 
 ## [0.4.0] – 16 December 2026: Boop-1.7
 
