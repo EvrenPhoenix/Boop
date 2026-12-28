@@ -60,7 +60,7 @@ also explains the training data (including conversations written by AI models an
 - `SHA256SUMS.txt`: run `sha256sum -c SHA256SUMS.txt` to verify the release files.
 
 Released under the project's [proprietary terms](https://github.com/EvrenPhoenix/Boop/blob/main/LICENSE): you may view
-and study it, and other use needs written permission. Earlier Boops keep their MIT licence. Third-party training
-material keeps its own terms; see the model card.
+and study it, and other use needs written permission. Third-party training material keeps its own
+terms; see the model card.
 
 Created and maintained by Evren Phoenix. Boop 2 was developed with Claude (Anthropic).

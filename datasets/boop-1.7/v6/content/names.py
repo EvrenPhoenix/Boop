@@ -1,4 +1,4 @@
-"""Names for Boop-1.7's dialogue data. Written for this dataset by Claude Code (Evren Phoenix's project, MIT).
+"""Names for Boop-1.7's dialogue data. Written for this dataset by Claude Code (Evren Phoenix's project).
 
 Real given names from many cultures and spellings, names that are also ordinary English words
 (Rose, Sunny, Clover, Pebble), names with accents, hyphens and apostrophes, and a deterministic

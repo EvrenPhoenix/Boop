@@ -1,13 +1,13 @@
 # Boop-1.7 data: dataset v6 and the book corpus
 
-Evren Phoenix's Boop project, MIT licence. Claude (Anthropic) wrote every generator, template, fact, joke, story part and probe in this folder under Evren's direction, writing them directly as part of the work. No external inference service, pretrained model, crawled web text or real chat history was used. The only reused text is public-domain books and Boop's own earlier MIT-licensed synthetic data (for the tokeniser only).
+Evren Phoenix's Boop project, [proprietary terms](../../LICENSE). Claude (Anthropic) wrote every generator, template, fact, joke, story part and probe in this folder under Evren's direction, writing them directly as part of the work. No external inference service, pretrained model, crawled web text or real chat history was used. The only reused text is public-domain books and Boop's own earlier synthetic data (for the tokeniser only).
 
 Boop-1.7 learns from two sources, plus two weighted sets drawn from the same dialogue generator (see [focus and names sets](#focus-and-names-sets)):
 
 | Source | What it is | Licence | Size (characters) | Tokens (Boop-1.7 tokeniser) |
 |---|---|---|---:|---:|
 | Book corpus | 72 public-domain books from Project Gutenberg, one paragraph per line | Public domain (UK and US) | 25,009,129 | 7,325,696 train, 67,630 held out |
-| Dialogue v6 | 400,000 synthetic conversations between a user and Boop | MIT | 152,424,079 | 51,898,303 train, 507,671 validation |
+| Dialogue v6 | 400,000 synthetic conversations between a user and Boop | Boop's own | 152,424,079 | 51,898,303 train, 507,671 validation |
 
 Training reads the books first (language foundation), then mostly dialogue; see [training/boop-1.7](../../training/boop-1.7/README.md).
 
@@ -143,7 +143,7 @@ python datasets/boop-1.7/v6/build_names.py --out NAMES --probes-dir datasets/boo
 
 ## Tokeniser data
 
-The byte-level BPE tokeniser ([models/boop-1.7/tokenizer.json](../../models/boop-1.7/tokenizer.json)) was trained on the book corpus plus Boop-1.6's v5 training dialogue (MIT, SHA-256 checked against Boop-1.6's published checksums). It never saw v6, so it carries no information about v6's dev or test items. See [models/boop-1.7/architecture.md](../../models/boop-1.7/architecture.md).
+The byte-level BPE tokeniser ([models/boop-1.7/tokenizer.json](../../models/boop-1.7/tokenizer.json)) was trained on the book corpus plus Boop-1.6's v5 training dialogue (Boop's own, SHA-256 checked against Boop-1.6's published checksums). It never saw v6, so it carries no information about v6's dev or test items. See [models/boop-1.7/architecture.md](../../models/boop-1.7/architecture.md).
 
 ## Known limitations and biases
 

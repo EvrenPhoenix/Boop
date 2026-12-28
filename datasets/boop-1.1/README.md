@@ -4,7 +4,7 @@ Boop-1.1 is Boop-1 trained further, so its data has two parts: new dialogues aim
 documented weaknesses, and a large share of Boop-1's own training data, kept to reduce forgetting.
 Like Boop-1's data, everything is **synthetic**: short dialogues assembled at random from
 hand-written pieces by [`v3/build_dataset.py`](v3/build_dataset.py). No scraped or third-party text
-is used, and it is covered by the project's MIT licence.
+is used, and it is covered by the project's [proprietary terms](../../LICENSE).
 
 | Part | Conversations | Characters |
 |---|---|---|

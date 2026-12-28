@@ -1,7 +1,7 @@
 """Train Boop-1.7's byte-level BPE tokeniser (3,072 entries) deterministically.
 
 Training text: the cleaned public-domain book corpus (books.py) and Boop-1.6's dataset v5
-training text (MIT, from this repository). Nothing from dataset v6 is used, so no dev or test
+training text (from this repository). Nothing from dataset v6 is used, so no dev or test
 name, number or phrasing can influence which merges exist.
 
 Vocabulary size was chosen by measurement (models/boop-1.7/architecture.md): moving from 2,048 to

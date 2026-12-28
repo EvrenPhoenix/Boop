@@ -18,7 +18,7 @@
 </p>
 
 > **Proprietary software — All rights reserved**  
-> You may view and study Boop here. Reuse of new code, documentation, datasets and model weights requires written permission unless applicable law, GitHub’s terms or another licence permits it. Earlier MIT grants remain valid. See the [full terms](LICENSE).  
+> You may view and study Boop here. Reuse of new code, documentation, datasets and model weights requires written permission unless applicable law, GitHub’s terms or another licence permits it. See the [full terms](LICENSE).  
 > For licensing and partnerships, contact [Evren Phoenix](https://github.com/EvrenPhoenix).
 
 Boop is an independent artificial intelligence project by Evren Phoenix, dedicated to advancing language models, conversational intelligence and creative AI experiences through research, experimentation and continuous innovation.
@@ -197,7 +197,7 @@ and report security issues as described in [SECURITY.md](SECURITY.md).
 
 ## Licence and attribution
 
-The [proprietary terms](LICENSE) apply to new work unless separately licensed. Previously released MIT code, datasets and model weights retain their MIT permissions. Check the relevant model card and dataset notices for release-specific terms.
+Boop's code, documentation, datasets and model weights are under the [proprietary terms](LICENSE). Third-party training material keeps its own terms; the model cards and dataset notices list it.
 
 **Created and maintained by Evren Phoenix**, who designed Boop's name, personality, purpose and
 direction. If you use Boop in your work, please cite it ([CITATION.cff](CITATION.cff)).
