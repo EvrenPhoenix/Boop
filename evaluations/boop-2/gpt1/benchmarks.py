@@ -192,11 +192,17 @@ def evaluate(m, name, items):
             spans.append((len(pairs), len(it["choices"])))
             pairs += [(m.encode(c), m.encode(t)) for c, t in zip(ctxs, it["choices"])]
         scores = token_scores(m, pairs)
-        hits = []
+        hits, plain = [], []
         for it, (start, n) in zip(items, spans):
-            per_char = [scores[start + k][0] / max(1, len(it["choices"][k])) for k in range(n)]
+            total = [scores[start + k][0] for k in range(n)]
+            per_char = [total[k] / max(1, len(it["choices"][k])) for k in range(n)]
             hits.append(per_char.index(max(per_char)) == it["gold"])
-    return {"accuracy": sum(hits) / len(hits), "n": len(hits), "hits": [int(h) for h in hits]}
+            plain.append(total.index(max(total)) == it["gold"])
+    out = {"accuracy": sum(hits) / len(hits), "n": len(hits), "hits": [int(h) for h in hits]}
+    if name != "lambada":
+        # the same choice by total log-likelihood, without the length normalisation
+        out["accuracy_unnormalised"] = sum(plain) / len(plain)
+    return out
 
 
 def interval(a, b, reps=10000):
