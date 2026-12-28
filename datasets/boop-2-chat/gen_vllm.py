@@ -122,7 +122,9 @@ to Boop; apologising to Boop; asking how Boop is; asking what Boop can do; askin
 # kind -> (weight, shortest acceptable conversation in turns)
 KINDS = {"facts": (10, 2), "yes-no": (3, 2), "why-how": (3, 2), "meaning": (2, 2), "follow-up": (3, 4),
          "recall": (4, 4), "correction": (3, 4), "feelings": (6, 2), "unknowable": (3, 2), "clarify": (1, 4),
-         "creative": (2, 2), "social": (2, 2), "advice": (2, 2), "negation": (1, 2)}
+         "creative": (2, 2), "social": (2, 2), "advice": (2, 2), "negation": (1, 2),
+         # added 28 December 2026; weight 0 unless --mix asks for them, so earlier seeds give the same requests
+         "relation": (0, 4), "statement-check": (0, 4), "instruction": (0, 2)}
 
 
 def two(kind):
@@ -132,9 +134,23 @@ def two(kind):
     return ""
 
 
-def request(rng, n=8):
+def mix_weights(mix):
+    """'recall:6,correction:4' -> {kind: weight}; kinds not named are left out. None keeps the defaults."""
+    if not mix:
+        return {k: w for k, (w, _) in KINDS.items()}
+    out = {}
+    for part in mix.split(","):
+        kind, weight = part.split(":")
+        if kind not in KINDS:
+            raise SystemExit(f"unknown kind '{kind}'")
+        out[kind] = float(weight)
+    return out
+
+
+def request(rng, n=8, weights=None):
     """(kind, topic, prompt)."""
-    kind = rng.choices(list(KINDS), weights=[w for w, _ in KINDS.values()])[0]
+    weights = weights or mix_weights(None)
+    kind = rng.choices(list(weights), weights=list(weights.values()))[0]
     subject = rng.choice(SUBJECTS)
     topic = subject
     if kind == "facts":
@@ -182,6 +198,24 @@ def request(rng, n=8):
         topic = rng.choice(EVENTS)
         body = (f"in which the person asks what to do about a small everyday problem to do with {topic} or a friend or "
                 "relative. Boop gives one kind, sensible suggestion.")
+    elif kind == "relation":
+        topic = rng.choice(EVENTS)
+        a, b = rng.sample(NAMES, 2)
+        body = (f"in which the person says something about {topic} that involves two people or pets, such as who gave, "
+                "taught, helped, phoned or visited whom, or who is older, taller or faster, or who has which job; then "
+                "asks which one it was. Boop's last reply names the right one in a short sentence. Ask about either "
+                f"side equally often. Use names such as {a}, {b}, {', '.join(rng.sample(NAMES, 3))}, or words such as "
+                "my aunt, my brother, my neighbour or my dog.")
+    elif kind == "statement-check":
+        topic = rng.choice(DETAILS)
+        body = ("in which the person says something they do or do not do, like, have, can or have been to, chats about "
+                "something else for one turn, then asks a yes-or-no question about it. Boop answers Yes or No, correctly, "
+                "and restates the fact in a few words. Make half the answers Yes and half No.")
+    elif kind == "instruction":
+        body = ("in which the person gives Boop a small exact instruction, such as to say only one given word, to answer "
+                "in one word, to answer yes or no, to count up or down between two small numbers, to spell a short word, "
+                "to say the opposite of a word, or to name two or three things of a kind. Boop does exactly that and "
+                "adds nothing else.")
     else:
         body = (f"about {subject}. Each asks for something that is not so, such as 'name one that is not ...' or 'which "
                 "of these does not ...', and Boop answers correctly.")
@@ -233,6 +267,7 @@ def worker(a):
               max_num_seqs=a.parallel, seed=a.seed)
     print(f"model ready after {time.time() - t0:.0f} s", flush=True)
     rng, keeper, tokens, batches = random.Random(a.seed), Keeper(), 0, 0
+    weights = mix_weights(a.mix)
     start = time.time()
 
     def stats():
@@ -241,7 +276,7 @@ def worker(a):
 
     with open(out / "open.jsonl", "a", encoding="utf-8") as f:
         while keeper.stats["kept"] < a.target and time.time() - t0 < a.max_hours * 3600:
-            reqs = [request(rng) for _ in range(a.batch)]
+            reqs = [request(rng, weights=weights) for _ in range(a.batch)]
             msgs = [[{"role": "system", "content": G.SYSTEM}, {"role": "user", "content": u}] for _, _, u in reqs]
             sp = SamplingParams(temperature=0.85, top_p=0.95, max_tokens=800, seed=a.seed * 1_000_003 + batches)
             res = llm.chat(msgs, sp, chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
@@ -250,8 +285,9 @@ def worker(a):
                 o = r.outputs[0]
                 tokens += len(o.token_ids)
                 for line in G.conversations(o.text):
-                    turns = keeper.take(line, KINDS[kind][1], 4 if kind in ("facts", "yes-no", "unknowable") else 2,
-                                        kind in ("recall", "correction"))
+                    turns = keeper.take(line, KINDS[kind][1],
+                                        4 if kind in ("facts", "yes-no", "unknowable", "instruction") else 2,
+                                        kind in ("recall", "correction", "relation"))
                     if turns:
                         f.write(json.dumps({"turns": turns, "kind": kind, "topic": topic}, ensure_ascii=False) + "\n")
             f.flush()
@@ -294,6 +330,7 @@ def main(argv=None):
     ap.add_argument("--memory", type=float, default=0.92)
     ap.add_argument("--model", default=MODEL["repo"])
     ap.add_argument("--revision", default=MODEL["revision"])
+    ap.add_argument("--mix", help="kind:weight pairs, such as recall:4,correction:3; default: every usual kind")
     ap.add_argument("--worker", action="store_true", help="run in this process on the visible GPU")
     a = ap.parse_args(argv)
     if a.worker:
@@ -307,7 +344,7 @@ def main(argv=None):
         args = [python, str(Path(__file__).resolve()), "--worker", "--out", str(Path(a.out) / f"g{g}"),
                 "--seed", str(a.seed + i), "--max-hours", str(a.max_hours), "--target", str(a.target),
                 "--batch", str(a.batch), "--parallel", str(a.parallel), "--memory", str(a.memory),
-                "--model", a.model, "--revision", a.revision]
+                "--model", a.model, "--revision", a.revision] + (["--mix", a.mix] if a.mix else [])
         Path(a.out, f"g{g}").mkdir(parents=True, exist_ok=True)
         log = open(Path(a.out, f"g{g}", "worker.log"), "w")
         procs.append((g, subprocess.Popen(args, env=dict(os.environ, CUDA_VISIBLE_DEVICES=g), stdout=log,
