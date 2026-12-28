@@ -15,7 +15,16 @@ def resolve_files(model=None, weights=None, tokeniser=None):
         mid = model or default_model_id()
         cfg = model_config(mid)
         d = model_dir(mid)
-        weights = weights or d / cfg["weights"]["file"]
+        if weights is None:
+            weights = d / cfg["weights"]["file"]
+            # Weights too large for git (Boop 2) are fetched by scripts/download_assets.py into checkpoints/.
+            if not weights.is_file():
+                weights = d / "checkpoints" / cfg["weights"]["file"]
+            if not weights.is_file():
+                raise FileNotFoundError(
+                    f"{cfg['weights']['file']} is not in this checkout. Fetch it with: "
+                    f"python scripts/download_assets.py {mid}"
+                )
         tokeniser = tokeniser or d / cfg["tokenizer"]
     return weights, tokeniser
 
@@ -30,6 +39,13 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
         torch.set_num_threads(threads)
     weights, tokeniser = resolve_files(model, weights, tokeniser)
     ck = torch.load(weights, map_location="cpu", weights_only=False)
+    if ck.get("meta", {}).get("format") == "boop-weights/1":  # Boop 2
+        from .inference2 import from_checkpoint
+
+        d = model_config(model or default_model_id()).get("sampling_defaults", {})
+        return from_checkpoint(
+            ck, tokeniser, {k: d[k] for k in ("temperature", "top_k", "rep_penalty") if k in d}
+        )
     arch = ck["config"].get("architecture")
     if arch is None and "ff_hidden" in ck["config"]:  # Boop-1.7 training checkpoints omit the name
         arch = "rotary-swiglu-pointer"
@@ -48,6 +64,10 @@ def load_boop(model=None, weights=None, tokeniser=None, threads=None):
     return m, CharTokeniser.load(tokeniser)
 
 
+def _is_boop2(model):
+    return type(model).__name__ == "Boop2"
+
+
 def complete(
     model,
     tok,
@@ -59,6 +79,12 @@ def complete(
     seed=None,
 ):
     """Continue `prompt` with characters sampled from the model; returns only the new text."""
+    if _is_boop2(model):
+        from .inference2 import complete as complete2
+
+        return complete2(
+            model, tok, prompt, max_new_chars, temperature, top_k, stop_at_newline, seed
+        )
     if getattr(model.cfg, "architecture", None) in ("rotary-pointer", "rotary-swiglu-pointer"):
         from .reference import generate
         import secrets
@@ -92,5 +118,9 @@ def chat_prompt(history, user_message):
 
 
 def reply(model, tok, history, user_message, **kw):
+    if _is_boop2(model):  # its own chat template and system turn
+        from .inference2 import reply as reply2
+
+        return reply2(model, tok, history, user_message, **kw)
     text = complete(model, tok, chat_prompt(history, user_message), **kw)
     return text.strip()

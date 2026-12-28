@@ -76,7 +76,11 @@ export interface ManifestV4 {
   parameters: number;
   source_weights_sha256: string;
   tokenizer: { file: string; bytes: number; sha256: string; source_sha256: string };
-  chat: { stop_ids: number[]; system_prompt: string; context: number };
+  chat: {
+    stop_ids: number[]; system_prompt: string; context: number; system_prompt_version?: string;
+    /** The sampler settings the model was evaluated with; rep_exempt_ids are never penalised. */
+    decoding?: { temperature?: number; top_k?: number; rep_penalty?: number; rep_exempt_ids?: number[] };
+  };
   total_bytes: number;
   shards: { file: string; offset: number; bytes: number; sha256: string }[];
   tensors: import('./model2').Tensor2Entry[];

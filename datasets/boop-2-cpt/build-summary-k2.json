@@ -1,0 +1,135 @@
+{
+ "seed": 20261221,
+ "seq": 1025,
+ "caps_tokens": {
+  "fineweb_edu": 1300000000,
+  "wiki": 550000000,
+  "simplewiki": 200000000,
+  "arith": 40000000
+ },
+ "repeat": {
+  "simplewiki": 2
+ },
+ "train_tokens": {
+  "simplewiki": 74664181,
+  "wiki": 553090308,
+  "fineweb_edu": 1304397634,
+  "arith": 76086401
+ },
+ "sources": {
+  "fineweb_edu": {
+   "dataset": "HuggingFaceFW/fineweb-edu",
+   "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+   "licence": "ODC-BY 1.0 (dataset card); underlying pages from Common Crawl"
+  },
+  "wikipedia": {
+   "dataset": "wikimedia/wikipedia",
+   "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+   "licence": "CC BY-SA 4.0 (text; also GFDL), see licence_evidence"
+  },
+  "arith": "computed by build_k2.arith_docs; development-probe operand pairs excluded"
+ },
+ "licence_note": "owner set licence verification aside for this round (DIRECTIVE.md, 21 December 2026)",
+ "filter_stats": {
+  "arith:evaluation-overlap": 0,
+  "arith:kept:train": 224479,
+  "fineweb_edu:evaluation-overlap": 8,
+  "fineweb_edu:kept:dev": 2461,
+  "fineweb_edu:kept:train": 1257472,
+  "fineweb_edu:short": 65868,
+  "redactions": 41593,
+  "simplewiki:kept:dev": 279,
+  "simplewiki:kept:train": 141727,
+  "simplewiki:short": 99781,
+  "wiki:kept:dev": 1137,
+  "wiki:kept:train": 561152,
+  "wiki:short": 185191
+ },
+ "packed": {
+  "cpt.train": {
+   "rows": 2032101,
+   "tokens": 2082902705,
+   "padding": 820,
+   "documents": 2326557,
+   "by_source_tokens": {
+    "arith": 76086401,
+    "fineweb_edu": 1304397634,
+    "wiki": 553090308,
+    "simplewiki": 149328362
+   }
+  },
+  "heldout.dev.k2_fineweb_edu": {
+   "rows": 64,
+   "tokens": 2546875,
+   "padding": 250,
+   "documents": 2461,
+   "by_source_tokens": {
+    "fineweb_edu": 2546875
+   }
+  },
+  "heldout.dev.k2_wiki": {
+   "rows": 64,
+   "tokens": 1134224,
+   "padding": 451,
+   "documents": 1137,
+   "by_source_tokens": {
+    "wiki": 1134224
+   }
+  },
+  "heldout.dev.k2_simplewiki": {
+   "rows": 64,
+   "tokens": 260962,
+   "padding": 413,
+   "documents": 279,
+   "by_source_tokens": {
+    "simplewiki": 260962
+   }
+  },
+  "replay.train": {
+   "rows": 48000,
+   "source_rows_sha256": "d1699349f0207270756629996074d5b58f466ce6052e583103411e3cdb342596"
+  },
+  "heldout.dev.arxiv_abstracts": {
+   "rows": 64
+  },
+  "heldout.dev.doab": {
+   "rows": 64
+  },
+  "heldout.dev.foodista": {
+   "rows": 53
+  },
+  "heldout.dev.library_of_congress": {
+   "rows": 64
+  },
+  "heldout.dev.libretexts": {
+   "rows": 64
+  },
+  "heldout.dev.news": {
+   "rows": 64
+  },
+  "heldout.dev.oercommons": {
+   "rows": 17
+  },
+  "heldout.dev.pre_1929_books": {
+   "rows": 64
+  },
+  "heldout.dev.pressbooks": {
+   "rows": 64
+  },
+  "heldout.dev.project_gutenberg": {
+   "rows": 64
+  },
+  "heldout.dev.uk_hansard": {
+   "rows": 64
+  },
+  "heldout.dev.usgpo": {
+   "rows": 64
+  },
+  "sft.dev": {
+   "rows": 284
+  }
+ },
+ "base_manifest_sha256": "b907d4c272382cf5ecc1b6026ba11ed2679afbd93389651082c3ef879e6b7ea1",
+ "probe_ngrams_sha256": "79f558d530d9f8a0ed842a00c45e330e0b9dd1f4b59b724bd8282cebcaca516d",
+ "seconds": 6158
+}

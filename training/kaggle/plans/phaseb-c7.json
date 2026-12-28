@@ -1,0 +1,35 @@
+{
+ "purpose": "Boop 2 phase B cycle 7 (21 Dec 2026). Boop voice version 3 (16,000 conversations; more sums and a broad general-knowledge table, with facts and sums seen in development probes excluded) on the 9,000-SQuAD recipe (boop2-chat-data-c11). Seeds as c10a and c10b. DEV and DEV2 only, rp1.3x, end weights. FINAL is not used.",
+ "eval_flags": [
+  "--trim-pad",
+  "--distortion"
+ ],
+ "reference": "/kaggle/input/**/weights/boop-2-sft-end.pt",
+ "system_prompt": "v1",
+ "eval_snapshots": false,
+ "decodings": [
+  {
+   "name": "rp1.3x",
+   "rep_penalty": 1.3,
+   "rep_exempt": true
+  }
+ ],
+ "decode_only": [],
+ "runs": [
+  {
+   "id": "c11a",
+   "model": "boop-2-chat-c11a",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c11/**/manifest.json",
+   "max_hours": 0.8
+  },
+  {
+   "id": "c11b",
+   "model": "boop-2-chat-c11b",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c11/**/manifest.json",
+   "max_hours": 0.8
+  }
+ ],
+ "soups": []
+}

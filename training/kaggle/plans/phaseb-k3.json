@@ -1,0 +1,16 @@
+{
+ "purpose": "Boop 2 final cycle (27 Dec 2026). k3: continued pre-training from k1-end on T4 x2. No evaluation here; chat fine-tunes follow.",
+ "decodings": [],
+ "decode_only": [],
+ "runs": [
+  {
+   "id": "k3",
+   "model": "boop-2-cpt-k3",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-cpt-k2-data/**/manifest.json",
+   "eval": false,
+   "max_hours": 9.0
+  }
+ ],
+ "soups": []
+}

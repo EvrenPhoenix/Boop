@@ -45,6 +45,8 @@ class PhaseOrder:
         self.replay_rows = rep["rows_per_update"] if rep else 0
         self.main_rows = self.G - self.replay_rows
         order = np.concatenate([permutation(n, data_seed * 100 + e) for e in range(epochs)])
+        if phase.get("max_rows"):  # a random subset (the permutation's first rows), so one session can finish a phase
+            order = order[: phase["max_rows"]]
         self.updates = len(order) // self.main_rows  # incomplete final batch is dropped (logged)
         self.dropped_rows = len(order) - self.updates * self.main_rows
         self.order = order[: self.updates * self.main_rows]
@@ -52,7 +54,12 @@ class PhaseOrder:
             m = arrays[rep["data"]].rows
             need = self.updates * self.replay_rows
             self.replay_name = rep["data"]
-            self.replay = np.random.default_rng(data_seed + rep.get("seed_offset", 0)).choice(m, size=need, replace=False)
+            rng = np.random.default_rng(data_seed + rep.get("seed_offset", 0))
+            if need <= m:
+                self.replay = rng.choice(m, size=need, replace=False)  # as in earlier runs: no row twice
+            else:
+                # more draws than replay rows: whole reshuffled passes, so every row is used about equally often
+                self.replay = np.concatenate([rng.permutation(m) for _ in range(-(-need // m))])[:need]
         else:
             self.replay = None
 

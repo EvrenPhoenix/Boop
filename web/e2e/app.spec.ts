@@ -7,6 +7,10 @@ const fixtureDir = resolve(dirname(fileURLToPath(import.meta.url)), '../tests/fi
 const fixtureFor = (id: string) => JSON.parse(readFileSync(resolve(fixtureDir, `${id}-parity.json`), 'utf8'));
 const registry = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../models/registry.json'), 'utf8'));
 const defaultModel: { id: string; name: string; parameters: number } = registry.models.find((m: { default?: boolean }) => m.default);
+// The model these tests chat with. Boop 2, the default, is too big to run in CI (and model inference does not run
+// there), so visitors in these tests arrive having chosen Boop-1.7. Boop 2's loading path is covered by v4.spec.ts.
+const chatModel: typeof defaultModel = registry.models.find((m: { id: string }) => m.id === 'boop-1.7');
+const tooBigForCi = new Set(['boop-2']);
 
 /** Collect console errors and failed requests so every test can assert there were none. */
 function watch(page: Page) {
@@ -33,14 +37,36 @@ async function lastReply(page: Page) {
   return last;
 }
 
-test('loads the default model and answers from it, with no errors or failed requests', async ({ page }) => {
+const chooseChatModel = (id: string) => {
+  if (!localStorage.getItem('boop.model')) localStorage.setItem('boop.model', JSON.stringify(id));
+};
+test.beforeEach(async ({ page }, info) => {
+  if (!info.title.startsWith('a first visit')) await page.addInitScript(chooseChatModel, chatModel.id);
+});
+
+test('a first visit offers Boop 2 and starts with a small Boop if the download is declined', async ({ page }) => {
+  const problems = watch(page);
+  const big: string[] = [];
+  page.on('request', (r) => {
+    if (/models\/boop-2\/.*\.bin/.test(r.url())) big.push(r.url());
+  });
+  await page.goto('./');
+  await expect(page.locator('#confirm-dialog')).toContainText(`Download ${defaultModel.name}?`);
+  await page.locator('#confirm-dialog button[value="cancel"]').click();
+  await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
+  await expect(page.locator('#model-select')).toHaveValue(chatModel.id);
+  expect(big).toEqual([]);
+  expect(problems).toEqual([]);
+});
+
+test('loads a model and answers from it, with no errors or failed requests', async ({ page }) => {
   const problems = watch(page);
   const external: string[] = [];
   page.on('request', (r) => {
     if (!r.url().startsWith(new URL(page.url() || 'http://x').origin) && !r.url().startsWith('data:')) external.push(r.url());
   });
   await ready(page);
-  await expect(page.locator('#model-select')).toHaveValue(defaultModel.id);
+  await expect(page.locator('#model-select')).toHaveValue(chatModel.id);
   for (const m of registry.models) await expect(page.locator('#model-select')).toContainText(m.name);
   await page.locator('#input').fill('who made you?');
   await page.locator('#send-btn').click();
@@ -114,7 +140,7 @@ test('settings, model information and theme', async ({ page }) => {
 
   await page.locator('#info-btn').click();
   const info = page.locator('#info-dialog');
-  await expect(info).toContainText(defaultModel.parameters.toLocaleString('en-GB'));
+  await expect(info).toContainText(chatModel.parameters.toLocaleString('en-GB'));
   await expect(info).toContainText('Evren Phoenix');
   await expect(info).toContainText('runs entirely on your device');
   await page.locator('#info-close').click();
@@ -138,10 +164,10 @@ test('greedy generation in the browser matches the PyTorch reference', async ({ 
   const reply = await lastReply(page);
   // the PyTorch reference for this prompt ("creator" case, greedy), trimmed as the app does
   const expected = (id: string) => fixtureFor(id).cases.find((c: { name: string }) => c.name === 'creator').greedy.trim();
-  await expect(reply.locator('.msg__text')).toHaveAttribute('data-src', expected(defaultModel.id));
+  await expect(reply.locator('.msg__text')).toHaveAttribute('data-src', expected(chatModel.id));
 
   // every other model in the selector also reproduces its own reference, and the choice is remembered
-  for (const m of registry.models.filter((x: { id: string }) => x.id !== defaultModel.id)) {
+  for (const m of registry.models.filter((x: { id: string }) => x.id !== chatModel.id && !tooBigForCi.has(x.id))) {
     await page.locator('#model-select').selectOption(m.id);
     // larger downloads ask first (unless already stored in this browser)
     const ok = page.locator('#confirm-ok');

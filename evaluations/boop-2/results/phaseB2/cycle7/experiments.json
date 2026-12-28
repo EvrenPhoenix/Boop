@@ -1,0 +1,30 @@
+{
+ "plan": "training/kaggle/plans/phaseb-c7.json",
+ "started": "2026-12-21T06:49:38Z",
+ "items": [
+  {
+   "run": "c11a",
+   "model": "boop-2-chat-c11a",
+   "init": "/kaggle/input/notebooks/evrenphoenix/boop2-round2b-r2/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c11/data",
+   "train_rc": 0,
+   "finished": true,
+   "stopped_because": null,
+   "system_prompt": "v1",
+   "eval_rc": 0,
+   "checkpoints": "deleted after weights and evaluation were written"
+  },
+  {
+   "run": "c11b",
+   "model": "boop-2-chat-c11b",
+   "init": "/kaggle/input/notebooks/evrenphoenix/boop2-round2b-r2/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c11/data",
+   "train_rc": 0,
+   "finished": true,
+   "stopped_because": null,
+   "system_prompt": "v1",
+   "eval_rc": 0,
+   "checkpoints": "deleted after weights and evaluation were written"
+  }
+ ]
+}

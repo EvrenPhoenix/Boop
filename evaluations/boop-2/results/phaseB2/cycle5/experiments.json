@@ -1,0 +1,40 @@
+{
+ "plan": "training/kaggle/plans/phaseb-c5.json",
+ "started": "2026-12-21T04:22:05Z",
+ "items": [
+  {
+   "run": "c9a",
+   "model": "boop-2-chat-c9a",
+   "init": "/kaggle/input/notebooks/evrenphoenix/boop2-round2b-r2/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c9/data",
+   "train_rc": 0,
+   "finished": true,
+   "stopped_because": null,
+   "system_prompt": "v1",
+   "eval_rc": 0,
+   "checkpoints": "deleted after weights and evaluation were written"
+  },
+  {
+   "run": "c9b",
+   "model": "boop-2-chat-c9b",
+   "init": "/kaggle/input/notebooks/evrenphoenix/boop2-round2b-r2/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/notebooks/evrenphoenix/boop2-chat-data-c9/data",
+   "train_rc": 0,
+   "finished": true,
+   "stopped_because": null,
+   "system_prompt": "v1",
+   "eval_rc": 0,
+   "checkpoints": "deleted after weights and evaluation were written"
+  },
+  {
+   "soup": "s9",
+   "inputs": [
+    "/kaggle/working/runs/c9a/weights/boop-2-chat-c9a-chat-end.pt",
+    "/kaggle/working/runs/c9b/weights/boop-2-chat-c9b-chat-end.pt"
+   ],
+   "rc": 0,
+   "system_prompt": "v1",
+   "eval_rc": 0
+  }
+ ]
+}

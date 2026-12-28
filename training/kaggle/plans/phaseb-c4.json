@@ -1,0 +1,52 @@
+{
+ "purpose": "Boop 2 phase B cycle 4 (20 Dec 2026). In cycle 3 the soup of two 9,000-SQuAD runs (s8) beat both members clearly (DEV +0.09 and +0.12). Cycle 4 tests whether that holds: two more seeds of the same recipe (c8d 20261221, c8e 20261222), their own two-way soup (s8de) and the four-way soup of c8b, c8c, c8d and c8e (s8x4). DEV and DEV2 only, rp1.3x, end weights. FINAL is not used.",
+ "eval_flags": [
+  "--trim-pad",
+  "--distortion"
+ ],
+ "reference": "/kaggle/input/**/weights/boop-2-sft-end.pt",
+ "system_prompt": "v1",
+ "eval_snapshots": false,
+ "decodings": [
+  {
+   "name": "rp1.3x",
+   "rep_penalty": 1.3,
+   "rep_exempt": true
+  }
+ ],
+ "decode_only": [],
+ "runs": [
+  {
+   "id": "c8d",
+   "model": "boop-2-chat-c8d",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c6v1s9/**/manifest.json",
+   "max_hours": 0.7
+  },
+  {
+   "id": "c8e",
+   "model": "boop-2-chat-c8e",
+   "init": "/kaggle/input/**/boop2-round2b-r2/**/runs/k1/weights/boop-2-cpt-k1-cpt-end.pt",
+   "data": "/kaggle/input/**/boop2-chat-data-c6v1s9/**/manifest.json",
+   "max_hours": 0.7
+  }
+ ],
+ "soups": [
+  {
+   "id": "s8de",
+   "files": [
+    "/kaggle/working/runs/c8d/weights/boop-2-chat-c8d-chat-end.pt",
+    "/kaggle/working/runs/c8e/weights/boop-2-chat-c8e-chat-end.pt"
+   ]
+  },
+  {
+   "id": "s8x4",
+   "files": [
+    "/kaggle/input/**/boop2-phaseb-c3/**/runs/c8b/weights/boop-2-chat-c8b-chat-end.pt",
+    "/kaggle/input/**/boop2-phaseb-c3/**/runs/c8c/weights/boop-2-chat-c8c-chat-end.pt",
+    "/kaggle/working/runs/c8d/weights/boop-2-chat-c8d-chat-end.pt",
+    "/kaggle/working/runs/c8e/weights/boop-2-chat-c8e-chat-end.pt"
+   ]
+  }
+ ]
+}
