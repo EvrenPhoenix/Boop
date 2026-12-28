@@ -8,7 +8,7 @@ Standalone offline generation with a Boop model.
 
 import argparse
 
-from .inference import chat_prompt, complete, load_boop
+from .inference import complete, load_boop, reply
 
 
 def main():
@@ -20,31 +20,28 @@ def main():
     g.add_argument("--raw", help="raw prompt text to continue (use \\n for new lines)")
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--chars", type=int, default=300)
-    ap.add_argument("--temperature", type=float, default=0.7)
-    ap.add_argument("--top-k", type=int, default=15)
+    ap.add_argument(
+        "--temperature",
+        type=float,
+        default=None,
+        help="default: 0.7 (Boop 2: its released setting)",
+    )
+    ap.add_argument("--top-k", type=int, default=None, help="default: 15")
     ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()
 
     model, tok = load_boop(model=args.model, weights=args.weights)
-    if args.message is not None:
-        prompt, stop = chat_prompt([], args.message), True
-    else:
-        prompt, stop = args.raw.replace("\\n", "\n"), False
+    prompt = None if args.raw is None else args.raw.replace("\\n", "\n")
+    boop2 = type(model).__name__ == "Boop2"
+    temperature = args.temperature if args.temperature is not None or boop2 else 0.7
+    top_k = args.top_k if args.top_k is not None or boop2 else 15
     for i in range(args.samples):
         seed = None if args.seed is None else args.seed + i
-        out = complete(
-            model,
-            tok,
-            prompt,
-            max_new_chars=args.chars,
-            temperature=args.temperature,
-            top_k=args.top_k,
-            stop_at_newline=stop,
-            seed=seed,
-        )
+        kw = dict(max_new_chars=args.chars, temperature=temperature, top_k=top_k, seed=seed)
         if args.message is not None:
-            print(f"Boop: {out.strip()}")
+            print(f"Boop: {reply(model, tok, [], args.message, **kw)}")
         else:
+            out = complete(model, tok, prompt, stop_at_newline=False, **kw)
             print(prompt + out)
             print("-" * 60)
 

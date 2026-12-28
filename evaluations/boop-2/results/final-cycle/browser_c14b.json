@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-27",
+ "engine": "Boop 2 web engine (src/engine/host2.ts) in Chromium",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "threads": 2,
+  "memoryGiB": 12.7
+ },
+ "loadMs": 5318.399999999994,
+ "backend": "wasm-simd",
+ "gpuNote": null,
+ "parameters": 100682496,
+ "weightsBytes": 101202944,
+ "encoding": "int8",
+ "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+ "prompts": 40,
+ "medianDecodeTokensPerSecond": 19.9,
+ "medianPrefillMs": 564,
+ "medianReplyMs": 1315,
+ "peakBrowserRssMiB": 568,
+ "idleBrowserRssMiB": 186,
+ "identicalGreedyReplies": 0.975,
+ "differences": [
+  {
+   "prompt": 36,
+   "browser": "Edinburgh.",
+   "python": "Edinburgh!"
+  }
+ ],
+ "model": "c14b (rehearsal, not a release candidate)",
+ "expected_from": "quant_c14b.json int8 greedy replies, DEV (40 prompts), rp1.3x",
+ "note": "Colab's free machine (2 vCPUs, Xeon 2.0 GHz). WebGPU could only be offered a software adapter there, so it was not measured."
+}

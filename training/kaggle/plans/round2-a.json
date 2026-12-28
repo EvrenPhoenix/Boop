@@ -1,0 +1,68 @@
+{
+ "decodings": [
+  {
+   "name": "baseline"
+  },
+  {
+   "name": "rp1.15-nr4",
+   "rep_penalty": 1.15,
+   "no_repeat_ngram": 4
+  }
+ ],
+ "decode_only": [
+  {
+   "name": "original-sft",
+   "file": "/kaggle/input/**/weights/boop-2-sft-end.pt",
+   "decodings": [
+    {
+     "name": "baseline"
+    },
+    {
+     "name": "rp1.3",
+     "rep_penalty": 1.3
+    },
+    {
+     "name": "nr3",
+     "no_repeat_ngram": 3
+    },
+    {
+     "name": "rp1.15-nr4",
+     "rep_penalty": 1.15,
+     "no_repeat_ngram": 4
+    },
+    {
+     "name": "t0.5-rp1.15-nr4",
+     "temperature": 0.5,
+     "rep_penalty": 1.15,
+     "no_repeat_ngram": 4
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "c1",
+   "model": "boop-2-chat-c1",
+   "init": "/kaggle/input/**/weights/boop-2-pretrain-end.pt",
+   "max_hours": 1.0
+  },
+  {
+   "id": "c2",
+   "model": "boop-2-chat-c2",
+   "init": "/kaggle/input/**/weights/boop-2-pretrain-end.pt",
+   "max_hours": 1.0
+  },
+  {
+   "id": "c3",
+   "model": "boop-2-chat-c3",
+   "init": "/kaggle/input/**/weights/boop-2-sft-end.pt",
+   "max_hours": 1.0
+  },
+  {
+   "id": "c4",
+   "model": "boop-2-chat-c4",
+   "init": "/kaggle/input/**/weights/boop-2-pretrain-end.pt",
+   "max_hours": 1.0
+  }
+ ]
+}

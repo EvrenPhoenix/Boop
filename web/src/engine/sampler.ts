@@ -49,6 +49,24 @@ export function sample(logits: ArrayLike<number>, temperature: number, topK: num
   return kept[k - 1];
 }
 
+/**
+ * Repetition penalty on the reply so far, identical to the evaluator (evaluations/boop-2/eval2.py, adjust):
+ * every distinct id already generated in this reply, except the exempt ones, has a positive logit divided
+ * by the penalty and a negative one multiplied by it, in float32. Returns the input when nothing changes.
+ */
+export function repetitionPenalty(logits: Float32Array, generated: readonly number[], penalty: number,
+  exempt: ReadonlySet<number>): Float32Array {
+  if (!penalty || penalty === 1 || generated.length === 0) return logits;
+  const r = Math.fround(penalty);
+  const out = new Float32Array(logits);
+  for (const id of new Set(generated)) {
+    if (exempt.has(id)) continue;
+    const v = out[id];
+    out[id] = v > 0 ? Math.fround(v / r) : Math.fround(v * r);
+  }
+  return out;
+}
+
 /** A fresh random seed for everyday chatting. */
 export function randomSeed(): number {
   if (typeof crypto !== 'undefined' && crypto.getRandomValues) {

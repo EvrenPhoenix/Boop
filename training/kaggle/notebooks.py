@@ -77,7 +77,7 @@ DATA = None               # None: find the data build under /kaggle/input
 OUT = "/kaggle/working"
 {k['extra_settings']}'''
     code = '''# Load the Boop training code: the embedded, hash-checked bundle on Kaggle, or this repository locally.
-import base64, glob, hashlib, io, json, os, subprocess, sys, tarfile
+import base64, glob, hashlib, io, json, os, subprocess, sys, tarfile, time
 from pathlib import Path
 
 BUNDLE_SHA256 = None  # filled in the Kaggle copy by training/kaggle/notebooks.py
@@ -96,9 +96,35 @@ else:
     assert CODE, "no embedded code bundle and not inside a Boop repository checkout"
 print("Boop code:", CODE, "| bundle", BUNDLE_SHA256 or "none (repository checkout)", "| git", BUNDLE_GIT or "local")'''
     run = f'''# Run the chosen action.
+INPUT_ROOT = "/kaggle/input"
+
+def mounted(path, wait=300):
+    """A configured input file, or the same file wherever this session mounted it. CPU sessions use
+    notebooks/<owner>/<notebook>/... under the input root; other session types may not, or may mount late."""
+    if not path or not str(path).startswith(INPUT_ROOT + "/"):
+        return path
+    parts = str(path)[len(INPUT_ROOT) + 1:].split("/")
+    if parts[0] in ("notebooks", "datasets"):
+        parts = parts[2:]
+    end = time.time() + wait
+    while True:
+        if os.path.exists(path):
+            return str(path)
+        hits = glob.glob(os.path.join(INPUT_ROOT, "**", *parts), recursive=True)
+        if len(hits) == 1:
+            print("found", path, "at", hits[0], flush=True)
+            return hits[0]
+        if hits or time.time() >= end:
+            break
+        time.sleep(15)
+    for d, _, files in os.walk(INPUT_ROOT):
+        if d[len(INPUT_ROOT):].count("/") <= 4:
+            print(d, len(files), sorted(files)[:8], flush=True)
+    raise SystemExit(f"input not found (or found more than once): {{path}}")
+
 def data_dir():
     if DATA:
-        return DATA
+        return os.path.dirname(mounted(os.path.join(DATA, "manifest.json")))
     hits = [h for h in sorted(glob.glob("/kaggle/input/**/manifest.json", recursive=True))
             if os.path.exists(os.path.join(os.path.dirname(h), "SHA256SUMS.txt"))]
     if not hits:
@@ -115,7 +141,7 @@ else:
     if ACTION == "preflight":
         cmd.append("--preflight-only")
     for flag, value in (("--max-hours", MAX_HOURS), ("--max-updates", MAX_UPDATES),
-                        ("--stop-after-phase", STOP_AFTER_PHASE), ("--init-weights", INIT_WEIGHTS)):
+                        ("--stop-after-phase", STOP_AFTER_PHASE), ("--init-weights", mounted(INIT_WEIGHTS))):
         if value is not None:
             cmd += [flag, str(value)]
     if SKIP_DEVICE_CHECK:
@@ -199,6 +225,10 @@ def build_kaggle(kind, out, settings, accelerator, resume_from):
     return folder, sha, settings_of(nb)
 
 
+def session_status(ref):
+    return subprocess.run(["kaggle", "kernels", "status", ref], capture_output=True, text=True).stdout
+
+
 def boop_sessions_active():
     """Slugs of the owner's Boop kernels that are QUEUED or RUNNING (Kaggle CLI)."""
     lst = subprocess.run(["kaggle", "kernels", "list", "--mine", "--page-size", "100", "--csv"], capture_output=True, text=True)
@@ -207,7 +237,7 @@ def boop_sessions_active():
     refs = [line.split(",")[0] for line in lst.stdout.splitlines()[1:] if line.split(",")[0].startswith(f"{OWNER}/boop")]
     busy = []
     for ref in refs:
-        s = subprocess.run(["kaggle", "kernels", "status", ref], capture_output=True, text=True).stdout
+        s = session_status(ref)
         if "RUNNING" in s or "QUEUED" in s:
             busy.append(ref)
     return busy
@@ -226,6 +256,8 @@ def main(argv=None):
         if name == "push":
             p.add_argument("--run", action="store_true", help="start a session (needs --owner-authorised)")
             p.add_argument("--owner-authorised", action="store_true", help="the owner explicitly authorised this accelerator run")
+            p.add_argument("--supersede-queued", action="store_true",
+                           help="submit although this notebook's own earlier version is still QUEUED (use when that one is broken)")
     a = ap.parse_args(argv)
     if a.cmd == "write":
         write_git_copies()
@@ -242,7 +274,10 @@ def main(argv=None):
         if s["ACTION"] == "none":
             raise SystemExit("refused: --run with ACTION 'none' would spend a session doing nothing")
         busy = boop_sessions_active()
-        if busy:
+        own = f"{OWNER}/{KINDS[a.kind]['slug']}"
+        if a.supersede_queued and busy == [own] and "QUEUED" in session_status(own):
+            print(f"note: {own} has a queued version; submitting a newer one on request")
+        elif busy:
             raise SystemExit(f"refused: Boop sessions already queued or running: {busy}")
         cmd = ["kaggle", "kernels", "push", "-p", str(folder)]
     else:

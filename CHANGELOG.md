@@ -4,31 +4,29 @@ All notable changes to this repository are recorded here. Model releases have th
 (`boop-1-v1.0.0`) and notes in [`docs/releases/`](docs/releases); see [Releasing](docs/releasing.md).
 Dates are in UK format.
 
-## Unreleased: Boop 2 groundwork (no new model yet)
+## [0.5.0] – 28 December 2026: Boop 2
 
 ### Added
-- Shared training system for Boop 2 onwards: `configs/` (model recipe, GPU and TPU settings),
-  `training/common` (data order, optimiser, loop, checkpoints, portable weights, pre-flight safety),
-  `training/gpu` (Kaggle GPU T4 x2, float16 with loss scaling, NCCL) and `training/tpu` (Kaggle TPU v5e-8,
-  PyTorch/XLA). Checkpoints resume across sessions and between the two back-ends.
-- Two trainer notebooks (`notebooks/`), inert unless told to train, with launch guards
-  (`training/kaggle/notebooks.py`). Guide: [docs/training.md](docs/training.md).
-- Boop 2 data pipeline with per-document licence admission (`datasets/boop-2`, counts in
-  `build-summary.json`, licences in `DATA_LICENSES.md`) and its 20,480-entry byte-level BPE tokeniser.
-- Boop 2 model, quantisation and browser export code (`src/boop/model2.py`, `quant2.py`, `export2.py`) and
-  frozen evaluation probes and rules (`evaluations/boop-2`).
-- Web app: browser format 4 engine (sharded, checksummed int8 and int4 weights) with a WebGPU back-end and
-  WebAssembly fallback; chat rename and export; safe Markdown in replies; download size confirmation,
-  cancel and resume; offline app shell (service worker).
+- [Boop 2](models/boop-2/model-card.md) (model release `boop-2-v2.0.0`): a new model with 100,682,496 parameters, trained
+  from random initialisation with its own 20,480-entry byte-level BPE tokeniser and a 1,024-token context. On 144
+  unseen probes it passed 74.2% of sampled replies, against 54.1% for Boop-1.7. It is now the default.
+- Shared training system for Boop 2 onwards: `configs/`, `training/common`, `training/gpu` (Kaggle GPU T4 x2) and
+  `training/tpu` (Kaggle TPU v5e-8). Guide: [docs/training.md](docs/training.md).
+- Boop 2 data pipelines (`datasets/boop-2`, `boop-2-cpt`, `boop-2-chat`), model, quantisation and browser export code,
+  and frozen evaluation probes and rules (`evaluations/boop-2`).
+- Web app: browser format 4 engine (sharded, checksummed int8 weights) with a WebGPU back-end and WebAssembly
+  fallback; chat rename and export; safe Markdown in replies; download size confirmation, cancel and resume; offline
+  app shell (service worker).
+- `boop-chat` and `boop-generate` run Boop 2.
 
 ### Changed
+- The Python package now needs `tokenizers` as well as PyTorch.
+- If a large download is declined on a first visit, the app loads Boop-1.7 instead.
 - Python code in `src/`, `tests/` and `scripts/` is formatted with Ruff (100-character lines), and CI
   checks it. Datasets, models, training and evaluation records are left out.
 - Dependabot proposes weekly updates for the web app's packages and the workflows' actions.
+- New work, including Boop 2, is under the [proprietary terms](LICENSE). Earlier MIT releases keep their grant.
 
-### Not yet done
-- Boop 2 has not been trained: training is paused by the owner. The default model stays Boop-1.7.
-- Pending hardware validation is listed in [docs/training.md](docs/training.md#pending-hardware-validation).
 
 ## [0.4.0] – 16 December 2026: Boop-1.7
 

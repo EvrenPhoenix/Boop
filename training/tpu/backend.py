@@ -177,6 +177,26 @@ def compile_count():
 
 
 # --------------------------------------------------------------------------------------- checks
+def calibrate(x, eng, arrays, order, plan, report):
+    """Throughput of each micro-batch and accumulation split that makes up one update, smallest micro-batch first."""
+    calib = []
+    for (b, a) in plan["hardware"]["calibration"]["candidates"]:
+        if b * a * x.world != plan["global_rows_per_update"]:
+            continue
+        try:
+            res = loop.time_updates(x, eng, arrays, order, b, a, start=2, n_warm=2,
+                                    n_time=plan["hardware"]["calibration"]["updates_per_candidate"] - 2)
+            res.update({"batch_per_chip": b, "accum": a})
+        except Exception as e:  # noqa: BLE001
+            res = {"batch_per_chip": b, "accum": a, "error": f"{type(e).__name__}: {str(e)[:300]}"}
+        calib.append(res)
+        x.print0("calibration", res)
+        if "error" in res or (res.get("memory_max_percent") or 0) > 45:
+            break  # doubling the micro-batch roughly doubles activation memory
+    report["calibration"] = calib
+    return calib
+
+
 def device_check(x, args, plan, report):
     """Eight-chip checks on the real TPU; every engine made here is discarded. Returns the calibration choice."""
     import torch
@@ -286,14 +306,20 @@ def device_check(x, args, plan, report):
     for p in eng.model.parameters():
         p.grad.zero_()
 
-    # 8. loss normalisation vs a single-device reference, unequal masks and one empty rank (FP32)
+    # 8. loss normalisation vs a single-device reference, unequal masks and one empty rank (FP32).
+    # The reference runs all the rows on one chip with plain attention, so the rows are cut short: at full length it
+    # needs more than a v5e chip has free (TPU version 6, 24 December 2026).
+    x.sync()  # separate programs, so that no earlier graph is carried into the reference
     set_matmul_precision('highest')
     rng = np.random.default_rng(5)
-    refs = order.rows(1)[:16]
-    tok, seg, msk = D.gather(arrays, refs)
-    keep = rng.random(msk.shape) < np.linspace(0.2, 1.0, 16)[:, None]
+    n_ref = 2 * x.world
+    refs = order.rows(1)[:n_ref]
+    tok, seg, msk = (a[:, :257] for a in D.gather(arrays, refs))
+    keep = rng.random(msk.shape) < np.linspace(0.2, 1.0, n_ref)[:, None]
     msk = (msk * keep).astype(np.uint8)
-    msk[6:8] = 0  # rank 3's two rows contribute nothing
+    empty = 3 if x.world > 3 else None
+    if empty is not None:
+        msk[2 * empty:2 * empty + 2] = 0  # that rank's two rows contribute nothing
     G = int(D.valid_targets(seg, msk).sum())
     mine = D.make_batch(tok[2 * x.rank:2 * x.rank + 2], seg[2 * x.rank:2 * x.rank + 2], msk[2 * x.rank:2 * x.rank + 2], x.world / G)
     eng.micro(eng.to_dev(mine), autocast=False)
@@ -301,9 +327,11 @@ def device_check(x, args, plan, report):
     dist = [p.grad.detach().clone() for p in eng.model.parameters()]
     for p in eng.model.parameters():
         p.grad.zero_()
+    x.sync()
     full = D.make_batch(tok, seg, msk, 1.0 / G)
     eng.micro(eng.to_dev(full), autocast=False)
     ref = [p.grad.detach().clone() for p in eng.model.parameters()]
+    x.sync()
     num = sum(((a - b) ** 2).sum() for a, b in zip(dist, ref))
     den = sum((b ** 2).sum() for b in ref)
     rel = torch.sqrt(num / den).item()
@@ -313,7 +341,7 @@ def device_check(x, args, plan, report):
     rels = x.all_gather(torch.tensor([rel], device=x.device)).cpu().tolist()
     set_matmul_precision('default')
     report["loss_normalisation"] = {"relative_l2_difference_by_rank": rels, "tolerance": 1e-3, "global_valid_targets": G,
-                                    "empty_rank": 3, "reduction": "xm.reduce_gradients averages (scale 1/world)"}
+                                    "empty_rank": empty, "reduction": "xm.reduce_gradients averages (scale 1/world)"}
     if max(rels) > 1e-3:
         raise SystemExit(f"distributed gradient differs from the reference: {rels}")
     del dist, ref
@@ -323,21 +351,25 @@ def device_check(x, args, plan, report):
         from torch_xla.experimental.custom_kernel import flash_attention  # noqa: F401
         B, H, T, HD = 2, 12, 1024, 64
         g = torch.Generator().manual_seed(3)
-        q, k, v = (torch.randn(B, H, T, HD, generator=g).to(x.device).requires_grad_(True) for _ in range(3))
+        inputs = [torch.randn(B, H, T, HD, generator=g) for _ in range(3)]
         segn = np.repeat(np.array([[1] * 300 + [2] * 500 + [3] * 224], dtype=np.int32), B, 0)
         segt = torch.from_numpy(segn).to(x.device)
         from boop.model2 import segment_mask, sdpa_attention
         eng.set_attention("flash")
-        o1 = eng.model.attn_fn(q, k, v, segt)
-        l1 = (o1.float() ** 2).sum()
-        g1 = torch.autograd.grad(l1, (q, k, v))
-        o2 = sdpa_attention(q, k, v, segment_mask(segt))
-        l2 = (o2.float() ** 2).sum()
-        g2 = torch.autograd.grad(l2, (q, k, v))
-        d_out = (o1 - o2).abs().max().item()
-        d_grad = max((a - b).abs().max().item() / (b.abs().max().item() + 1e-9) for a, b in zip(g1, g2))
-        flash_ok = d_out < 2e-3 and d_grad < 2e-3
-        report["flash_attention"] = {"max_abs_out_diff": d_out, "max_rel_grad_diff": d_grad, "ok": flash_ok}
+        res, flash_ok = {}, True
+        # fp32 checks the arithmetic closely; bf16 is what the model hands to attention under autocast
+        for name, dtype, tol in (("fp32", torch.float32, 2e-3), ("bf16", torch.bfloat16, 5e-2)):
+            q, k, v = (t.to(dtype).to(x.device).requires_grad_(True) for t in inputs)
+            o1 = eng.model.attn_fn(q, k, v, segt)
+            g1 = torch.autograd.grad((o1.float() ** 2).sum(), (q, k, v))
+            o2 = sdpa_attention(q, k, v, segment_mask(segt))
+            g2 = torch.autograd.grad((o2.float() ** 2).sum(), (q, k, v))
+            d_out = (o1.float() - o2.float()).abs().max().item()
+            d_grad = max((a.float() - b.float()).abs().max().item() / (b.float().abs().max().item() + 1e-9)
+                         for a, b in zip(g1, g2))
+            res[name] = {"max_abs_out_diff": d_out, "max_rel_grad_diff": d_grad, "tolerance": tol}
+            flash_ok = flash_ok and d_out < tol and d_grad < tol
+        report["flash_attention"] = {**res, "ok": flash_ok}
     except Exception as e:  # noqa: BLE001
         report["flash_attention"] = {"ok": False, "error": f"{type(e).__name__}: {str(e)[:300]}"}
     okf = x.all_reduce_sum(torch.tensor([1.0 if report["flash_attention"]["ok"] else 0.0], device=x.device)).item() == x.world
@@ -346,21 +378,16 @@ def device_check(x, args, plan, report):
     x.print0("flash", report["flash_attention"], "using", eng.attn)
 
     # 10. calibration (complete updates; pilot work is discarded afterwards)
-    calib = []
-    for (b, a) in plan["hardware"]["calibration"]["candidates"]:
-        if b * a * x.world != plan["global_rows_per_update"]:
-            continue
-        try:
-            res = loop.time_updates(x, eng, arrays, order, b, a, start=2, n_warm=2, n_time=plan["hardware"]["calibration"]["updates_per_candidate"] - 2)
-            res.update({"batch_per_chip": b, "accum": a})
-        except Exception as e:  # noqa: BLE001
-            res = {"batch_per_chip": b, "accum": a, "error": f"{type(e).__name__}: {str(e)[:300]}"}
-        calib.append(res)
-        x.print0("calibration", res)
-        if "error" in res or (res.get("memory_max_percent") or 0) > 45:
-            break  # doubling the micro-batch roughly doubles activation memory
-    report["calibration"] = calib
+    calib = calibrate(x, eng, arrays, order, plan, report)
     good = [c for c in calib if "error" not in c and (c.get("memory_max_percent") or 0) < 90]
+    if not good and eng.attn == "flash":
+        # flash passed on its own but not inside training: fall back to plain attention rather than stop
+        report["flash_calibration_failed"] = calib
+        x.print0("no calibration candidate with flash attention: trying plain attention")
+        eng = XlaEngine(x, plan, attn="sdpa")  # fresh tensors after the failed programs
+        report["attention_used"] = eng.attn
+        calib = calibrate(x, eng, arrays, order, plan, report)
+        good = [c for c in calib if "error" not in c and (c.get("memory_max_percent") or 0) < 90]
     best = max(good, key=lambda c: c["tokens_per_s"]) if good else None
     report["calibration_choice"] = best and {"batch_per_chip": best["batch_per_chip"], "accum": best["accum"]}
     report["fallback_ops"] = fallback_ops()
