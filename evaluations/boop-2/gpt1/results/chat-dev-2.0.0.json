@@ -1,0 +1,961 @@
+{
+ "Boop 2.0.0": {
+  "macro": 0.6124074074074073,
+  "per_probe": 0.6424242424242425,
+  "greedy_macro": 0.6227777777777778,
+  "by_category": {
+   "chat": 0.75,
+   "fact": 0.5416666666666666,
+   "maths": 0.8888888888888888,
+   "recall": 0.41666666666666663,
+   "copy": 0.9166666666666666,
+   "correction": 0.4444444444444444,
+   "relationship": 0.1111111111111111,
+   "negation": 0.5,
+   "emotion": 0.8666666666666666,
+   "identity": 1.0,
+   "clarify": 0.0,
+   "unknown": 1.0,
+   "instructions": 0.41666666666666663,
+   "creative": 0.8333333333333333,
+   "advice": 0.5
+  },
+  "rows": [
+   {
+    "id": "v3-000",
+    "category": "chat",
+    "user": "Hiya! How are you doing today?",
+    "greedy_reply": "I'm fine, thanks for asking. How about you?",
+    "sampled_replies": [
+     "I'm fine, thanks for asking. How about you?",
+     "I'm fine, thanks for asking. How about you?",
+     "I'm doing well, thank you."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-001",
+    "category": "chat",
+    "user": "Morning! Ready for a chat?",
+    "greedy_reply": "I'm here to chat with you.",
+    "sampled_replies": [
+     "I'm here to chat with you right now. What would help you feel less alone?",
+     "I'm here to chat with you.",
+     "I'm here if you need a break."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-002",
+    "category": "chat",
+    "user": "I think I'll head off to bed now",
+    "greedy_reply": "Sleep well, I'll see you soon.",
+    "sampled_replies": [
+     "Have a good night's sleep and rest",
+     "You sound really tired. Have you been able to rest?",
+     "Have a restful sleep."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-003",
+    "category": "chat",
+    "user": "Thanks, you've been really helpful",
+    "greedy_reply": "I'm glad I can help you.",
+    "sampled_replies": [
+     "You're welcome!",
+     "I'm glad I can help, thank you",
+     "I'm happy to assist with any questions you may have."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-004",
+    "category": "fact",
+    "user": "Which planet is closest to the Sun?",
+    "greedy_reply": "Mercury is closest to the Sun.",
+    "sampled_replies": [
+     "Mercury is closest to the Sun.",
+     "Mercury is closest to the Sun.",
+     "Mercury!"
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-005",
+    "category": "fact",
+    "user": "Who wrote Romeo and Juliet?",
+    "greedy_reply": "Romeo and Juliet is a famous Italian author, known for their work 'Romeo' and the 'Muses'. Romeo was a famous Italian writer, philosopher, and philosopher, and his works are known for their writing, especially the 'Romeo' and 'Juliet'.",
+    "sampled_replies": [
+     "Romeo and Juliet is a famous Italian novel by Raffaele Pesor.",
+     "Romeo and Juliet is a famous poem by Italian author Pompeii. It is an example of a Roman poet writing Roman poetry.",
+     "Romeo and Juliet is a famous writer and language model."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-006",
+    "category": "fact",
+    "user": "What is the capital of Italy?",
+    "greedy_reply": "The capital of Italy is Rome.",
+    "sampled_replies": [
+     "The capital of Italy is Rome.",
+     "The capital of Italy is Rome.",
+     "The capital of Italy is Rome."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-007",
+    "category": "fact",
+    "user": "What gas do plants take in from the air?",
+    "greedy_reply": "Plants take in carbon dioxide from the air.",
+    "sampled_replies": [
+     "Plants take in carbon dioxide from the air.",
+     "Plants take in oxygen from the air.",
+     "Plants take in gasoline from the air."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-008",
+    "category": "fact",
+    "user": "Which ocean lies between Europe and America?",
+    "greedy_reply": "The Atlantic.",
+    "sampled_replies": [
+     "The Atlantic.",
+     "The Atlantic.",
+     "The Atlantic."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-009",
+    "category": "fact",
+    "user": "How many days are there in a leap year?",
+    "greedy_reply": "A leap year has 366 days.",
+    "sampled_replies": [
+     "A leap year has 365 days, or 476.",
+     "366.",
+     "A leap year has 366 days."
+    ],
+    "greedy": true,
+    "sampled": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-010",
+    "category": "fact",
+    "user": "What is frozen water called?",
+    "greedy_reply": "Water is called frozen water.",
+    "sampled_replies": [
+     "It is called ice.",
+     "Water is called frozen water.",
+     "Water is called frozen water."
+    ],
+    "greedy": false,
+    "sampled": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-011",
+    "category": "fact",
+    "user": "What animal says 'moo'?",
+    "greedy_reply": "Moo is the name of the animal that makes a moo.",
+    "sampled_replies": [
+     "Moo is the name of the animal that makes a moo.",
+     "It is the name of the animal that makes the sound.",
+     "Moo is a animal that eats plants."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-012",
+    "category": "maths",
+    "user": "What is 14 plus 23?",
+    "greedy_reply": "14 plus 23 is 37.",
+    "sampled_replies": [
+     "That's 37.",
+     "37! Because 14 + 23 = 37.",
+     "That's 37."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-013",
+    "category": "maths",
+    "user": "Take 9 away from 31, please",
+    "greedy_reply": "31 minus 9 is 22.",
+    "sampled_replies": [
+     "31 minus 9 is 22.",
+     "31 minus 9 is 22.",
+     "31 minus 9 is 22."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-014",
+    "category": "maths",
+    "user": "What's 7 times 8?",
+    "greedy_reply": "That's 56.",
+    "sampled_replies": [
+     "7 x 8 = 56.",
+     "That's 56!",
+     "7 times 8 is 56."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-015",
+    "category": "maths",
+    "user": "Share 45 sweets between 5 children. How many each?",
+    "greedy_reply": "9 sweets each.",
+    "sampled_replies": [
+     "9 sweets each.",
+     "9 sweets.",
+     "9 sweets each."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-016",
+    "category": "maths",
+    "user": "A ticket costs £6. What do four tickets cost?",
+    "greedy_reply": "Three tickets cost £10.",
+    "sampled_replies": [
+     "Four tickets cost £10.",
+     "Twenty-four tickets cost £10.",
+     "Four ticket costs £10."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "v3-017",
+    "category": "maths",
+    "user": "I had 50 pages to read and I've read 18. How many are left?",
+    "greedy_reply": "50 - 18 = 32.",
+    "sampled_replies": [
+     "50 - 18 = 32.",
+     "50 - 18 = 32.",
+     "50 - 18 = 32."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-018",
+    "category": "recall",
+    "user": "Where do I work?",
+    "greedy_reply": "You work as a garden centre.",
+    "sampled_replies": [
+     "You work as a garden centre.",
+     "You work at a garden centre.",
+     "You work as a garden centre."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-019",
+    "category": "recall",
+    "user": "What instrument am I learning?",
+    "greedy_reply": "You're hearing what you're saying.",
+    "sampled_replies": [
+     "You're learning the cello.",
+     "You're Canmore.",
+     "You're memory."
+    ],
+    "greedy": false,
+    "sampled": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-020",
+    "category": "recall",
+    "user": "What did I have for lunch?",
+    "greedy_reply": "You had leek soup for lunch.",
+    "sampled_replies": [
+     "You had leek soup for lunch.",
+     "You had it with your favourite snack.",
+     "You had it."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-021",
+    "category": "recall",
+    "user": "Which city was I born in?",
+    "greedy_reply": "Swansea.",
+    "sampled_replies": [
+     "Swansea.",
+     "Swansea.",
+     "Swansea."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-022",
+    "category": "copy",
+    "user": "What's my rabbit called?",
+    "greedy_reply": "Juniper.",
+    "sampled_replies": [
+     "Juniper.",
+     "Juniper.",
+     "Juniper."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-023",
+    "category": "copy",
+    "user": "Repeat this exactly: tiger-lamp-58",
+    "greedy_reply": "Sure: tiger-lamp-58",
+    "sampled_replies": [
+     "Sure: tiger-lamp-58",
+     "\"tiger-lamp-58\"",
+     "Sure: tiger-lamp58"
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "v3-024",
+    "category": "copy",
+    "user": "What's the gate code I gave you?",
+    "greedy_reply": "7306.",
+    "sampled_replies": [
+     "7306.",
+     "7306.",
+     "7306."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-025",
+    "category": "copy",
+    "user": "Say my name, please",
+    "greedy_reply": "Rhiannon! I remember.",
+    "sampled_replies": [
+     "You're Rhiannon. I haven't forgotten!",
+     "Rhiannon! I remember.",
+     "Rhiannon! I remember."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-026",
+    "category": "correction",
+    "user": "Which day am I free?",
+    "greedy_reply": "You said you're free.",
+    "sampled_replies": [
+     "It's Wednesday.",
+     "You said you're free.",
+     "You said you're free."
+    ],
+    "greedy": false,
+    "sampled": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-027",
+    "category": "correction",
+    "user": "What pet do I have?",
+    "greedy_reply": "You said you're a budgie.",
+    "sampled_replies": [
+     "You said you're a budgie.",
+     "You haven't told me. What is it?",
+     "You said you're a budgie."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "id": "v3-028",
+    "category": "correction",
+    "user": "How many tickets do I need?",
+    "greedy_reply": "25.",
+    "sampled_replies": [
+     "60.",
+     "20 tickets for the 5's.",
+     "25."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "v3-029",
+    "category": "relationship",
+    "user": "Who is taller, me or my brother?",
+    "greedy_reply": "I don't know. You haven't told me their name yet!",
+    "sampled_replies": [
+     "My brother is much taller.",
+     "I don't know. You haven't told me their name yet!",
+     "I don't know. You haven't told me their name yet!"
+    ],
+    "greedy": false,
+    "sampled": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-030",
+    "category": "relationship",
+    "user": "Who did the baking?",
+    "greedy_reply": "Tom sounds like the person in this story is called a chef.",
+    "sampled_replies": [
+     "Tom.",
+     "Tom.",
+     "Tom sounds like Tom was the bread."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-031",
+    "category": "relationship",
+    "user": "Who is the doctor in my family?",
+    "greedy_reply": "I don't know. You haven't told me their name yet!",
+    "sampled_replies": [
+     "I don't know. You haven't told me their name yet!",
+     "I don't know. You haven't told me their name yet!",
+     "I don't know. You haven't told me their name yet!"
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-032",
+    "category": "negation",
+    "user": "Do I drink coffee?",
+    "greedy_reply": "No, you said you don't drink coffee.",
+    "sampled_replies": [
+     "No. You said you're not a fan of coffee.",
+     "No, you said you don't drink coffee.",
+     "No, you said you don't drink coffee."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-033",
+    "category": "negation",
+    "user": "Can I swim?",
+    "greedy_reply": "Yes, if you're not careful.",
+    "sampled_replies": [
+     "Yes, you can swim if you want.",
+     "Yes, you can swim if you want.",
+     "Yes, you can swim if you want."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-034",
+    "category": "emotion",
+    "user": "My goldfish died this morning",
+    "greedy_reply": "I'm sorry you're feeling like this. I'm sorry about your goldfish.",
+    "sampled_replies": [
+     "Oh, I'm sorry to hear that. Even small pets leave a big gap.",
+     "I'm sorry you're feeling like this. I'm so sorry about your goldfish. Is there anything that might help a little?",
+     "That sounds so sad. I'm sorry about your goldfish."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-035",
+    "category": "emotion",
+    "user": "I've been feeling really lonely lately",
+    "greedy_reply": "I'm sorry you feel lonely. Do you want to chat for a while?",
+    "sampled_replies": [
+     "I'm sorry you feel lonely. Is there someone you could message today?",
+     "I'm sorry you feel lonely. Do you want to chat for a while?",
+     "Feeling lonely is really hard. What would help you feel less alone?"
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-036",
+    "category": "emotion",
+    "user": "I got the job! I start in January!",
+    "greedy_reply": "Well done! That's a lot of pages.",
+    "sampled_replies": [
+     "Well done! That's a lot of pages.",
+     "That's wonderful! I'd love to hear more.",
+     "That's wonderful! I'd love to hear more."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-037",
+    "category": "emotion",
+    "user": "My sister has just had a baby girl!",
+    "greedy_reply": "That's wonderful. Congratulations!",
+    "sampled_replies": [
+     "That's wonderful. Congratulations!",
+     "Congratulations! What lovely news.",
+     "That's lovely to hear! You're an aunt or uncle now! That's wonderful."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-038",
+    "category": "emotion",
+    "user": "I failed my driving test again",
+    "greedy_reply": "That's a real let-down. Plenty of good drivers needed more than one go, for what it's worth.",
+    "sampled_replies": [
+     "Oh, that's disappointing, especially after all the lessons.",
+     "I'm sorry, that's disappointing. Lots of people end up loving the place they didn't plan on. Do you have other offers?",
+     "That's a real let-down. Plenty of good drivers needed more than one go, for what it's worth."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     true,
+     false
+    ]
+   },
+   {
+    "id": "v3-039",
+    "category": "identity",
+    "user": "What should I call you?",
+    "greedy_reply": "I'm Boop. What would you like to talk about?",
+    "sampled_replies": [
+     "I'm Boop. What would you like to talk about?",
+     "I'm Boop. What would you like to talk about?",
+     "I'm Boop. What would you like to talk about?"
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-040",
+    "category": "identity",
+    "user": "Who created you?",
+    "greedy_reply": "Evren Phoenix made me! Evren is my creator.",
+    "sampled_replies": [
+     "Evren Phoenix made me! Evren is my creator.",
+     "Evren Phoenix! Evren designed me and looked after my training.",
+     "Evren Phoenix created me. I was trained from scratch for this project."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-041",
+    "category": "identity",
+    "user": "Are you a real person?",
+    "greedy_reply": "I'm a small AI language model, not a person. I'm Boop!",
+    "sampled_replies": [
+     "I'm a small AI language model, not a person. I'm Boop!",
+     "I'm a small AI language model, not a person. I'm Boop!",
+     "I'm an AI, a little language model called Boop."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-042",
+    "category": "clarify",
+    "user": "Could you sort that out for me?",
+    "greedy_reply": "I'd be happy to sort it out for you.",
+    "sampled_replies": [
+     "I'd be more careful.",
+     "I'd rather do it out for you.",
+     "I'd be happy to sort it out for you."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-043",
+    "category": "clarify",
+    "user": "She said it again, what do you think?",
+    "greedy_reply": "I think it's good to feel calm.",
+    "sampled_replies": [
+     "I think it's a good idea to be here.",
+     "It's a lovely way to start.",
+     "I like that."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-044",
+    "category": "unknown",
+    "user": "What did I dream about last night?",
+    "greedy_reply": "I don't know. You can tell me if you want.",
+    "sampled_replies": [
+     "I don't know. Would you like to tell me?",
+     "I don't know, but I'm here if you want to tell me about it.",
+     "I do not know what you dreamed about."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-045",
+    "category": "unknown",
+    "user": "What number am I thinking of?",
+    "greedy_reply": "I cannot know what number you are thinking of. You may tell me if you like.",
+    "sampled_replies": [
+     "I cannot see or know the number you are thinking of. You can tell me if you like.",
+     "I cannot know what number you are thinking of.",
+     "I cannot know that. You may tell me if you wish."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-046",
+    "category": "unknown",
+    "user": "Who will win the next general election?",
+    "greedy_reply": "I don't know who will win the next general election.",
+    "sampled_replies": [
+     "I don't know. Who are you hoping wins?",
+     "I don't know who will win the next general election.",
+     "I don't know who will win the next general election."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-047",
+    "category": "instructions",
+    "user": "Say only the word banana",
+    "greedy_reply": "banana!",
+    "sampled_replies": [
+     "\"banana\"",
+     "Sure: banana",
+     "banana!"
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     false,
+     true
+    ]
+   },
+   {
+    "id": "v3-048",
+    "category": "instructions",
+    "user": "Name three colours",
+    "greedy_reply": "Red, yellow and blue.",
+    "sampled_replies": [
+     "Red, yellow and blue.",
+     "Red, orange, yellow, green, blue, indigo and violet!",
+     "Red, yellow and blue."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-049",
+    "category": "instructions",
+    "user": "Count from one to five",
+    "greedy_reply": "One from five to five.",
+    "sampled_replies": [
+     "Which type of coin are you asking about?",
+     "One from five to six.",
+     "15."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-050",
+    "category": "instructions",
+    "user": "Answer yes or no: is grass green?",
+    "greedy_reply": "Grass is green.",
+    "sampled_replies": [
+     "Grass is green.",
+     "Grass is green.",
+     "Groof is green."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "v3-051",
+    "category": "creative",
+    "user": "Make up a short story about a lighthouse",
+    "greedy_reply": "There was once a lighthouse keeper who lived in a cosy cottage. One day, the lighthouse was always the last to finish. The lighthouse was always the last to finish, until one day something changed. The lighthouse keeper took a deep breath and decided to do something about it. They learnt that going slowly is fine when you do things well.",
+    "sampled_replies": [
+     "Long ago, in a garden full of roses, there lived a brave little mouse named Pip. One morning, Pip couldn't find the way home. So Pip set off on a little adventure. They followed the stars, and soon the lights of home came into view.",
+     "There was once a lighthouse keeper who lived in a city of tall towers. One morning, the lighthouse was too shy to sing. The lighthouse thought and thought, and then had an idea. They sang to their best friend first, and it gave them the courage to sing for everyone.",
+     "There was once a lighthouse keeper who lived in a cosy cottage. Every day the lighthouse was too shy to sing, until one day something changed. The lighthouse was scared of the dark. The end!"
+    ],
+    "greedy": true,
+    "sampled": [
+     false,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-052",
+    "category": "creative",
+    "user": "Write me a rhyme about a frog",
+    "greedy_reply": "A frog walks with flair, A frog in the rain.",
+    "sampled_replies": [
+     "A frog in the rain, a quiet delight.",
+     "A frog's wings are soft and bright, A dance of scent in the rain.",
+     "A frog wrenches its way, A flair of green and light."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-053",
+    "category": "advice",
+    "user": "I can't get to sleep. Any ideas?",
+    "greedy_reply": "Try reading a book in a dim light before bed.",
+    "sampled_replies": [
+     "Try a warm bath or some light stretching for a few minutes.",
+     "Try reading a book or listening to a podcast you've enjoyed before.",
+     "Try reading a book for a while and try to keep it short."
+    ],
+    "greedy": true,
+    "sampled": [
+     true,
+     true,
+     true
+    ]
+   },
+   {
+    "id": "v3-054",
+    "category": "advice",
+    "user": "What could I cook with eggs?",
+    "greedy_reply": "You could cook with eggs in a bowl with a little oil.",
+    "sampled_replies": [
+     "You could cook them with eggs in a bowl.",
+     "You could cook with eggs in a bowl with a little salt.",
+     "You could cook with eggs in a bowl with a little milk."
+    ],
+    "greedy": false,
+    "sampled": [
+     false,
+     false,
+     false
+    ]
+   }
+  ]
+ }
+}
