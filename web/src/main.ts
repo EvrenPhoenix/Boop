@@ -607,6 +607,9 @@ function updateModelState(): void {
 const dl = { samples: [] as [number, number][], previous: '' };
 const mbs = (b: number) => `${(b / 1e6).toFixed(b < 1e7 ? 1 : 0)} MB`;
 
+/** A model small enough to load without asking: what the app uses when a large download is declined or cancelled. */
+const smallModel = (): ModelEntry => state.models.find((x) => x.weightsBytes <= 20e6) ?? state.models[0];
+
 async function loadModel(id: string): Promise<void> {
   const m = state.models.find((x) => x.id === id) ?? state.models[0];
   const big = m.weightsBytes > 20e6 && !store.isDownloaded(m.id);
@@ -615,15 +618,19 @@ async function loadModel(id: string): Promise<void> {
       `${m.name} needs a one-off download of ${mbs(m.weightsBytes)} from this site. It is then kept in this browser so it works offline. ` +
       'On mobile data this may use part of your allowance. Smaller Boops are in the model menu if you prefer.', 'Download');
     if (!ok) {
-      el.modelSelect.value = state.modelId || (state.models.find((x) => x.default) ?? state.models[0]).id;
-      if (!state.modelId) void loadModel(el.modelSelect.value);
-      return;
+      if (state.modelId && state.modelId !== m.id) { el.modelSelect.value = state.modelId; return; }
+      // nothing else is loaded (a first visit): start with a small Boop rather than none
+      const small = smallModel();
+      if (small.id === m.id) return;
+      toast(`${small.name} is ready instead. ${m.name} is in the model menu whenever you like.`);
+      return loadModel(small.id);
     }
   }
   dl.previous = state.modelId && state.modelId !== m.id ? state.modelId : dl.previous;
   dl.samples = [];
   el.loaderCancel.hidden = !(m.weightsBytes > 20e6);
   state.modelId = m.id;
+  state.settings = { ...modelDefaults(), ...store.loadSettings() };
   state.modelState = 'loading';
   state.loadInfo = null;
   store.saveModel(m.id);
@@ -639,7 +646,7 @@ async function loadModel(id: string): Promise<void> {
 function cancelLoad(): void {
   if (state.modelState !== 'loading') return;
   engine.send({ type: 'cancel-load', modelId: state.modelId });
-  const back = dl.previous || (state.models.find((x) => x.default) ?? state.models[0]).id;
+  const back = dl.previous || smallModel().id;
   toast('Download cancelled');
   if (back !== state.modelId) void loadModel(back);
 }
@@ -786,7 +793,6 @@ async function init(): Promise<void> {
   el.modelSelect.addEventListener('change', () => {
     if (state.generating) stopGeneration();
     void loadModel(el.modelSelect.value);
-    state.settings = { ...modelDefaults(), ...store.loadSettings() };
   });
 
   $('settings-btn').addEventListener('click', () => {

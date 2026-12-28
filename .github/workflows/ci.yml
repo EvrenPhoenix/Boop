@@ -40,7 +40,8 @@ jobs:
       - name: Markdown links
         run: python scripts/check_links.py
       - name: Command-line generation
-        run: python -m boop.generate --message "who made you?" --seed 1
+        # A 1.x model: Boop 2's weights are not in git, and large models are never run in CI.
+        run: python -m boop.generate --model boop-1.7 --message "who made you?" --seed 1
 
   web:
     name: Web app (engine parity, build, browser tests)
