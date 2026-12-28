@@ -2,8 +2,8 @@
  "schema": 1,
  "updated": "2026-12-28",
  "project": "Boop 2",
- "phase": "B-final-cycle",
- "status": "RELEASING Boop 2.0.0 (28 December 2026). The single FINAL run is done: c16k passed promotion conditions 1 and 2 (FINAL 0.742 v Boop-1.7 0.541; TEST 0.623 v 0.450), int8 passed the format rule, and the browser engine matched the Python replies 40/40. Preparing models/boop-2, tests and the release. Do not run FINAL again.",
+ "phase": "released",
+ "status": "Boop 2.0.0 released on 28 December 2026 and live as the default. FINAL has been used; never run it again.",
  "activation": {
   "command": "Start",
   "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
@@ -11,9 +11,9 @@
   "tpu_allowed": true,
   "tpu_note": "owner authorised on 21 December 2026 (DIRECTIVE.md)"
  },
- "default_model": "boop-1.7",
+ "default_model": "boop-2",
  "final_benchmark_used": true,
- "public_boop2_weights": false,
+ "public_boop2_weights": true,
  "gpu_hours": {
   "round_two_authorised": 10,
   "round_two_used": 6.02,
@@ -63,15 +63,12 @@
   "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up",
   "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
  ],
- "next_task": "Verify browser tests on Colab, merge to main, publish the assets branch and run the Release a model workflow, then verify the live site.",
+ "next_task": "Owner requests of 28 December 2026, in order: (1) plain chat page and repository tidy-up; (2) all of the owner's own material under the proprietary terms, no open-source licence text; (3) improve the existing Boop 2 (not a new model) to beat GPT-1, on free Kaggle CPU/GPU or Colab GPU, judged on a new unseen probe set.",
  "branches": {
   "working": "claude/boop-2-chat",
   "pull_requests": {
-   "19": "draft, round two (stacked on 7)",
-   "7": "draft, Boop 2 evaluation",
-   "5": "draft, Boop-1.8 paused",
-   "16": "dependabot @types/node",
-   "17": "dependabot typescript 7"
+   "26": "draft, chat page and tidy-up",
+   "5": "draft, Boop-1.8 paused"
   }
  },
  "open_model_data": {

@@ -1,6 +1,9 @@
 # Boop 2 status
 
-**28 December 2026: Boop 2.0.0 passed the promotion rules and is being released.**
+**28 December 2026: Boop 2.0.0 is released and is the website's default.**
+
+The owner's requests of the same day: a plain chat page and a tidy repository (in progress), proprietary terms for all
+of the owner's material (next), then an improved Boop 2 that beats GPT-1 (after that).
 
 | | |
 |---|---|
