@@ -3,7 +3,7 @@
  "updated": "2026-12-28",
  "project": "Boop 2",
  "phase": "released",
- "status": "Boop 2.0.0 released on 28 December 2026 and live as the default. FINAL has been used; never run it again.",
+ "status": "Boop 2.0.0 released on 28 December 2026 (release boop-2-v2.0.0, live site default). FINAL has been used once; do not run it again.",
  "activation": {
   "command": "Start",
   "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
@@ -26,7 +26,8 @@
   "phase_b_remaining": 2.07,
   "kaggle_quota_after_cycle7": "8.01 of 30 h used, week resets 2026-12-26",
   "weekly_quota_27_december": "0 of 30 h used at 05:25 UTC; the owner allows all of it (DIRECTIVE.md, 27 December)",
-  "final_cycle_note": "22.12 of 30 h used before the quantisation and final runs; week resets 2 January 2027"
+  "final_cycle_note": "22.12 of 30 h used before the quantisation and final runs; week resets 2 January 2027",
+  "weekly_quota_at_release": "24.15 of 30 h used, week resets 2 January 2027; TPU 0 of 20 h used"
  },
  "best": {
   "candidate": "c16k (boop2-chat-data-c16 from k3-end, lr 3e-4)",
@@ -67,7 +68,7 @@
  "branches": {
   "working": "claude/boop-2-chat",
   "pull_requests": {
-   "26": "draft, chat page and tidy-up",
+   "26": "chat page and tidy-up",
    "5": "draft, Boop-1.8 paused"
   }
  },
@@ -79,7 +80,7 @@
  "tpu_generation": {
   "script": "datasets/boop-2-chat/gen_tpu.py",
   "model": "Qwen/Qwen3-32B (Apache-2.0)",
-  "status": "built and tested on CPU (23 December); not yet run on a TPU. Kaggle allows one TPU session at a time, so it is submitted after k2 (boop-tpu-trainer version 7) finishes",
+  "status": "never run on a TPU; not needed for the release",
   "kernel": "evrenphoenix/boop2-open-gen-tpu"
  },
  "deepnote_generation": {
@@ -108,5 +109,13 @@
   "wasm_tokens_per_second": 15.2,
   "peak_rss_mib": 553,
   "identical_greedy": 1.0
- }
+ },
+ "release": {
+  "tag": "boop-2-v2.0.0",
+  "merge_commit": "0fc6bcae64822cb52933e09aec510980453e8e0b",
+  "pull_request": 19,
+  "licence": "the owner's proprietary terms (LICENSE, 19 December 2026); third-party training material keeps its own terms",
+  "live_checks": "Real Boop 2 on the deployed site, desktop and emulated phone: 2 passed. 1.x and format 4 app tests on the deployed site: 20 passed. All release files match SHA256SUMS.txt."
+ },
+ "tpu_leftover": "Removed on 28 December 2026: boop-tpu-trainer (superseded k2 run, version 8, never started; source backed up privately). Notebook B saved again as version 1 without running."
 }

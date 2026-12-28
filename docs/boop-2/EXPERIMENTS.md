@@ -486,3 +486,10 @@ a small rise on the Common Pile sources (mean metric 1.037 to 1.056). c16k is c1
   15.2 tokens a second, 553 MiB peak.
 - Released as Boop 2.0.0.
 
+
+### After release (28 December 2026)
+
+- Deployed site, real Boop 2, desktop and emulated phone on free Colab: both tests pass (load from the web 12.8 s and
+  5.3 s, WebAssembly; three scripted turns, then a reload from the browser's cache; no errors or outside requests).
+- Deployed site, app and format 4 tests including 1.x parity with PyTorch: 20 of 20 pass.
+- All 19 files listed in the release's `SHA256SUMS.txt` match.
