@@ -4,7 +4,7 @@
 
 1. Read [docs/boop-2/RESUME.md](docs/boop-2/RESUME.md), then [docs/boop-2/state.json](docs/boop-2/state.json).
 2. Boop 2.0.0 was released on 28 December 2026. Start no new training, evaluation or release work on it unless the
-   owner, Evren Phoenix, asks.
+   owner, Evren Phoenix, asks. Their open requests are listed in RESUME.md.
 3. Before any Kaggle accelerator job, check the quota and `state.json` → `gpu_hours`.
 4. The owner's full directive is in [docs/boop-2/DIRECTIVE.md](docs/boop-2/DIRECTIVE.md).
 
@@ -16,10 +16,10 @@
 - **FINAL.** The FINAL probe set (`evaluations/boop-2/probes_v2.py`) was used once, for the Boop 2.0.0 release. Never
   run it again or use it to choose anything; a future model needs a new unseen set.
 - **Training data.**
-  - No Claude-generated or other AI-generated training conversations.
-  - No distillation.
+  - No new Claude-written training conversations. Conversations written by an openly licensed model are allowed
+    (DIRECTIVE.md, 22 December 2026).
   - No evaluation prompts or answers in training.
-  - Licences must be verified at source.
+  - Licences are verified at source, except where an amendment in DIRECTIVE.md says otherwise.
 - **Secrets.** None in git, notebooks, logs or documents. The Kaggle credential stays in the environment's credential
   mechanism.
 - **Releases.**

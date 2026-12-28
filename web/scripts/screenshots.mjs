@@ -1,4 +1,5 @@
-// Takes screenshots of the built app (desktop and mobile, light and dark) with real replies from the model.
+// Takes the README's screenshots of the built app (desktop light and mobile dark) with real replies from the
+// default model. It downloads and runs that model, so for Boop 2 run it on free compute such as Colab.
 //
 //   npm run build && npm run screenshots -- --out ../docs/assets/screenshots
 //
@@ -21,35 +22,40 @@ const server = await preview({ preview: { port: 0 }, logLevel: 'error' });
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {});
 const layouts = [
-  ['desktop', { viewport: { width: 1280, height: 800 }, deviceScaleFactor: scale }],
-  ['mobile', { ...devices['Pixel 7'] }],
+  ['desktop', 'light', { viewport: { width: 1280, height: 800 }, deviceScaleFactor: scale }],
+  ['mobile', 'dark', { ...devices['Pixel 7'] }],
 ];
 let failed = false;
 
 async function send(page, text) {
   await page.fill('#input', text);
   await page.keyboard.press('Enter');
-  await page.waitForSelector('#stop-btn', { state: 'hidden', timeout: 30_000 });
+  await page.waitForSelector('#stop-btn', { state: 'hidden', timeout: 180_000 });
 }
 
 try {
-  for (const [name, options] of layouts) {
-    for (const theme of ['light', 'dark']) {
-      const context = await browser.newContext({ ...options, colorScheme: theme });
-      const page = await context.newPage();
-      const errors = [];
-      page.on('pageerror', (e) => errors.push(e.message));
-      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-      await page.goto(url);
-      await page.waitForSelector('#app[data-model-state="ready"]', { timeout: 60_000 });
-      await page.screenshot({ path: `${outDir}/${name}-${theme}-welcome.png` });
-      await send(page, 'hello boop!');
-      await send(page, 'tell me a joke');
-      await page.screenshot({ path: `${outDir}/${name}-${theme}-chat.png` });
-      console.log(`${name} ${theme}: ${errors.length ? errors.join('; ') : 'no errors'}`);
-      if (errors.length) failed = true;
-      await context.close();
-    }
+  for (const [name, theme, options] of layouts) {
+    const context = await browser.newContext({ ...options, colorScheme: theme });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text());
+    });
+    await page.goto(url);
+    // A large model asks before it downloads.
+    const confirm = page.locator('#confirm-dialog[open] #confirm-ok');
+    await confirm.waitFor({ timeout: 15_000 }).then(
+      () => confirm.click(),
+      () => {},
+    );
+    await page.waitForSelector('#app[data-model-state="ready"]', { timeout: 300_000 });
+    for (const text of ['Who made you?', 'My name is Priya.', "What's my name?"]) await send(page, text);
+    await page.screenshot({ path: `${outDir}/${name}-${theme}.png` });
+    console.log(`${name} ${theme}: ${errors.length ? errors.join('; ') : 'no errors'}`);
+    console.log((await page.locator('.msg__text').allTextContents()).join(' | '));
+    if (errors.length) failed = true;
+    await context.close();
   }
 } finally {
   await browser.close();

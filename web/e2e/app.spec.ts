@@ -31,6 +31,14 @@ async function ready(page: Page) {
   await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
 }
 
+/** On narrow screens the chat list and Settings are in a drawer: open it if it is closed. */
+async function openSidebar(page: Page) {
+  // Judged by the app's state, not by visibility: a closing drawer stays visible until its transition ends.
+  const narrow = (page.viewportSize()?.width ?? 1280) < 900;
+  if (narrow && !(await page.locator('#app').getAttribute('class'))?.includes('sidebar-open')) await page.locator('#menu-btn').click();
+  await expect(page.locator('#sidebar')).toBeVisible();
+}
+
 async function lastReply(page: Page) {
   const last = page.locator('.msg--boop').last();
   await expect(last).not.toHaveClass(/is-streaming/, { timeout: 60_000 });
@@ -74,7 +82,8 @@ test('loads a model and answers from it, with no errors or failed requests', asy
   const reply = await lastReply(page);
   const text = (await reply.locator('.msg__text').textContent())?.trim() ?? '';
   expect(text.length).toBeGreaterThan(0);
-  await expect(reply.locator('.msg__meta')).toContainText('chars');
+  await expect(reply.locator('.msg__meta')).toContainText(chatModel.name);
+  await expect(reply.locator('.msg__meta')).toHaveAttribute('title', /characters/);
   // stored only locally
   const saved = await page.evaluate(() => localStorage.getItem('boop.conversations.v1'));
   expect(saved).toContain('who made you?');
@@ -114,14 +123,14 @@ test('stop, regenerate, copy, new chat and delete', async ({ page, context, brow
   }
 
   // new chat shows the welcome screen; the old chat stays in the list
-  const menu = page.locator('#menu-btn');
-  if (await menu.isVisible()) await menu.click();
+  await openSidebar(page);
   await page.locator('#new-chat').click();
   await expect(page.locator('#welcome')).toBeVisible();
-  if (await menu.isVisible()) await menu.click();
+  await openSidebar(page);
   await expect(page.locator('.chat-item')).toHaveCount(1);
 
-  // delete all chats
+  // delete all chats, from Settings
+  await page.locator('#settings-btn').click();
   await page.locator('#clear-history').click();
   await page.locator('#confirm-ok').click();
   await expect(page.locator('.chat-item')).toHaveCount(0);
@@ -131,11 +140,14 @@ test('stop, regenerate, copy, new chat and delete', async ({ page, context, brow
 
 test('settings, model information and theme', async ({ page }) => {
   await ready(page);
+  await openSidebar(page);
   await page.locator('#settings-btn').click();
   await expect(page.locator('#settings-dialog')).toBeVisible();
   await page.locator('#temperature').fill('0.3');
   await expect(page.locator('#temperature-out')).toHaveText('0.30');
   await page.getByRole('button', { name: 'Done' }).click();
+  // on a phone the drawer closed when Settings opened, so the chat page is usable straight away
+  await expect(page.locator('#app')).not.toHaveClass(/sidebar-open/);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('boop.settings.v1') ?? '{}').temperature)).toBe(0.3);
 
   await page.locator('#info-btn').click();
@@ -145,10 +157,42 @@ test('settings, model information and theme', async ({ page }) => {
   await expect(info).toContainText('runs entirely on your device');
   await page.locator('#info-close').click();
 
-  const before = await page.evaluate(() => document.documentElement.dataset.theme);
-  await page.locator('#theme-btn').click();
-  const after = await page.evaluate(() => document.documentElement.dataset.theme);
-  expect(after).not.toBe(before);
+  // the theme follows the device until you choose one, and the choice is remembered
+  await openSidebar(page);
+  await page.locator('#settings-btn').click();
+  await page.locator('#settings-dialog').getByRole('radio', { name: 'Dark' }).check();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Done' }).click();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('a chat can be renamed, exported and deleted from its menu', async ({ page }) => {
+  const problems = watch(page);
+  await ready(page);
+  await page.locator('#input').fill('who made you?');
+  await page.locator('#send-btn').click();
+  await lastReply(page);
+
+  await openSidebar(page);
+  await page.getByRole('button', { name: 'Options for chat: who made you?' }).click();
+  await page.getByRole('menuitem', { name: 'Rename' }).click();
+  await page.locator('.chat-item__rename').fill('About Boop');
+  await page.locator('.chat-item__rename').press('Enter');
+  await expect(page.locator('.chat-item__open')).toHaveText('About Boop');
+
+  await page.getByRole('button', { name: 'Options for chat: About Boop' }).click();
+  const download = page.waitForEvent('download');
+  await page.getByRole('menuitem', { name: 'Export' }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.(json|md|txt)$/);
+
+  await openSidebar(page);
+  await page.getByRole('button', { name: 'Options for chat: About Boop' }).click();
+  await page.getByRole('menuitem', { name: 'Delete' }).click();
+  await page.locator('#confirm-ok').click();
+  await expect(page.locator('.chat-item')).toHaveCount(0);
+  await expect(page.locator('#welcome')).toBeVisible();
+  expect(problems).toEqual([]);
 });
 
 test('greedy generation in the browser matches the PyTorch reference', async ({ page }) => {
@@ -181,8 +225,7 @@ test('greedy generation in the browser matches the PyTorch reference', async ({ 
     await expect(page.locator('#model-select')).toHaveValue(m.id);
     await expect(page.locator('#app')).toHaveAttribute('data-model-state', 'ready', { timeout: 60_000 });
     // On reload the app starts at the welcome screen. Reopen the saved conversation.
-    const menu = page.locator('#menu-btn');
-    if (await menu.isVisible()) await menu.click();
+    await openSidebar(page);
     await page.locator('.chat-item__open').first().click();
     await expect(page.locator('.msg--boop').last().locator('.msg__text')).toHaveAttribute('data-src', expected(m.id));
     await page.locator('#info-btn').click();

@@ -2,12 +2,12 @@
 <html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Boop · a tiny AI by Evren Phoenix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Boop</title>
     <meta name="description" content="Chat with Boop, an independent AI by Evren Phoenix. The model runs entirely on your device: nothing you type leaves your browser." />
     <meta name="author" content="Evren Phoenix" />
-    <meta name="theme-color" content="#FBF8FF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17131F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f1e23" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content="Boop" />
     <meta property="og:description" content="An independent AI project by Evren Phoenix. Chat with Boop right in your browser." />
     <meta property="og:type" content="website" />
@@ -27,88 +27,94 @@
     <div class="app" id="app" data-model-state="loading">
       <aside class="sidebar" id="sidebar" aria-label="Chats">
         <div class="sidebar__top">
-          <a class="brand" href="./" aria-label="Boop home">
-            <span class="brand__mark" data-mascot="34"></span>
-            <span class="brand__name">Boop</span>
-          </a>
-          <button class="icon-btn sidebar__close" id="sidebar-close" type="button" aria-label="Close chats" data-icon="close"></button>
+          <a class="brand" href="./" aria-label="Boop home">Boop</a>
+          <button class="icon-btn" id="sidebar-close" type="button" aria-label="Close sidebar" title="Close sidebar" data-icon="panel"></button>
         </div>
-        <button class="btn btn--primary new-chat" id="new-chat" type="button"><span data-icon="plus"></span>New chat</button>
-        <h2 class="sidebar__heading">Your chats</h2>
-        <ul class="chat-list" id="chat-list"></ul>
-        <p class="chat-list__empty" id="chat-list-empty">No chats yet. They're saved only in this browser.</p>
+        <button class="side-btn" id="new-chat" type="button" title="New chat (Ctrl+Shift+O)"><span data-icon="compose"></span>New chat</button>
+        <nav class="history" aria-label="Chat history">
+          <div id="chat-list"></div>
+          <p class="history__empty" id="chat-list-empty">Your chats will appear here. They're saved only in this browser.</p>
+        </nav>
         <div class="sidebar__footer">
-          <button class="text-btn" id="clear-history" type="button"><span data-icon="trash"></span>Delete all chats</button>
-          <nav class="links" aria-label="Project links">
-            <a href="https://github.com/EvrenPhoenix/Boop" target="_blank" rel="noopener"><span data-icon="github"></span>GitHub</a>
-            <a href="https://github.com/EvrenPhoenix/Boop/tree/main/docs" target="_blank" rel="noopener"><span data-icon="book"></span>Docs</a>
-            <a href="https://github.com/EvrenPhoenix/Boop/releases" target="_blank" rel="noopener"><span data-icon="box"></span>Models</a>
-          </nav>
-          <p class="credit">Created by <strong>Evren Phoenix</strong></p>
+          <button class="side-btn" id="settings-btn" type="button"><span data-icon="settings"></span>Settings</button>
+          <p class="credit">Created by Evren Phoenix</p>
         </div>
       </aside>
       <div class="scrim" id="scrim" hidden></div>
 
-      <main class="main">
+      <main class="main" id="main">
         <header class="topbar">
-          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open chats" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open sidebar" title="Open sidebar" aria-controls="sidebar" aria-expanded="true" data-icon="panel"></button>
           <div class="model-picker">
-            <span class="status-dot" id="status-dot" aria-hidden="true"></span>
             <label class="visually-hidden" for="model-select">Model</label>
             <select id="model-select"></select>
+            <span class="model-picker__chevron" data-icon="chevron"></span>
           </div>
           <div class="topbar__actions">
-            <button class="icon-btn" id="info-btn" type="button" aria-label="About this model" data-icon="info"></button>
-            <button class="icon-btn" id="settings-btn" type="button" aria-label="Generation settings" data-icon="settings"></button>
-            <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme"></button>
+            <button class="icon-btn" id="info-btn" type="button" aria-label="About this model" title="About this model" data-icon="info"></button>
+            <button class="icon-btn topbar__new" id="top-new-chat" type="button" aria-label="Start a new chat" title="New chat" data-icon="compose"></button>
           </div>
         </header>
 
-        <section class="loader" id="loader" role="status" aria-live="polite">
-          <div class="loader__text"><span id="loader-label">Waking Boop up…</span> <span id="loader-pct"></span></div>
-          <div class="loader__track"><div class="loader__bar" id="loader-bar"></div></div>
-          <button class="text-btn loader__cancel" id="loader-cancel" type="button" hidden>Cancel download</button>
-        </section>
-        <section class="model-error" id="model-error" role="alert" hidden>
-          <p><strong>Boop couldn't wake up.</strong> <span id="model-error-text"></span></p>
-          <button class="btn btn--soft" id="retry-load" type="button"><span data-icon="retry"></span>Try again</button>
-        </section>
-
         <div class="conversation" id="conversation">
           <section class="welcome" id="welcome">
-            <button class="welcome__mascot" id="welcome-mascot" type="button" aria-label="Boop the nose">
-              <span data-mascot="148"></span>
-            </button>
-            <h1 class="welcome__title">Hi, I'm <span id="welcome-name">Boop</span></h1>
-            <p class="welcome__lead" id="welcome-lead">A tiny AI by Evren Phoenix, running right here on your device.</p>
-            <div class="chips" id="chips" aria-label="Things to try">
-              <button class="chip" type="button">hello!</button>
-              <button class="chip" type="button">who made you?</button>
-              <button class="chip" type="button">tell me a joke</button>
-              <button class="chip" type="button">tell me a story</button>
-              <button class="chip" type="button">sing me a song</button>
-              <button class="chip" type="button">boop!</button>
-            </div>
+            <h1 class="welcome__title">What shall we talk about?</h1>
           </section>
           <ol class="messages" id="messages" aria-label="Conversation"></ol>
         </div>
 
-        <form class="composer" id="composer" autocomplete="off">
-          <div class="composer__box">
-            <textarea id="input" rows="1" maxlength="500" placeholder="Say something to Boop…" aria-label="Message to Boop" enterkeyhint="send"></textarea>
-            <button class="send-btn" id="send-btn" type="submit" aria-label="Send" data-icon="send"></button>
-            <button class="send-btn stop-btn" id="stop-btn" type="button" aria-label="Stop generating" data-icon="stop" hidden></button>
+        <div class="dock">
+          <section class="loader" id="loader" role="status" aria-live="polite">
+            <div class="loader__text"><span id="loader-label">Loading Boop…</span><span id="loader-pct"></span></div>
+            <div class="loader__track"><div class="loader__bar" id="loader-bar"></div></div>
+            <button class="link-btn" id="loader-cancel" type="button" hidden>Cancel download</button>
+          </section>
+          <section class="model-error" id="model-error" role="alert" hidden>
+            <p><strong>Boop couldn't load.</strong> <span id="model-error-text"></span></p>
+            <button class="btn" id="retry-load" type="button">Try again</button>
+          </section>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <button class="to-bottom" id="to-bottom" type="button" aria-label="Scroll to the latest message" data-icon="down" hidden></button>
+            <div class="composer__box">
+              <textarea id="input" rows="1" maxlength="500" placeholder="Message Boop" aria-label="Message to Boop" enterkeyhint="send"></textarea>
+              <button class="send-btn" id="send-btn" type="submit" aria-label="Send" data-icon="send"></button>
+              <button class="send-btn" id="stop-btn" type="button" aria-label="Stop generating" data-icon="stop" hidden></button>
+            </div>
+          </form>
+
+          <div class="chips" id="chips" aria-label="Things to try">
+            <button class="chip" type="button">Who made you?</button>
+            <button class="chip" type="button">Tell me a joke</button>
+            <button class="chip" type="button">What is 17 + 25?</button>
+            <button class="chip" type="button">I'm nervous about tomorrow</button>
           </div>
-          <p class="composer__note"><span data-icon="lock"></span>Runs entirely on your device; nothing you type leaves your browser. Boop is a tiny experimental model and often gets things wrong.</p>
-        </form>
+
+          <p class="disclaimer">Boop runs on your device, so your chats stay private. It can make mistakes.</p>
+        </div>
       </main>
+
+      <div class="menu" id="chat-menu" role="menu" aria-label="Chat options" hidden>
+        <button type="button" role="menuitem" data-action="rename"><span data-icon="pencil"></span>Rename</button>
+        <button type="button" role="menuitem" data-action="export"><span data-icon="download"></span>Export</button>
+        <button type="button" role="menuitem" data-action="delete" class="is-danger"><span data-icon="trash"></span>Delete</button>
+      </div>
 
       <dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
         <form method="dialog" class="dialog__inner">
           <header class="dialog__head">
-            <h2 id="settings-title">Generation settings</h2>
+            <h2 id="settings-title">Settings</h2>
             <button class="icon-btn" value="close" aria-label="Close" data-icon="close"></button>
           </header>
+
+          <fieldset class="field segmented">
+            <legend>Appearance</legend>
+            <label><input type="radio" name="theme" value="system" /><span>System</span></label>
+            <label><input type="radio" name="theme" value="light" /><span>Light</span></label>
+            <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+          </fieldset>
+
+          <h3>Replies</h3>
           <div class="field">
             <label for="temperature">Temperature <output id="temperature-out"></output></label>
             <input type="range" id="temperature" min="0" max="1.5" step="0.05" />
@@ -127,10 +133,12 @@
           <div class="field">
             <label for="memory">Conversation memory <output id="memory-out"></output></label>
             <input type="range" id="memory" min="0" max="6" step="1" />
-            <p class="field__hint">How many earlier exchanges Boop sees. Boop-1 and Boop-1.1 read up to 256 characters. Boop-1.5, Boop-1.6 and Boop-1.7 read up to 512 tokens, and Boop 2 up to 1,024.</p>
+            <p class="field__hint">How many earlier exchanges Boop sees, within what the model can read.</p>
           </div>
-          <footer class="dialog__foot">
-            <button class="btn btn--soft" type="button" id="reset-settings">Reset to model defaults</button>
+          <button class="link-btn" type="button" id="reset-settings">Reset to the model's defaults</button>
+
+          <footer class="dialog__foot dialog__foot--split">
+            <button class="link-btn is-danger" type="button" id="clear-history">Delete all chats</button>
             <button class="btn btn--primary" value="close">Done</button>
           </footer>
         </form>
@@ -151,8 +159,8 @@
           <h2 id="confirm-title"></h2>
           <p id="confirm-text"></p>
           <footer class="dialog__foot">
-            <button class="btn btn--soft" value="cancel">Cancel</button>
-            <button class="btn btn--danger" value="ok" id="confirm-ok">Delete</button>
+            <button class="btn" value="cancel">Cancel</button>
+            <button class="btn btn--primary" value="ok" id="confirm-ok">Delete</button>
           </footer>
         </form>
       </dialog>

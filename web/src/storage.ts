@@ -34,6 +34,8 @@ export interface Conversation {
   messages: Message[];
 }
 
+export type Theme = 'system' | 'light' | 'dark';
+
 export interface Settings {
   temperature: number;
   topK: number;
@@ -46,6 +48,7 @@ const KEYS = {
   settings: 'boop.settings.v1',
   theme: 'boop.theme',
   model: 'boop.model',
+  sidebar: 'boop.sidebar',
 };
 
 function read<T>(key: string, fallback: T): T {
@@ -83,8 +86,11 @@ export const store = {
   },
   loadSettings: (): Partial<Settings> => read<Partial<Settings>>(KEYS.settings, {}),
   saveSettings: (s: Settings) => write(KEYS.settings, s),
-  loadTheme: (): 'light' | 'dark' | null => read<'light' | 'dark' | null>(KEYS.theme, null),
-  saveTheme: (t: 'light' | 'dark') => write(KEYS.theme, t),
+  loadTheme: (): Theme | null => read<Theme | null>(KEYS.theme, null),
+  saveTheme: (t: Theme) => write(KEYS.theme, t),
+  /** Whether the sidebar is shown on wide screens. */
+  loadSidebar: (): boolean => read<boolean>(KEYS.sidebar, true),
+  saveSidebar: (open: boolean) => write(KEYS.sidebar, open),
   loadModel: (): string | null => read<string | null>(KEYS.model, null),
   saveModel: (id: string) => write(KEYS.model, id),
   /** Whether a large model's files were verified and stored in Cache Storage (so no download prompt). */
