@@ -41,6 +41,13 @@ export function initSidebar(): void {
     $('menu-btn').focus();
   });
   $('scrim').addEventListener('click', () => setSidebar(false));
+  // Settings is opened from the drawer: close the drawer behind it, so that Done returns to the chat.
+  $('settings-btn').addEventListener('click', () => {
+    if (isNarrow()) setSidebar(false);
+  });
+  $('settings-dialog').addEventListener('close', () => {
+    if (isNarrow()) $('menu-btn').focus();
+  });
 }
 
 /* ---------- history ---------- */

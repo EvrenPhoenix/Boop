@@ -33,8 +33,9 @@ async function ready(page: Page) {
 
 /** On narrow screens the chat list and Settings are in a drawer: open it if it is closed. */
 async function openSidebar(page: Page) {
-  if (await page.locator('#sidebar').isVisible()) return;
-  await page.locator('#menu-btn').click();
+  // Judged by the app's state, not by visibility: a closing drawer stays visible until its transition ends.
+  const narrow = (page.viewportSize()?.width ?? 1280) < 900;
+  if (narrow && !(await page.locator('#app').getAttribute('class'))?.includes('sidebar-open')) await page.locator('#menu-btn').click();
   await expect(page.locator('#sidebar')).toBeVisible();
 }
 
@@ -145,6 +146,8 @@ test('settings, model information and theme', async ({ page }) => {
   await page.locator('#temperature').fill('0.3');
   await expect(page.locator('#temperature-out')).toHaveText('0.30');
   await page.getByRole('button', { name: 'Done' }).click();
+  // on a phone the drawer closed when Settings opened, so the chat page is usable straight away
+  await expect(page.locator('#app')).not.toHaveClass(/sidebar-open/);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('boop.settings.v1') ?? '{}').temperature)).toBe(0.3);
 
   await page.locator('#info-btn').click();
