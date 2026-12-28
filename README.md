@@ -1,5 +1,4 @@
 <p align="center">
-  <img src="docs/assets/boop-mascot.svg" width="120" height="120" alt="Boop's mascot: a round lavender creature with a heart-shaped pink nose">
 </p>
 
 <h1 align="center">Boop</h1>
