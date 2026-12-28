@@ -57,9 +57,8 @@ def test_architecture_size_and_context(boop17):
     assert cfg["base_model"] is None and cfg["training"]["initialised_from"] is None
 
 
-def test_registry_makes_boop_1_7_the_default():
+def test_registry_keeps_boop_1_7():
     models = registry()["models"]
-    assert [m["id"] for m in models if m.get("default")] == [MID]
     entry = next(m for m in models if m["id"] == MID)
     assert entry["release_tag"] == model_config(MID)["release_tag"] == "boop-1-v1.7.0"
     assert entry["parameters"] == 10_942_209

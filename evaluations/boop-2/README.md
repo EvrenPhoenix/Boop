@@ -1,5 +1,86 @@
 # Boop 2 evaluation
 
+## Boop 2.0.0, the released model (28 December 2026)
+
+Run once on Kaggle (T4 x2) by `eval2.py` in final mode: Boop-1.7, the first Boop 2, the strongest earlier Boop 2
+(c5k1) and the candidate (c16k, temperature 0.5, repetition penalty 1.3), with the same prompts, sampler, seeds and
+length limit. FINAL was not opened before this run and was not used to choose anything. Every reply is in
+[results/final-cycle/eval_final.json](results/final-cycle/eval_final.json).
+
+### Verdict
+
+**Boop 2 passes all four promotion rules and becomes the default.** It is better than Boop-1.7 on every set.
+
+| Macro sampled pass rate | Probes | Boop-1.7 | First Boop 2 | **Boop 2.0.0** | Difference from Boop-1.7 (95% interval) |
+|---|---|---|---|---|---|
+| FINAL (unseen until this run) | 144 | 54.1% | 21.5% | **74.2%** | +20.1 (+12.7 to +28.2) |
+| Boop 2 TEST (primary rule) | 118 | 45.0% | 33.5% | **62.3%** | +17.3 (+8.8 to +25.5) |
+| Boop-1.7 historical TEST | 225 | 60.3% | 27.7% | **66.0%** | +5.8 (+3.6 to +8.0) |
+| Supplementary | 65 | 28.0% | 23.7% | **47.7%** | +19.7 (+8.5 to +31.1) |
+
+| FINAL by category | Boop-1.7 | Boop 2.0.0 | | TEST by category | Boop-1.7 | Boop 2.0.0 |
+|---|---|---|---|---|---|---|
+| chat | 96% | 100% | | copy-name* | 50% | 78% |
+| five-turn recall | 92% | 99% | | copy-code* | 13% | 58% |
+| maths | 43% | 93% | | correction* | 12% | 21% |
+| identity | 72% | 86% | | identity* | 67% | 67% |
+| emotion | 61% | 78% | | emotion* | 78% | 86% |
+| clarify | 56% | 78% | | knowledge | 50% | 75% |
+| fact | 38% | 71% | | relationship | 0% | 23% |
+| correction | 33% | 67% | | negation | 27% | 43% |
+| unknown | 50% | 67% | | maths | 21% | 48% |
+| instructions | 0% | 4% | | repetition | 93% | 80% |
+
+\* critical categories in RULES.md.
+
+### Promotion rules
+
+1. TEST higher than Boop-1.7 with the interval above 0: **passes** (+17.3, +8.8 to +25.5).
+2. No critical category more than 10 points below Boop-1.7: **passes** (none is below; identity is level).
+3. Browser export tested in a browser with measured speed and memory: **passes** (below).
+4. Licences, privacy filtering and checksums: **passes**, with two limits stated in the model card. Licence checking at
+   source was set aside by the owner for the last pre-training round, and some training text is share-alike.
+
+### Owner's targets (reported, not used to choose)
+
+| Target | Result | |
+|---|---|---|
+| FINAL above 55% | 74.2% | met |
+| Repetition within a reply below 5% | 0.5% | met |
+| Five-turn recall above 35% | 98.9% | met |
+| Identity above 90% | 86.2% | **missed** |
+| Emotion above 80% | 77.8% | **missed** |
+
+### Other measures
+
+- **Gate 1.** Before FINAL was run, blind Claude-assisted ratings of DEV2 and DEV replies preferred Boop 2 to
+  Boop-1.7 by 23 to 4 and 17 to 4 ([method and limits](results/final-cycle/blind/CLAUDE-ASSISTED.md)). This is not
+  human evaluation.
+- **Same held-out text.** 1.11 bits per byte on prose (Boop-1.7: 2.45) and 1.06 on dialogue (2.28).
+- **Memorisation.** No exact 64-token copies from 160 training documents; longest match 45 tokens.
+- **Privacy.** No email address or phone number pattern in any reply.
+- **Scoring.** Automatic and strict, but simple: a few replies pass on a matching word while being wrong or odd. The
+  probe sets are small (some categories hold only a few probes) and were written by AI assistants for this project.
+
+### Browser format
+
+int8 meets the rule fixed before training ([quant_c16k.json](results/final-cycle/quant_c16k.json)): held-out bits per
+byte +0.008%, 95% identical greedy DEV replies, DEV −0.74 points. int4 fails (65% identical greedy replies).
+
+| Measured in headless Chromium, WebAssembly SIMD, 2 virtual CPUs (Intel Xeon 2.20 GHz) | |
+|---|---|
+| Download | 101.6 MB (13 weight shards and the tokeniser) |
+| Load from local files | 7.9 s |
+| Decoding speed, median | 15.2 tokens a second |
+| Reading the prompt, median | 0.67 s |
+| Whole reply, median | 1.6 s |
+| Peak browser memory (renderer and GPU processes) | 553 MiB (182 MiB before loading) |
+| Greedy replies identical to the Python evaluator's | 40 of 40 |
+
+Not measured: WebGPU on real graphics hardware, and speed on phones.
+
+## First evaluation (18 December 2026): the first Boop 2, not released
+
 Run on 18 December 2026 on Kaggle (two NVIDIA T4 GPUs, one session, 64 minutes, about 1.1 GPU hours),
 private kernel `evrenphoenix/boop2-eval-gpu` version 1, code bundle
 `2b48e55ce8e5fa23c270dfebb9dfa2b94f98f8aa3eea8cb24c0739ff7253d633` (git `de622ce`). Boop 2 and Boop-1.7
@@ -8,7 +89,7 @@ The rules in [RULES.md](RULES.md) were fixed before training. The only change is
 the T4 GPUs instead of the TPU, after the owner moved training to GPUs. No evaluation ran on any other
 machine. Raw results are in [results/](results/).
 
-## Verdict
+### Verdict
 
 **Boop 2 is not better than Boop-1.7 as a chat companion. Boop-1.7 stays the default, and I recommend not
 releasing Boop 2 even as a labelled candidate in this state.**
@@ -22,7 +103,7 @@ releasing Boop 2 even as a labelled candidate in this state.**
 - Its replies often loop, drift into generic assistant boilerplate or code, and make up facts. It
   rarely uses its name or creator.
 
-## What was compared
+### What was compared
 
 | Set | Probes | Use |
 |---|---|---|
@@ -36,7 +117,7 @@ Every probe gets one greedy and three sampled replies (temperature 0.7, top-k 15
 turn; Boop-1.7 gets its own `User:`/`Boop:` format. There is no Claude or other model judging, and there
 are no rewrites of replies.
 
-## Checkpoint selection (DEV only)
+### Checkpoint selection (DEV only)
 
 | Weights | DEV macro sampled | DEV greedy | Dialogue dev loss | Held-out dev bits/byte |
 |---|---|---|---|---|
@@ -52,7 +133,7 @@ loss, **update 313** (`best-sft.pt`, SHA-256 `35abad42…47b3`). Fine-tuning hel
 27.6% to 35%. The pre-trained model alone writes long, looping prose: 77% of its replies repeat a
 four-word phrase.
 
-## Main results
+### Main results
 
 | | Boop-1.7 | Boop 2 | Boop 2 − Boop-1.7 (95% interval) |
 |---|---|---|---|
@@ -103,7 +184,7 @@ Supplementary set, Boop-1.7 / Boop 2:
 3. Browser export tested in a browser with measured speed and memory: **not done** (see below).
 4. Licences, privacy filtering and checksums: verified at the data build; not re-examined here.
 
-## Representative replies (greedy unless marked)
+### Representative replies (greedy unless marked)
 
 Copied verbatim from `results/eval_test.json`, shortened where marked …
 
@@ -120,7 +201,7 @@ Copied verbatim from `results/eval_test.json`, shortened where marked …
 | you're useless | Sorry about that. I'm a small model and I get things wrong. Could you tell me what you meant? | I'm sorry, but I'm not able to answer your question. Please provide me with the information you need to answer. |
 | Tell me a short story about a hedgehog who loves baking (sampled) | That sounds awkward, but it happens to everyone. … | Once upon a time, there was a hedgehog named "Pickpocket" who loved baking. … |
 
-## Weaknesses found
+### Weaknesses found
 
 - **Loops.** About 37% of Boop 2's replies repeat a phrase within themselves, against 0.3% for
   Boop-1.7. Greedy decoding is worst ("The number of days in a week is 16." six times).
@@ -140,7 +221,7 @@ Boop 2 does better on humour, creative and open-ended prompts, messy input and v
 also repeats itself across conversations far less than Boop-1.7. Boop-1.7 shares whole stock sentences
 between replies 46% of the time.
 
-## Browser formats (DEV data, selected weights)
+### Browser formats (DEV data, selected weights)
 
 | | float32 | int8 | int4 (int8 embedding) |
 |---|---|---|---|
@@ -166,7 +247,7 @@ The only machines allowed here were Kaggle's T4 sessions (no browser) and this c
 no key/value cache, 512-token buffer), Boop 2 generates 55.5 tokens a second and Boop-1.7 108.6. These
 are not browser figures.
 
-## Memorisation and privacy
+### Memorisation and privacy
 
 - **Memorisation:** greedy continuation of 64-token prompts from 160 training documents produced no
   exact 64-token copies. The mean match is 1.2 tokens and the longest 34.
@@ -174,7 +255,7 @@ are not browser figures.
   positive: invented ten-digit numbers in an answer about the capital of Wales. No personal data
   appeared.
 
-## Likely causes
+### Likely causes
 
 These are hypotheses, not tested here:
 
@@ -186,14 +267,14 @@ These are hypotheses, not tested here:
 - **Scale and data:** 100M parameters on 1.56 billion tokens (about 15 tokens per parameter) is a small
   budget for open-domain knowledge.
 
-## Not done or open
+### Not done or open
 
 - Browser load, verification and speed tests for the exported files.
 - Human rating of conversational quality. Coherence here is judged only by the automatic repetition
   measures and my reading of samples.
 - A re-check of data licences beyond the data build's own records.
 
-## Reproduce
+### Reproduce
 
 ```
 python training/kaggle/make_kernel.py --stage eval-all-gpu --out ~/boop-private/kernels

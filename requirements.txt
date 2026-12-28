@@ -1,3 +1,4 @@
 # Runtime: Boop's Python code needs only PyTorch.
 # CPU-only wheels are much smaller: pip install torch --index-url https://download.pytorch.org/whl/cpu
 torch>=2.1
+tokenizers>=0.22,<1.0  # Boop 2's tokeniser

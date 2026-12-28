@@ -7,7 +7,7 @@
 <p align="center">
   <strong>Language models, conversational intelligence and creative AI experiences, built in the open.</strong><br>
   <a href="https://evrenphoenix.github.io/Boop/">Chat with Boop</a> ·
-  <a href="models/boop-1.7/model-card.md">Boop-1.7 model card</a> ·
+  <a href="models/boop-2/model-card.md">Boop 2 model card</a> ·
   <a href="https://github.com/EvrenPhoenix/Boop/releases">Releases</a> ·
   <a href="docs/README.md">Documentation</a>
 </p>
@@ -20,7 +20,7 @@
 
 Boop is an independent, open-source artificial intelligence project by Evren Phoenix, dedicated to advancing language models, conversational intelligence and creative AI experiences through research, experimentation and continuous innovation.
 
-Every Boop model is trained by the project itself, either from scratch (Boop-1, Boop-1.5 and Boop-1.7) or, like Boop-1.1 and Boop-1.6, from an earlier Boop. Each is published with its weights, data, training code and evaluation, and runs entirely on your own device.
+Every Boop model is trained by the project itself, either from scratch (Boop-1, Boop-1.5, Boop-1.7 and Boop 2) or, like Boop-1.1 and Boop-1.6, from an earlier Boop. Each is published with its weights, data, training code and evaluation, and runs entirely on your own device.
 
 <p align="center">
   <img src="docs/assets/screenshots/desktop-light.png" width="72%" alt="The Boop web app on a desktop, light theme, with a short conversation">
@@ -42,13 +42,16 @@ measured and what it could and could not do. The project values:
 
 | Model | Released | Parameters | Context | Status | Links |
 |---|---|---|---|---|---|
-| **Boop-1.7** (default) | December 2026 | 10,942,209 | 512 tokens | Available | [Model card](models/boop-1.7/model-card.md) · [Files](models/boop-1.7/README.md) · [Release `boop-1-v1.7.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.7.0) |
+| **Boop 2** (default) | December 2026 | 100,682,496 | 1,024 tokens | Available | [Model card](models/boop-2/model-card.md) · [Files](models/boop-2/README.md) · [Release `boop-2-v2.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.0.0) |
+| **Boop-1.7** | December 2026 | 10,942,209 | 512 tokens | Available | [Model card](models/boop-1.7/model-card.md) · [Files](models/boop-1.7/README.md) · [Release `boop-1-v1.7.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.7.0) |
 | **Boop-1.6** | December 2026 | 5,034,369 | 512 tokens | Available | [Model card](models/boop-1.6/model-card.md) · [Files](models/boop-1.6/README.md) · [Release `boop-1-v1.6.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.6.0) |
 | **Boop-1.5** | December 2026 | 5,034,369 | 512 tokens | Available | [Model card](models/boop-1.5/model-card.md) · [Files](models/boop-1.5/README.md) · [Release `boop-1-v1.5.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.5.0) |
 | **Boop-1.1** | December 2026 | 1,036,672 | 256 characters | Available | [Model card](models/boop-1.1/model-card.md) · [Files](models/boop-1.1/README.md) · [Release `boop-1-v1.1.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.1.0) |
 | **Boop-1** | December 2026 | 1,036,672 | 256 characters | Available | [Model card](models/boop-1/model-card.md) · [Files](models/boop-1/README.md) · [Release `boop-1-v1.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.0.0) |
 
-Boop-1.7 is a new model with twice Boop-1.6's parameters and its own byte-level tokeniser, trained from scratch on public-domain books and 400,000 new synthetic conversations. It trained for 10 h 15 min on two machines at once: this project's four-core CPU and a Camber node within its free allowance. On a [225-probe comparison](evaluations/boop-1.7/README.md) with the same seeds for every model, 72.7% of its sampled replies passed, against 53.3% for Boop-1.6. It is much better at sums worded like its training data, at remembering what you said earlier and at noticing feelings. Naturally worded sums are still usually wrong, it knows few facts, and it is the least playful Boop so far. It is the default; every earlier model is still in the selector.
+Boop 2 is the first of the second generation: about ten times the size of Boop-1.7, trained from scratch on openly licensed and educational text and then on conversations. On [144 unseen probes](evaluations/boop-2/README.md), with the same seeds for every model, 74.2% of its sampled replies passed, against 54.1% for Boop-1.7. It is much better at sums, facts, corrections and remembering what you said. It can still be confidently wrong, is poor at following detailed instructions and can misread a feeling. It is a 101 MB download; Boop-1.7 is the best choice where that is too much.
+
+Boop-1.7 is a new model with twice Boop-1.6's parameters and its own byte-level tokeniser, trained from scratch on public-domain books and 400,000 new synthetic conversations. It trained for 10 h 15 min on two machines at once: this project's four-core CPU and a Camber node within its free allowance. On a [225-probe comparison](evaluations/boop-1.7/README.md) with the same seeds for every model, 72.7% of its sampled replies passed, against 53.3% for Boop-1.6. It is much better at sums worded like its training data, at remembering what you said earlier and at noticing feelings. Naturally worded sums are still usually wrong, it knows few facts, and it is the least playful Boop so far. Every earlier model is still in the selector.
 
 Boop-1.6 is Boop-1.5 trained further, for 1 h 51 min on a four-core CPU, on 104,000 new synthetic conversations about who is who, remembering details, feelings, negation, reasoning and admitting what it doesn't know. On a [154-probe comparison](evaluations/boop-1.6/README.md) with the same seeds for every model, 70.5% of its sampled replies passed. Boop-1.5 passed 32.9% and Boop-1.1 37.7%. Asked "So who am I?" after "I'm Boop, not you.", it now answers "You're Boop! We have the same name." Its arithmetic is still wrong, it can take "I'm furious" for a name, and it is less playful than Boop-1.1.
 
@@ -76,7 +79,7 @@ tools pick them up from the registry. See [Adding a new model generation](docs/t
 
 ### In your browser
 
-Open **<https://evrenphoenix.github.io/Boop/>**. The selected model (about 4 MB or 20 MB) downloads once, is checked
+Open **<https://evrenphoenix.github.io/Boop/>**. The selected model (101 MB for Boop 2, after asking first; about 4 to 11 MB for earlier Boops) downloads once, is checked
 against its SHA-256 checksum and then runs on your device in a Web Worker. Conversations are saved
 only in your browser's local storage, and you can delete them at any time.
 
@@ -89,7 +92,8 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # or any PyTorch 2.1+ build
 pip install -e .
 
-boop-chat                                   # chat with the default model, Boop-1.7 (/reset, /temp 0.5, /quit)
+python scripts/download_assets.py boop-2    # Boop 2's weights (403 MB); not needed for earlier Boops
+boop-chat                                   # chat with the default model, Boop 2 (/reset, /temp 0.5, /quit)
 boop-chat --model boop-1                    # or with Boop-1
 boop-chat --model boop-1.5                  # or any other generation
 boop-generate --message "who made you?" --samples 3
@@ -108,6 +112,7 @@ npm run dev        # http://localhost:5173
 ## Downloads
 
 Released files are attached to each model's GitHub release and verified by `SHA256SUMS.txt`.
+[Boop 2](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.0.0) includes float32 PyTorch weights, 8-bit browser weights and the evaluation with every reply.
 [Boop-1.7](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.7.0) includes float32 PyTorch weights, 8-bit browser weights, the complete training state at the end of training (two files), dataset v6 with the focus and names sets and the book text, the five-model evaluation with every reply, both machines' training logs and the loss plot.
 [Boop-1.6](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.6.0) includes float32 PyTorch and browser weights, the resumable checkpoint at the released step, dataset v5, the full four-model evaluation with every reply, training logs and the loss graph.
 [Boop-1.5](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.5.0) includes float32 PyTorch and browser weights, a resumable checkpoint, v4 data and generators, evaluation, training logs and loss graph.
@@ -152,7 +157,8 @@ Boop/
 │   ├── boop-1.5/        rotary decoder, word/character tokeniser and browser v2 export
 │   ├── boop-1.6/        Boop-1.5's architecture, trained further
 │   ├── boop-1.7/        SwiGLU decoder, byte-level BPE tokeniser and 8-bit browser v3 export
-│   └── boop-1.1/        the same for Boop-1.1
+│   ├── boop-1.1/        the same for Boop-1.1
+│   └── boop-2/          100M-parameter decoder, 20,480-entry BPE tokeniser and sharded int8 browser v4 export
 ├── src/boop/            Python package: architecture, tokeniser, inference, export, chat
 ├── configs/             model recipes (models/) and hardware settings (gpu/, tpu/) for the shared trainer
 ├── training/            common/, gpu/, tpu/: the shared trainer (Boop 2 onwards); kaggle/: session tooling;
@@ -170,10 +176,11 @@ Boop/
 ## Philosophy and reproducibility
 
 - **Nothing is scripted.** Every reply is sampled from the model's own weights, token by
-  token. There are no canned responses, no hidden prompts and no external AI services.
+  token. There are no canned responses, no hidden prompts (Boop 2's one system prompt is disclosed in its model card) and no external AI services.
 - **Same model everywhere.** The browser engine reproduces the PyTorch model: logits agree within
   1e-4 and seeded generations are identical character for character
-  ([details](docs/browser-inference.md)).
+  ([details](docs/browser-inference.md)). Boop 2 runs 8-bit weights in the browser;
+  its greedy replies matched the Python model using the same weights on all 40 test prompts.
 - **Everything can be rebuilt.** The dataset scripts regenerate byte-identical data, the training
   script resumes from the released checkpoint, and the browser export is byte-for-byte reproducible.
   The test suite checks all three.
@@ -193,8 +200,8 @@ Boop is released under the [MIT licence](LICENSE): the code, the datasets and th
 direction. If you use Boop in your work, please cite it ([CITATION.cff](CITATION.cff)).
 
 **Acknowledgements.** Boop was developed with the help of an AI coding assistant, which wrote and
-ran much of the code, training and testing under Evren Phoenix's direction. Boop-1.5 was developed with OpenAI Codex, and Boop-1.6 and Boop-1.7 with Claude (Anthropic). Dialogue data for every generation
-is synthetic: it was written for this project and assembled by scripts, with no scraped text or real chats.
+ran much of the code, training and testing under Evren Phoenix's direction. Boop-1.5 was developed with OpenAI Codex, and Boop-1.6, Boop-1.7 and Boop 2 with Claude (Anthropic). Dialogue data for every Boop-1 generation
+is synthetic: it was written for this project and assembled by scripts, with no scraped text or real chats. Boop 2 is different: it learnt from openly licensed and educational web text, public conversation data sets and conversations written by AI models, as its [model card](models/boop-2/model-card.md) sets out.
 Boop-1.7 also learned English from 72 public-domain books from Project Gutenberg. Part of Boop-1.7's training ran on
 Camber (Camber Cloud) within the free allowance of Evren's account. Boop itself does not depend on any external AI service; it runs entirely on your
 own hardware.
