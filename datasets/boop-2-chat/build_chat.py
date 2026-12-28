@@ -61,6 +61,9 @@ EMOTION = re.compile(r"\b(?:i feel|i'm feeling|i am feeling|sad|lonely|anxious|a
                      r"|heartbroken|grief|grieving|died|passed away|broke up|break-up|cry|crying|happy|excited|proud)\b", re.I)
 
 
+# Hashes of every probe set that will still be run: training text that overlaps one of them is dropped.
+PROBE_HASHES = ("evaluations/boop-2/probe_ngrams.json", "evaluations/boop-2/gpt1/probe_ngrams.json")
+
 def say(*a):
     print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
 
@@ -585,8 +588,11 @@ def main():
     if hashlib.sha256((base / "tokenizer.json").read_bytes()).hexdigest() != base_man["tokenizer"]["sha256"]:
         sys.exit("base tokeniser does not match its manifest")
     seq = int(base_man["seq"])
-    pj = json.loads((ROOT / "evaluations/boop-2/probe_ngrams.json").read_text())
-    probe = {"shingles": set(pj["shingles8"]), "messages": set(pj["messages"])}
+    probe = {"shingles": set(), "messages": set()}
+    for f in PROBE_HASHES:
+        pj = json.loads((ROOT / f).read_text())
+        probe["shingles"] |= set(pj["shingles8"])
+        probe["messages"] |= set(pj["messages"])
     st = Counter()
     convs = []
     system = bpe2.SYSTEM_PROMPTS[a.system_prompt]
@@ -721,7 +727,7 @@ def main():
                "system_prompt_sha256": hashlib.sha256(system.encode()).hexdigest(), "squad": a.squad,
                "reply_words": a.reply_words, "squad_no_answer_text": SQUAD_NO_ANSWER if a.squad else None, "nontask_dev": a.nontask_dev, "base_manifest_sha256": sha256_file(base / "manifest.json"),
                "sources_sha256": sha256_file(HERE / "sources.json"),
-               "probe_ngrams_sha256": sha256_file(ROOT / "evaluations/boop-2/probe_ngrams.json"),
+               "probe_ngrams_sha256": {f: sha256_file(ROOT / f) for f in PROBE_HASHES},
                "identity_sha256": sha256_file(a.identity) if a.identity else None,
                "boop_classic": {"n": a.boop_classic, "seed": a.classic_seed, "reply_max": a.classic_reply_max,
                                 "author": "Claude, for Boop-1.7 at the owner's request (datasets/boop-1.7/README.md)"}

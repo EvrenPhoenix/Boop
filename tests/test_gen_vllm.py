@@ -17,7 +17,10 @@ def line(*texts):
 def test_every_kind_has_a_prompt():
     rng = random.Random(1)
     seen = {V.request(rng)[0] for _ in range(2000)}
-    assert seen == set(V.KINDS)
+    assert seen == {k for k, (w, _) in V.KINDS.items() if w}
+    extra = V.mix_weights("relation:1,statement-check:1,instruction:1")
+    asked = [V.request(rng, weights=extra) for _ in range(300)]
+    assert {kind for kind, _, _ in asked} == set(extra) and all("Write 8" in p for _, _, p in asked)
 
 
 def test_screen_wants_recall_to_repeat_the_detail_and_drops_sums():
