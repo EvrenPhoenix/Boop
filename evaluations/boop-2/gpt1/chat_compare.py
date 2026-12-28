@@ -100,9 +100,8 @@ def generate(m, prompts, temperature, top_k, rep_penalty, exempt, seed, stop_ids
             x = torch.zeros(len(live), width, dtype=torch.long)
             for r, i in enumerate(live):
                 x[r, : len(seqs[i])] = torch.tensor(seqs[i])
-            logits = m.logits(x.to(m.device))
             ends = torch.tensor([len(seqs[i]) - 1 for i in live], device=m.device)
-            last = logits[torch.arange(len(live), device=m.device), ends].float()
+            last = m.last_logits(x.to(m.device), ends).float()
             if temperature > 0 and rep_penalty != 1.0:
                 for r, i in enumerate(live):
                     seen = [t for t in set(out[i]) if t not in exempt]

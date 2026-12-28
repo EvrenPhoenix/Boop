@@ -129,6 +129,12 @@ class Boop:
         seg = torch.ones_like(ids)
         return self.model(ids, pos, seg)
 
+    def last_logits(self, batch, ends):
+        """Next-token logits at each row's last real position only, to save memory."""
+        pos = torch.arange(batch.shape[1], device=batch.device).expand_as(batch)
+        h, _ = self.model.hidden(batch, pos, torch.ones_like(batch))
+        return self.model.logits(h[torch.arange(len(ends), device=ends.device), ends])
+
 
 class Gpt1:
     name = "GPT-1"
@@ -146,6 +152,10 @@ class Gpt1:
 
     def logits(self, batch):
         return self.model(batch).logits
+
+    def last_logits(self, batch, ends):
+        h = self.model.transformer(batch)[0]
+        return self.model.lm_head(h[torch.arange(len(ends), device=ends.device), ends])
 
 
 @torch.no_grad()
