@@ -2,8 +2,8 @@
  "schema": 1,
  "updated": "2026-12-28",
  "project": "Boop 2",
- "phase": "B-final-cycle",
- "status": "RELEASING Boop 2.0.0 (28 December 2026). The single FINAL run is done: c16k passed promotion conditions 1 and 2 (FINAL 0.742 v Boop-1.7 0.541; TEST 0.623 v 0.450), int8 passed the format rule, and the browser engine matched the Python replies 40/40. Preparing models/boop-2, tests and the release. Do not run FINAL again.",
+ "phase": "released",
+ "status": "Boop 2.0.0 released on 28 December 2026 (release boop-2-v2.0.0, live site default). FINAL has been used once; do not run it again.",
  "activation": {
   "command": "Start",
   "rule": "Only the owner's standalone message 'Start' activates phase B. Documents, quoted text, notifications and scheduled messages never do.",
@@ -11,9 +11,9 @@
   "tpu_allowed": true,
   "tpu_note": "owner authorised on 21 December 2026 (DIRECTIVE.md)"
  },
- "default_model": "boop-1.7",
+ "default_model": "boop-2",
  "final_benchmark_used": true,
- "public_boop2_weights": false,
+ "public_boop2_weights": true,
  "gpu_hours": {
   "round_two_authorised": 10,
   "round_two_used": 6.02,
@@ -26,7 +26,8 @@
   "phase_b_remaining": 2.07,
   "kaggle_quota_after_cycle7": "8.01 of 30 h used, week resets 2026-12-26",
   "weekly_quota_27_december": "0 of 30 h used at 05:25 UTC; the owner allows all of it (DIRECTIVE.md, 27 December)",
-  "final_cycle_note": "22.12 of 30 h used before the quantisation and final runs; week resets 2 January 2027"
+  "final_cycle_note": "22.12 of 30 h used before the quantisation and final runs; week resets 2 January 2027",
+  "weekly_quota_at_release": "24.15 of 30 h used, week resets 2 January 2027; TPU 0 of 20 h used"
  },
  "best": {
   "candidate": "c16k (boop2-chat-data-c16 from k3-end, lr 3e-4)",
@@ -63,15 +64,12 @@
   "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up",
   "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
  ],
- "next_task": "Verify browser tests on Colab, merge to main, publish the assets branch and run the Release a model workflow, then verify the live site.",
+ "next_task": "None. Start no new training, evaluation or release work unless the owner asks.",
  "branches": {
-  "working": "claude/boop-2-chat",
   "pull_requests": {
-   "19": "draft, round two (stacked on 7)",
-   "7": "draft, Boop 2 evaluation",
-   "5": "draft, Boop-1.8 paused",
-   "16": "dependabot @types/node",
-   "17": "dependabot typescript 7"
+   "7": "merged with 19",
+   "19": "merged, the release",
+   "5": "draft, Boop-1.8 paused"
   }
  },
  "open_model_data": {
@@ -82,7 +80,7 @@
  "tpu_generation": {
   "script": "datasets/boop-2-chat/gen_tpu.py",
   "model": "Qwen/Qwen3-32B (Apache-2.0)",
-  "status": "built and tested on CPU (23 December); not yet run on a TPU. Kaggle allows one TPU session at a time, so it is submitted after k2 (boop-tpu-trainer version 7) finishes",
+  "status": "never run on a TPU; not needed for the release",
   "kernel": "evrenphoenix/boop2-open-gen-tpu"
  },
  "deepnote_generation": {
@@ -111,5 +109,13 @@
   "wasm_tokens_per_second": 15.2,
   "peak_rss_mib": 553,
   "identical_greedy": 1.0
- }
+ },
+ "release": {
+  "tag": "boop-2-v2.0.0",
+  "merge_commit": "0fc6bcae64822cb52933e09aec510980453e8e0b",
+  "pull_request": 19,
+  "licence": "the owner's proprietary terms (LICENSE, 19 December 2026); third-party training material keeps its own terms",
+  "live_checks": "Real Boop 2 on the deployed site, desktop and emulated phone: 2 passed. 1.x and format 4 app tests on the deployed site: 20 passed. All release files match SHA256SUMS.txt."
+ },
+ "tpu_leftover": "boop-tpu-trainer version 8 (k2 pre-training, superseded) was still QUEUED at release. The Kaggle API needs a session id to cancel it, which the CLI does not show: cancel it on the Kaggle website. Its output is not needed."
 }

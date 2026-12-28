@@ -1,6 +1,6 @@
 # Boop 2 status
 
-**28 December 2026: Boop 2.0.0 passed the promotion rules and is being released.**
+**28 December 2026: Boop 2.0.0 is released and is the default on the website.**
 
 | | |
 |---|---|
@@ -8,7 +8,8 @@
 | FINAL (one run) | 74.2% against Boop-1.7's 54.1% (+20.1, 95% interval +12.7 to +28.2) |
 | Boop 2 TEST | 62.3% against 45.0% (+17.3, +8.8 to +25.5) |
 | Browser | int8, 101 MB; 15 tokens a second and 553 MiB peak memory on two cloud CPUs; replies identical to Python's |
-| Release | `boop-2-v2.0.0`; large files on `assets/boop-2` |
+| Release | [`boop-2-v2.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.0.0); large files on `assets/boop-2` |
+| Licence | the project's [proprietary terms](../../LICENSE); third-party training material keeps its own |
 
 ## Targets
 
@@ -22,6 +23,11 @@
 
 The full report is in [evaluations/boop-2/README.md](../../evaluations/boop-2/README.md). FINAL has been used and must
 not be used to choose anything from now on.
+
+## Left over
+
+A superseded TPU run (`boop-tpu-trainer` version 8) was still queued on Kaggle at release. It can be cancelled on the
+Kaggle website; nothing depends on it.
 
 ## Next, if there is ever another version
 
