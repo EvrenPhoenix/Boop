@@ -93,6 +93,7 @@ def generate(m, prompts, temperature, top_k, rep_penalty, exempt, seed, stop_ids
         rows = list(range(start, min(start + batch, len(prompts))))
         seqs = {i: list(prompts[i][-(m.context - MAX_NEW) :]) for i in rows}
         live = rows
+        seen = None  # [rows, vocabulary] mask of the tokens each reply has used, exempt ones left out
         for _ in range(MAX_NEW):
             if not live:
                 break
@@ -102,26 +103,30 @@ def generate(m, prompts, temperature, top_k, rep_penalty, exempt, seed, stop_ids
                 x[r, : len(seqs[i])] = torch.tensor(seqs[i])
             ends = torch.tensor([len(seqs[i]) - 1 for i in live], device=m.device)
             last = m.last_logits(x.to(m.device), ends).float()
+            if seen is None:
+                seen = torch.zeros(len(rows), last.shape[1], dtype=torch.bool, device=m.device)
+            at = torch.tensor([i - start for i in live], device=m.device)
             if temperature > 0 and rep_penalty != 1.0:
-                for r, i in enumerate(live):
-                    seen = [t for t in set(out[i]) if t not in exempt]
-                    if seen:
-                        v = last[r, seen]
-                        last[r, seen] = torch.where(v > 0, v / rep_penalty, v * rep_penalty)
+                lower = torch.where(last > 0, last / rep_penalty, last * rep_penalty)
+                last = torch.where(seen[at], lower, last)
             if temperature <= 0:
                 nxt = last.argmax(-1)
             else:
                 vals, idx = last.topk(top_k)
                 probs = torch.softmax(vals / temperature, -1)
                 nxt = idx.gather(1, torch.multinomial(probs, 1, generator=g))[:, 0]
-            keep = []
-            for r, i in enumerate(live):
-                t = int(nxt[r])
+            keep, marks = [], []
+            for i, t in zip(live, nxt.tolist()):
                 if t in stop_ids:
                     continue
                 out[i].append(t)
                 seqs[i].append(t)
                 keep.append(i)
+                if t not in exempt:
+                    marks.append((i - start, t))
+            if marks:
+                r, t = zip(*marks)
+                seen[list(r), list(t)] = True
             live = keep
     return out
 
