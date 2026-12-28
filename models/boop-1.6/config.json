@@ -5,7 +5,7 @@
  "creator": "Evren Phoenix",
  "parameters": 5034369,
  "release_tag": "boop-1-v1.6.0",
- "licence": "MIT",
+ "licence": "Proprietary (see LICENSE in the repository)",
  "date": "2026-12-16",
  "summary": "Boop-1.5, trained further to tell you and her apart, remember what you say, notice feelings and admit when she doesn't know.",
  "base_model": {

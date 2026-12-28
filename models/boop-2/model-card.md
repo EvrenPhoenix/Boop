@@ -4,7 +4,7 @@
 from random initialisation)
 
 **Licence** [Boop's proprietary terms](../../LICENSE): you may view and study the weights and code, and other use needs
-written permission. Earlier Boops keep their MIT licence. Third-party training material keeps its own terms (see 'Data').
+written permission. Third-party training material keeps its own terms (see 'Data').
 
 Boop 2 is a small English conversational model that runs in a web browser. It is written to be warm and playful, to
 use British English and to say when it is not sure. It has no feelings, no memory between chats, no internet access

@@ -4,7 +4,7 @@
  "version": "1.1.0",
  "release_tag": "boop-1-v1.1.0",
  "creator": "Evren Phoenix",
- "licence": "MIT",
+ "licence": "Proprietary (see LICENSE in the repository)",
  "date": "2026-12-15",
  "summary": "Boop-1, refined: the same tiny character-level model and personality, trained further to copy names and numbers, notice feelings and follow up, with fewer repeats.",
  "base_model": {

@@ -1,6 +1,6 @@
 # Dialogue dataset v4
 
-Evren Phoenix's Boop project, MIT. Codex wrote synthetic conversations and generation code under Evren's direction. The only reused text is from Boop's earlier MIT-licensed synthetic training data. No crawled text, chat histories, pretrained tokenisers or external inference services were used.
+Evren Phoenix's Boop project, [proprietary terms](../../LICENSE). Codex wrote synthetic conversations and generation code under Evren's direction. The only reused text is from Boop's earlier synthetic training data. No crawled text, chat histories, pretrained tokenisers or external inference services were used.
 
 | Split | Conversations or probes | Exchanges | ASCII bytes |
 |---|---:|---:|---:|

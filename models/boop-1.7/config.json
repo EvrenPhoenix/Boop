@@ -5,7 +5,7 @@
  "creator": "Evren Phoenix",
  "parameters": 10942209,
  "release_tag": "boop-1-v1.7.0",
- "licence": "MIT",
+ "licence": "Proprietary (see LICENSE in the repository)",
  "date": "2026-12-16",
  "summary": "A new 10.9M-parameter Boop trained from scratch with its own byte-level tokeniser: far better at sums, remembering what you said and noticing feelings.",
  "base_model": null,

@@ -1,6 +1,6 @@
 # Dialogue dataset v5
 
-Evren Phoenix's Boop project, MIT. Claude (Anthropic) wrote the generator under Evren's direction. Every conversation is synthetic. The only reused text is Boop's own earlier MIT-licensed synthetic data. No crawled text, real chat histories, pretrained tokenisers or external inference services were used.
+Evren Phoenix's Boop project, [proprietary terms](../../LICENSE). Claude (Anthropic) wrote the generator under Evren's direction. Every conversation is synthetic. The only reused text is Boop's own earlier synthetic data. No crawled text, real chat histories, pretrained tokenisers or external inference services were used.
 
 | Split | Conversations | Boop replies | Bytes |
 |---|---:|---:|---:|
