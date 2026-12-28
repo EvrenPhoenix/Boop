@@ -1,9 +1,6 @@
 # Boop 2 status
 
-**28 December 2026: Boop 2.0.0 is released and is the website's default.**
-
-The owner's requests of the same day: a plain chat page and a tidy repository (in progress), proprietary terms for all
-of the owner's material (next), then an improved Boop 2 that beats GPT-1 (after that).
+**28 December 2026: Boop 2.0.0 is released and is the default on the website.**
 
 | | |
 |---|---|
@@ -11,7 +8,8 @@ of the owner's material (next), then an improved Boop 2 that beats GPT-1 (after 
 | FINAL (one run) | 74.2% against Boop-1.7's 54.1% (+20.1, 95% interval +12.7 to +28.2) |
 | Boop 2 TEST | 62.3% against 45.0% (+17.3, +8.8 to +25.5) |
 | Browser | int8, 101 MB; 15 tokens a second and 553 MiB peak memory on two cloud CPUs; replies identical to Python's |
-| Release | `boop-2-v2.0.0`; large files on `assets/boop-2` |
+| Release | [`boop-2-v2.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.0.0); large files on `assets/boop-2` |
+| Licence | the project's [proprietary terms](../../LICENSE); third-party training material keeps its own |
 
 ## Targets
 
@@ -25,6 +23,17 @@ of the owner's material (next), then an improved Boop 2 that beats GPT-1 (after 
 
 The full report is in [evaluations/boop-2/README.md](../../evaluations/boop-2/README.md). FINAL has been used and must
 not be used to choose anything from now on.
+
+## Current work
+
+The owner's requests of 28 December 2026, in order:
+
+1. A plain chat page without the mascot, and a tidy repository (in progress).
+2. All of the owner's own material under the proprietary terms, with no open-source licence text (next).
+3. A better Boop 2 that beats GPT-1: the existing model improved, not a new one (after that).
+
+The superseded TPU run that was still queued at release has been removed, and the TPU notebook saved again without
+running it.
 
 ## Next, if there is ever another version
 
