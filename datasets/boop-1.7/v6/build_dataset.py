@@ -1,6 +1,6 @@
 """Build Boop-1.7's dialogue dataset v6 deterministically.
 
-Written by Claude Code for Evren Phoenix's Boop project (MIT). Every line is generated from the
+Written by Claude Code for Evren Phoenix's Boop project. Every line is generated from the
 hand-written material in content/ by code in this file; no external model or service is used.
 
 Each conversation is a sequence of *episodes*. An episode is one to three exchanges with a purpose

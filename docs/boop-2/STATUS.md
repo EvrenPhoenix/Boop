@@ -28,8 +28,11 @@ not be used to choose anything from now on.
 
 The owner's requests of 28 December 2026, in order:
 
-1. A plain chat page without the mascot, and a tidy repository (in progress).
-2. All of the owner's own material under the proprietary terms, with no open-source licence text (next).
+1. A plain chat page without the mascot, and a tidy repository (done: live on 28 December, 14 live-site browser tests
+   passed with real Boop 2).
+2. All of the owner's own material under the proprietary terms, with no open-source licence text (done on 28 December:
+   third-party notices stay; files already attached to the 1.x releases, the `assets/` branches, tags and git history
+   are unchanged and still show what was published then).
 3. A better Boop 2 that beats GPT-1: the existing model improved, not a new one (after that).
 
 The superseded TPU run that was still queued at release has been removed, and the TPU notebook saved again without

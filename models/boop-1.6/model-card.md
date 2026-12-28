@@ -1,6 +1,6 @@
 # Boop-1.6 model card
 
-**Creator and maintainer** Evren Phoenix · **Licence** MIT · **Version** 1.6.0 · **Date** 16 December 2026 · **Base model** [Boop-1.5](../boop-1.5/model-card.md)
+**Creator and maintainer** Evren Phoenix · **Licence** [Proprietary](../../LICENSE) · **Version** 1.6.0 · **Date** 16 December 2026 · **Base model** [Boop-1.5](../boop-1.5/model-card.md)
 
 Boop-1.6 is an experimental English conversational model for playful, local chat and education. It is Boop-1.5 trained further, so that it tells the user and itself apart, remembers what it is told, notices feelings and says when it does not know. It has no feelings, persistent memory between chats, internet access or factual verification. Keep important decisions and advice outside this model.
 

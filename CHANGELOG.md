@@ -14,6 +14,10 @@ Dates are in UK format.
 ### Removed
 - The mascot, its bundled fonts and the decorative status dot.
 
+### Licence
+- All of the project's own code, documentation, datasets and model weights, including earlier Boops, are now marked as
+  under the [proprietary terms](LICENSE). Third-party material keeps its own terms.
+
 ### Maintenance
 - TypeScript 7.1.2, Vite 8.4.6 and Playwright 1.66.1. Node types stay on 22, to match the Node version CI uses.
 - The phase B handover moved to `docs/boop-2/archive`; new index pages for the records, configurations and results.
@@ -39,7 +43,7 @@ Dates are in UK format.
 - Python code in `src/`, `tests/` and `scripts/` is formatted with Ruff (100-character lines), and CI
   checks it. Datasets, models, training and evaluation records are left out.
 - Dependabot proposes weekly updates for the web app's packages and the workflows' actions.
-- New work, including Boop 2, is under the [proprietary terms](LICENSE). Earlier MIT releases keep their grant.
+- New work, including Boop 2, is under the [proprietary terms](LICENSE).
 
 
 ## [0.4.0] – 16 December 2026: Boop-1.7

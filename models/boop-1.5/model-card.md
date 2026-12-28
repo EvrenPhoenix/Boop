@@ -1,6 +1,6 @@
 # Boop-1.5 model card
 
-**Creator and maintainer** Evren Phoenix · **Licence** MIT · **Version** 1.5.0 · **Date** 16 December 2026
+**Creator and maintainer** Evren Phoenix · **Licence** [Proprietary](../../LICENSE) · **Version** 1.5.0 · **Date** 16 December 2026
 
 Boop-1.5 is an experimental English conversational model for playful, local chat and education. It learns Boop's affectionate voice from synthetic dialogue. It has no feelings, persistent personal memory, internet access or factual verification. Keep important decisions and advice outside this model.
 
