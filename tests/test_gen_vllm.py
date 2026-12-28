@@ -78,3 +78,12 @@ def test_open_chat_can_skip_kinds_and_not_repeat_emotion(tmp_path):
         assert [c["emotion"] for c in B.open_chat([p], probe, Counter())] == [True, True]
     finally:
         B.screen = screen
+
+
+def test_targeted_files_are_kept_apart_from_the_other_conversations(tmp_path):
+    import build_chat as B
+
+    for name in ("open.jsonl", "targeted.jsonl"):
+        (tmp_path / name).write_text("")
+    assert [f.name for f in B.open_files([tmp_path])] == ["open.jsonl"]
+    assert [f.name for f in B.open_files([tmp_path], "targeted.jsonl")] == ["targeted.jsonl"]

@@ -318,13 +318,13 @@ def identity(path, probe, st):
     return out
 
 
-def open_files(paths):
+def open_files(paths, name="open.jsonl"):
     """Each path is an open.jsonl file, or a folder searched for them (attached notebook outputs)."""
     found = []
     for p in map(Path, paths):
-        found += sorted(p.rglob("open.jsonl")) if p.is_dir() else [p]
+        found += sorted(p.rglob(name)) if p.is_dir() else [p]
     if not found:
-        sys.exit("--open-chat: no open.jsonl found")
+        sys.exit(f"no {name} found")
     return found
 
 
@@ -560,6 +560,10 @@ def main():
                     help="with --boop-voice: how often one long Boop-voice reply may appear (other sources keep 3)")
     ap.add_argument("--open-chat", nargs="*", default=[],
                     help="open.jsonl files or folders: conversations written by an open-weight model (gen_open.py)")
+    ap.add_argument("--targeted-chat", nargs="*", default=[],
+                    help="targeted.jsonl files or folders: open-model conversations aimed at weak skills, screened like "
+                         "--open-chat and copied --targeted-repeat times into the training mix")
+    ap.add_argument("--targeted-repeat", type=int, default=1)
     ap.add_argument("--open-skip-kinds", nargs="*", default=[], help="kinds of --open-chat conversation to leave out")
     ap.add_argument("--no-open-emotion-repeat", action="store_true",
                     help="do not repeat emotional --open-chat conversations in the training mix")
@@ -629,6 +633,11 @@ def main():
         got = open_chat(files, probe, st, set(a.open_skip_kinds), not a.no_open_emotion_repeat)
         say("open", len(got))
         convs += got
+    targeted = open_files(a.targeted_chat, "targeted.jsonl") if a.targeted_chat else []
+    if targeted:
+        got = [dict(c, targeted=True) for c in open_chat(targeted, probe, st, emotion_repeat=False)]
+        say("targeted", len(got))
+        convs += got
     if a.boop_classic:
         got = classic(a.boop_classic, a.classic_seed, probe, st)
         say("classic", len(got))
@@ -688,8 +697,9 @@ def main():
     for name, cs in mixes.items():
         cs = cs + [c for c in cs if c.get("emotion")]  # emotional OpenAssistant conversations twice
         cs = cs + [c for c in cs if c["source"] == "identity"] * max(0, a.identity_repeat - 1)
+        cs = cs + [c for c in cs if c.get("targeted")] * max(0, a.targeted_repeat - 1)
         rng.shuffle(cs)
-        composition[name] = dict(Counter(c["source"] for c in cs))
+        composition[name] = dict(Counter("targeted" if c.get("targeted") else c["source"] for c in cs))
         packed[f"{name}.train"] = pack(out, f"{name}.train", examples(cs), seq)
         say("packed", name, packed[f"{name}.train"])
     groups = ({"": lambda s: s not in TASK, "_task": lambda s: s in TASK} if a.nontask_dev else {"": lambda s: True})
@@ -733,6 +743,7 @@ def main():
                                 "author": "Claude, for Boop-1.7 at the owner's request (datasets/boop-1.7/README.md)"}
                if a.boop_classic else None,
                "open_chat_sha256": [sha256_file(f) for f in files],
+               "targeted_chat_sha256": [sha256_file(f) for f in targeted], "targeted_repeat": a.targeted_repeat,
                "open_skip_kinds": sorted(a.open_skip_kinds), "open_emotion_repeat": not a.no_open_emotion_repeat,
                "boop_voice": {"n": a.boop_voice, "seed": a.boop_voice_seed, "version": a.boop_voice_version,
                               "reply_max": a.voice_reply_max,
