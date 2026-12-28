@@ -64,11 +64,12 @@
   "phase B cycle 4: soup replication failed (s8de 0.302, s8x4 0.291); plateau about 0.32; s8 backed up",
   "phase B cycles 5-7: Boop-voice material v1-v3 (c9, c10, c11); c10a 0.487 best; gate 1 not met"
  ],
- "next_task": "Owner requests of 28 December 2026, in order: (1) plain chat page and repository tidy-up; (2) all of the owner's own material under the proprietary terms, no open-source licence text; (3) improve the existing Boop 2 (not a new model) to beat GPT-1, on free Kaggle CPU/GPU or Colab GPU, judged on a new unseen probe set.",
+ "next_task": "Owner requests of 28 December 2026: (1) done (chat page and tidy-up live); (2) all of the owner's own material under the proprietary terms, no open-source licence text (in progress); (3) improve the existing Boop 2 (not a new model) to beat GPT-1, on free Kaggle CPU/GPU or Colab GPU, judged on a new unseen probe set.",
  "branches": {
   "working": "claude/boop-2-chat",
   "pull_requests": {
-   "26": "chat page and tidy-up",
+   "26": "merged: chat page and tidy-up",
+   "27": "merged: Node types patch",
    "5": "draft, Boop-1.8 paused"
   }
  },
