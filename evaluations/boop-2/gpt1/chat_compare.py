@@ -102,7 +102,10 @@ def generate(m, prompts, temperature, top_k, rep_penalty, exempt, seed, stop_ids
             for r, i in enumerate(live):
                 x[r, : len(seqs[i])] = torch.tensor(seqs[i])
             ends = torch.tensor([len(seqs[i]) - 1 for i in live], device=m.device)
-            last = m.last_logits(x.to(m.device), ends).float()
+            # half precision: without a cache every step reruns the whole prompt, on either model
+            with torch.autocast("cuda", dtype=torch.float16, enabled=str(m.device).startswith("cuda")):
+                last = m.last_logits(x.to(m.device), ends)
+            last = last.float()
             if seen is None:
                 seen = torch.zeros(len(rows), last.shape[1], dtype=torch.bool, device=m.device)
             at = torch.tensor([i - start for i in live], device=m.device)
