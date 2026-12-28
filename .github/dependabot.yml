@@ -7,6 +7,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # CI and the Pages build run Node 22, so the Node types stay on 22.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   # The actions the workflows use, weekly. Check release-model.yml and pages.yml still work before merging one.
   - package-ecosystem: github-actions
     directory: "/"

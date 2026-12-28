@@ -14,6 +14,10 @@ Dates are in UK format.
 ### Removed
 - The mascot, its bundled fonts and the decorative status dot.
 
+### Maintenance
+- TypeScript 7.1.2, Vite 8.4.6 and Playwright 1.66.1. Node types stay on 22, to match the Node version CI uses.
+- The phase B handover moved to `docs/boop-2/archive`; new index pages for the records, configurations and results.
+
 ## [0.5.0] – 28 December 2026: Boop 2
 
 ### Added
