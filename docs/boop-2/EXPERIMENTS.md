@@ -459,3 +459,20 @@ c16 trained from k1-end (`boop2-phaseb-c12`). DEV and DEV2, rp1.3x.
 An average of the c15b and c16 weights was also tried (on free Colab). It scored 0.694 at temperature 0.5 and 0.695 at
 0.7, with facts near 0.55, so like the earlier average it is dropped.
 
+### c16k: the same data from the extra pre-training (28 December 2026)
+
+k3 continued pre-training from k1-end for 683M tokens (5,208 updates) on 500,000 rows of the k2 data. Held-out loss on
+the new educational and Wikipedia text fell (for example 1.38 to 1.17 bits per byte on the full-Wikipedia sample), with
+a small rise on the Common Pile sources (mean metric 1.037 to 1.056). c16k is c16's fine-tune from k3-end
+(`boop2-phaseb-c13`).
+
+| System | Decoding | Official | Strict | Maths | Facts | Recall | Emotion | Identity |
+|---|---|---|---|---|---|---|---|---|
+| Boop-1.7 | own | 0.528 | 0.401 | 0.348 | 0.666 | 0.427 | 0.584 | 0.712 |
+| c16k | temperature 0.7 | 0.762 | 0.589 | 0.861 | 0.723 | 0.773 | 0.833 | 0.878 |
+| c16k | temperature 0.5 | 0.773 | 0.609 | 0.861 | 0.723 | 0.778 | 0.850 | 0.900 |
+
+- Against Boop-1.7 at 0.5: DEV +0.232 [+0.126, +0.339], DEV2 +0.258 [+0.155, +0.363].
+- Against c15b at 0.5: DEV +0.004 [−0.046, +0.056], DEV2 +0.064 [+0.003, +0.132].
+- c16k at temperature 0.5 is the candidate.
+
