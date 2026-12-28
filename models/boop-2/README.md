@@ -1,6 +1,6 @@
 # Boop 2
 
-Released under the project's [proprietary terms](../../LICENSE); earlier Boops keep their MIT licence.
+Released under the project's [proprietary terms](../../LICENSE).
 
 The first Boop 2, trained from scratch by Evren Phoenix's Boop project: 100,682,496 parameters, its own byte-level
 tokeniser and a 1,024-token context. See the [model card](model-card.md), [architecture](architecture.md),

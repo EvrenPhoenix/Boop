@@ -14,7 +14,7 @@
 | **Tokeniser** | Fixed character vocabulary of 96 symbols (newline + printable ASCII) |
 | **Initialisation** | Random (normal, σ = 0.02; residual projections scaled by 1/√(2 × layers)) |
 | **Pretrained components** | None |
-| **Licence** | MIT |
+| **Licence** | [Proprietary](../../LICENSE) |
 | **Framework** | PyTorch; also runs in the browser through Boop's own TypeScript engine |
 
 Boop-1 is a tiny experimental conversational model with a designed personality: cute, friendly,

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "release_tag": "boop-1-v1.0.0",
   "creator": "Evren Phoenix",
-  "licence": "MIT",
+  "licence": "Proprietary (see LICENSE in the repository)",
   "date": "2026-12-15",
   "summary": "A tiny character-level conversational language model with a cute, playful personality.",
   "architecture": {

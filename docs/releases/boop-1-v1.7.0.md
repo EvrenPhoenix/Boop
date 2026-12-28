@@ -68,4 +68,4 @@ Boop can misread distress, give incorrect answers and repeat stock phrases. Use 
 
 After cloning the tagged source, install CPU PyTorch and run `python -m pip install -e .`, then `boop-chat`.
 
-MIT licence. Created and maintained by Evren Phoenix. Boop-1.5 was developed with OpenAI Codex. Boop-1.6 and Boop-1.7 were developed with Claude (Anthropic).
+Under the project's proprietary terms. Created and maintained by Evren Phoenix. Boop-1.5 was developed with OpenAI Codex. Boop-1.6 and Boop-1.7 were developed with Claude (Anthropic).

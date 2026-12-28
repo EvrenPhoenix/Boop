@@ -45,4 +45,4 @@ The web app also reads long conversations about twice as fast before replying, f
 
 After cloning the tagged source, install CPU PyTorch and run `python -m pip install -e .`, then `boop-chat`.
 
-MIT licence. Created and maintained by Evren Phoenix. Boop-1.5 was developed with OpenAI Codex. Boop-1.6 was developed with Claude (Anthropic).
+Under the project's proprietary terms. Created and maintained by Evren Phoenix. Boop-1.5 was developed with OpenAI Codex. Boop-1.6 was developed with Claude (Anthropic).

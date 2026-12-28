@@ -2,7 +2,7 @@
 
 All of Boop-1's training text is **synthetic**: short dialogues written for this project and
 assembled at random from hand-written pieces by a Python script. No scraped or third-party text is
-used, so there are no outside licences to track. Both versions are covered by the project's MIT licence.
+used, so there are no outside licences to track. Both versions are covered by the project's [proprietary terms](../../LICENSE).
 
 | Version | Folder | Used for | Size |
 |---|---|---|---|

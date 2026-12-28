@@ -1,6 +1,6 @@
 # Boop-1.7 model card
 
-**Creator and maintainer** Evren Phoenix · **Licence** MIT · **Version** 1.7.0 · **Date** 16 December 2026 · **Base model** none (trained from random initialisation)
+**Creator and maintainer** Evren Phoenix · **Licence** [Proprietary](../../LICENSE) · **Version** 1.7.0 · **Date** 16 December 2026 · **Base model** none (trained from random initialisation)
 
 Boop-1.7 is an experimental English conversational model for playful, local chat and education. It is a new model, about twice the size of Boop-1.6, with its own tokeniser, trained from scratch on books in the public domain and synthetic British English dialogue. It has no feelings, no memory between chats, no internet access and no way of checking facts. Keep important decisions and advice outside this model.
 

@@ -50,5 +50,5 @@ boop-chat
 Verify downloaded files with `sha256sum -c SHA256SUMS.txt`. Fetch the large files into a clone with
 `python scripts/download_assets.py --all`.
 
-Boop-1 is MIT-licensed: code, data and weights. It was developed with the help of an AI coding
+Boop-1's code, data and weights are under the project's proprietary terms. It was developed with the help of an AI coding
 assistant under Evren Phoenix's direction; its training data is synthetic.

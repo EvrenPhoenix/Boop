@@ -26,4 +26,4 @@ Boop can misread distress, give incorrect answers and invent names. Use it for e
 
 After cloning the tagged source, install CPU PyTorch and run `python -m pip install -e .`, then `boop-chat --model boop-1.5`. This release uses the project's model tag convention. It needs the updated loader and browser engine.
 
-MIT licence. Created and maintained by Evren Phoenix with AI-assisted implementation and synthetic dialogue development by OpenAI Codex.
+Under the project's proprietary terms. Created and maintained by Evren Phoenix with AI-assisted implementation and synthetic dialogue development by OpenAI Codex.

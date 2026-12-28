@@ -13,7 +13,7 @@
 | **Parameters** | 1,036,672 (unchanged) |
 | **Architecture** | Identical to Boop-1: 5 layers, 4 heads, 128-dim embeddings, 512-unit GELU feed-forward, pre-LayerNorm, learned positions, tied embeddings, 256-character context |
 | **Tokeniser** | Boop-1's 96-character vocabulary (newline + printable ASCII), unchanged |
-| **Licence** | MIT |
+| **Licence** | [Proprietary](../../LICENSE) |
 | **Framework** | PyTorch; also runs in the browser through Boop's own TypeScript engine |
 
 Boop-1.1 is Boop-1 refined. It has the same tiny model, the same personality (cute, friendly,
