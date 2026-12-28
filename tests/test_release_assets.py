@@ -27,8 +27,11 @@ def repo(tmp_path):
     man = json.loads((browser / "boop2-tiny.int4.manifest.json").read_text())
     man["source_weights_sha256"] = sha(release / "tiny.pt")
     (browser / "boop2-tiny.int4.manifest.json").write_text(json.dumps(man))
-    cfg = {"assets": [{"file": "tiny.pt", "sha256": sha(release / "tiny.pt")}],
-           "browser": {"manifest": "browser/boop2-tiny.int4.manifest.json"}, "weights": {"sha256": sha(release / "tiny.pt")}}
+    cfg = {
+        "assets": [{"file": "tiny.pt", "sha256": sha(release / "tiny.pt")}],
+        "browser": {"manifest": "browser/boop2-tiny.int4.manifest.json"},
+        "weights": {"sha256": sha(release / "tiny.pt")},
+    }
     (tmp_path / "models/tiny/config.json").write_text(json.dumps(cfg))
     return release, browser, man
 
@@ -43,7 +46,11 @@ def test_format4_release_holds_every_browser_file(tmp_path):
 def test_a_changed_shard_is_refused(tmp_path):
     release, browser, man = repo(tmp_path)
     p = browser / man["shards"][0]["file"]
-    p.write_bytes(p.read_bytes()[:-1] + b"\x00" if p.read_bytes()[-1:] != b"\x00" else p.read_bytes()[:-1] + b"\x01")
+    p.write_bytes(
+        p.read_bytes()[:-1] + b"\x00"
+        if p.read_bytes()[-1:] != b"\x00"
+        else p.read_bytes()[:-1] + b"\x01"
+    )
     with pytest.raises(SystemExit):
         main("tiny", release, tmp_path)
 

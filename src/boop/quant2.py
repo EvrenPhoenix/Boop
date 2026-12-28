@@ -66,8 +66,14 @@ def plan_for(name, tensor, fmt):
         return "f32"
     if fmt == "int8":
         return "int8r"
-    if fmt == "mixed8":  # int8 rows, with the tied embedding and the first and last blocks kept in float32
-        return "f32" if (name == "embed.weight" or name.startswith(("blocks.0.", f"blocks.{MIXED_LAST}."))) else "int8r"
+    if (
+        fmt == "mixed8"
+    ):  # int8 rows, with the tied embedding and the first and last blocks kept in float32
+        return (
+            "f32"
+            if (name == "embed.weight" or name.startswith(("blocks.0.", f"blocks.{MIXED_LAST}.")))
+            else "int8r"
+        )
     if fmt == "int4":
         return "int8r" if name == "embed.weight" else "int4g"
     raise ValueError(fmt)

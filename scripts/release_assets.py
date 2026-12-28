@@ -25,7 +25,7 @@ def join_parts(release):
     """Join every <name>.part-NNN set into <name> and remove the parts."""
     release = Path(release)
     for first in sorted(release.glob("*.part-000")):
-        name = first.name[:-len(".part-000")]
+        name = first.name[: -len(".part-000")]
         parts = sorted(release.glob(f"{name}.part-*"))
         if [p.name for p in parts] != [f"{name}.part-{i:03d}" for i in range(len(parts))]:
             sys.exit(f"parts of {name} are not consecutive")
@@ -49,7 +49,10 @@ def main(model, release, root="."):
     if man.get("format_version") == 4:
         for f in [man["tokenizer"], *man["shards"]]:
             shutil.copy(manifest.parent / f["file"], release / f["file"])
-            if sha(release / f["file"]) != f["sha256"] or (release / f["file"]).stat().st_size != f["bytes"]:
+            if (
+                sha(release / f["file"]) != f["sha256"]
+                or (release / f["file"]).stat().st_size != f["bytes"]
+            ):
                 bad.append(f["file"])
         source = man["source_weights_sha256"]
     else:

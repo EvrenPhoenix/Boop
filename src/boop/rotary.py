@@ -25,7 +25,9 @@ class RotaryAttention(CausalSelfAttention):
     def __init__(self, cfg):
         super().__init__(cfg)
         width = cfg.n_embd // cfg.n_head
-        angles = torch.outer(torch.arange(cfg.block_size), 10000 ** (-torch.arange(0, width, 2) / width))
+        angles = torch.outer(
+            torch.arange(cfg.block_size), 10000 ** (-torch.arange(0, width, 2) / width)
+        )
         self.register_buffer("cos", angles.cos(), persistent=False)
         self.register_buffer("sin", angles.sin(), persistent=False)
 

@@ -10,7 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-SCRIPT = r'''
+SCRIPT = r"""
 import json, sys
 from pathlib import Path
 import numpy as np, torch
@@ -69,7 +69,7 @@ assert ids.shape == (2, 13) and ids.min() >= 0 and ids.max() < 256
 T.DTYPE = "bfloat16"
 assert np.asarray(T.make_generate(model, 8, 8, 0.85, 0.95, 64, chunk=4)(tokens, 3)).shape == (2, 9)
 print("ok")
-'''
+"""
 
 
 def test_jax_qwen3_matches_the_reference_on_eight_devices(tmp_path):
@@ -77,7 +77,21 @@ def test_jax_qwen3_matches_the_reference_on_eight_devices(tmp_path):
     pytest.importorskip("transformers")
     pytest.importorskip("safetensors")
     (tmp_path / "check.py").write_text(SCRIPT)
-    env = dict(os.environ, XLA_FLAGS="--xla_force_host_platform_device_count=8", JAX_PLATFORMS="cpu")
-    r = subprocess.run([sys.executable, str(tmp_path / "check.py"), str(ROOT / "datasets/boop-2-chat"), str(tmp_path)],
-                       capture_output=True, text=True, env=env, timeout=900)
-    assert r.returncode == 0 and r.stdout.strip().endswith("ok"), r.stdout[-2000:] + r.stderr[-4000:]
+    env = dict(
+        os.environ, XLA_FLAGS="--xla_force_host_platform_device_count=8", JAX_PLATFORMS="cpu"
+    )
+    r = subprocess.run(
+        [
+            sys.executable,
+            str(tmp_path / "check.py"),
+            str(ROOT / "datasets/boop-2-chat"),
+            str(tmp_path),
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+        timeout=900,
+    )
+    assert r.returncode == 0 and r.stdout.strip().endswith("ok"), (
+        r.stdout[-2000:] + r.stderr[-4000:]
+    )

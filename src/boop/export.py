@@ -62,15 +62,25 @@ def export(weights_path, tokenizer_path, out_dir, name, meta=None, int8=False):
     tensors, blobs, offset = [], [], 0
     for key, t in state.items():
         if key == "lm_head.weight":
-            assert torch.equal(t, state["tok_emb.weight"]), "lm_head is expected to be tied to tok_emb"
+            assert torch.equal(t, state["tok_emb.weight"]), (
+                "lm_head is expected to be tied to tok_emb"
+            )
             continue
         if int8 and t.dim() == 2:
             q, scale = quantise_rows(t)
             qb = q.contiguous().view(-1).numpy().tobytes()
             pad = (-len(qb)) % 4
             sb = struct.pack(f"<{scale.numel()}f", *scale.tolist())
-            tensors.append({"name": key, "shape": list(t.shape), "offset": offset, "length": t.numel(),
-                            "dtype": "int8", "scaleOffset": offset + len(qb) + pad})
+            tensors.append(
+                {
+                    "name": key,
+                    "shape": list(t.shape),
+                    "offset": offset,
+                    "length": t.numel(),
+                    "dtype": "int8",
+                    "scaleOffset": offset + len(qb) + pad,
+                }
+            )
             blobs += [qb, b"\0" * pad, sb]
             offset += len(qb) + pad + len(sb)
             continue
@@ -95,9 +105,20 @@ def export(weights_path, tokenizer_path, out_dir, name, meta=None, int8=False):
         "model": meta or {},
         "config": config,
         "tokenizer": tokenizer,
-        "chat": {"userPrefix": "User: ", "botPrefix": "Boop:", "lineBreak": "\n", "stopAtNewline": True},
-        "weights": {"file": bin_name, "dtype": "int8+float32" if int8 else "float32", "byteOrder": "little", "bytes": len(data),
-                    "sha256": hashlib.sha256(data).hexdigest(), "tiedOutput": "tok_emb.weight"},
+        "chat": {
+            "userPrefix": "User: ",
+            "botPrefix": "Boop:",
+            "lineBreak": "\n",
+            "stopAtNewline": True,
+        },
+        "weights": {
+            "file": bin_name,
+            "dtype": "int8+float32" if int8 else "float32",
+            "byteOrder": "little",
+            "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "tiedOutput": "tok_emb.weight",
+        },
         "source": {"file": Path(weights_path).name, "sha256": sha256_file(weights_path)},
         "tensors": tensors,
     }
@@ -109,19 +130,35 @@ def export(weights_path, tokenizer_path, out_dir, name, meta=None, int8=False):
 def main():
     ap = argparse.ArgumentParser(description="Export Boop weights for the browser.")
     ap.add_argument("--model", default="boop-1")
-    ap.add_argument("--weights", default=None, help="weights file (default: the model's released weights)")
+    ap.add_argument(
+        "--weights", default=None, help="weights file (default: the model's released weights)"
+    )
     ap.add_argument("--out", default=None, help="output folder (default: models/<id>/browser)")
     ap.add_argument("--name", default=None, help="file name stem (default: the model id)")
-    ap.add_argument("--int8", action="store_true", help="store 2-D weights as int8 with per-row scales")
+    ap.add_argument(
+        "--int8", action="store_true", help="store 2-D weights as int8 with per-row scales"
+    )
     args = ap.parse_args()
 
     cfg = model_config(args.model)
     d = model_dir(args.model)
     weights = args.weights or d / cfg["weights"]["file"]
-    meta = {"id": cfg["id"], "name": cfg["name"], "version": cfg["version"], "creator": cfg["creator"],
-            "parameters": cfg["parameters"], "samplingDefaults": cfg.get("sampling_defaults", {})}
-    man, binf = export(weights, d / cfg["tokenizer"], args.out or d / "browser", args.name or cfg["id"], meta,
-                       int8=args.int8)
+    meta = {
+        "id": cfg["id"],
+        "name": cfg["name"],
+        "version": cfg["version"],
+        "creator": cfg["creator"],
+        "parameters": cfg["parameters"],
+        "samplingDefaults": cfg.get("sampling_defaults", {}),
+    }
+    man, binf = export(
+        weights,
+        d / cfg["tokenizer"],
+        args.out or d / "browser",
+        args.name or cfg["id"],
+        meta,
+        int8=args.int8,
+    )
     print(f"wrote {man}\nwrote {binf} ({binf.stat().st_size:,} bytes, sha256 {sha256_file(binf)})")
 
 

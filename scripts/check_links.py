@@ -12,7 +12,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", "node_modules", "dist", "runs", "test-results", "playwright-report", ".pytest_cache"}
+SKIP_DIRS = {
+    ".git",
+    "node_modules",
+    "dist",
+    "runs",
+    "test-results",
+    "playwright-report",
+    ".pytest_cache",
+}
 LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 REF = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)", re.M)
 REPO_URL = re.compile(r"^https://github\.com/EvrenPhoenix/Boop/(?:blob|tree)/main/(.+)$")

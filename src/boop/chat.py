@@ -26,11 +26,17 @@ BANNER = r"""
 
 def main():
     ap = argparse.ArgumentParser(description="Chat with Boop in the terminal.")
-    ap.add_argument("--model", default=None, help="model id from models/registry.json (default: the default model)")
+    ap.add_argument(
+        "--model",
+        default=None,
+        help="model id from models/registry.json (default: the default model)",
+    )
     ap.add_argument("--weights", default=None, help="use this weights or checkpoint file instead")
     ap.add_argument("--temperature", type=float, default=None)
     ap.add_argument("--top-k", type=int, default=None)
-    ap.add_argument("--memory", type=int, default=None, help="how many previous exchanges to include as context")
+    ap.add_argument(
+        "--memory", type=int, default=None, help="how many previous exchanges to include as context"
+    )
     args = ap.parse_args()
 
     mid = args.model or default_model_id()
@@ -41,8 +47,10 @@ def main():
 
     model, tok = load_boop(model=mid, weights=args.weights)
     print(BANNER)
-    print(f"{model_config(mid)['name']}: {model.num_params():,} parameters, running locally. "
-          "Type /quit to leave, /reset to start over.\n")
+    print(
+        f"{model_config(mid)['name']}: {model.num_params():,} parameters, running locally. "
+        "Type /quit to leave, /reset to start over.\n"
+    )
     history = []
     while True:
         try:
@@ -66,7 +74,9 @@ def main():
                 print("(usage: /temp 0.7)\n")
             continue
         msg = msg.replace("\n", " ")
-        ans = reply(model, tok, history[-memory:] if memory else [], msg, temperature=temp, top_k=top_k)
+        ans = reply(
+            model, tok, history[-memory:] if memory else [], msg, temperature=temp, top_k=top_k
+        )
         print(f"Boop: {ans}\n")
         history.append((msg, ans))
 
