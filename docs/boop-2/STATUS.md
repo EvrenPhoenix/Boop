@@ -1,15 +1,16 @@
 # Boop 2 status
 
-**28 December 2026: Boop 2.0.0 is released and is the default on the website.**
+**1 January 2027: Boop 2.1.0 is the current release and the default on the website. Boop 2.0.0 stays available.**
 
 | | |
 |---|---|
-| Model | c16k with a repetition penalty of 1.3 at temperature 0.5 |
-| FINAL (one run) | 74.2% against Boop-1.7's 54.1% (+20.1, 95% interval +12.7 to +28.2) |
-| Boop 2 TEST | 62.3% against 45.0% (+17.3, +8.8 to +25.5) |
-| Browser | int8, 101 MB; 15 tokens a second and 553 MiB peak memory on two cloud CPUs; replies identical to Python's |
-| Release | [`boop-2-v2.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.0.0); large files on `assets/boop-2` |
+| Model | c17f (2.0.0 trained further) with a repetition penalty of 1.3 at temperature 0.3 |
+| probes_v3 TEST, macro | 68.7% against 2.0.0's 63.5% and GPT-1's 34.0% (gain over 2.0.0 within chance) |
+| Browser | int8, 101 MB; 18 tokens a second and 559 MiB peak memory on two cloud CPUs; replies identical to Python's |
+| Release | [`boop-2-v2.1.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.1.0); large files on `assets/boop-2.1` |
 | Licence | the project's [proprietary terms](../../LICENSE); third-party training material keeps its own |
+
+The targets and FINAL results below are Boop 2.0.0's.
 
 ## Targets
 
@@ -33,7 +34,8 @@ The owner's requests of 28 December 2026, in order:
 2. All of the owner's own material under the proprietary terms, with no open-source licence text (done on 28 December:
    third-party notices stay; files already attached to the 1.x releases, the `assets/` branches, tags and git history
    are unchanged and still show what was published then).
-3. A better Boop 2 that beats GPT-1: the existing model improved, not a new one (after that).
+3. A better Boop 2 that beats GPT-1: done on 1 January 2027 as Boop 2.1.0, with limits: ahead of GPT-1 at chat,
+   HellaSwag and ARC-Easy, level on three benchmarks and far behind on LAMBADA. Nothing else is queued.
 
 The superseded TPU run that was still queued at release has been removed, and the TPU notebook saved again without
 running it.

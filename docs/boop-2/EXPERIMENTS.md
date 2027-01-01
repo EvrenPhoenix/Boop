@@ -493,3 +493,63 @@ a small rise on the Common Pile sources (mean metric 1.037 to 1.056). c16k is c1
   5.3 s, WebAssembly; three scripted turns, then a reload from the browser's cache; no errors or outside requests).
 - Deployed site, app and format 4 tests including 1.x parity with PyTorch: 20 of 20 pass.
 - All 19 files listed in the release's `SHA256SUMS.txt` match.
+
+## GPT-1 comparison, 28 December 2026
+
+The owner asked for Boop 2 to be improved, not replaced, until it beats GPT-1. GPT-1 is
+`openai-community/openai-gpt` (about 117 million parameters, 512 tokens of context). Scripts and results are in
+[evaluations/boop-2/gpt1](../../evaluations/boop-2/gpt1/); everything ran on free Colab.
+
+**Language benchmarks** (zero-shot, the same seeded sample of at most 1,500 questions for both, evaluation only):
+
+| Benchmark | Boop 2.0.0 | GPT-1 | Difference, 95% interval (points) |
+|---|---|---|---|
+| HellaSwag | 29.5% | 23.7% | +3.3 to +8.1 |
+| ARC-Easy | 39.1% | 35.3% | +0.9 to +6.4 |
+| OpenBookQA | 24.6% | 25.4% | −4.6 to +2.8 |
+| PIQA | 57.3% | 57.9% | −3.8 to +2.6 |
+| WinoGrande | 49.3% | 52.8% | −7.3 to +0.3 |
+| LAMBADA | 19.2% | 51.5% | −35.1 to −29.5 |
+
+LAMBADA passages come from the book collection GPT-1 was trained on, over many more passes than Boop 2 has had of
+anything. Fine-tuning on conversations will not close that gap.
+
+**Chat** (`probes_v3.py`, frozen before any training; 55 DEV probes, strict automatic scoring). GPT-1 was never
+trained to chat, so it was given four prompt formats at three temperatures and its best one kept (question and answer
+form, temperature 0.3).
+
+| System | Macro | Per probe | Greedy |
+|---|---|---|---|
+| Boop 2.0.0 | 0.612 | 0.642 | 0.623 |
+| GPT-1, best format | 0.381 | 0.345 | 0.343 |
+
+Boop 2.0.0's weakest DEV categories were clarifying questions, who-did-what, recall, correction, negation, advice and
+instructions. The probes were written by Claude, and the scoring is automatic: treat small differences with caution.
+
+**Next:** more conversations from Qwen3-14B aimed at those skills (`gen_vllm.py --mix`, with a shape filter for the
+memory kinds), then two fine-tunes on data build c17 (`training/kaggle/plans/gpt1-c17.json`).
+
+### c17 results and Boop 2.1.0 (1 January 2027)
+
+Both runs finished on Kaggle on 28 December (c17f 43 minutes, 1,055 updates from the 2.0.0 weights; c17k 2 h 43 min,
+4,220 updates from k3-end). Kaggle then refused output downloads ('too many requests') until 1 January. DEV, macro:
+
+| System | Temperature 0.5 | Temperature 0.3 |
+|---|---|---|
+| Boop 2.0.0 | 0.612 | 0.645 |
+| c17f | 0.669 | 0.715 |
+| c17k | 0.676 | 0.718 |
+| average of c17f and c17k | 0.677 | 0.703 |
+
+- c17k at 0.3 was first picked and run on TEST (0.679). It restarts the conversation tuning from the pre-trained base,
+  while the owner asked for the existing model to be improved. c17f carries on from the released weights and was level
+  on DEV, so c17f replaced it and was also run on TEST. TEST has therefore been used for two candidates; the switch was
+  made on the owner's requirement, before c17f's TEST result was known.
+- TEST, macro: c17f at 0.3 0.687 (int8 0.680), 2.0.0 as released 0.635, 2.0.0 at 0.3 0.666, GPT-1 0.340. Per probe
+  against 2.0.0: +0.027 [−0.019, +0.073]; at the same temperature +0.002 [−0.037, +0.046]. Within chance.
+- Categories up: chat, who-did-what, negation. Down: correction (0.62 to 0.33), emotion, admitting ignorance.
+- Benchmarks unchanged from 2.0.0 (HellaSwag 29.1%, ARC-Easy 39.4%, OpenBookQA 25.2%, PIQA 57.0%, WinoGrande 49.2%,
+  LAMBADA 19.2%).
+- Browser (free Colab, 2 virtual CPUs, WebAssembly): 40/40 greedy replies identical to the int8 Python model, 18.1
+  tokens a second, 559 MiB peak.
+- Released as Boop 2.1.0. 'Beats GPT-1' holds for chat, HellaSwag and ARC-Easy, not for LAMBADA.

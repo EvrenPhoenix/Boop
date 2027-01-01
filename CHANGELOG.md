@@ -4,6 +4,18 @@ All notable changes to this repository are recorded here. Model releases have th
 (`boop-1-v1.0.0`) and notes in [`docs/releases/`](docs/releases); see [Releasing](docs/releasing.md).
 Dates are in UK format.
 
+## [0.6.0] – 1 January 2027: Boop 2.1
+
+### Added
+- [Boop 2.1](models/boop-2.1/model-card.md) (model release `boop-2-v2.1.0`), now the default: Boop 2 trained further from
+  the 2.0.0 weights. On 55 held-out chat probes it passed 68.7% against 63.5% for Boop 2.0.0 and 34.0% for GPT-1. The
+  gain over 2.0.0 is within chance on a set this size, and it is worse at taking in a correction.
+- A comparison with GPT-1 on public language tests and on chat probes
+  ([evaluations/boop-2/gpt1](evaluations/boop-2/gpt1/)).
+
+### Changed
+- Boop 2.1's released temperature is 0.3. Boop 2.0.0 stays available, unchanged.
+
 ## [0.5.1] – 28 December 2026: a plain chat page
 
 ### Changed

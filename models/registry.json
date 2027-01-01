@@ -1,12 +1,33 @@
 {
   "models": [
     {
+      "id": "boop-2.1",
+      "name": "Boop 2.1",
+      "generation": 2,
+      "version": "2.1.0",
+      "status": "available",
+      "default": true,
+      "parameters": 100682496,
+      "path": "models/boop-2.1",
+      "browser_manifest": "models/boop-2.1/browser/boop-2.1.int8.manifest.json",
+      "release_tag": "boop-2-v2.1.0",
+      "summary": "Boop 2, further trained: better at everyday chat and at keeping track of who did what. The same size as Boop 2, a 101 MB download.",
+      "limitations": [
+        "It still gets many things wrong, and can give a confident answer about something it doesn't know.",
+        "It often doesn't take in a correction, and is weaker at this than Boop 2.0.",
+        "It is poor at following detailed instructions and at working through several steps.",
+        "It can misread a feeling or reply in the wrong spirit, so it is not suitable for emotional support.",
+        "It is a 101 MB download and used about 550 MB of memory in our browser test; slow devices reply slowly.",
+        "It reads at most 1,024 tokens (roughly 3,000 to 4,000 characters) of recent chat. It has no real feelings or access to the internet."
+      ]
+    },
+    {
       "id": "boop-2",
       "name": "Boop 2",
       "generation": 2,
       "version": "2.0.0",
       "status": "available",
-      "default": true,
+      "default": false,
       "parameters": 100682496,
       "path": "models/boop-2",
       "browser_manifest": "models/boop-2/browser/boop-2.int8.manifest.json",

@@ -6,7 +6,7 @@
 <p align="center">
   <strong>Language models, conversational intelligence and creative AI experiences, built in the open.</strong><br>
   <a href="https://evrenphoenix.github.io/Boop/">Chat with Boop</a> ·
-  <a href="models/boop-2/model-card.md">Boop 2 model card</a> ·
+  <a href="models/boop-2.1/model-card.md">Boop 2.1 model card</a> ·
   <a href="https://github.com/EvrenPhoenix/Boop/releases">Releases</a> ·
   <a href="docs/README.md">Documentation</a>
 </p>
@@ -45,7 +45,8 @@ measured and what it could and could not do. The project values:
 
 | Model | Released | Parameters | Context | Status | Links |
 |---|---|---|---|---|---|
-| **Boop 2** (default) | December 2026 | 100,682,496 | 1,024 tokens | Available | [Model card](models/boop-2/model-card.md) · [Files](models/boop-2/README.md) · [Release `boop-2-v2.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.0.0) |
+| **Boop 2.1** (default) | January 2027 | 100,682,496 | 1,024 tokens | Available | [Model card](models/boop-2.1/model-card.md) · [Files](models/boop-2.1/README.md) · [Release `boop-2-v2.1.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.1.0) |
+| **Boop 2** | December 2026 | 100,682,496 | 1,024 tokens | Available | [Model card](models/boop-2/model-card.md) · [Files](models/boop-2/README.md) · [Release `boop-2-v2.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.0.0) |
 | **Boop-1.7** | December 2026 | 10,942,209 | 512 tokens | Available | [Model card](models/boop-1.7/model-card.md) · [Files](models/boop-1.7/README.md) · [Release `boop-1-v1.7.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.7.0) |
 | **Boop-1.6** | December 2026 | 5,034,369 | 512 tokens | Available | [Model card](models/boop-1.6/model-card.md) · [Files](models/boop-1.6/README.md) · [Release `boop-1-v1.6.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.6.0) |
 | **Boop-1.5** | December 2026 | 5,034,369 | 512 tokens | Available | [Model card](models/boop-1.5/model-card.md) · [Files](models/boop-1.5/README.md) · [Release `boop-1-v1.5.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.5.0) |
@@ -53,6 +54,8 @@ measured and what it could and could not do. The project values:
 | **Boop-1** | December 2026 | 1,036,672 | 256 characters | Available | [Model card](models/boop-1/model-card.md) · [Files](models/boop-1/README.md) · [Release `boop-1-v1.0.0`](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.0.0) |
 
 Boop 2 is the first of the second generation: about ten times the size of Boop-1.7, trained from scratch on openly licensed and educational text and then on conversations. On [144 unseen probes](evaluations/boop-2/README.md), with the same seeds for every model, 74.2% of its sampled replies passed, against 54.1% for Boop-1.7. It is much better at sums, facts, corrections and remembering what you said. It can still be confidently wrong, is poor at following detailed instructions and can misread a feeling. It is a 101 MB download; Boop-1.7 is the best choice where that is too much.
+
+[Boop 2.1](models/boop-2.1/model-card.md) is Boop 2 trained further from the 2.0.0 weights, and is now the default. On 55 held-out chat probes it passed 68.7%, against 63.5% for 2.0.0 and 34.0% for GPT-1. The gain over 2.0.0 is within chance on a set that size, and it is worse at taking in a correction. Against GPT-1 it is also ahead on two public language tests, level on three and far behind on one (LAMBADA).
 
 Boop-1.7 is a new model with twice Boop-1.6's parameters and its own byte-level tokeniser, trained from scratch on public-domain books and 400,000 new synthetic conversations. It trained for 10 h 15 min on two machines at once: this project's four-core CPU and a Camber node within its free allowance. On a [225-probe comparison](evaluations/boop-1.7/README.md) with the same seeds for every model, 72.7% of its sampled replies passed, against 53.3% for Boop-1.6. It is much better at sums worded like its training data, at remembering what you said earlier and at noticing feelings. Naturally worded sums are still usually wrong, it knows few facts, and it is the least playful Boop so far. Every earlier model is still in the selector.
 
@@ -95,8 +98,8 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # or any PyTorch 2.1+ build
 pip install -e .
 
-python scripts/download_assets.py boop-2    # Boop 2's weights (403 MB); not needed for earlier Boops
-boop-chat                                   # chat with the default model, Boop 2 (/reset, /temp 0.5, /quit)
+python scripts/download_assets.py boop-2.1  # Boop 2.1's weights (403 MB); not needed for earlier Boops
+boop-chat                                   # chat with the default model, Boop 2.1 (/reset, /temp 0.5, /quit)
 boop-chat --model boop-1                    # or with Boop-1
 boop-chat --model boop-1.5                  # or any other generation
 boop-generate --message "who made you?" --samples 3
@@ -115,6 +118,7 @@ npm run dev        # http://localhost:5173
 ## Downloads
 
 Released files are attached to each model's GitHub release and verified by `SHA256SUMS.txt`.
+[Boop 2.1](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.1.0) includes float32 PyTorch weights, 8-bit browser weights and the evaluation results with every reply.
 [Boop 2](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-2-v2.0.0) includes float32 PyTorch weights, 8-bit browser weights and the evaluation with every reply.
 [Boop-1.7](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.7.0) includes float32 PyTorch weights, 8-bit browser weights, the complete training state at the end of training (two files), dataset v6 with the focus and names sets and the book text, the five-model evaluation with every reply, both machines' training logs and the loss plot.
 [Boop-1.6](https://github.com/EvrenPhoenix/Boop/releases/tag/boop-1-v1.6.0) includes float32 PyTorch and browser weights, the resumable checkpoint at the released step, dataset v5, the full four-model evaluation with every reply, training logs and the loss graph.
@@ -161,7 +165,7 @@ Boop/
 │   ├── boop-1.6/        Boop-1.5's architecture, trained further
 │   ├── boop-1.7/        SwiGLU decoder, byte-level BPE tokeniser and 8-bit browser v3 export
 │   ├── boop-1.1/        the same for Boop-1.1
-│   └── boop-2/          100M-parameter decoder, 20,480-entry BPE tokeniser and sharded int8 browser v4 export
+│   └── boop-2*/         Boop 2.0 and 2.1: 100M-parameter decoder, 20,480-entry BPE and int8 browser export
 ├── src/boop/            Python package: architecture, tokeniser, inference, export, chat
 ├── configs/             model recipes (models/) and hardware settings (gpu/, tpu/) for the shared trainer
 ├── training/            common/, gpu/, tpu/: the shared trainer (Boop 2 onwards); kaggle/: session tooling;

@@ -10,7 +10,7 @@ const defaultModel: { id: string; name: string; parameters: number } = registry.
 // The model these tests chat with. Boop 2, the default, is too big to run in CI (and model inference does not run
 // there), so visitors in these tests arrive having chosen Boop-1.7. Boop 2's loading path is covered by v4.spec.ts.
 const chatModel: typeof defaultModel = registry.models.find((m: { id: string }) => m.id === 'boop-1.7');
-const tooBigForCi = new Set(['boop-2']);
+const tooBigForCi = new Set(['boop-2', 'boop-2.1']);
 
 /** Collect console errors and failed requests so every test can assert there were none. */
 function watch(page: Page) {
@@ -56,7 +56,7 @@ test('a first visit offers Boop 2 and starts with a small Boop if the download i
   const problems = watch(page);
   const big: string[] = [];
   page.on('request', (r) => {
-    if (/models\/boop-2\/.*\.bin/.test(r.url())) big.push(r.url());
+    if (/models\/boop-2(\.1)?\/.*\.bin/.test(r.url())) big.push(r.url());
   });
   await page.goto('./');
   await expect(page.locator('#confirm-dialog')).toContainText(`Download ${defaultModel.name}?`);

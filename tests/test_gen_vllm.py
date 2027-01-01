@@ -17,7 +17,10 @@ def line(*texts):
 def test_every_kind_has_a_prompt():
     rng = random.Random(1)
     seen = {V.request(rng)[0] for _ in range(2000)}
-    assert seen == set(V.KINDS)
+    assert seen == {k for k, (w, _) in V.KINDS.items() if w}
+    extra = V.mix_weights("relation:1,statement-check:1,instruction:1")
+    asked = [V.request(rng, weights=extra) for _ in range(300)]
+    assert {kind for kind, _, _ in asked} == set(extra) and all("Write 8" in p for _, _, p in asked)
 
 
 def test_screen_wants_recall_to_repeat_the_detail_and_drops_sums():
@@ -75,3 +78,31 @@ def test_open_chat_can_skip_kinds_and_not_repeat_emotion(tmp_path):
         assert [c["emotion"] for c in B.open_chat([p], probe, Counter())] == [True, True]
     finally:
         B.screen = screen
+
+
+def test_targeted_files_are_kept_apart_from_the_other_conversations(tmp_path):
+    import build_chat as B
+
+    for name in ("open.jsonl", "targeted.jsonl"):
+        (tmp_path / name).write_text("")
+    assert [f.name for f in B.open_files([tmp_path])] == ["open.jsonl"]
+    assert [f.name for f in B.open_files([tmp_path], "targeted.jsonl")] == ["targeted.jsonl"]
+
+
+def test_targeted_screen_wants_the_asked_shape():
+    def turns(*texts):
+        return [[("user", "assistant")[i % 2], t] for i, t in enumerate(texts)]
+
+    said = ("I can't ride a horse", "Okay", "It is sunny", "Lovely", "Can I ride a horse?")
+    assert V.sound("statement-check", turns(*said, "No, you can't ride a horse."))
+    assert not V.sound("statement-check", turns(*said, "Yes, you can ride a horse."))
+    assert V.sound(
+        "relation", turns("Mia gave Ben a kite", "Nice", "Who got the kite?", "Ben got it.")
+    )
+    assert not V.sound("relation", turns("Who was it?", "Which?", "The cat", "It was the cat."))
+    assert not V.sound("recall", turns("I like Spain", "Ok", "What is my dish?", "I don't know."))
+    moved = ("I'm moving house", "Exciting", "What street am I moving to?")
+    assert not V.sound("recall", turns(*moved, "You're moving to Willow Street."))
+    fixed = ("My pet is Pip", "Ok", "Sorry, I meant Pod", "Noted", "What is my pet called?")
+    assert V.sound("correction", turns(*fixed, "Your pet is called Pod."))
+    assert not V.sound("correction", turns(*fixed, "Your pet is called Pip."))

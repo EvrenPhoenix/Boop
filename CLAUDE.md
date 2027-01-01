@@ -3,7 +3,7 @@
 ## Boop 2: read before doing anything
 
 1. Read [docs/boop-2/RESUME.md](docs/boop-2/RESUME.md), then [docs/boop-2/state.json](docs/boop-2/state.json).
-2. Boop 2.0.0 was released on 28 December 2026. Start no new training, evaluation or release work on it unless the
+2. Boop 2.0.0 was released on 28 December 2026 and Boop 2.1.0, the same model trained further, on 1 January 2027. Start no new training, evaluation or release work on it unless the
    owner, Evren Phoenix, asks. Their open requests are listed in RESUME.md.
 3. Before any Kaggle accelerator job, check the quota and `state.json` → `gpu_hours`.
 4. The owner's full directive is in [docs/boop-2/DIRECTIVE.md](docs/boop-2/DIRECTIVE.md).
