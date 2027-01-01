@@ -128,6 +128,9 @@
   "probes_v3_test_macro": 0.687,
   "boop_2_0_0": 0.635,
   "gpt_1": 0.34,
-  "browser_identical_greedy": 1.0
+  "browser_identical_greedy": 1.0,
+  "merge_commit": "324269d37107998c83692efb07f135c80b45bd8f",
+  "pull_request": 29,
+  "live_checks": "Real Boop 2.1 on the deployed site, desktop and emulated phone: 2 passed. All 19 release files match SHA256SUMS.txt."
  }
 }

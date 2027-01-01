@@ -553,3 +553,6 @@ Both runs finished on Kaggle on 28 December (c17f 43 minutes, 1,055 updates from
 - Browser (free Colab, 2 virtual CPUs, WebAssembly): 40/40 greedy replies identical to the int8 Python model, 18.1
   tokens a second, 559 MiB peak.
 - Released as Boop 2.1.0. 'Beats GPT-1' holds for chat, HellaSwag and ARC-Easy, not for LAMBADA.
+- After release: all 19 files of `boop-2-v2.1.0` match `SHA256SUMS.txt`; the deployed site with the real Boop 2.1,
+  desktop and emulated phone on free Colab, passed both tests (loaded from the web in 8.0 s and 2.6 s; three scripted
+  turns, then a reload from the browser's cache; no errors or outside requests).

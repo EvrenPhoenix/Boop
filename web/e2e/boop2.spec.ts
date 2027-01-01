@@ -27,7 +27,7 @@ test('Boop 2 downloads once, chats, and loads again from the cache', async ({ pa
   await page.goto('./');
   const origin = new URL(page.url()).origin;
   page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) outside.push(r.url()); });
-  await expect(page.locator('#confirm-dialog')).toContainText('Download Boop 2?');
+  await expect(page.locator('#confirm-dialog')).toContainText('Download Boop 2.1?');
   await page.evaluate(() => localStorage.setItem('boop.settings.v1',
     JSON.stringify({ temperature: 0, topK: 15, maxNewChars: 200, memoryTurns: 6 })));
   await page.reload();
