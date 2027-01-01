@@ -5,18 +5,13 @@ history.
 
 ## Where things stand
 
-**Boop 2.0.0 was released on 28 December 2026** and is the default model on the website. It has 100,682,496
-parameters, a 20,480-entry byte-level BPE tokeniser and a 1,024-token context. Results are in the
-[evaluation](../../evaluations/boop-2/README.md) and the [model card](../../models/boop-2/model-card.md).
+**Boop 2.1.0 was released on 1 January 2027** and is the default model on the website. It is Boop 2.0.0 (28 December
+2026) trained further: 100,682,496 parameters, a 20,480-entry byte-level BPE tokeniser and a 1,024-token context.
+Results are in the [2.1.0 model card](../../models/boop-2.1/model-card.md).
 
-The same day the owner asked for three things:
-
-1. a plain chat page without the mascot, and a tidy repository;
-2. all of the owner's own material under the owner's proprietary terms, with no open-source licence text left;
-3. a better Boop 2 that beats GPT-1: **improve the existing model, not a new one**, using free Kaggle CPUs and GPUs
-   or free Colab GPUs.
-
-See [STATUS.md](STATUS.md) for how far each has got.
+The owner's three requests of 28 December 2026 (a plain chat page and tidy repository; proprietary terms on the
+owner's own material; a better Boop 2 that beats GPT-1) are done. The third has limits: the gain over 2.0.0 is within
+chance, and Boop is ahead of GPT-1 at chat, HellaSwag and ARC-Easy but not at everything. Nothing is queued.
 
 ## Rules that still apply
 
@@ -33,8 +28,8 @@ The full directive, with its amendments, is [DIRECTIVE.md](DIRECTIVE.md).
 
 | What | Where |
 |---|---|
-| Released model, browser files | `models/boop-2`; large files on the `assets/boop-2` branch and release `boop-2-v2.0.0` |
-| Weights the release was made from | `c16k`, listed in `state.json` → `best` |
+| Released models, browser files | `models/boop-2.1` (current) and `models/boop-2`; large files on `assets/boop-2.1` and `assets/boop-2`; releases `boop-2-v2.1.0` and `boop-2-v2.0.0` |
+| Weights the releases were made from | `c17f` (2.1.0) and `c16k` (2.0.0), in `state.json` → `release_2_1_0` and `best` |
 | Weight backups and recovery | [RECOVERY.md](RECOVERY.md) |
 | Training code and recipes | `training/`, [configs](../../configs/README.md), [training guide](../training.md) |
 | Data builders | `datasets/boop-2`, `datasets/boop-2-cpt`, [datasets/boop-2-chat](../../datasets/boop-2-chat/README.md) |
