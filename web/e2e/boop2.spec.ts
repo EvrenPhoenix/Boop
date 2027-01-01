@@ -33,7 +33,7 @@ test('Boop 2 downloads once, chats, and loads again from the cache', async ({ pa
   await page.reload();
   await page.locator('#confirm-ok').click();
   await ready(page);
-  await expect(page.locator('#model-select')).toHaveValue('boop-2');
+  await expect(page.locator('#model-select')).toHaveValue('boop-2.1');
 
   const who = await ask(page, 'Who are you?');
   console.log('reply:', who);
@@ -50,7 +50,7 @@ test('Boop 2 downloads once, chats, and loads again from the cache', async ({ pa
 
   await page.reload();
   await ready(page); // no download question the second time
-  await expect(page.locator('#model-select')).toHaveValue('boop-2');
+  await expect(page.locator('#model-select')).toHaveValue('boop-2.1');
   await page.locator('#info-btn').click();
   await expect(page.locator('#info-dialog')).toContainText("from this browser's cache");
   expect(problems).toEqual([]);

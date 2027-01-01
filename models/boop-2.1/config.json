@@ -1,0 +1,99 @@
+{
+ "id": "boop-2.1",
+ "name": "Boop 2.1",
+ "version": "2.1.0",
+ "creator": "Evren Phoenix",
+ "parameters": 100682496,
+ "release_tag": "boop-2-v2.1.0",
+ "licence": "Proprietary (see LICENSE in the repository); third-party training material keeps its own terms",
+ "date": "2027-01-01",
+ "summary": "Boop 2 further trained on 1,055 more updates of conversations: the same 100.7M-parameter model, carried on from the 2.0.0 weights.",
+ "base_model": "boop-2",
+ "architecture": {
+  "type": "decoder-only transformer (pre-RMSNorm)",
+  "architecture": "boop2",
+  "vocab_size": 20480,
+  "block_size": 1024,
+  "n_layer": 12,
+  "n_head": 12,
+  "head_dim": 64,
+  "n_embd": 768,
+  "feed_forward": 2048,
+  "activation": "SwiGLU",
+  "normalisation": "RMSNorm (eps 1e-5)",
+  "bias": false,
+  "positional_embedding": "rotary (base 10,000)",
+  "tied_embeddings": true
+ },
+ "tokenizer": "tokenizer.json",
+ "tokenizer_type": "byte-bpe",
+ "chat_format": {
+  "template": "<|system|>S<|end|>(<|user|>U<|end|><|assistant|>A<|end|>)*",
+  "system_prompt": "You are Boop, a small, friendly AI made by Evren Phoenix. You look like a lavender creature with a pink heart-shaped nose. You are warm and playful, you write in British English, and you say so when you are not sure.",
+  "stop": "<|end|>"
+ },
+ "sampling_defaults": {
+  "temperature": 0.3,
+  "top_k": 15,
+  "rep_penalty": 1.3,
+  "max_new_chars": 600,
+  "memory_turns": 6
+ },
+ "weights": {
+  "file": "boop-2.1.pt",
+  "sha256": "b1a183ff8cae379152d1e9331c51e332ecb508b7f750ce8a2e0caa46d041b555",
+  "bytes": 402767003
+ },
+ "browser": {
+  "manifest": "browser/boop-2.1.int8.manifest.json",
+  "weights_dtype": "int8+float32",
+  "weights_bytes": 101202944
+ },
+ "training": {
+  "initialised_from": "Boop 2.0.0 (boop-2.pt)",
+  "seed": 2026,
+  "pretraining_tokens": 1562000000,
+  "targeted_pretraining_tokens": 67000000,
+  "continued_pretraining_input_positions": 683000000,
+  "conversation_tuning_input_positions": 254803968,
+  "hardware": [
+   "Kaggle T4 x2 (free allowance)",
+   "free Colab GPUs for some generated conversations"
+  ],
+  "data": [
+   "datasets/boop-2",
+   "datasets/boop-2-cpt",
+   "datasets/boop-2-chat/build-summary-c16.json",
+   "datasets/boop-2-chat/build-summary-c17.json"
+  ],
+  "further_conversation_tuning_input_positions": 69140480
+ },
+ "evaluation": {
+  "report": "models/boop-2.1/model-card.md",
+  "probes_v3_test_sampled": 0.687,
+  "boop_2_0_0_probes_v3_test_sampled": 0.635,
+  "gpt_1_probes_v3_test_sampled": 0.34
+ },
+ "assets": [
+  {
+   "file": "boop-2.1.pt",
+   "description": "Full-precision weights (float32)",
+   "sha256": "b1a183ff8cae379152d1e9331c51e332ecb508b7f750ce8a2e0caa46d041b555",
+   "bytes": 402767003,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-2-v2.1.0/boop-2.1.pt"
+   ]
+  },
+  {
+   "file": "boop-2.1-evaluation.zip",
+   "description": "Evaluation results with every reply",
+   "sha256": "994bbdd933a4706fed751ed5c5bba2b0b99ad6bddc7658682b7d2598d3b4c608",
+   "bytes": 121547,
+   "in_repository": false,
+   "urls": [
+    "https://github.com/EvrenPhoenix/Boop/releases/download/boop-2-v2.1.0/boop-2.1-evaluation.zip"
+   ]
+  }
+ ]
+}

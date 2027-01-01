@@ -528,3 +528,28 @@ instructions. The probes were written by Claude, and the scoring is automatic: t
 
 **Next:** more conversations from Qwen3-14B aimed at those skills (`gen_vllm.py --mix`, with a shape filter for the
 memory kinds), then two fine-tunes on data build c17 (`training/kaggle/plans/gpt1-c17.json`).
+
+### c17 results and Boop 2.1.0 (1 January 2027)
+
+Both runs finished on Kaggle on 28 December (c17f 43 minutes, 1,055 updates from the 2.0.0 weights; c17k 2 h 43 min,
+4,220 updates from k3-end). Kaggle then refused output downloads ('too many requests') until 1 January. DEV, macro:
+
+| System | Temperature 0.5 | Temperature 0.3 |
+|---|---|---|
+| Boop 2.0.0 | 0.612 | 0.645 |
+| c17f | 0.669 | 0.715 |
+| c17k | 0.676 | 0.718 |
+| average of c17f and c17k | 0.677 | 0.703 |
+
+- c17k at 0.3 was first picked and run on TEST (0.679). It restarts the conversation tuning from the pre-trained base,
+  while the owner asked for the existing model to be improved. c17f carries on from the released weights and was level
+  on DEV, so c17f replaced it and was also run on TEST. TEST has therefore been used for two candidates; the switch was
+  made on the owner's requirement, before c17f's TEST result was known.
+- TEST, macro: c17f at 0.3 0.687 (int8 0.680), 2.0.0 as released 0.635, 2.0.0 at 0.3 0.666, GPT-1 0.340. Per probe
+  against 2.0.0: +0.027 [−0.019, +0.073]; at the same temperature +0.002 [−0.037, +0.046]. Within chance.
+- Categories up: chat, who-did-what, negation. Down: correction (0.62 to 0.33), emotion, admitting ignorance.
+- Benchmarks unchanged from 2.0.0 (HellaSwag 29.1%, ARC-Easy 39.4%, OpenBookQA 25.2%, PIQA 57.0%, WinoGrande 49.2%,
+  LAMBADA 19.2%).
+- Browser (free Colab, 2 virtual CPUs, WebAssembly): 40/40 greedy replies identical to the int8 Python model, 18.1
+  tokens a second, 559 MiB peak.
+- Released as Boop 2.1.0. 'Beats GPT-1' holds for chat, HellaSwag and ARC-Easy, not for LAMBADA.
