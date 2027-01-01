@@ -3,18 +3,25 @@
 import hashlib
 import json
 
+import pytest
+
 from boop.paths import model_config, model_dir, registry
 
-MID = "boop-2"
+DEFAULT = "boop-2.1"
+BOTH = ["boop-2", "boop-2.1"]
 
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def test_boop_2_is_the_default():
+def test_boop_2_1_is_the_default():
+    assert [m["id"] for m in registry()["models"] if m.get("default")] == [DEFAULT]
+
+
+@pytest.mark.parametrize("MID", BOTH)
+def test_registry_entry_matches_config(MID):
     models = registry()["models"]
-    assert [m["id"] for m in models if m.get("default")] == [MID]
     entry = next(m for m in models if m["id"] == MID)
     cfg = model_config(MID)
     assert entry["release_tag"] == cfg["release_tag"] == f"boop-2-v{cfg['version']}"
@@ -22,7 +29,8 @@ def test_boop_2_is_the_default():
     assert entry["browser_manifest"] == f"models/{MID}/{cfg['browser']['manifest']}"
 
 
-def test_checksums_and_browser_export():
+@pytest.mark.parametrize("MID", BOTH)
+def test_checksums_and_browser_export(MID):
     d, cfg = model_dir(MID), model_config(MID)
     for line in (d / "SHA256SUMS.txt").read_text().splitlines():
         digest, name = line.split("  ")

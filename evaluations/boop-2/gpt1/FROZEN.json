@@ -1,0 +1,8 @@
+{
+ "frozen_on": "2026-12-28",
+ "file": "probes_v3.py",
+ "sha256": "03cc664359753958390c7774e7a3fd2010f5b717e21bac4e31719f01238f95a8",
+ "dev": 55,
+ "test": 160,
+ "rule": "DEV guides choices. TEST is run once, on the final candidate, Boop 2.0.0 and GPT-1, and is never used to choose anything."
+}

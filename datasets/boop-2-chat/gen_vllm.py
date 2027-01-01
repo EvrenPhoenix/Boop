@@ -122,7 +122,9 @@ to Boop; apologising to Boop; asking how Boop is; asking what Boop can do; askin
 # kind -> (weight, shortest acceptable conversation in turns)
 KINDS = {"facts": (10, 2), "yes-no": (3, 2), "why-how": (3, 2), "meaning": (2, 2), "follow-up": (3, 4),
          "recall": (4, 4), "correction": (3, 4), "feelings": (6, 2), "unknowable": (3, 2), "clarify": (1, 4),
-         "creative": (2, 2), "social": (2, 2), "advice": (2, 2), "negation": (1, 2)}
+         "creative": (2, 2), "social": (2, 2), "advice": (2, 2), "negation": (1, 2),
+         # added 28 December 2026; weight 0 unless --mix asks for them, so earlier seeds give the same requests
+         "relation": (0, 4), "statement-check": (0, 4), "instruction": (0, 2)}
 
 
 def two(kind):
@@ -132,9 +134,23 @@ def two(kind):
     return ""
 
 
-def request(rng, n=8):
+def mix_weights(mix):
+    """'recall:6,correction:4' -> {kind: weight}; kinds not named are left out. None keeps the defaults."""
+    if not mix:
+        return {k: w for k, (w, _) in KINDS.items()}
+    out = {}
+    for part in mix.split(","):
+        kind, weight = part.split(":")
+        if kind not in KINDS:
+            raise SystemExit(f"unknown kind '{kind}'")
+        out[kind] = float(weight)
+    return out
+
+
+def request(rng, n=8, weights=None):
     """(kind, topic, prompt)."""
-    kind = rng.choices(list(KINDS), weights=[w for w, _ in KINDS.values()])[0]
+    weights = weights or mix_weights(None)
+    kind = rng.choices(list(weights), weights=list(weights.values()))[0]
     subject = rng.choice(SUBJECTS)
     topic = subject
     if kind == "facts":
@@ -153,13 +169,17 @@ def request(rng, n=8):
     elif kind == "recall":
         topic = rng.choice(DETAILS)
         body = (f"in which the person first tells Boop {topic}, then talks about {rng.choice(EVENTS)} for a turn, then asks "
-                "Boop for that detail. Boop's last reply contains the exact detail. Use a different detail every time, "
+                "Boop for that detail. Boop's last reply contains the exact detail and never says it does not know. Use a different detail every time, "
                 f"with names such as {', '.join(rng.sample(NAMES, 4))} or pets such as {', '.join(rng.sample(PETS, 3))}.")
     elif kind == "correction":
         topic = rng.choice(DETAILS)
         body = (f"in which the person tells Boop {topic}, then says it was wrong and gives the right one, then asks Boop "
-                "about it. Boop accepts the change without fuss and answers with the new detail only. Use names such as "
-                f"{', '.join(rng.sample(NAMES, 4))} or pets such as {', '.join(rng.sample(PETS, 3))}.")
+                "what it is now. Boop accepts the change without fuss and answers with the new detail. The person never "
+                f"asks about Boop's own life. Use names such as {', '.join(rng.sample(NAMES, 4))} or pets such as "
+                f"{', '.join(rng.sample(PETS, 3))}. The shape, with words you must not reuse: "
+                '''{"turns": [["user", "My brother is called Quilla."], ["assistant", "Hello to Quilla."], '''
+                '''["user", "Sorry, I meant Zebedee."], ["assistant", "Zebedee it is."], '''
+                '''["user", "What is my brother called?"], ["assistant", "Your brother is called Zebedee."]]}.''')
     elif kind == "feelings":
         topic = rng.choice(FEELINGS)
         body = (f"in which the person is {topic} because of something to do with {rng.choice(EVENTS)}. Boop's first reply "
@@ -182,6 +202,30 @@ def request(rng, n=8):
         topic = rng.choice(EVENTS)
         body = (f"in which the person asks what to do about a small everyday problem to do with {topic} or a friend or "
                 "relative. Boop gives one kind, sensible suggestion.")
+    elif kind == "relation":
+        topic = rng.choice(EVENTS)
+        a, b = rng.sample(NAMES, 2)
+        body = (f"in which the person first tells Boop one fact about two people or pets to do with {topic}, such as who "
+                "gave, taught, helped or visited whom, who is older or taller, or who has which job; Boop acknowledges it "
+                "in a few words; then the person asks which one it was, and Boop names the right one. Ask about either "
+                f"side equally often. Use names such as {a}, {b}, {', '.join(rng.sample(NAMES, 3))}, or words such as my "
+                "aunt, my brother or my neighbour. The shape, with names you must not reuse: "
+                '''{"turns": [["user", "Quilla lent Zebedee a torch."], ["assistant", "That was kind of Quilla."], '''
+                '''["user", "Who borrowed the torch?"], ["assistant", "Zebedee borrowed it."]]}.''')
+    elif kind == "statement-check":
+        topic = rng.choice(DETAILS)
+        body = ("in which the person first states one thing about themselves that they can or cannot do, like or do not "
+                "like, have or have never done; Boop acknowledges it; the person then talks about something else and "
+                "Boop replies; then the person asks a yes-or-no question about the first thing, and Boop answers Yes or "
+                "No and restates it. Half the first statements are negative, so half the answers are No. The shape, "
+                "with words you must not reuse: "
+                '''{"turns": [["user", "I can't juggle."], ["assistant", "Juggling is tricky."], ["user", "It is windy."], '''
+                '''["assistant", "Hold on to your hat."], ["user", "Can I juggle?"], ["assistant", "No, you can't juggle."]]}.''')
+    elif kind == "instruction":
+        body = ("in which the person gives Boop a small exact instruction, such as to say only one given word, to answer "
+                "in one word, to answer yes or no, to count up or down between two small numbers, to spell a short word, "
+                "to say the opposite of a word, or to name two or three things of a kind. Boop does exactly that and "
+                "adds nothing else.")
     else:
         body = (f"about {subject}. Each asks for something that is not so, such as 'name one that is not ...' or 'which "
                 "of these does not ...', and Boop answers correctly.")
@@ -201,11 +245,53 @@ def remembered(turns):
     return bool(said & set(_WORDS.findall(turns[-1][1].lower())))
 
 
+_ASKS = re.compile(r"\?|^\s*(what|who|where|which|when|how|remind|tell|say|can you|do you|and )", re.I)
+_NO_ANSWER = re.compile(r"(don't|do not) know|not sure|no idea|can't (tell|know|see|remember)|haven't (told|said)", re.I)
+_CHANGES = re.compile(r"\b(sorry|actually|no|not|wrong|meant|mean|changed|instead|oops|wait|correction|really)\b", re.I)
+_NEGATION = re.compile(r"\b(not|never|no|cannot|without)\b|n't\b", re.I)
+
+
+_ABOUT_BOOP = re.compile(r"\byour (favourite|name)\b", re.I)
+
+
+def _details(*texts):
+    return set(_WORDS.findall(" ".join(texts).lower())) - _COMMON
+
+
+def sound(kind, turns):
+    """Whether a conversation of a memory kind has the shape it was asked for. Used by targeted runs only."""
+    if any(n in t for _, t in turns for n in ("Quilla", "Zebedee", "juggl")):  # the prompts' examples
+        return False
+    if kind not in ("recall", "correction", "relation", "statement-check"):
+        return True
+    users = [t for r, t in turns if r == "user"]
+    question, answer = users[-1], turns[-1][1]
+    if len(users) < 2 or "?" in users[0] or not _ASKS.search(question) or _NO_ANSWER.search(answer):
+        return False
+    if kind != "statement-check":
+        if _ABOUT_BOOP.search(question):
+            return False
+        if kind == "correction":  # the answer gives a word that arrived with the correction
+            given = _details(*[u for u in users[1:-1] if _CHANGES.search(u)]) - _details(users[0])
+        else:  # the answer gives an earlier word that the question did not
+            given = _details(*users[:-1]) - _details(question)
+        return bool(given & _details(answer))
+    if kind == "statement-check":
+        yes_no = re.match(r"\W*(yes|no)\b", answer, re.I)
+        said = set(_WORDS.findall(users[0].lower())) - _COMMON
+        if len(users) < 3 or not yes_no or not said & set(_WORDS.findall(answer.lower())):
+            return False
+        return bool(_NEGATION.search(question)) or (yes_no[1].lower() == "no") == bool(_NEGATION.search(users[0]))
+    return True
+
+
 class Keeper(G.Keeper):
     """gen_open's screen and de-duplication; a fact may be met a few more times, asked in different words."""
 
-    def take(self, line, min_turns=2, max_reply=2, recall=False):
+    def take(self, line, min_turns=2, max_reply=2, recall=False, kind=None):
         turns, why = G.clean(line)
+        if turns and kind and not sound(kind, turns):
+            turns, why = None, "wrong-shape"
         if turns and len(turns) < min_turns:
             turns, why = None, "too-few-turns"
         if turns and recall and not remembered(turns):
@@ -233,15 +319,17 @@ def worker(a):
               max_num_seqs=a.parallel, seed=a.seed)
     print(f"model ready after {time.time() - t0:.0f} s", flush=True)
     rng, keeper, tokens, batches = random.Random(a.seed), Keeper(), 0, 0
+    weights = mix_weights(a.mix)
     start = time.time()
 
     def stats():
         return {"batches": batches, "completion_tokens": tokens, "tokens_per_s": round(tokens / max(1.0, time.time() - start), 1),
                 "stats": dict(keeper.stats), "seed": a.seed, "model": {**MODEL, "repo": a.model}, "elapsed_s": round(time.time() - t0)}
 
-    with open(out / "open.jsonl", "a", encoding="utf-8") as f:
+    # a targeted mix goes to its own file, so the data build can weight it apart from the ordinary conversations
+    with open(out / ("targeted.jsonl" if a.mix else "open.jsonl"), "a", encoding="utf-8") as f:
         while keeper.stats["kept"] < a.target and time.time() - t0 < a.max_hours * 3600:
-            reqs = [request(rng) for _ in range(a.batch)]
+            reqs = [request(rng, weights=weights) for _ in range(a.batch)]
             msgs = [[{"role": "system", "content": G.SYSTEM}, {"role": "user", "content": u}] for _, _, u in reqs]
             sp = SamplingParams(temperature=0.85, top_p=0.95, max_tokens=800, seed=a.seed * 1_000_003 + batches)
             res = llm.chat(msgs, sp, chat_template_kwargs={"enable_thinking": False}, use_tqdm=False)
@@ -250,8 +338,9 @@ def worker(a):
                 o = r.outputs[0]
                 tokens += len(o.token_ids)
                 for line in G.conversations(o.text):
-                    turns = keeper.take(line, KINDS[kind][1], 4 if kind in ("facts", "yes-no", "unknowable") else 2,
-                                        kind in ("recall", "correction"))
+                    turns = keeper.take(line, KINDS[kind][1],
+                                        4 if kind in ("facts", "yes-no", "unknowable", "instruction") else 2,
+                                        kind in ("recall", "correction", "relation"), kind if a.mix else None)
                     if turns:
                         f.write(json.dumps({"turns": turns, "kind": kind, "topic": topic}, ensure_ascii=False) + "\n")
             f.flush()
@@ -294,6 +383,7 @@ def main(argv=None):
     ap.add_argument("--memory", type=float, default=0.92)
     ap.add_argument("--model", default=MODEL["repo"])
     ap.add_argument("--revision", default=MODEL["revision"])
+    ap.add_argument("--mix", help="kind:weight pairs, such as recall:4,correction:3; default: every usual kind")
     ap.add_argument("--worker", action="store_true", help="run in this process on the visible GPU")
     a = ap.parse_args(argv)
     if a.worker:
@@ -307,7 +397,7 @@ def main(argv=None):
         args = [python, str(Path(__file__).resolve()), "--worker", "--out", str(Path(a.out) / f"g{g}"),
                 "--seed", str(a.seed + i), "--max-hours", str(a.max_hours), "--target", str(a.target),
                 "--batch", str(a.batch), "--parallel", str(a.parallel), "--memory", str(a.memory),
-                "--model", a.model, "--revision", a.revision]
+                "--model", a.model, "--revision", a.revision] + (["--mix", a.mix] if a.mix else [])
         Path(a.out, f"g{g}").mkdir(parents=True, exist_ok=True)
         log = open(Path(a.out, f"g{g}", "worker.log"), "w")
         procs.append((g, subprocess.Popen(args, env=dict(os.environ, CUDA_VISIBLE_DEVICES=g), stdout=log,

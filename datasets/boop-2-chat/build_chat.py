@@ -61,6 +61,9 @@ EMOTION = re.compile(r"\b(?:i feel|i'm feeling|i am feeling|sad|lonely|anxious|a
                      r"|heartbroken|grief|grieving|died|passed away|broke up|break-up|cry|crying|happy|excited|proud)\b", re.I)
 
 
+# Hashes of every probe set that will still be run: training text that overlaps one of them is dropped.
+PROBE_HASHES = ("evaluations/boop-2/probe_ngrams.json", "evaluations/boop-2/gpt1/probe_ngrams.json")
+
 def say(*a):
     print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
 
@@ -315,26 +318,30 @@ def identity(path, probe, st):
     return out
 
 
-def open_files(paths):
+def open_files(paths, name="open.jsonl"):
     """Each path is an open.jsonl file, or a folder searched for them (attached notebook outputs)."""
     found = []
     for p in map(Path, paths):
-        found += sorted(p.rglob("open.jsonl")) if p.is_dir() else [p]
+        found += sorted(p.rglob(name)) if p.is_dir() else [p]
     if not found:
-        sys.exit("--open-chat: no open.jsonl found")
+        sys.exit(f"no {name} found")
     return found
 
 
-def open_chat(files, probe, st, skip_kinds=(), emotion_repeat=True):
+def open_chat(files, probe, st, skip_kinds=(), emotion_repeat=True, keep=None):
     """Conversations written by an open-weight model (gen_open.py), screened like every other source and kept
     once each. skip_kinds leaves out whole kinds of conversation (c16 drops 'feelings', whose replies were generic);
-    emotion_repeat=False stops emotional ones being repeated, which was meant for OpenAssistant."""
+    emotion_repeat=False stops emotional ones being repeated, which was meant for OpenAssistant. keep(row) can
+    refuse a row (targeted conversations must still have the shape they were asked for)."""
     out, seen = [], set()
     for path in files:
         for line in open(path, encoding="utf-8"):
             row = json.loads(line)
             if row.get("kind") in skip_kinds:
                 st["open:skipped-kind"] += 1
+                continue
+            if keep and not keep(row):
+                st["open:wrong-shape"] += 1
                 continue
             turns = merge_turns([tuple(t) for t in row["turns"]])
             if any(F.copies_illustration(t) for _, t in turns):
@@ -557,6 +564,10 @@ def main():
                     help="with --boop-voice: how often one long Boop-voice reply may appear (other sources keep 3)")
     ap.add_argument("--open-chat", nargs="*", default=[],
                     help="open.jsonl files or folders: conversations written by an open-weight model (gen_open.py)")
+    ap.add_argument("--targeted-chat", nargs="*", default=[],
+                    help="targeted.jsonl files or folders: open-model conversations aimed at weak skills, screened like "
+                         "--open-chat and copied --targeted-repeat times into the training mix")
+    ap.add_argument("--targeted-repeat", type=int, default=1)
     ap.add_argument("--open-skip-kinds", nargs="*", default=[], help="kinds of --open-chat conversation to leave out")
     ap.add_argument("--no-open-emotion-repeat", action="store_true",
                     help="do not repeat emotional --open-chat conversations in the training mix")
@@ -585,8 +596,11 @@ def main():
     if hashlib.sha256((base / "tokenizer.json").read_bytes()).hexdigest() != base_man["tokenizer"]["sha256"]:
         sys.exit("base tokeniser does not match its manifest")
     seq = int(base_man["seq"])
-    pj = json.loads((ROOT / "evaluations/boop-2/probe_ngrams.json").read_text())
-    probe = {"shingles": set(pj["shingles8"]), "messages": set(pj["messages"])}
+    probe = {"shingles": set(), "messages": set()}
+    for f in PROBE_HASHES:
+        pj = json.loads((ROOT / f).read_text())
+        probe["shingles"] |= set(pj["shingles8"])
+        probe["messages"] |= set(pj["messages"])
     st = Counter()
     convs = []
     system = bpe2.SYSTEM_PROMPTS[a.system_prompt]
@@ -622,6 +636,15 @@ def main():
     if files:
         got = open_chat(files, probe, st, set(a.open_skip_kinds), not a.no_open_emotion_repeat)
         say("open", len(got))
+        convs += got
+    targeted = open_files(a.targeted_chat, "targeted.jsonl") if a.targeted_chat else []
+    if targeted:
+        sys.path.insert(0, str(HERE))
+        from gen_vllm import sound
+
+        shaped = lambda row: sound(row["kind"], row["turns"])  # some generation runs used an older filter
+        got = [dict(c, targeted=True) for c in open_chat(targeted, probe, st, emotion_repeat=False, keep=shaped)]
+        say("targeted", len(got))
         convs += got
     if a.boop_classic:
         got = classic(a.boop_classic, a.classic_seed, probe, st)
@@ -682,8 +705,9 @@ def main():
     for name, cs in mixes.items():
         cs = cs + [c for c in cs if c.get("emotion")]  # emotional OpenAssistant conversations twice
         cs = cs + [c for c in cs if c["source"] == "identity"] * max(0, a.identity_repeat - 1)
+        cs = cs + [c for c in cs if c.get("targeted")] * max(0, a.targeted_repeat - 1)
         rng.shuffle(cs)
-        composition[name] = dict(Counter(c["source"] for c in cs))
+        composition[name] = dict(Counter("targeted" if c.get("targeted") else c["source"] for c in cs))
         packed[f"{name}.train"] = pack(out, f"{name}.train", examples(cs), seq)
         say("packed", name, packed[f"{name}.train"])
     groups = ({"": lambda s: s not in TASK, "_task": lambda s: s in TASK} if a.nontask_dev else {"": lambda s: True})
@@ -721,12 +745,13 @@ def main():
                "system_prompt_sha256": hashlib.sha256(system.encode()).hexdigest(), "squad": a.squad,
                "reply_words": a.reply_words, "squad_no_answer_text": SQUAD_NO_ANSWER if a.squad else None, "nontask_dev": a.nontask_dev, "base_manifest_sha256": sha256_file(base / "manifest.json"),
                "sources_sha256": sha256_file(HERE / "sources.json"),
-               "probe_ngrams_sha256": sha256_file(ROOT / "evaluations/boop-2/probe_ngrams.json"),
+               "probe_ngrams_sha256": {f: sha256_file(ROOT / f) for f in PROBE_HASHES},
                "identity_sha256": sha256_file(a.identity) if a.identity else None,
                "boop_classic": {"n": a.boop_classic, "seed": a.classic_seed, "reply_max": a.classic_reply_max,
                                 "author": "Claude, for Boop-1.7 at the owner's request (datasets/boop-1.7/README.md)"}
                if a.boop_classic else None,
                "open_chat_sha256": [sha256_file(f) for f in files],
+               "targeted_chat_sha256": [sha256_file(f) for f in targeted], "targeted_repeat": a.targeted_repeat,
                "open_skip_kinds": sorted(a.open_skip_kinds), "open_emotion_repeat": not a.no_open_emotion_repeat,
                "boop_voice": {"n": a.boop_voice, "seed": a.boop_voice_seed, "version": a.boop_voice_version,
                               "reply_max": a.voice_reply_max,
