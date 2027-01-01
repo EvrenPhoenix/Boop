@@ -52,7 +52,9 @@ travels inside the notebook. Each Kaggle version is therefore pinned to the exac
 ## Launching training (only with the owner's permission)
 
 Prerequisites: the Kaggle CLI is authenticated for `evrenphoenix` (credentials stay in the CLI's own
-config, never in notebooks or git), and the data build `evrenphoenix/boop2-data-build` is complete.
+config, never in notebooks or git), and the data build `evrenphoenix/boop2-data-build` is complete. Kaggle was
+cleared on 1 January 2027, so the data build must be made again and both notebooks pushed again first
+([recovery notes](boop-2/RECOVERY.md)).
 
 1. **Check quota and that nothing is running.**
    `kaggle quota` shows the hours used, remaining and the weekly reset. `kaggle kernels list --mine`
@@ -181,7 +183,8 @@ recompilation, and an exact save, reload and next-step test.
 ## Data
 
 The Boop 2 data is built on Kaggle CPU by `datasets/boop-2/acquire.py` (kernel `boop2-data-acquire`)
-and `build.py` (kernel `boop2-data-build`). Their outputs are the training inputs; keep both kernels.
+and `build.py` (kernel `boop2-data-build`). Their outputs are the training inputs; keep both kernels
+once they are rebuilt (the originals were deleted on 1 January 2027).
 Counts and checksums are in `datasets/boop-2/build-summary.json`, and licences in
 `datasets/boop-2/DATA_LICENSES.md`. No document text goes into git or logs. To rebuild, run
 `python training/kaggle/make_kernel.py --stage data-build --out DIR` and push that folder; this is CPU

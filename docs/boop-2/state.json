@@ -32,7 +32,7 @@
  },
  "best": {
   "candidate": "c16k (boop2-chat-data-c16 from k3-end, lr 3e-4)",
-  "location": "kernel output evrenphoenix/boop2-phaseb-c13 runs/c16k/weights/",
+  "location": "branch assets/boop-2 (boop-2.pt in parts) and release boop-2-v2.0.0; the Kaggle kernel output was deleted on 1 January 2027",
   "sha256": "69919e8c50ca9ca668338c44ef08420639a432778645dc889666e42c70d70f64",
   "decoding": "rp1.3x_t0.5",
   "official_dev": 0.7732,
@@ -49,11 +49,12 @@
   }
  },
  "backups": {
-  "weights": "kaggle dataset evrenphoenix/boop2-checkpoints-backup (private, 17 .pt files)",
-  "private_records": "kaggle dataset evrenphoenix/boop2-private-records (private)",
-  "baselines": "kaggle dataset evrenphoenix/boop2-baselines (private)",
-  "phase_b_best": "kaggle dataset evrenphoenix/boop2-phaseb-best (private, s8-soup-end.pt + .json, sidecar beside the file)",
-  "final_candidate": "kaggle dataset evrenphoenix/boop2-final-candidate (private)"
+  "note": "All named Kaggle kernels and all datasets were deleted on 1 January 2027 at the owner's request. See RECOVERY.md.",
+  "weights": "only the released weights survive: branches assets/boop-2.1 (c17f) and assets/boop-2 (c16k)",
+  "private_records": "deleted with Kaggle",
+  "baselines": "in git: models/boop-1.7 (boop-1.7.pt, tokenizer.json) and datasets/boop-1.7/v6/test_probes.jsonl",
+  "phase_b_best": "deleted with Kaggle",
+  "final_candidate": "released as Boop 2.0.0: branch assets/boop-2"
  },
  "completed": [
   "round1: data, tokeniser, pre-training, SFT, evaluation (not promoted)",

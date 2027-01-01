@@ -7,43 +7,50 @@ never in git, notebooks, logs or this file.
 Unreleased Boop 2 weights are private research artefacts. Do not publish them, and do not attach them to a GitHub
 release, unless a release under [RELEASE-PLAN.md](RELEASE-PLAN.md) has passed the promotion rules.
 
+**Kaggle was cleared on 1 January 2027.** The owner had every named Kaggle notebook (kernel), with its outputs, and
+every dataset on the account deleted. Anything that was only there is gone, unless the owner holds another copy. The
+released models are safe in git: see section 4.
+
 ## 1. Where each kind of artefact lives
 
-| Artefact | Primary copy | Redundant copy |
-|---|---|---|
-| Source code, configs, recipes, evaluation code, probe sets, results, reports | GitHub `EvrenPhoenix/Boop`, branch `main` | Every clone |
-| Released Boop 2.0.0 | Release `boop-2-v2.0.0` and branch `assets/boop-2` | `models/boop-2/config.json` checksums |
-| Boop 2.0.0 source weights (`c16k`) | Kernel output `evrenphoenix/boop2-phaseb-c13`, `runs/c16k/weights/` | Private Kaggle dataset `evrenphoenix/boop2-final-candidate` |
-| Boop 2 weights and resumable state (17 files, fp32 `boop-weights/1`) | Kaggle kernel outputs (below) | Private Kaggle dataset `evrenphoenix/boop2-checkpoints-backup` (created 18 December 2026) |
-| Phase B best, s8 soup (`s8-soup-end.pt`, sha256 `b59ddd32…688a`, with its sidecar beside it) | Kernel output `evrenphoenix/boop2-phaseb-c3`, `soups/s8/weights/` | Private Kaggle dataset `evrenphoenix/boop2-phaseb-best` (created 20 December 2026) |
-| Boop 2 tokeniser (training copy) | Kaggle `boop2-data-build` output, `data/tokenizer.json`, SHA-256 `a8770b16…1120` | Private dataset `evrenphoenix/boop2-private-records`. The browser-format copy is in git at `web/tests/fixtures/boop-2-tokenizer.json` |
-| Pre-training and fine-tuning data shards | Kaggle `boop2-data-build` output (`data/`, with `SHA256SUMS.txt` and `attribution.csv.gz`) | Rebuild from git: `datasets/boop-2/build.py` |
-| Round-two chat data | Kaggle `boop2-chat-data` (c1–c3) and `boop2-chat-data-c5` outputs | Rebuild: `datasets/boop-2-chat/build_chat.py` |
-| CPT data | Kaggle `boop2-cpt-data` v2 output, SHA256SUMS `df63d4f0…` | Rebuild: `datasets/boop-2-cpt/build_cpt.py` |
-| Boop-1.7 baseline for evaluation, Boop 2 TEST probes | Private Kaggle dataset `evrenphoenix/boop2-baselines` | Boop-1.7 is also a public GitHub release |
-| Private progress log, blind-sheet keys, data-build logs, kernel sources | `~/boop2-private/` in the working container | Private dataset `evrenphoenix/boop2-private-records` |
-| Released Boop 1.x models | GitHub releases `boop-1-v1.0.0` to `boop-1-v1.7.0`, branches `assets/boop-1…1.7` | `models/*/config.json` checksums |
-| Boop-1.8 research (paused) | Branch `claude/boop-1.8`, draft PR #5; Kaggle datasets `boop18-*` | – |
-
-**Kaggle kernel outputs.** Each output is replaced only if that kernel is pushed again. New experiments therefore use
-new slugs.
-
-| Kernel | Holds |
+| Artefact | Where it is |
 |---|---|
-| `boop-gpu-trainer` (v of 18 Dec 04:15Z) | `weights/boop-2-pretrain-end`, `weights/boop-2-sft-end`, `snapshots/best-pretrain`, `snapshots/best-sft`, `sft-u00104/208/312`, `checkpoints/ckpt-p1-u000280` and `ckpt-p1-u000313` (resumable, with optimiser state) |
-| `boop2-chat-exp` | c1, c2 and c3 end weights, best snapshots and periodic snapshots |
-| `boop2-round2b-r2` | k1 end weights and `cpt-u00257/514`; c5k1 and c5ctrl end weights, best (update 125) and update 134 snapshots; evaluation reports |
-| `boop2-round2b` (attempt 1, stopped early) | A partial k1 (best and update 257 snapshots) and a c5ctrl update-20 checkpoint. Superseded and kept only for the record |
+| Source code, configs, recipes, evaluation code, probe sets, results, reports | GitHub `EvrenPhoenix/Boop`, branch `main`, and every clone |
+| Boop 2.1.0 full-precision weights (`c17f`) | Branch `assets/boop-2.1`, in nine parts; release `boop-2-v2.1.0` |
+| Boop 2.0.0 full-precision weights (`c16k`) | Branch `assets/boop-2`, in nine parts; release `boop-2-v2.0.0` |
+| Boop 2 browser files (int8) | `models/boop-2.1/browser` and `models/boop-2/browser` |
+| Boop 2 tokeniser (training copy) | `models/boop-2.1/tokenizer.json` and `models/boop-2/tokenizer.json`, SHA-256 `a8770b16…1120` |
+| Boop-1.7 baseline for evaluation | `models/boop-1.7/boop-1.7.pt` and `tokenizer.json`; also a GitHub release |
+| Boop-1.7 TEST probes used with it | `datasets/boop-1.7/v6/test_probes.jsonl` |
+| Released Boop 1.x models | `models/`; releases `boop-1-v1.0.0` to `boop-1-v1.7.0`; branches `assets/boop-1` to `assets/boop-1.7` |
+| Boop-1.8 research (paused) | Code and results only: branch `claude/boop-1.8`, draft PR #5 |
 
-**Lost by design.** These were not saved and cannot be recovered:
+### Deleted with Kaggle
 
-- **The resumable state for the c5 and k1 runs.** The runner deleted checkpoints after a run finished and its weights
-  were written. To continue them, start from their end weights with a fresh optimiser.
-- **The pre-training optimiser state.** Only the SFT-phase checkpoints keep optimiser state.
+| Artefact | Was in | What can be done now |
+|---|---|---|
+| Original pre-trained and fine-tuned weights, and the resumable SFT state | `boop-gpu-trainer`, `boop2-checkpoints-backup` | Retrain |
+| Continued pre-training weights, k1 and k3 | `boop2-round2b-r2`, `boop2-cpt-k3`, `boop2-checkpoints-backup` | Retrain |
+| Unreleased conversation runs (c1 to c15, c16, c17k) and the weight soups | `boop2-chat-exp`, `boop2-round2b-r2`, `boop2-phaseb-*`, `boop2-phaseb-best` | Retrain. The recipes and results are in git |
+| Pre-training, continued pre-training and conversation data builds | `boop2-data-build`, `boop2-cpt-data`, `boop2-cpt-k2-data`, `boop2-chat-data*` | Rebuild: see section 3 |
+| Conversations written by open models | `boop2-open-gen-*`, `boop2-targeted-gen`, `boop2-open-colab`, `boop2-targeted` | Generate again; the text will not be identical |
+| Private progress log, blind-sheet keys, data-build logs | `boop2-private-records` | Nothing. The blind sheets and ratings are in git under `evaluations/boop-2/results` |
+| Boop-1.8 weights and training shards | `boop18-main`, `boop18-pilot`, `boop18-*` datasets | Retrain from the branch |
 
-## 2. Checksums (SHA-256) of the backed-up weights
+**What this means for new work.** The only Boop 2 weights left are the two releases. Fine-tune from `boop-2.1.pt` or
+`boop-2.pt` with a fresh optimiser (section 3); starting from an earlier base means training that base again.
 
-The names are as stored in `boop2-checkpoints-backup`. The kernel paths are given in section 1.
+## 2. Checksums (SHA-256)
+
+Weights that survive:
+
+| File | Run | SHA-256 |
+|---|---|---|
+| `boop-2.1.pt` | `c17f` | `b1a183ff8cae379152d1e9331c51e332ecb508b7f750ce8a2e0caa46d041b555` |
+| `boop-2.pt` | `c16k` | `69919e8c50ca9ca668338c44ef08420639a432778645dc889666e42c70d70f64` |
+
+The 17 files below were in the deleted `boop2-checkpoints-backup`. Their checksums are kept only to identify a copy, if
+one turns up.
 
 | File | Origin | SHA-256 |
 |---|---|---|
@@ -58,63 +65,66 @@ The names are as stored in `boop2-checkpoints-backup`. The kernel paths are give
 | `exp1_c2-best-chat.pt` | c2 best | `899b71edba89e57bcd7e27c89887646a79ef2ae15f31f622586a6c3dbccd160d` |
 | `exp1_c3-chat-end.pt` | c3 end | `896fc635340ef10bea76e5fbd2729ff2c74f425beeb745e7be0e1c324c4b1935` |
 | `exp1_c3-best-chat.pt` | c3 best | `a8416df419b76e572a3be7573fe6cd674f0affee537e32d83da3ec87cfc7baf0` |
-| `phaseB_k1-cpt-end.pt` | k1 end: **preferred base for future fine-tunes** | `5c99e70d45f651ff79d4048e4366a65ed824061832b91d9659fa5081085256f5` |
+| `phaseB_k1-cpt-end.pt` | k1 end (was the preferred base for fine-tunes) | `5c99e70d45f651ff79d4048e4366a65ed824061832b91d9659fa5081085256f5` |
 | `phaseB_k1-cpt-u00514.pt` | k1 snapshot, update 514 | `dea664750e070752293c04ded9ae2d3d7838c91c914b54e802919c9f41801f19` |
-| `phaseB_c5k1-chat-end.pt` | **Nominated candidate** (use with rp1.3x) | `84fc8bd516f6d667d10c5cd8966326025f0d408b78bf240bc49b8c283baa58a4` |
+| `phaseB_c5k1-chat-end.pt` | c5k1 end (was the nominated candidate) | `84fc8bd516f6d667d10c5cd8966326025f0d408b78bf240bc49b8c283baa58a4` |
 | `phaseB_c5k1-best-chat-u125.pt` | c5k1 loss-best | `3c878b57d249c0ec03b4e911b2d0da19884cfa47b2b25bd64ede6b55fed629ac` |
 | `phaseB_c5ctrl-chat-end.pt` | Matched control, equivalent to c5k1 | `d7d181a915b6bd6137024618e4762ef77541e76df4ed1ee5b0ba499d3c9c6d6f` |
 | `phaseB_c5ctrl-best-chat-u125.pt` | c5ctrl loss-best | `4212cd93416fa6440f4e4b218697f1c3c9ed8dcaff897f21c257de383b5d5d70` |
 
-**Weight metadata.** The `.json` sidecar for each weights file holds:
-
-- recipe and code hashes;
-- tokeniser hash;
-- token counters.
-
-The sidecars are in the dataset under `meta/`. Kaggle unpacked `meta.tar.gz`, so its checksum line no longer applies.
-
 ## 3. Recovery procedures
 
-### Get a weights file back
+### Get the released weights back
 
-Use the Kaggle CLI. The credential comes from the environment, never from a file in the repository.
+From the repository root, `python scripts/download_assets.py boop-2.1` fetches the release file and checks it. Without
+the release, join the parts on the assets branch:
 
 ```
-kaggle datasets download evrenphoenix/boop2-checkpoints-backup -f phaseB_c5k1-chat-end.pt -p /tmp/w
-sha256sum /tmp/w/phaseB_c5k1-chat-end.pt     # compare with the table above
+git fetch --depth 1 origin assets/boop-2.1
+mkdir -p /tmp/w && git archive FETCH_HEAD | tar -x -C /tmp/w
+cat /tmp/w/boop-2.1.pt.part-* > /tmp/w/boop-2.1.pt
+sha256sum /tmp/w/boop-2.1.pt     # compare with section 2
 ```
 
-Inside a Kaggle kernel, add the dataset as an input instead. It mounts at
-`/kaggle/input/datasets/evrenphoenix/boop2-checkpoints-backup/`.
+For 2.0.0, use `assets/boop-2` and `boop-2.pt`. Weights load with `--init-weights` (see
+[docs/training.md](../training.md)).
 
-Weights load with `--init-weights` (see [docs/training.md](../training.md)). The trainer also reads the weights' `.json`
-sidecar, which must sit next to the weights file with the same name. In this dataset the sidecars are under `meta/meta/`
-with path-style names. To use a backed-up file directly:
+The trainer also needs a `.json` sidecar with the same name beside the weights. The releases do not include it, but the
+weights file holds the same metadata, so it can be rebuilt. Check the SHA-256 above first, then run this from the
+repository root:
 
-1. copy the weights file and its sidecar into a working folder;
-2. rename the sidecar to `<weights name>.json`.
-
-Where the original kernel output still exists, it is simpler to use that, because it has the sidecars in place. Phase B
-cycle 1 does this.
-
-### Resume the original SFT run
-
-`orig_resume-ckpt-p1-u000313.pt` is a full trainer checkpoint. Place it where the trainer expects checkpoints and start
-with resume. It finished its schedule, so resuming is only useful for an extension of that exact run.
+```
+python - /tmp/w/boop-2.1.pt <<'PY'
+import json, sys
+from pathlib import Path
+import torch
+from training.common.checkpoint import sha256_file
+p = Path(sys.argv[1])
+meta = torch.load(p, map_location="cpu", weights_only=True)["meta"]
+side = dict(meta, file=p.name, sha256=sha256_file(p), bytes=p.stat().st_size)
+p.with_suffix(".json").write_text(json.dumps(side, indent=1))
+PY
+python -m training.common.weights verify /tmp/w/boop-2.1.pt
+```
 
 ### Rebuild data
 
-The build scripts are deterministic, given the same sources and seeds. Run them as Kaggle CPU kernels through
-`training/kaggle/make_kernel.py`, and compare against the recorded `SHA256SUMS`.
+Run the build scripts as Kaggle CPU kernels through `training/kaggle/make_kernel.py`, in this order:
 
-### Restore the private records
+1. `data-acquire`, then `data-build` (`datasets/boop-2`);
+2. `cpt-data` and `cpt-k2-data` (`datasets/boop-2-cpt`);
+3. `chat-data` (`datasets/boop-2-chat`).
 
-Download `evrenphoenix/boop2-private-records` into `~/boop2-private/`. It holds:
+The scripts are deterministic given the same sources and seeds, but a source that has changed or gone offline will
+change the result. The `SHA256SUMS.txt` files went with the kernels, so compare with the `build-summary*.json` files in
+git instead.
 
-- `PROGRESS.md`;
-- the blind-sheet keys `blind/key1_dev2.json` and `blind/key2_dev.json`;
-- the round-one data-build logs and kernel sources;
-- the training tokeniser.
+### Before running any Kaggle stage
+
+`training/kaggle/make_kernel.py` and the plans in `training/kaggle/plans` still name deleted kernels and datasets as
+inputs. Each one must exist again before a stage that uses it will run. In particular, the evaluation stages and
+`round2b-gpu` attach the dataset `boop2-baselines`. To recreate it, upload `boop-1.7.pt`, `tokenizer.json` and
+`test_probes.jsonl` from the places in section 1 as a private dataset.
 
 ### Roll back the website to Boop-1.7
 
@@ -127,11 +137,14 @@ Boop 2 became the default on 28 December 2026. To go back:
 Visitors who have already chosen Boop 2 keep it until they pick another model; to withdraw it from the site too, also
 set its `status` to `withdrawn` in the registry. Released files are never deleted, so every Boop stays downloadable.
 
-## 4. Verification on 18 December 2026
+## 4. Verification on 1 January 2027
 
-- **Backup dataset.** All 17 `.pt` files are present at their exact byte sizes. The checksums above were computed from
-  the downloaded copies before upload.
-- **Released models.** All five releases (`boop-1-v1.0.0` to `v1.7.0`) are present. Every asset that GitHub reports a
-  digest for matches the checksum in `models/*/config.json`, with no mismatches.
-- **Live site and `main`.** Both use `boop-1.7` as the default. `main` is at `9b5e8d4`.
-- **Kaggle.** No kernel was running or queued.
+- **Released weights.** `boop-2.1.pt` and `boop-2.pt` were rebuilt from the parts on `assets/boop-2.1` and
+  `assets/boop-2`. Both match the checksums in section 2 and in `models/*/config.json`.
+- **Tokeniser.** Both copies in `models/` match the recorded checksum of the training copy.
+- **Boop-1.7.** `models/boop-1.7/boop-1.7.pt` matches `models/boop-1.7/config.json`.
+- **Baselines.** The three files in git have the same names and sizes as those in the deleted dataset. Their contents
+  were not compared before it was deleted.
+- **Kaggle.** No datasets or models are left. Two entries titled '[Private Notebook]', with no name or address, are
+  still listed and could not be identified.
+- **Not checked.** The files attached to the GitHub releases, and the Boop 1 to 1.6 weights.
