@@ -42,5 +42,7 @@ running it.
 
 ## Next, if there is ever another version
 
+- Kaggle was cleared on 1 January 2027 at the owner's request. Only the released weights survive, so a new version
+  starts from 2.1.0 or 2.0.0, or from a new base ([RECOVERY.md](RECOVERY.md)).
 - Identity and emotion fell short; instructions (4% on FINAL) and who-did-what are the weakest areas.
 - WebGPU speed on real graphics hardware and speed on phones have not been measured.

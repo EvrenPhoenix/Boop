@@ -9,5 +9,5 @@
 | [EXPERIMENTS.md](EXPERIMENTS.md) | Every experiment and its result |
 | [PERSONALITY.md](PERSONALITY.md) | How Boop should talk |
 | [RELEASE-PLAN.md](RELEASE-PLAN.md) | The promotion rules and release steps used for 2.0.0 |
-| [RECOVERY.md](RECOVERY.md) | Where the weights and private records are kept |
+| [RECOVERY.md](RECOVERY.md) | What survives after Kaggle was cleared, and how to recover it |
 | [archive/](archive) | Older handovers, kept for the record |

@@ -13,6 +13,10 @@ The owner's three requests of 28 December 2026 (a plain chat page and tidy repos
 owner's own material; a better Boop 2 that beats GPT-1) are done. The third has limits: the gain over 2.0.0 is within
 chance, and Boop is ahead of GPT-1 at chat, HellaSwag and ARC-Easy but not at everything. Nothing is queued.
 
+**Kaggle was cleared on 1 January 2027** at the owner's request. The released weights are safe in git, but every other
+Boop 2 checkpoint, the built training data and the private records are gone. Read [RECOVERY.md](RECOVERY.md) before
+planning any training or evaluation.
+
 ## Rules that still apply
 
 The full directive, with its amendments, is [DIRECTIVE.md](DIRECTIVE.md).
@@ -30,12 +34,12 @@ The full directive, with its amendments, is [DIRECTIVE.md](DIRECTIVE.md).
 |---|---|
 | Released models, browser files | `models/boop-2.1` (current) and `models/boop-2`; large files on `assets/boop-2.1` and `assets/boop-2`; releases `boop-2-v2.1.0` and `boop-2-v2.0.0` |
 | Weights the releases were made from | `c17f` (2.1.0) and `c16k` (2.0.0), in `state.json` → `release_2_1_0` and `best` |
-| Weight backups and recovery | [RECOVERY.md](RECOVERY.md) |
+| What survives, and how to recover it | [RECOVERY.md](RECOVERY.md) |
 | Training code and recipes | `training/`, [configs](../../configs/README.md), [training guide](../training.md) |
 | Data builders | `datasets/boop-2`, `datasets/boop-2-cpt`, [datasets/boop-2-chat](../../datasets/boop-2-chat/README.md) |
 | Evaluation rules and results | [evaluations/boop-2](../../evaluations/boop-2/README.md), [results](../../evaluations/boop-2/results/README.md) |
 | Experiment log | [EXPERIMENTS.md](EXPERIMENTS.md) |
-| Private progress log and blind keys | `~/boop2-private/`, backed up to a private Kaggle dataset |
+| Private progress log and blind keys | Deleted with Kaggle on 1 January 2027 |
 
 ## Keeping this current
 

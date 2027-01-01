@@ -556,3 +556,5 @@ Both runs finished on Kaggle on 28 December (c17f 43 minutes, 1,055 updates from
 - After release: all 19 files of `boop-2-v2.1.0` match `SHA256SUMS.txt`; the deployed site with the real Boop 2.1,
   desktop and emulated phone on free Colab, passed both tests (loaded from the web in 8.0 s and 2.6 s; three scripted
   turns, then a reload from the browser's cache; no errors or outside requests).
+- Later on 1 January the owner had the Kaggle account cleared. Kernel outputs and datasets named anywhere in this log no
+  longer exist; [RECOVERY.md](RECOVERY.md) lists what survives.
